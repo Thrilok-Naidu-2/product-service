@@ -70,7 +70,7 @@ import java.util.List;
  The @Field annotations are the field names in the Mongo database we want to interact with.
  */
 // This is the annotation for MongoDB
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class Product {
 
     /**
@@ -705,6 +705,16 @@ public class Product {
         private LocalDate activationDate;
 
         @JsonProperty
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activeForOrderingStart;
+
+        @JsonProperty
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activeForOrderingEnd;
+
+        @JsonProperty
         private String salesProfile;
 
         @JsonProperty
@@ -750,6 +760,22 @@ public class Product {
             this.salesProfileDesc = salesProfileDesc;
         }
 
+        public LocalDate getActiveForOrderingStart() {
+            return activeForOrderingStart;
+        }
+
+        public void setActiveForOrderingStart(final LocalDate activeForOrderingStart) {
+            this.activeForOrderingStart = activeForOrderingStart;
+        }
+
+        public LocalDate getActiveForOrderingEnd() {
+            return activeForOrderingEnd;
+        }
+
+        public void setActiveForOrderingEnd(final LocalDate activeForOrderingEnd) {
+            this.activeForOrderingEnd = activeForOrderingEnd;
+        }
+
         @Override
         public String toString() {
             return "DemandPlanning{"
@@ -758,6 +784,8 @@ public class Product {
                     + ", activationDate=" + activationDate
                     + ", salesProfile='" + salesProfile + '\''
                     + ", salesProfileDesc='" + salesProfileDesc + '\''
+                    + ", activeForOrderingStart='" + activeForOrderingStart + '\''
+                    + ", activeForOrderingEnd=" + activeForOrderingEnd + '\''
                     + '}';
         }
     }
@@ -792,6 +820,10 @@ public class Product {
         @Field(value = "SHORTCODE")
         private String shortCode;
 
+        @JsonProperty(value = "UPCA")
+        @Field(value = "UPCA")
+        private String upcA;
+
         public String getUpc() {
             return upc;
         }
@@ -824,13 +856,23 @@ public class Product {
             this.shortCode = shortCode;
         }
 
+        public String getUpcA() {
+            return upcA;
+        }
+
+        public void setUpcA(String upcA) {
+            this.upcA = upcA;
+        }
+
         @Override
         public String toString() {
-            return "{UPC='" + upc + '\''
-                    + ", EAN13='" + ean13 + '\''
-                    + ", EAN8='" + ean8 + '\''
-                    + ", SHORTCODE='" + shortCode + '\''
-                    + '}';
+            return new ToStringBuilder(this)
+                    .append("upc", upc)
+                    .append("ean13", ean13)
+                    .append("ean8", ean8)
+                    .append("shortCode", shortCode)
+                    .append("upcA", upcA)
+                    .toString();
         }
 
     }
@@ -964,7 +1006,7 @@ public class Product {
         private Double alcoholPercentage;
 
         @JsonProperty
-        private Integer numberOfServings;
+        private Double numberOfServings;
 
         public Double getAlcoholPercentage() {
             return alcoholPercentage;
@@ -974,11 +1016,11 @@ public class Product {
             this.alcoholPercentage = alcoholPercentage;
         }
 
-        public Integer getNumberOfServings() {
+        public Double getNumberOfServings() {
             return numberOfServings;
         }
 
-        public void setNumberOfServings(Integer numberOfServings) {
+        public void setNumberOfServings(Double numberOfServings) {
             this.numberOfServings = numberOfServings;
         }
 

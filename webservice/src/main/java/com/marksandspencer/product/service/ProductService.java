@@ -17,6 +17,8 @@ public interface ProductService {
 
 	ProductWithBom getBomByProductId(final String productId);
 
+	Page<ProductListing> getProductsByBomId(final Pageable pageable, final String bomId);
+
 	//List<Product> getProductByProductId(final List<String> productIds);
 
 	List<Product> getProductByAttribute(final String attribute, final List<String> values);
@@ -30,6 +32,8 @@ public interface ProductService {
 	GroupList getGroupsByGroupingWithAttributeWithOptionalFilter(final String topGroup, final String nestedGroup, final String searchAttribute, final List<String> searchValues, final String filter, final String filterValue, final String filter2, final String filterValue2);
 
 	boolean existsByProductId(final String productId);
+
+	String getAssortmentListTypeValue(String assortmentType);
 
 	void deleteByProductId(final String productId);
 
@@ -67,5 +71,7 @@ public interface ProductService {
 	 * @return list of products that match the requirements
 	 */
 	List<Product> getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(final List<String> productIds, final String stroke, final String colourCode, final String replenishmentMethod);
+
+
 
 }

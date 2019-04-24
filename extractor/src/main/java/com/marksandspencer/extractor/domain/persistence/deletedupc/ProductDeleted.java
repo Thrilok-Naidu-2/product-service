@@ -27,6 +27,8 @@ import java.util.List;
         "messageId",
         "sourceTransactionId",
         "offset",
+        "lastActiveOffset",
+        "lastActiveDate",
         "lastUpdated",
         "lastUpdatedSource",
         "status",
@@ -34,7 +36,7 @@ import java.util.List;
         "version"
         })
 // This is the annotation for MongoDB
-@Document(collection = "#{applicationConfig.getProductDeletedCollectionName()}")
+@Document(collection = "#{@applicationConfig.getProductDeletedCollectionName()}")
 public class ProductDeleted {
 
     /**
@@ -55,6 +57,14 @@ public class ProductDeleted {
     private String offset;
 
     @JsonProperty
+    private String lastActiveOffset;
+
+    @JsonProperty
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant lastActiveDate;
+
+    @JsonProperty
     @LastModifiedDate
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
@@ -63,7 +73,7 @@ public class ProductDeleted {
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    @Indexed(name = "lastUpdatedSource_1")
+    @Indexed(name = "lastUpdatedSource_1", background = true)
     private Instant lastUpdatedSource;
 
     @JsonProperty
@@ -106,6 +116,22 @@ public class ProductDeleted {
 
     public void setOffset(String offset) {
         this.offset = offset;
+    }
+
+    public String getLastActiveOffset() {
+        return lastActiveOffset;
+    }
+
+    public void setLastActiveOffset(String lastActiveOffset) {
+        this.lastActiveOffset = lastActiveOffset;
+    }
+
+    public Instant getLastActiveDate() {
+        return lastActiveDate;
+    }
+
+    public void setLastActiveDate(Instant lastActiveDate) {
+        this.lastActiveDate = lastActiveDate;
     }
 
     public Instant getLastUpdated() {
@@ -161,6 +187,8 @@ public class ProductDeleted {
                 .append(messageId, product.messageId)
                 .append(sourceTransactionId, product.sourceTransactionId)
                 .append(offset, product.offset)
+                .append(lastActiveOffset, product.lastActiveOffset)
+                .append(lastActiveDate, product.lastActiveDate)
                 .append(lastUpdatedSource, product.lastUpdatedSource)
                 .append(status, product.status)
                 .append(assortmentListType, product.assortmentListType)
@@ -175,6 +203,8 @@ public class ProductDeleted {
                 .append(messageId)
                 .append(sourceTransactionId)
                 .append(offset)
+                .append(lastActiveOffset)
+                .append(lastActiveDate)
                 .append(lastUpdatedSource)
                 .append(status)
                 .append(assortmentListType)
@@ -189,6 +219,8 @@ public class ProductDeleted {
                 .append("messageId", messageId)
                 .append("sourceTransactionId", sourceTransactionId)
                 .append("offset", offset)
+                .append("lastActiveOffset", lastActiveOffset)
+                .append("lastActiveDate", lastActiveDate)
                 .append("lastUpdated", lastUpdated)
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("status", status)

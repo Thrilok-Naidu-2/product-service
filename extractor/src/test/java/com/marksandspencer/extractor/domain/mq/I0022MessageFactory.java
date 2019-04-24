@@ -45,7 +45,11 @@ public class I0022MessageFactory {
 	}
 
 	public static IDoc i0022_idoc(String messageType, CharacteristicsNode... nodes) {
-		return new IDoc(new CharacteristicsBasicData(messageType, newArrayList(nodes)));
+		return i0022_idoc(messageType, null, nodes);
+	}
+
+	public static IDoc i0022_idoc(String messageType, String attributeName, CharacteristicsNode... nodes) {
+		return new IDoc(new CharacteristicsBasicData(messageType, attributeName, newArrayList(nodes)));
 	}
 
 	public static CharacteristicsNode i0022_node(String nodeId, String nodeName, String nodeLevel, String parentNodeId, CharacteristicsValue... values) {
@@ -78,6 +82,10 @@ public class I0022MessageFactory {
 	
 	public static CharacteristicsValueDescription i0022_nodeValueDescription(String language, String objDesc, String objId) {
 		return new CharacteristicsValueDescription(language, objDesc, objId);
+	}
+
+	public static CharacteristicsValueDescription i0022_nodeValueDescription(String language, String objDesc) {
+		return i0022_nodeValueDescription(language, objDesc, null);
 	}
 
 }

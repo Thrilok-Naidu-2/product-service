@@ -29,8 +29,8 @@ public class ProductDeletedFactory {
 		List<ProductDeleted> expectedProductList = getExpectedProductsList(daysToMinus);
 		list.addAll(expectedProductList);
 
-		Instant threeMonthsBack = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus).toInstant();
-		list.add(ProductDeletedFactory.getDeletedProduct(anInValidProductId, threeMonthsBack));
+		Instant fourteenDaysBack = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus).toInstant();
+		list.add(ProductDeletedFactory.getDeletedProduct(anInValidProductId, fourteenDaysBack));
 
 		return list;
 	}
@@ -41,8 +41,8 @@ public class ProductDeletedFactory {
 		final List<ProductDeleted> list = new ArrayList<>();
 		list.add(ProductDeletedFactory.getDeletedProduct(aValidProductId, Instant.now()));
 
-		Instant twoMonthsBack = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus - 1).toInstant();
-		list.add(ProductDeletedFactory.getDeletedProduct(anotherValidProductId, twoMonthsBack));
+		Instant thirteenDaysBack = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus - 1).toInstant();
+		list.add(ProductDeletedFactory.getDeletedProduct(anotherValidProductId, thirteenDaysBack));
 
 		return list;
 	}
@@ -67,11 +67,13 @@ public class ProductDeletedFactory {
 		List<String> ean8 = asList("12345678");
 		List<String> ean13 = asList("0123456701234");
 		List<String> upc = asList("01234567");
+		List<String> upcA = asList("182289010021");
 		ProductDeletedVersion.Barcodes barcode = new ProductDeletedVersion.Barcodes();
 		barcode.setEan8(ean8);
 		barcode.setUpc(upc);
 		barcode.setEan13(ean13);
 		barcode.setShortCode(shortCodes);
+		barcode.setUpcA(upcA);
 		return barcode;
 	}
 

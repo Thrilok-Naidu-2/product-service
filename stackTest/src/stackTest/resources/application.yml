@@ -4,17 +4,16 @@ spring:
     active: dev
   data:
     mongodb:
-      host: localhost
-      port: 27017
+      host: localhost:27017
       database: regDB
       collectionName: Product
       maxConnectionIdleTimeInMs: 1740000
 product:
   apiKey: DummyKey
-  endpoint: http://product-service.dev.platform.mnscorp.net
+  endpoint: https://product-service.dev.platform.mnscorp.net
 mq:
-  broker1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  broker2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  broker1: 10.105.61.41
+  broker2: 10.105.61.42
   queueManager1: AZMQES01
   queueManager2: AZMQES02
   channel: CONNECT.SVRCONN
@@ -28,14 +27,15 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03
+      collectionName: Product_EnumConversion
+      replicaset: dev-es-azure-eun-0001-shard-0
+      port: 27017
 product:
-  endpoint: http://product-service.dev.platform.mnscorp.net
+  endpoint: https://product-service.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
   queueI022: MS_AZ.SAP_REF_DATA_I022.ERQ
@@ -44,14 +44,15 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_10
+      collectionName: Product_11
+      replicaset: dev-es-azure-eun-0002-shard-0
+      port: 27017
 product:
-  endpoint: http://product-service-stage.dev.platform.mnscorp.net
+  endpoint: https://product-service-stage.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.STAGE.ERQ
   queueI022: MS_AZ.SAP_REF_DATA_I022.ERQ

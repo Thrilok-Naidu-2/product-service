@@ -14,7 +14,7 @@
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-    <logger name="dataextract-supplychain-service-aop" additivity="false" level="DEBUG">
+    <logger name="product-service-dataextract-supplyChain-aop" additivity="false" level="trace">
         <appender-ref ref="logstashConsoleAppender"/>
     </logger>
     <root level="INFO">

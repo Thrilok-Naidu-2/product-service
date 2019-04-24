@@ -17,7 +17,8 @@
       "upc":"01234567",
       "ean8":"01234567",
       "ean13":"0123456701234",
-      "shortCode":"0123456701234"
+      "shortCode":"0123456701234",
+      "upcA" : "182289010021"
     },
     "status": "05",
     "assortmentListType" : "Outlet",
@@ -31,7 +32,7 @@
     "alcoholPercentage":0.0,
     "consumerInformation": {
       "alcoholPercentage": 0.0,
-      "numberOfServings": 2
+      "numberOfServings": 0.25
     },
     "size": {
       "primarySizeDesc" : "primary",
@@ -67,7 +68,9 @@
       "status":"Active",
       "activationDate":"2016-11-14",
       "salesProfile": "2590",
-      "salesProfileDesc": "MEALS"
+      "salesProfileDesc": "MEALS",
+      "activeForOrderingStart": "2015-11-14",
+      "activeForOrderingEnd": "9999-12-30"
     }
     ],
     "productLife": {
@@ -76,7 +79,7 @@
     },
     "version": [
       {
-        "version": 1,
+        "version": 0,
         "depth": "360.00",
         "height": "220.00",
         "width": "640.00",
@@ -86,12 +89,15 @@
         "grossWeight": "0.00",
         "unitNetWeight": 55,
         "drainedWeight": 33,
+        "repStartDate": "2017-03-20",
+        "repEndDate": "9999-12-03",
         "unitsOfWeight": "KGM",
         "barcodes": {
           "shortCode" : ["1234512345123"],
           "ean13" : ["1234512345123"],
           "ean8" : ["12345678"],
-          "upc" : ["12351234"]
+          "upc" : ["12351234"],
+          "upcA" : ["182289010021"]
         },
         "comparativePricing": {
           "value": 0.00,
@@ -99,7 +105,7 @@
         }
       },
       {
-        "version": 2,
+        "version": 20170320,
         "depth": "460.00",
         "height": "320.00",
         "width": "740.00",
@@ -109,12 +115,15 @@
         "grossWeight": "0.00",
         "unitNetWeight": 65,
         "drainedWeight": 43,
+        "repStartDate": "2017-03-20",
+        "repEndDate": "9999-12-03",
         "unitsOfWeight": "KGM",
         "barcodes": {
           "shortCode" : ["1234512345123"],
           "ean13" : ["1234512345123"],
           "ean8" : ["12345678"],
-          "upc" : ["12351234"]
+          "upc" : ["12351234"],
+          "upcA" : ["182289010021"]
         },
         "comparativePricing": {
           "value": 0.00,
@@ -239,7 +248,8 @@
       "upc":"01234567",
       "ean8":"01234567",
       "ean13":"0123456701234",
-      "shortCode":"0123456701234"
+      "shortCode":"0123456701234",
+      "upcA" : "182289010021"
     },
     "status": "05",
     "assortmentListType" : "Foods",
@@ -253,7 +263,7 @@
     "alcoholPercentage":0.0,
     "consumerInformation": {
       "alcoholPercentage": 0.0,
-      "numberOfServings": 2
+      "numberOfServings": 0.25
     },
     "size": {
       "primarySizeDesc" : "primary",
@@ -296,12 +306,15 @@
         "grossWeight" : "0.000",
         "unitNetWeight" : 11,
         "drainedWeight" : 1,
+        "repStartDate": "2016-03-20",
+        "repEndDate": "9999-12-03",
         "unitsOfWeight" : "KGM",
         "barcodes" : {
           "shortCode" : ["1234512345123"],
           "ean13" : ["1234512345123"],
           "ean8" : ["12345678"],
-          "upc" : ["12351234"]
+          "upc" : ["12351234"],
+          "upcA" : ["182289010021"]
         },
         "comparativePricing" : {
           "value" : 0.0,
@@ -314,7 +327,9 @@
       "status":"NotPlanned",
       "activationDate":"00000000",
       "salesProfile": "",
-      "salesProfileDesc": ""}
+      "salesProfileDesc": "",
+      "activeForOrderingStart": "2014-11-14",
+      "activeForOrderingEnd": "9999-12-30"}
     ],
     "productLife": {
       "totalShelfLife" : "0",

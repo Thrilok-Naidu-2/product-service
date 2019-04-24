@@ -16,5 +16,5 @@ import java.util.List;
 @Repository
 public interface ProductRepository extends MongoRepository<Product, String>, ProductRepositoryDistinct {
 
-	List<ProductIdWithCategory> findProductByLastUpdatedSourceBetween(Instant startTime, Instant endTime);
+	List<ProductIdWithCategory> findProductByLastUpdatedSourceBetweenAndSourceTransactionIdIn(Instant startTime, Instant endTime, List<String> iDocsListFromSap);
 }

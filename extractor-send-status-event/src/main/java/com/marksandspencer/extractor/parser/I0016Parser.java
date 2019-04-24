@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryToProcess;
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
@@ -36,7 +37,10 @@ public class I0016Parser {
     public List<Product> parseMessage(final I0016Message i0016Message) {
         try {
             final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
-            final List<Product> products = articles.stream().map(article -> parseArticle(i0016Message, article)).collect(Collectors.toList());
+            final List<Product> products = articles.stream()
+                    .filter(article -> isArticleCategoryToProcess(article.getArticleCategory()))
+                    .map(article -> parseArticle(i0016Message, article))
+                    .collect(Collectors.toList());
             return products;
         } catch (Exception e) {
             logger.error("Articles could not be parsed", e);

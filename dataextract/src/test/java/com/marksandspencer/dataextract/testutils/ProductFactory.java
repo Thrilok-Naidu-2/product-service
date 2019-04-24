@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.domain.BillOfMaterial;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.ProductEnums;
 import com.marksandspencer.dataextract.domain.ProductHierarchy;
+import com.marksandspencer.dataextract.domain.ProductProperties;
 import com.marksandspencer.dataextract.domain.Season;
 import com.marksandspencer.dataextract.domain.Version;
 import com.marksandspencer.dataextract.domain.StrokeDescription;
@@ -80,9 +81,11 @@ public class ProductFactory {
 
 	private static final String shortCode = "1234";
 
-	private static final LocalDate SUSPENDED_DATE = LocalDate.of(2016, Month.SEPTEMBER, 27);
+    private static final String upcA = "182289010021";
 
-	private static final LocalDate ACTIVATION_DATE = LocalDate.of(2014, Month.SEPTEMBER, 27);
+	private static final LocalDate SUSPENDED_DATE = LocalDate.of(2016, Month.SEPTEMBER, 26);
+
+	private static final LocalDate ACTIVATION_DATE = LocalDate.of(2014, Month.SEPTEMBER, 26);
 
 	public static List<Product> getProductsList() {
 		final List<Product> list = new ArrayList<>();
@@ -107,6 +110,7 @@ public class ProductFactory {
 		BARCODE.setUpc(upc);
 		BARCODE.setEan8(ean8);
 		BARCODE.setShortCode(shortCode);
+		BARCODE.setUpcA(upcA);
 		product.setBarcodes(BARCODE);
 		product.setStatus(STATUS);
 		product.setProductType(PRODUCT_TYPE);
@@ -114,17 +118,21 @@ public class ProductFactory {
 		product.setHierarchyLevel8(HIERARCHY_LEVEL_8);
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
-		product.setLastUpdatedSource(Instant.now());
+		product.setLastUpdatedSource(Instant.parse("2019-03-01T07:18:04Z"));
 		final Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
 		demandPlanning.setActivationDate(ACTIVATION_DATE);
 		demandPlanning.setCountry("GB");
 		demandPlanning.setStatus(ProductEnums.Status.ACTIVE);
 		demandPlanning.setSalesProfile("2590");
 		demandPlanning.setSalesProfileDesc("MEALS");
+		demandPlanning.setActiveForOrderingStart(LocalDate.of(2017, 12, 22));
+		demandPlanning.setActiveForOrderingEnd(LocalDate.of(9999, 12, 23));
+
 		product.setDemandPlanning(Collections.singletonList(demandPlanning));
 
 		final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
 		consumerInformation.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
+		consumerInformation.setNumberOfServings(0.25);
 		product.setConsumerInformation(consumerInformation);
 		product.setCustoms(CUSTOMS);
 		final ProductRestrictions productRestrictions = new ProductRestrictions();
@@ -166,6 +174,11 @@ public class ProductFactory {
 		product.setSize(SIZE);
 		product.setColourDesc("RED");
 		product.setBaseTradeItemFormat(ProductEnums.BaseTradeItemFormat.EA);
+		final List<Product.Pack> pack = new ArrayList<>();
+		Product.Pack productPack = new Product.Pack();
+		productPack.setPackID("000000000060084998DIS");
+		pack.add(productPack);
+		product.setPack(pack);
 
 		List<Version> versions = new ArrayList<>();
 		Version version = new Version();
@@ -176,19 +189,30 @@ public class ProductFactory {
 		version.setVolume("Volume");
 		version.setUnitsOfVolume("ml");
 		version.setGrossWeight("GrossWeight");
+		version.setWidth("125.000");
+		version.setUnitsOfWeight("GRM");
+		Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
+		comparativePricing.setUnitsOfComparison("MMQ");
+		comparativePricing.setValue(Double.valueOf(33));
+		version.setComparativePricing(comparativePricing);
 
 		List<String> shortCodes = asList("12345", "67890");
 		List<String> ean8 = asList("12345678");
 		List<String> ean13 = asList("0123456701234");
 		List<String> upc = asList("01234567");
+		List<String> upcA = asList("182289010021");
+
 
 		Version.Barcodes barcode = new Version.Barcodes();
 		barcode.setEan8(ean8);
 		barcode.setUpc(upc);
 		barcode.setEan13(ean13);
 		barcode.setShortCode(shortCodes);
+		barcode.setUpcA(upcA);
 
 		version.setBarcodes(barcode);
+		version.setDrainedWeight(33);
+		version.setUnitNetWeight(55);
 
 		versions.add(version);
 		product.setVersion(versions);
@@ -197,6 +221,8 @@ public class ProductFactory {
 		Tax tax = new Tax();
 
 		tax.setCountry("GB");
+		tax.setInputTaxIndicator("1");
+		tax.setAgencyCode("code");
 
 		List<Tax.OutputTax> outputTaxList = new ArrayList<>();
 		Tax.OutputTax outputTax = new Tax.OutputTax();
@@ -219,6 +245,12 @@ public class ProductFactory {
 
 		taxes.add(tax);
 		product.setTax(taxes);
+
+		ProductProperties productProperties = new ProductProperties();
+		productProperties.setBoxedHanging(ProductEnums.BoxedHanging.HANGING);
+		productProperties.setCustomMade(false);
+		product.setProperties(productProperties);
+
 		final ProductGroups groups = new ProductGroups();
 		groups.setOrder(ProductGroups.OrderType.DEPOSIT_PAID);
 		groups.setHospOrderingGrpID("testId");
@@ -228,6 +260,7 @@ public class ProductFactory {
 		strokeDescription.setDescription("PANA PTX60 H/THEA");
 		strokeDescription.setLanguage("EN");
 		strokeDescriptions.add(strokeDescription);
+		product.setStrokeDesc(strokeDescriptions);
 		final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
 		storeDisplaySales.setDisplayMethod(StoreDisplaySales.DisplayMethod.UNIT);
 		storeDisplaySales.setCouponAccepted(true);

@@ -4,8 +4,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 
 import java.util.List;
+import java.time.LocalDate;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class Version {
@@ -50,6 +56,18 @@ public class Version {
 	@JsonProperty
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private ComparativePricing comparativePricing;
+
+
+
+	@JsonProperty
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	private LocalDate repStartDate;
+
+	@JsonProperty
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	private LocalDate repEndDate;
 
 	public Integer getVersion() {
 		return version;
@@ -155,6 +173,23 @@ public class Version {
 		this.comparativePricing = comparativePricing;
 	}
 
+
+	public LocalDate getRepStartDate() {
+		return repStartDate;
+	}
+
+	public void setRepStartDate(final LocalDate repStartDate) {
+		this.repStartDate = repStartDate;
+	}
+
+	public LocalDate getRepEndDate() {
+		return repEndDate;
+	}
+
+	public void setRepEndDate(final LocalDate repEndDate) {
+		this.repEndDate = repEndDate;
+	}
+
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) return true;
@@ -177,7 +212,9 @@ public class Version {
 				.append(grossWeight, version1.grossWeight)
 				.append(version, version1.version)
 				.append(comparativePricing, version1.comparativePricing)
-				.isEquals();
+				.append(repStartDate, version1.repStartDate)
+				.append(repEndDate, version1.repEndDate)
+			 	.isEquals();
 	}
 
 	@Override
@@ -196,6 +233,8 @@ public class Version {
 				.append(unitsOfWeight)
 				.append(barcodes)
 				.append(comparativePricing)
+				.append(repStartDate)
+				.append(repEndDate)
 				.toHashCode();
 	}
 
@@ -215,6 +254,8 @@ public class Version {
 				+ ", unitsOfWeight=" + unitsOfWeight
 				+ ", barcodes=" + barcodes
 				+ ", comparativePricing=" + comparativePricing
+				+ ", repStartDate=" + repStartDate
+				+ ", repEndDate=" + repEndDate
 				+ '}';
 	}
 
@@ -236,6 +277,10 @@ public class Version {
 		@JsonProperty
 		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> upc;
+
+		@JsonProperty
+		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+		private List<String> upcA;
 
 		public List<String> getShortCode() {
 			return shortCode;
@@ -269,6 +314,13 @@ public class Version {
 			this.upc = upc;
 		}
 
+		public List<String> getUpcA() {
+			return upcA;
+		}
+
+		public void setUpcA(List<String> upcA) {
+			this.upcA = upcA;
+		}
 
 		@Override
 		public boolean equals(Object o) {
@@ -283,6 +335,7 @@ public class Version {
 					.append(ean13, barcodes.ean13)
 					.append(ean8, barcodes.ean8)
 					.append(upc, barcodes.upc)
+					.append(upcA, barcodes.upcA)
 					.isEquals();
 		}
 
@@ -293,17 +346,19 @@ public class Version {
 					.append(ean13)
 					.append(ean8)
 					.append(upc)
+					.append(upcA)
 					.toHashCode();
 		}
 
 		@Override
 		public String toString() {
-			return "Barcodes{"
-					+ "shortCode=" + shortCode
-					+ ", ean13=" + ean13
-					+ ", ean8=" + ean8
-					+ ", upc=" + upc
-					+ '}';
+			return new ToStringBuilder(this)
+					.append("shortCode", shortCode)
+					.append("ean13", ean13)
+					.append("ean8", ean8)
+					.append("upc", upc)
+					.append("upcA", upcA)
+					.toString();
 		}
 	}
 

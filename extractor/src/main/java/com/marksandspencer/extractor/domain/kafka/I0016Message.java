@@ -921,10 +921,10 @@ public class I0016Message {
         private String vendorGrossWeight;
 
         @XStreamAlias("StartDate")
-        public String startDate;
+        private String startDate;
 
         @XStreamAlias("EndDate")
-        public String endDate;
+        private String endDate;
 
         public String getVendorNetWeight() {
             return vendorNetWeight;
@@ -1192,6 +1192,15 @@ public class I0016Message {
         @XStreamAlias("PackNetContent")
         private String packNetContent;
 
+        @XStreamAlias("StartDate")
+        private String startDate;
+
+        @XStreamAlias("EndDate")
+        private String endDate;
+
+        @XStreamAlias("Site")
+        private String site;
+
         public String getUnitNetWeight() {
             return unitNetWeight;
         }
@@ -1206,6 +1215,30 @@ public class I0016Message {
 
         public void setPackNetContent(String packNetContent) {
             this.packNetContent = packNetContent;
+        }
+
+        public String getStartDate() {
+            return startDate;
+        }
+
+        public void setStartDate(String startDate) {
+            this.startDate = startDate;
+        }
+
+        public String getEndDate() {
+            return endDate;
+        }
+
+        public void setEndDate(String endDate) {
+            this.endDate = endDate;
+        }
+
+        public String getSite() {
+            return site;
+        }
+
+        public void setSite(String site) {
+            this.site = site;
         }
     }
 
@@ -1351,12 +1384,20 @@ public class I0016Message {
         @XStreamAlias("SalesProfileDesc")
         private String salesProfileDesc;
 
-        public Site(final String country, final String status, final String activationDate, final String salesProfile, final String salesProfileDesc) {
+        @XStreamAlias("OrderStartDate")
+        private String orderStartDate;
+
+        @XStreamAlias("OrderEndDate")
+        private String orderEndDate;
+
+        public Site(final String country, final String status, final String activationDate, final String salesProfile, final String salesProfileDesc, final String orderStartDate, final String orderEndDate) {
             this.setCountry(country);
             this.setStatus(status);
             this.setActivationDate(activationDate);
             this.setSalesProfile(salesProfile);
             this.setSalesProfileDesc(salesProfileDesc);
+            this.setOrderStartDate(orderStartDate);
+            this.setOrderEndDate(orderEndDate);
         }
 
         public Site() {
@@ -1410,6 +1451,21 @@ public class I0016Message {
             this.salesProfileDesc = salesProfileDesc;
         }
 
+        public String getOrderStartDate() {
+            return orderStartDate;
+        }
+
+        public void setOrderStartDate(final String orderStartDate) {
+            this.orderStartDate = orderStartDate;
+        }
+
+        public String getOrderEndDate() {
+            return orderEndDate;
+        }
+
+        public void setOrderEndDate(final String orderEndDate) {
+            this.orderEndDate = orderEndDate;
+        }
     }
 
     public static class Pos {

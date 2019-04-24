@@ -115,7 +115,7 @@
 			}
 		},
 		"strokeNumber": {
-			"description": "A stroke number is a group of productGroups that may change in restructures. This can be changed by the business and is only unique be dept. It is managed in SAP and therefore taken from I0016/ArticleHeader/Article/Stroke",
+			"description": "A stroke number is a group of productGroups that may change in restructures. This can be changed by the business and is only unique be dept. It is managed in SAP and therefore taken from I0016/ArticleHeader/Article/Stroke; except when status is empty, take from I0568/ArticleHeader/Article/Stroke",
 			"type": "string"
 		},
 		"parentId": {
@@ -293,7 +293,7 @@
 								"maxLength": 10
 							},
 							"countryOfOrigin": {
-								"description": "Country where the factory is, and hence the country of origin of the product. ISO2 code. For C&H I0568 ArticleHeader/Article/Vendor/CountryOfOrigin. If null populate with ND and log.",
+								"description": "Country where the factory is, and hence the country of origin of the product. ISO2 code. ArticleHeader/Article/Vendor/CountryOfOrigin. If null populate with ND and log.",
 								"type": "string",
 								"maxLength": 2
 							},
@@ -398,6 +398,15 @@
 				"NotDefined"
 			]
 		},
+		"plmStatus": {
+			"description": "Status from I0568/ArticleHeader/Article/CreationStatus, and is approved or adopted",
+			"type": "string",
+			"enum": [
+				"Approved",
+				"Adopted",
+				"NotDefined"
+			]
+		},
 		"customsDutyPrefInd\t": {
 			"description": "Customs Duty Preferential Status from the combination of Finished Good Country of Origin & Fabric CoO. For C&H I0568 ArticleHeader/Article/CustomsDutyPrefInd for productGroupId. True is  set when value = Y (i.e. yes)",
 			"type": "boolean"
@@ -427,7 +436,7 @@
 					"type": "string"
 				},
 				"primarySizeDesc": {
-					"description": "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
+					"description": "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0568/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
 					"type": "string"
 				},
 				"primaryRangeCode": {
@@ -439,7 +448,7 @@
 					"type": "string"
 				},
 				"secondarySizeDesc": {
-					"description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME  = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
+					"description": "This is the secondary size description of the article. Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME  = I0568/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
 					"type": "string"
 				},
 				"secondaryRangeCode": {
@@ -501,6 +510,7 @@
 		"type",
 		"hierarchies",
 		"descriptions",
+		"plmStatus",
 		"baseTradeItemFormat",
 		"assortmentListType"
 	]

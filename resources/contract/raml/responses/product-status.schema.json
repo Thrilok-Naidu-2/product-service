@@ -14,10 +14,10 @@
           "type": "object",
           "properties": {
             "version": {
-              "$ref": "../responses/product.schema.json#/definitions/product/definitions/versionId"
+              "$ref": "../responses/product.schema.json#/definitions/product/definitions/verObj/properties/version"
             },
             "barcodes": {
-              "$ref": "../responses/product.schema.json#/definitions/product/definitions/barcodesList"
+              "$ref": "../responses/product.schema.json#/definitions/product/definitions/verObj/properties/barcodes"
             }
           },
           "required": [

@@ -13,16 +13,16 @@ import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -38,12 +38,12 @@ import static io.restassured.RestAssured.withArgs;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static java.util.Arrays.stream;
 import static org.assertj.core.util.Arrays.isNullOrEmpty;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.is;
-import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
@@ -179,7 +179,7 @@ public class ProductSearchAcceptanceTest {
 
 	private List<Product> expectedProducts;
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
@@ -187,9 +187,9 @@ public class ProductSearchAcceptanceTest {
 		buildTestFixure();
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() {
-		productRepository.delete(newlyCreatedProducts.values());
+		productRepository.deleteAll(newlyCreatedProducts.values());
 	}
 
 	@Test
@@ -221,7 +221,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, "0647863"); //Matching for ID_1, ID_2 & ID_3
 		withParameter(PARAMETER_STROKE, "113"); //Matching for ID_1, ID_2 & ID_3
 		withParameter(PARAMETER_COLOUR_CODE, "Y"); //Matching for ID_1, ID_2 only
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, "FOODS"); //Matching for ID_1, ID_2 only
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, "Foods"); //Matching for ID_1, ID_2 only
 		withParameter(PARAMETER_STATUS, "5"); //Matching for ID_1, ID_2 only
 		withParameter(PARAMETER_UPDATED_FROM_DATE, "2018-05-02"); //Matching for ID_1, ID_2 only
 		withParameter(PARAMETER_UPDATED_TO_DATE, "2018-05-03"); //Matching for ID_1, ID_2 only
@@ -279,7 +279,7 @@ public class ProductSearchAcceptanceTest {
 
 	@Test
 	public void shouldReturnProductForExactUniqueAssortmentListType() {
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_3.name());
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_3.value());
 
 		expectProducts(ID_3);
 
@@ -330,7 +330,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.value());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
 		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
@@ -347,7 +347,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.value());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
 		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
@@ -365,7 +365,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.value());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
 		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
@@ -384,7 +384,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.value());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
 		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
@@ -402,7 +402,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.value());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
 		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
@@ -420,7 +420,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.value());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
 		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
@@ -453,7 +453,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.value());
 		withParameter(PARAMETER_UPDATED_FROM_DATE, LAST_UPDATED_SOURCE_1);
 		withParameter(PARAMETER_UPDATED_TO_DATE, LAST_UPDATED_SOURCE_1);
 	}
@@ -466,7 +466,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.value());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		withParameter(PARAMETER_UPDATED_FROM_DATE, UNMATCHING_UPDATED_FROM_DATE);
@@ -568,7 +568,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.value());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectProducts(ID_1, ID_4);
@@ -583,7 +583,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_COLOUR_CODE, COLOUR_CODE_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.value());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectProducts(ID_1, ID_4);
@@ -598,7 +598,7 @@ public class ProductSearchAcceptanceTest {
 		withParameter(PARAMETER_DESCRIPTION, DESCRIPTION_1);
 		withParameter(PARAMETER_BARCODE, BARCODE_1);
 		withParameter(PARAMETER_STROKE, STROKE_NUMBER_1);
-		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.name());
+		withParameter(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE_1.value());
 		withParameter(PARAMETER_STATUS, STATUS_1);
 
 		expectProducts(ID_1, ID_4);
@@ -745,6 +745,8 @@ public class ProductSearchAcceptanceTest {
 			contentRoot.body("[%d].barcodes.EAN13", withArgs(i), is(product.getBarcodes().getEan13()));
 			contentRoot.body("[%d].barcodes.EAN8", withArgs(i), is(product.getBarcodes().getEan8()));
 			contentRoot.body("[%d].barcodes.SHORTCODE", withArgs(i), is(product.getBarcodes().getShortCode()));
+			contentRoot.body("[%d].barcodes.UPCA", withArgs(i), is(product.getBarcodes().getUpcA()));
+
 			if (product.getStrokeNumber() != null) {
 				contentRoot.body("[%d].strokeNumber", withArgs(i), is(product.getStrokeNumber()));
 			}

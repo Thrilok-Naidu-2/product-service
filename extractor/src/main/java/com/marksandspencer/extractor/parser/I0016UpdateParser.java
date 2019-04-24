@@ -6,6 +6,8 @@ import com.marksandspencer.extractor.domain.persistence.BillOfMaterial;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.Customs;
+import com.marksandspencer.extractor.domain.persistence.DeliveryData;
+import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
 import com.marksandspencer.extractor.domain.persistence.FreshChilled;
 import com.marksandspencer.extractor.domain.persistence.Hierarchies;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
@@ -23,9 +25,6 @@ import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
-import com.marksandspencer.extractor.domain.persistence.DeliveryData;
-import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
-
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
@@ -40,10 +39,13 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -135,6 +137,7 @@ public class I0016UpdateParser {
             throw e;
         } finally {
             MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
+            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE);
         }
     }
 
@@ -374,6 +377,7 @@ public class I0016UpdateParser {
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));
         product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
+        MDC.put(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE, product.getAssortmentListType().toString());
         product.setProductDescriptions(createProductDescriptions(article));
         product.setMerchandiseCat((String) commonUtils.requiredFieldConversion(articleHeader.getMerchandiseCat(), "MerchandiseCat"));
         product.setHierarchyLevel8((String) commonUtils.requiredFieldConversion(getHierarchyLevel8(article), "HierarchyLevel-08"));
@@ -436,17 +440,19 @@ public class I0016UpdateParser {
         if (StringUtils.isBlank(baseUoM)) {
             return ProductEnums.BaseTradeItemFormat.NOT_DEFINED;
         }
-        try {
-            return ProductEnums.BaseTradeItemFormat.fromValue(baseUoM);
-        } catch (final IllegalArgumentException ex) {
-            return ProductEnums.BaseTradeItemFormat.UNKNOWN;
+        if (Stream.of("EA", "KG", "L").anyMatch(baseUoM::equalsIgnoreCase)) {
+
+            return ProductConstants.baseTradeItemFormatMap.get(baseUoM);
+
         }
+
+        return ProductEnums.BaseTradeItemFormat.UNKNOWN;
     }
 
     private Product.ConsumerInformation createConsumerInformation(final I0016Message.Article article) {
         Product.ConsumerInformation consumerInformation = null;
         Double alcoholPercentage = isNotBlank(article.getAlcoholPercentage()) ? convertToDouble(trimField(article.getAlcoholPercentage())) : null;
-        Integer numberOfServings = parseNumberOfServings(article.getUomList());
+        Double numberOfServings = parseNumberOfServings(article.getUomList());
         if (alcoholPercentage != null || numberOfServings != null) {
             consumerInformation = new Product.ConsumerInformation();
             consumerInformation.setAlcoholPercentage(alcoholPercentage);
@@ -456,17 +462,17 @@ public class I0016UpdateParser {
         return consumerInformation;
     }
 
-    private Integer parseNumberOfServings(List<I0016Message.Uom> uomList) {
-        Integer numberOfServings = null;
+    private Double parseNumberOfServings(List<I0016Message.Uom> uomList) {
+        Double numberOfServings = null;
         if (uomList != null) {
             for (I0016Message.Uom uom : uomList) {
                 if (uom.getUomName() != null && trimField(uom.getUomName()).equalsIgnoreCase(ProductConstants.UoM_POR)) {
                     try {
-                        int baseUoMNumerator = convertToInteger(trimField(uom.getUomToBaseUoMNumerator()));
-                        int baseUoMDenominator = convertToInteger(trimField(uom.getUoMToBaseUoMDenominator()));
+                        double baseUoMNumerator = convertToDouble(trimField(uom.getUomToBaseUoMNumerator()));
+                        double baseUoMDenominator = convertToDouble(trimField(uom.getUoMToBaseUoMDenominator()));
 
-                        if (baseUoMNumerator != -1 && baseUoMDenominator != -1) {
-                            numberOfServings = baseUoMNumerator / baseUoMDenominator;
+                        if (baseUoMNumerator != LoggingConstants.DOUBLE_NOT_DEFINED && baseUoMDenominator != LoggingConstants.DOUBLE_NOT_DEFINED) {
+                            numberOfServings = roundToDecimalScale(baseUoMDenominator / baseUoMNumerator, 3);
                         }
 
                     } catch (Exception e) {
@@ -522,6 +528,8 @@ public class I0016UpdateParser {
     private Product.DemandPlanning createProductDemandPlanning(final I0016Message.Site demandPlanning) {
     	Product.DemandPlanning productDemandPlanning = null;
         LocalDate activateDate = null;
+        LocalDate orderStartDate = null;
+        LocalDate orderEndDate = null;
 
     	// country is valid if begins with Z1
         if (demandPlanning.getCountry().startsWith(ProductConstants.VALID_SITE_PREFIX)) {
@@ -534,6 +542,13 @@ public class I0016UpdateParser {
 	        if (isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
                 activateDate = formatDate(demandPlanning.getActivationDate());
 	        }
+	        if (isNotBlank(demandPlanning.getOrderStartDate()) && !demandPlanning.getOrderStartDate().matches("^0*$")) {
+	            orderStartDate = formatDate(demandPlanning.getOrderStartDate());
+            }
+
+            if (isNotBlank(demandPlanning.getOrderEndDate()) && !demandPlanning.getOrderEndDate().matches("^0*$")) {
+                orderEndDate = formatDate(demandPlanning.getOrderEndDate());
+            }
 
 	        //If countryCode is ND along with all other invalid values then will not create demand planning object
             if (!(countryCode.equals(LoggingConstants.STRING_SHORT_NOT_DEFINED) && (demandPlanningStatus == null || demandPlanningStatus.equals(ProductEnums.DemandPlanningStatus.NOT_DEFINED)) && activateDate == null && salesProfile == null && salesProfileDesc == null)) {
@@ -543,6 +558,8 @@ public class I0016UpdateParser {
                 productDemandPlanning.setActivationDate(activateDate);
                 productDemandPlanning.setSalesProfile(salesProfile);
                 productDemandPlanning.setSalesProfileDesc(salesProfileDesc);
+                productDemandPlanning.setActiveForOrderingStart(orderStartDate);
+                productDemandPlanning.setActiveForOrderingEnd(orderEndDate);
             }
 
         }
@@ -656,52 +673,138 @@ public class I0016UpdateParser {
             if (notEmptyCollection(article.getUomList())) {
                 for (final I0016Message.Uom uom : article.getUomList()) {
                     if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
-                        final Version version = new Version();
-                        version.setVersion(0); //default value whilst we wait for info about where to get data from
-                        version.setDepth(uom.getLength());
-                        version.setHeight(uom.getHeight());
-                        version.setWidth(uom.getWidth());
-                        version.setUnitsOfDimension(uom.getUoDiso());
-                        version.setVolume(uom.getVolume());
-                        version.setUnitsOfVolume(uom.getVolumeUoMiso());
-                        version.setGrossWeight(uom.getGrossWeight());
 
-                        if (article.getFoodsUnitWeight() != null && !article.getFoodsUnitWeight().isEmpty()) {
-                            version.setUnitNetWeight(convertToInteger(article.getFoodsUnitWeight().get(0).getUnitNetWeight()));
-
-                            version.setDrainedWeight(convertToInteger(article.getFoodsUnitWeight().get(0).getPackNetContent()));
-                        }
-
-                        version.setUnitsOfWeight(uom.getWeightUoMiso());
+						final Version version = new Version();
+						version.setDepth(uom.getLength());
+						version.setHeight(uom.getHeight());
+						version.setWidth(uom.getWidth());
+						version.setUnitsOfDimension(uom.getUoDiso());
+						version.setVolume(uom.getVolume());
+						version.setUnitsOfVolume(uom.getVolumeUoMiso());
+						version.setGrossWeight(uom.getGrossWeight());
+						version.setUnitsOfWeight(uom.getWeightUoMiso());
 
                         final Version.Barcodes barcodes = new Version.Barcodes();
                         final List<String> shortCode = new ArrayList<>();
                         final List<String> ean13 = new ArrayList<>();
                         final List<String> ean8 = new ArrayList<>();
                         final List<String> upc = new ArrayList<>();
+                        final List<String> upcA = new ArrayList<>();
 
-                        extractBarcode(article, uom, shortCode, ean13, ean8, upc);
+                        extractBarcode(article, uom, shortCode, ean13, ean8, upc, upcA);
 
                         barcodes.setShortCode(shortCode);
                         barcodes.setEan13(ean13);
                         barcodes.setEan8(ean8);
                         barcodes.setUpc(upc);
+                        barcodes.setUpcA(upcA);
                         version.setBarcodes(barcodes);
 
                         final Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
 
                         comparativePricing.setValue(convertToDouble(trimField(article.getCompPriceUnit())));
 
-                        comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
-                        version.setComparativePricing(comparativePricing);
+						comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
+						version.setComparativePricing(comparativePricing);
+						setFoodsUnitWeight(article, version, versions);
 
-                        versions.add(version);
+					}
+				}
+			}
+		}
+		return versions;
+	}
+
+	private void setFoodsUnitWeight(final I0016Message.Article article, Version version, List<Version> versions) {
+		int versionId = 0;
+		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<>();
+
+		if (article.getFoodsUnitWeight() != null && !article.getFoodsUnitWeight().isEmpty() && checkIsSiteBlankPresent(article)) {
+            article.getFoodsUnitWeight().stream().forEach(foodsUnitWeight -> {
+				if (((foodsUnitWeight.getSite().isEmpty()) || (isBlank(foodsUnitWeight.getSite())))) {
+					if (!checkFoodUnitWeightExistForStartDate(foodsUnitWeights, foodsUnitWeight.getStartDate())) {
+						foodsUnitWeights.add(foodsUnitWeight);
+					} else {
+						logger.warn("Product which has duplicate startdate for the site blank" + " " + article.getArticleNo());
+					}
+				}
+			});
+
+            if (!(foodsUnitWeights.isEmpty())) {
+
+                Collections.sort(foodsUnitWeights, new Comparator<I0016Message.FoodsUnitWeight>() {
+                    public int compare(I0016Message.FoodsUnitWeight p1, I0016Message.FoodsUnitWeight p2) {
+                        return formatDate(p1.getStartDate()).compareTo(formatDate(p2.getStartDate()));
                     }
+                });
+
+                I0016Message.FoodsUnitWeight foodsUnitWeightIndex = foodsUnitWeights.stream().filter(foodsUnitWeight -> findCurrentDateVersion(foodsUnitWeight)).findFirst().orElse(null);
+
+                if ( null != foodsUnitWeightIndex) {
+                    version.setVersion(versionId);
+                    version.setRepStartDate(formatDate(foodsUnitWeightIndex.getStartDate()));
+                    version.setRepEndDate(formatDate(foodsUnitWeightIndex.getEndDate()));
+                    version.setUnitNetWeight(convertToInteger(foodsUnitWeightIndex.getUnitNetWeight()));
+                    version.setDrainedWeight(convertToInteger(foodsUnitWeightIndex.getPackNetContent()));
+                    versions.add(version);
                 }
+
+                foodsUnitWeights.stream().forEach(foodsUnitWeight -> {
+                    Version versionCopy = new Version();
+                    try {
+                        versionCopy = (Version) version.clone();
+                        versionCopy.setVersion(convertToInteger(foodsUnitWeight.getStartDate()));
+                        versionCopy.setUnitNetWeight(convertToInteger(foodsUnitWeight.getUnitNetWeight()));
+                        versionCopy.setDrainedWeight(convertToInteger(foodsUnitWeight.getPackNetContent()));
+                        versionCopy.setRepStartDate(formatDate(foodsUnitWeight.getStartDate()));
+                        versionCopy.setRepEndDate(formatDate(foodsUnitWeight.getEndDate()));
+                        versions.add(versionCopy);
+                    } catch (CloneNotSupportedException e) {
+                        logger.warn("Article could not be parsed", e);
+                    }
+
+                });
+            } else {
+                version.setVersion(versionId);
+                versions.add(version);
             }
+
+
+		} else {
+			version.setVersion(versionId);
+			versions.add(version);
+		}
+
+	}
+
+	private boolean findCurrentDateVersion(I0016Message.FoodsUnitWeight foodsUnitWeight) {
+
+        if (((LocalDate.now().isAfter(formatDate(foodsUnitWeight.getStartDate()))) && (LocalDate.now().isBefore(formatDate(foodsUnitWeight.getEndDate()))))
+                || (LocalDate.now().isEqual(formatDate(foodsUnitWeight.getStartDate()))) || (LocalDate.now().isEqual(formatDate(foodsUnitWeight.getEndDate()))) ) {
+            return true;
         }
-        return versions;
+        return false;
     }
+
+    private boolean checkIsSiteBlankPresent(final I0016Message.Article article) {
+
+        return article
+                .getFoodsUnitWeight()
+                .stream()
+                .filter(foodsUnitWeight -> foodsUnitWeight.getSite().isEmpty())
+                .findFirst()
+                .isPresent();
+    }
+
+	private boolean checkFoodUnitWeightExistForStartDate(List<I0016Message.FoodsUnitWeight> foodsUnitWeights, String startDate) {
+
+		return foodsUnitWeights.size() > 0 && foodsUnitWeights
+				.stream()
+				.filter(foodsUnitWeight -> foodsUnitWeight.getStartDate().equals(startDate))
+				.findFirst()
+				.isPresent();
+
+	}
 
     private List<Tax.SplitTaxRate> extractSplitRateTax(final List<I0016Message.SplitRateTax> i0016SplitRateTaxList) {
         List<Tax.SplitTaxRate> splitTaxRateList = null;
@@ -785,7 +888,7 @@ public class I0016UpdateParser {
     }
 
     private void extractBarcode(final I0016Message.Article article, final I0016Message.Uom uom, final List<String> shortCode,
-                                final List<String> ean13, final List<String> ean8, final List<String> upc) {
+                                final List<String> ean13, final List<String> ean8, final List<String> upc, final List<String> upcA) {
 
         if (uom.getEan() != null) {
             for (final I0016Message.Ean ean : uom.getEan()) {
@@ -794,6 +897,7 @@ public class I0016UpdateParser {
                     case "Z2":
                     case "Z9":
                     case "ZA":
+                    case "ZF":
                         upc.add(ean.getIntlArticleNo());
                         break;
                     case "Z3":
@@ -810,6 +914,9 @@ public class I0016UpdateParser {
                     case "ZB":
                     case "ZC":
                         ean8.add(ean.getIntlArticleNo());
+                        break;
+                    case "ZD":
+                        upcA.add(ean.getIntlArticleNo());
                         break;
                     default:
                         logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
@@ -836,6 +943,7 @@ public class I0016UpdateParser {
                                     case "Z2":
                                     case "Z9":
                                     case "ZA":
+                                    case "ZF":
                                         break;
                                     case "Z3":
                                         barcodes.put(ProductEnums.BarcodeType.SHORTCODE, ean.getIntlArticleNo());
@@ -851,6 +959,9 @@ public class I0016UpdateParser {
                                     case "ZB":
                                     case "ZC":
                                         barcodes.put(ProductEnums.BarcodeType.EAN8, ean.getIntlArticleNo());
+                                        break;
+                                    case "ZD":
+                                        barcodes.put(ProductEnums.BarcodeType.UPCA, ean.getIntlArticleNo());
                                         break;
                                     default:
                                         logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
@@ -1311,6 +1422,9 @@ public class I0016UpdateParser {
         return legacyProductId;
     }
 
+    public double roundToDecimalScale(double value, int places) {
+        return new BigDecimal(value).setScale(places, RoundingMode.HALF_UP).doubleValue();
+    }
 
 }
 

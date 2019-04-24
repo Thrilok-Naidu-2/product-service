@@ -59,7 +59,7 @@ import java.util.List;
         "properties",
         "productHierarchies"
         })
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class Product {
 
     /**
@@ -138,6 +138,7 @@ public class Product {
     private Season season;
 
     @JsonProperty
+    @Field("isEcomExclusive")
     private Boolean ecomExclusive;
 
     @JsonProperty
@@ -489,6 +490,14 @@ public class Product {
         this.productHierarchies = productHierarchies;
     }
 
+    public List<StrokeDescription> getStrokeDesc() {
+        return strokeDesc;
+    }
+
+    public void setStrokeDesc(final List<StrokeDescription> strokeDesc) {
+        this.strokeDesc = strokeDesc;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -666,6 +675,16 @@ public class Product {
 
         private String salesProfileDesc;
 
+        @JsonProperty
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activeForOrderingStart;
+
+        @JsonProperty
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        private LocalDate activeForOrderingEnd;
+
         public String getCountry() {
             return country;
         }
@@ -706,6 +725,22 @@ public class Product {
             this.salesProfileDesc = salesProfileDesc;
         }
 
+        public LocalDate getActiveForOrderingStart() {
+            return activeForOrderingStart;
+        }
+
+        public void setActiveForOrderingStart(final LocalDate activeForOrderingStart) {
+            this.activeForOrderingStart = activeForOrderingStart;
+        }
+
+        public LocalDate getActiveForOrderingEnd() {
+            return activeForOrderingEnd;
+        }
+
+        public void setActiveForOrderingEnd(final LocalDate activeForOrderingEnd) {
+            this.activeForOrderingEnd = activeForOrderingEnd;
+        }
+
         @Override
         public boolean equals(final Object o) {
             if (this == o) return true;
@@ -720,6 +755,8 @@ public class Product {
                     .append(activationDate, that.activationDate)
                     .append(salesProfile, that.salesProfile)
                     .append(salesProfileDesc, that.salesProfileDesc)
+                    .append(activeForOrderingStart, that.activeForOrderingStart)
+                    .append(activeForOrderingEnd, that.activeForOrderingEnd)
                     .isEquals();
         }
 
@@ -731,6 +768,8 @@ public class Product {
                     .append(activationDate)
                     .append(salesProfile)
                     .append(salesProfileDesc)
+                    .append(activeForOrderingStart)
+                    .append(activeForOrderingEnd)
                     .toHashCode();
         }
 
@@ -742,6 +781,8 @@ public class Product {
             sb.append(", activationDate=").append(activationDate);
             sb.append(", salesProfile='").append(salesProfile).append('\'');
             sb.append(", salesProfileDesc='").append(salesProfileDesc).append('\'');
+            sb.append(", activeForOrderingStart='").append(activeForOrderingStart).append('\'');
+            sb.append(", activeForOrderingEnd='").append(activeForOrderingEnd).append('\'');
             sb.append('}');
             return sb.toString();
         }
@@ -770,6 +811,10 @@ public class Product {
         @JsonProperty(value = "SHORTCODE")
         @Field(value = "SHORTCODE")
         private String shortCode;
+
+        @JsonProperty(value = "UPCA")
+        @Field(value = "UPCA")
+        private String upcA;
 
         public String getUpc() {
             return upc;
@@ -803,13 +848,23 @@ public class Product {
             this.shortCode = shortCode;
         }
 
+        public String getUpcA() {
+            return upcA;
+        }
+
+        public void setUpcA(String upcA) {
+            this.upcA = upcA;
+        }
+
         @Override
         public String toString() {
-            return "{UPC='" + upc + '\''
-                    + ", EAN8='" + ean8 + '\''
-                    + ", EAN13='" + ean13 + '\''
-                    + ", SHORTCODE='" + shortCode + '\''
-                    + '}';
+            return new ToStringBuilder(this)
+                    .append("upc", upc)
+                    .append("ean13", ean13)
+                    .append("ean8", ean8)
+                    .append("shortCode", shortCode)
+                    .append("upcA", upcA)
+                    .toString();
         }
 
         @Override
@@ -829,6 +884,7 @@ public class Product {
                     .append(ean8, barcode.ean8)
                     .append(ean13, barcode.ean13)
                     .append(shortCode, barcode.shortCode)
+                    .append(upcA, barcode.upcA)
                     .isEquals();
         }
 
@@ -839,6 +895,7 @@ public class Product {
                     .append(ean8)
                     .append(ean13)
                     .append(shortCode)
+                    .append(upcA)
                     .toHashCode();
         }
     }
@@ -1065,7 +1122,7 @@ public class Product {
         private Double alcoholPercentage;
 
         @JsonProperty
-        private Integer numberOfServings;
+        private Double numberOfServings;
 
         public Double getAlcoholPercentage() {
             return alcoholPercentage;
@@ -1075,11 +1132,11 @@ public class Product {
             this.alcoholPercentage = alcoholPercentage;
         }
 
-        public Integer getNumberOfServings() {
+        public Double getNumberOfServings() {
             return numberOfServings;
         }
 
-        public void setNumberOfServings(Integer numberOfServings) {
+        public void setNumberOfServings(Double numberOfServings) {
             this.numberOfServings = numberOfServings;
         }
 

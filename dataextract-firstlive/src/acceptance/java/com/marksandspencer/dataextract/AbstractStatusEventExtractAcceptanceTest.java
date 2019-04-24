@@ -19,16 +19,16 @@ import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.apache.http.HttpStatus;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
@@ -51,17 +51,19 @@ import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.stream;
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.startsWith;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("acceptancetest")
+@DirtiesContext
 public abstract class AbstractStatusEventExtractAcceptanceTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
@@ -127,14 +129,14 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
 
     protected abstract Collection<ProductStatusEvent> getExpectedProducts();
 
-    @Before
+    @BeforeEach
     public void setup() {
         setAuthentication();
         assertEmptyCollection();
         buildTestFixture();
     }
 
-    @After
+    @AfterEach
     public void teardown() {
         clearUpTestFixure();
     }
@@ -282,7 +284,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
 
         JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON);
 
-        assertTrue("Expected schema to validate json", jsonSchemaValidator.matches(content));
+        assertTrue(jsonSchemaValidator.matches(content));
 
         return content;
     }
@@ -349,7 +351,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
     }
 
     private void deleteTestProducts() {
-        productRepository.delete(productStatusEvents);
+        productRepository.deleteAll(productStatusEvents);
     }
 
     private String getPath() {
@@ -389,7 +391,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
     private void ensureStatusEmpty() {
         DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractNameAndExtractUrl(getExtractName(), TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
         if (dataExtractStatus != null) {
-            dataExtractStatusRepository.delete(dataExtractStatus.getId());
+            dataExtractStatusRepository.deleteById(dataExtractStatus.getId());
         }
     }
 

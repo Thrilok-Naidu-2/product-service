@@ -4,13 +4,12 @@ product:
   endpoint: http://localhost
 security:
   azureConn: false
-  ignored: /metrics
+
 spring.profiles.include: 'credentials'
 spring:
   data:
     mongodb:
-      host: localhost
-      port: 27017
+      host: localhost:27017
       database: regDB
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
@@ -24,284 +23,318 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
+logging.level.product-service-dataextract-aop: off
 
 processing:
-  fullExtract:
-    type: CHUNKED
-    extractInterval:  16
-    estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
-    queryThreadNo: 2
-    maxAttempts: 3
-    waitBetweenAttemptsMs: 3000
-    deleteTempFiles: true
-    testMode:
-      enabled: false
-      #The following parameters take effect only if testMode is enabled
-      firstChunkNo: 0
-      maxNumOfChunks: 4
-  foodsExtract:
-    type: CHUNKED
-    extractInterval:  16
-    estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
-    queryThreadNo: 2
-    maxAttempts: 3
-    waitBetweenAttemptsMs: 3000
-    deleteTempFiles: true
-    testMode:
-      enabled: false
-      #The following parameters take effect only if testMode is enabled
-      firstChunkNo: 0
-      maxNumOfChunks: 4
-  candhExtract:
-    type: CHUNKED
-    extractInterval:  16
-    estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
-    queryThreadNo: 2
-    maxAttempts: 3
-    waitBetweenAttemptsMs: 3000
-    deleteTempFiles: true
-    testMode:
-      enabled: false
-      #The following parameters take effect only if testMode is enabled
-      firstChunkNo: 0
-      maxNumOfChunks: 4
-  bomExtract:
-    type: CHUNKED
-    extractInterval:  16
-    estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
-    queryThreadNo: 2
-    maxAttempts: 3
-    waitBetweenAttemptsMs: 3000
-    deleteTempFiles: true
-    testMode:
-      enabled: false
-      #The following parameters take effect only if testMode is enabled
-      firstChunkNo: 0
-      maxNumOfChunks: 4
-  productDeletedExtract:
-    type: CHUNKED
-    extractInterval:  16
-    estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
-    queryThreadNo: 2
-    maxAttempts: 3
-    waitBetweenAttemptsMs: 3000
-    deleteTempFiles: true
+  productextract:
+    maxHeartbeatAgeInSec: 120
     queryTimeInDays: 14
-    testMode:
-      enabled: false
-      #The following parameters take effect only if testMode is enabled
-      firstChunkNo: 0
-      maxNumOfChunks: 4
+    maximumDays: 14
+    processingConfigMap:
+      candhproduct:
+        estimatedTimeToCreateInSec: 7200
+      product:
+        estimatedTimeToCreateInSec: 7200
+      foodproduct:
+        estimatedTimeToCreateInSec: 1200
+      bomproduct:
+        estimatedTimeToCreateInSec: 1200
+      deletedproducts:
+        estimatedTimeToCreateInSec: 1200
+
 storage:
   blob:
     account:
       defaultEndPointProtocol: https
       accountName: devdataextractblob
       endPointSuffix: core.windows.net
-    resourceContext:
-      fullExtract:
-        storageAccessPolicyName: productExtractSasPolicy
-        containerName:  productextracts
-        blobName: product.json
-        blobNameZipped: product.json.gz
-      foodsExtract:
-        storageAccessPolicyName: foodProductExtractSasPolicy
-        containerName:  productextracts
-        blobName: foodproduct.json
-        blobNameZipped: foodproduct.json.gz
-      candhExtract:
-        storageAccessPolicyName: candhProductExtractSasPolicy
-        containerName:  productextracts
-        blobName: candhproduct.json
-        blobNameZipped: candhproduct.json.gz
-      bomExtract:
-        storageAccessPolicyName: productBomExtractSasPolicy
-        containerName:  productbomextracts
-        blobName: bomproduct.json
-        blobNameZipped: bomproduct.json.gz
-      productDeletedExtract:
-        storageAccessPolicyName: productDeletedExtractSasPolicy
-        containerName:  productdeletedextracts
-        blobName: productdeleted.json
-        blobNameZipped: productdeleted.json.gz
+    resourcecontext:
+      blobAccountConfigMap:
+        candhproduct:
+          storageAccessPolicyName: candhProductExtractSasPolicy
+          containerName:  productextracts
+          extractInterval: 4
+        product:
+          storageAccessPolicyName: productExtractSasPolicy
+          containerName:  productextracts
+          extractInterval: 16
+        foodproduct:
+          storageAccessPolicyName: foodProductExtractSasPolicy
+          containerName:  productextracts
+          extractInterval: 1
+        bomproduct:
+          storageAccessPolicyName: productBomExtractSasPolicy
+          containerName:  productbomextracts
+          extractInterval: 1
+        deletedproducts:
+          storageAccessPolicyName: productDeletedExtractSasPolicy
+          containerName:  productdeletedextracts
+          extractInterval: 16
 
+eventhub:
+  sasKeyName: es
+  storageAccountName: es-dev-eventhub
+  nameSpaceName: es-eventhub
+  eventHubName: es-eventhub
+  consumerGroup:
+    completion: es-dataextractcompletion-consumergroup
+
+dataextract:
+  kubernetes:
+    podName: product-dataextract
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.46
+    service:  product-service
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
+    configFileLocation: /etc/kubeconfig/
+
+management:
+  endpoint:
+    prometheus:
+      enabled: true
+  endpoints:
+    enabled-by-default: false
+    #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
+    #we have enabled only prometheus which is not applicable for JMX. But kept the configuration to show possible config options.
+    #For more info ref: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints-enabling-endpoints
+    jmx:
+      exposure:
+        exclude: '*'
+    web:
+      base-path: /
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
+      exposure:
+        include: prometheus
 
 ---
 spring:
-  profiles: test
+  profiles: integrationtest
   data:
     mongodb:
-      port: 27027
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaset: dev-es-azure-eun-0001-shard-0
+      username: botman
+      database: dev-es-0001-mock
+      authentication-database: admin
+      collectionName: Product_Test
+      productDeletedCollectionName: Product_Deleted_Test
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      port: 27017
 
----
-spring:
-  profiles: acceptancetest
-  data:
-    mongodb:
-      port: 27027
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
-
-processing:
-  fullExtract:
-    chunkSize: 4
-    estimatedTimeToCreateInSec: 5
-  foodsExtract:
-    chunkSize: 1
-    estimatedTimeToCreateInSec: 5
-  candhExtract:
-    chunkSize: 3
-    estimatedTimeToCreateInSec: 5
-  bomExtract:
-    chunkSize: 3
-    estimatedTimeToCreateInSec: 5
-  productDeletedExtract:
-    chunkSize: 1
-    estimatedTimeToCreateInSec: 5
+security:
+  azureConn: true
 
 storage:
   blob:
-    resourceContext:
-      fullExtract:
-        containerName: acceptancetest-productextracts
-      foodsExtract:
-        containerName: acceptancetest-productextracts
-      candhExtract:
-        containerName: acceptancetest-productextracts
-      bomExtract:
-        containerName: acceptancetest-productextracts
-      productDeletedExtract:
-        containerName:  acceptancetest-productdeletedextracts
-
+    account:
+      defaultEndPointProtocol: https
+      accountName: devdataextractblob
+      endPointSuffix: core.windows.net
+    resourcecontext:
+      blobAccountConfigMap:
+        candhproduct:
+          storageAccessPolicyName: candhProductExtractSasPolicy
+          containerName:  integrationtest-productextracts
+        product:
+          storageAccessPolicyName: productExtractSasPolicy
+          containerName:  integrationtest-productextracts
+        foodproduct:
+          storageAccessPolicyName: foodProductExtractSasPolicy
+          containerName:  integrationtest-productextracts
+        bomproduct:
+          storageAccessPolicyName: productBomExtractSasPolicy
+          containerName:  integrationtest-productbomextracts
+        deletedproducts:
+          storageAccessPolicyName: productDeletedExtractSasPolicy
+          containerName:  integrationtest-productdeletedextracts
 ---
+
 spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       username: botman
-      database: stage-es-0001
+      database: prod-es-0001
       authentication-database: admin
-      collectionName: Product_v3_10
-      productDeletedCollectionName: ProductDeleted_02
-
-processing:
-  fullExtract:
-    estimatedTimeToCreateInSec: 7200
-  foodsExtract:
-    estimatedTimeToCreateInSec: 1200
-  candhExtract:
-    estimatedTimeToCreateInSec: 7200
-  bomExtract:
-    estimatedTimeToCreateInSec: 7200
-  productDeletedExtract:
-    estimatedTimeToCreateInSec: 1200
+      collectionName: Product_11
+      productDeletedCollectionName: ProductDeleted_04
+      replicaset:  dev-es-azure-eun-0002-shard-0
+      customClusterUrl: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
+      port: 27017
 
 storage:
   blob:
-    resourceContext:
-      fullExtract:
-        containerName: stage-productextracts
-      foodsExtract:
-        containerName: stage-productextracts
-      candhExtract:
-        containerName: stage-productextracts
-      bomExtract:
-        containerName: stage-productbomextracts
-      productDeletedExtract:
-        containerName: stage-productdeletedextracts
+    resourcecontext:
+      blobAccountConfigMap:
+        candhproduct:
+          storageAccessPolicyName: candhProductExtractSasPolicy
+          containerName:  stage-productextracts
+          extractInterval: 4
+        product:
+          storageAccessPolicyName: productExtractSasPolicy
+          containerName:  stage-productextracts
+          extractInterval: 16
+        foodproduct:
+          storageAccessPolicyName: foodProductExtractSasPolicy
+          containerName:  stage-productextracts
+          extractInterval: 1
+        bomproduct:
+          storageAccessPolicyName: productBomExtractSasPolicy
+          containerName:  stage-productbomextracts
+          extractInterval: 1
+        deletedproducts:
+          storageAccessPolicyName: productDeletedExtractSasPolicy
+          containerName:  stage-productdeletedextracts
+          extractInterval: 16
+
 security:
   azureConn: true
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices-staging
+    configFileName: stage-kubeconfig.yaml
+
+processing:
+  productextract:
+    processingConfigMap:
+      candhproduct:
+        estimatedTimeToCreateInSec: 7200
+      product:
+        estimatedTimeToCreateInSec: 7200
+      foodproduct:
+        estimatedTimeToCreateInSec: 1200
+      bomproduct:
+        estimatedTimeToCreateInSec: 1200
+      deletedproducts:
+        estimatedTimeToCreateInSec: 1200
 
 ---
 spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03_Events_Test_3_Rerun
-      productDeletedCollectionName: ProductDeleted_01
-
-processing:
-  fullExtract:
-    estimatedTimeToCreateInSec: 7200
-  foodsExtract:
-    estimatedTimeToCreateInSec: 1200
-  candhExtract:
-    estimatedTimeToCreateInSec: 7200
-  bomExtract:
-    estimatedTimeToCreateInSec: 7200
-  productDeletedExtract:
-    estimatedTimeToCreateInSec: 1200
+      collectionName: Product_EnumConversion
+      productDeletedCollectionName: ProductDeleted_v11
+      replicaset: dev-es-azure-eun-0001-shard-0
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      port: 27017
 
 storage:
   blob:
-    resourceContext:
-      fullExtract:
-        containerName: dev-productextracts
-      foodsExtract:
-        containerName: dev-productextracts
-      candhExtract:
-        containerName: dev-productextracts
-      bomExtract:
-        containerName: dev-productbomextracts
-      productDeletedExtract:
-        containerName: dev-productdeletedextracts
+    resourcecontext:
+      blobAccountConfigMap:
+        candhproduct:
+          storageAccessPolicyName: candhProductExtractSasPolicy
+          containerName:  dev-productextracts
+          extractInterval: 4
+        product:
+          storageAccessPolicyName: productExtractSasPolicy
+          containerName:  dev-productextracts
+          extractInterval: 16
+        foodproduct:
+          storageAccessPolicyName: foodProductExtractSasPolicy
+          containerName:  dev-productextracts
+          extractInterval: 1
+        bomproduct:
+          storageAccessPolicyName: productBomExtractSasPolicy
+          containerName:  dev-productbomextracts
+          extractInterval: 1
+        deletedproducts:
+          storageAccessPolicyName: productDeletedExtractSasPolicy
+          containerName:  dev-productdeletedextracts
+          extractInterval: 16
+
 security:
   azureConn: true
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
+
+processing:
+  productextract:
+    processingConfigMap:
+      candhproduct:
+        estimatedTimeToCreateInSec: 7200
+      product:
+        estimatedTimeToCreateInSec: 7200
+      foodproduct:
+        estimatedTimeToCreateInSec: 1200
+      bomproduct:
+        estimatedTimeToCreateInSec: 1200
+      deletedproducts:
+        estimatedTimeToCreateInSec: 1200
 
 ---
 spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
-      port: 27017
+      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
       username: botman
       database: prod-es-0001
       authentication-database: admin
       collectionName: Product_v3_03
       productDeletedCollectionName: ProductDeleted_02
+      replicaset: prod-es-azure-eun-0001-shard-0
+      customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
+      port: 27017
 
-processing:
-  fullExtract:
-    estimatedTimeToCreateInSec: 1860
-  foodsExtract:
-    estimatedTimeToCreateInSec: 180
-  candhExtract:
-    estimatedTimeToCreateInSec: 1800
-  bomExtract:
-    estimatedTimeToCreateInSec: 1800
-  productDeletedExtract:
-    estimatedTimeToCreateInSec: 180
 
 storage:
   blob:
-    resourceContext:
-      fullExtract:
-        containerName: prod-productextracts
-      foodsExtract:
-        containerName: prod-productextracts
-      candhExtract:
-        containerName: prod-productextracts
-      bomExtract:
-        containerName: prod-productbomextracts
-      productDeletedExtract:
-        containerName: prod-productdeletedextracts
+    resourcecontext:
+      blobAccountConfigMap:
+        candhproduct:
+          storageAccessPolicyName: candhProductExtractSasPolicy
+          containerName:  prod-productextracts
+          extractInterval: 4
+        product:
+          storageAccessPolicyName: productExtractSasPolicy
+          containerName:  prod-productextracts
+          extractInterval: 16
+        foodproduct:
+          storageAccessPolicyName: foodProductExtractSasPolicy
+          containerName:  prod-productextracts
+          extractInterval: 1
+        bomproduct:
+          storageAccessPolicyName: productBomExtractSasPolicy
+          containerName:  prod-productbomextracts
+          extractInterval: 1
+        deletedproducts:
+          storageAccessPolicyName: productDeletedExtractSasPolicy
+          containerName:  prod-productdeletedextracts
+          extractInterval: 16
 
 security:
   azureConn: true
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: prod-kubeconfig.yaml
+
+processing:
+  productextract:
+    processingConfigMap:
+      candhproduct:
+        estimatedTimeToCreateInSec: 1800
+      product:
+        estimatedTimeToCreateInSec: 1860
+      foodproduct:
+        estimatedTimeToCreateInSec: 180
+      bomproduct:
+        estimatedTimeToCreateInSec: 600
+      deletedproducts:
+        estimatedTimeToCreateInSec: 180
 
 ---

@@ -6,6 +6,7 @@ plugins {
 mainClassName = "com.marksandspencer.product.WebserviceApplicationMeta"
 
 jar {
+    enabled = true
     baseName = 'product-service-webservice-meta'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
@@ -22,11 +23,12 @@ dependencies {
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
     compile "org.javers:javers-core:3.1.0"
     compile "org.apache.httpcomponents:httpclient:4.5.2"
-    compile "com.marksandspencer:common-utils:1.0.28"
+    compile "com.marksandspencer:common-utils:1.0.37"
     compile "org.codehaus.janino:janino:3.0.7"
     
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
+    
 }
 

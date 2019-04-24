@@ -1,19 +1,29 @@
 package com.marksandspencer.extractor.referencedata.update;
 
-
 import com.marksandspencer.extractor.cache.PrimarySizeCache;
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
+import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
+import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
-import org.junit.Test;
+import org.apache.commons.lang3.RandomStringUtils;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+
+import static com.marksandspencer.extractor.factory.PrimarySizeReferenceDataEventFactory.getAddedPrimarySizeReferenceDataEvent;
+import static com.marksandspencer.extractor.factory.PrimarySizeReferenceDataEventFactory.getChangedPrimarySizeReferenceDataEvent;
+import static com.marksandspencer.extractor.factory.PrimarySizeReferenceDataEventFactory.getRemovedPrimarySizeReferenceDataEvent;
 import static com.marksandspencer.utils.logging.LoggingConstants.INT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @EnableAutoConfiguration
 public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<PrimarySizeCategory> {
@@ -39,6 +49,12 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	private static final String I0016_PRODUCT_4_SIZE_3 = "referencedata/update/size/common/messages/I0016-product-4-size-3.xml";
 
 	private static final String I0016_PRODUCT_5_SIZE_4 = "referencedata/update/size/common/messages/I0016-product-5-size-4.xml";
+
+	private static final String PRIMARY_SIZES_ADDED_DELTA_EVENT = "referencedata/event/primary-sizes-added-delta-event.json";
+
+	private static final String PRIMARY_SIZES_CHANGED_DELTA_EVENT = "referencedata/event/primary-sizes-changed-delta-event.json";
+
+	private static final String PRIMARY_SIZES_REMOVED_DELTA_EVENT = "referencedata/event/primary-sizes-removed-delta-event.json";
 
 	private static final String PRODUCT_1_ID = "000000021200086001";
 
@@ -77,6 +93,8 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	private static final int CHANGED_SIZE_2_POSITION = 1142;
 
 	private static final int CHANGED_SIZE_4_POSITION = 1022;
+
+	private static final  String PRIMARY_SIZE_REFERENCE_DATA_DELTA_CONSUMER_GROUP = "primary_size_reference_data_delta_consumer_group_";
 
 	@Autowired
 	private PrimarySizeRepository primarySizeRepository;
@@ -222,8 +240,135 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, CHANGED_SIZE_4_POSITION, CHANGED_SIZE_4_DESCRIPTION);
 	}
 
+	@Test
+	public void shouldSendProductPrimarySizesDeltaEventsForAddedReferenceData() throws Exception {
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_REMOVED_SIZES, RESULT_PRIMARY_SIZE_REMOVED_SIZES);
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
+
+		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
+		assertPrimarySizesReferenceDataDeltaEvent(getAddedPrimarySizeReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldSendProductPrimarySizesDeltaEventsForRemovedReferenceData() throws Exception {
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_REMOVED_SIZES, RESULT_PRIMARY_SIZE_REMOVED_SIZES);
+
+		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
+		assertPrimarySizesReferenceDataDeltaEvent(getRemovedPrimarySizeReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldSendProductPrimarySizesDeltaEventsForChangedReferenceData() throws Exception {
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_CHANGED_SIZES, RESULT_PRIMARY_SIZE_CHANGED_SIZES);
+
+		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
+		assertPrimarySizesReferenceDataDeltaEvent(getChangedPrimarySizeReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldNotSendProductPrimarySizesDeltaEventForFirstReferenceDataMessage() throws Exception {
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
+
+		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+	}
+
+	@Test
+	public void shouldUpdateProductPrimarySizesForAddedReferenceDataFromEvent() throws Exception {
+
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_REMOVED_SIZES, RESULT_PRIMARY_SIZE_REMOVED_SIZES);
+
+		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
+		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
+
+		assertPrimarySizeValuesForProduct(PRODUCT_1_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
+		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
+		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
+		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
+
+		sendRefDataDeltaEventMessage(PRIMARY_SIZES_ADDED_DELTA_EVENT);
+
+		assertPrimarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
+	}
+
+	@Test
+	public void shouldUpdateProductPrimarySizesForRemovedReferenceDataFromEvent() throws Exception {
+
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
+		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
+
+		assertPrimarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
+
+		sendRefDataDeltaEventMessage(PRIMARY_SIZES_REMOVED_DELTA_EVENT);
+
+		assertPrimarySizeValuesForProduct(PRODUCT_1_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
+		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
+		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
+		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, INT_NOT_DEFINED, STRING_NOT_DEFINED);
+	}
+
+	@Test
+	public void shouldUpdateProductPrimarySizesForChangedReferenceDataFromEvent() throws Exception {
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
+		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
+
+		assertPrimarySizeValuesForProduct(PRODUCT_1_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, DEFAULT_SIZE_1_POSITION, DEFAULT_SIZE_1_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
+
+		sendRefDataDeltaEventMessage(PRIMARY_SIZES_CHANGED_DELTA_EVENT);
+
+		assertPrimarySizeValuesForProduct(PRODUCT_1_ID, CHANGED_SIZE_1_POSITION, CHANGED_SIZE_1_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_2_ID, CHANGED_SIZE_1_POSITION, CHANGED_SIZE_1_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, CHANGED_SIZE_2_POSITION, CHANGED_SIZE_2_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
+		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, CHANGED_SIZE_4_POSITION, CHANGED_SIZE_4_DESCRIPTION);
+	}
+
 	private void assertPrimarySizeValuesForProduct(String productId, int position, String descriptionText) {
-		Product defaultProduct = productRepository.findOne(productId);
+		Product defaultProduct = productRepository.findById(productId).get();
 
 		Product.Size size = defaultProduct.getSize();
 
@@ -236,5 +381,22 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		assertEquals(descriptionText, primarySizeDesc);
 	}
 
+	private void assertPrimarySizesReferenceDataDeltaEvent(ReferenceDataDeltaEvent expectedReferenceDataDeltaEvent, ReferenceDataDeltaEvent referenceDataDeltaEvent) {
+		assertNotNull(referenceDataDeltaEvent.getEventId());
+		assertEquals(expectedReferenceDataDeltaEvent.getEventName(), referenceDataDeltaEvent.getEventName());
+		assertEquals(expectedReferenceDataDeltaEvent.getEventType(), referenceDataDeltaEvent.getEventType());
+		assertNotNull(referenceDataDeltaEvent.getEventTime());
+		assertReferenceDataDeltaValues((SizesDelta) expectedReferenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta(), (SizesDelta) referenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta());
+	}
+
+	private void assertReferenceDataDeltaValues(SizesDelta expectedSizesDelta, SizesDelta actualSizesDelta) {
+		assertEquals(expectedSizesDelta.getSizesAdded(), actualSizesDelta.getSizesAdded());
+		assertEquals(expectedSizesDelta.getSizesRemoved(), actualSizesDelta.getSizesRemoved());
+		assertEquals(expectedSizesDelta.getSizesChanged(), actualSizesDelta.getSizesChanged());
+	}
+
+	private String getConsumerGroupName() {
+		return PRIMARY_SIZE_REFERENCE_DATA_DELTA_CONSUMER_GROUP + RandomStringUtils.randomAlphanumeric(2).toLowerCase();
+	}
 }
 

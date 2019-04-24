@@ -11,17 +11,18 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -30,8 +31,10 @@ import java.util.List;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.apache.http.HttpStatus.SC_NOT_ACCEPTABLE;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
+import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -42,9 +45,10 @@ import static org.springframework.data.mongodb.core.query.Update.update;
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
@@ -72,6 +76,8 @@ public class DownstreamIntegrationTest {
 	private static final String LISTING_HIERARCHY_LEVEL_8_PATH = LISTING_PATH + "items/";
 
 	private static final String LISTING_STROKE_NUMBER_PATH = LISTING_PATH + "strokes/";
+
+	private static final String BOM_ID = "000000000020001245";
 
 	private static final String PRODUCT_ID = "1234";
 
@@ -179,7 +185,7 @@ public class DownstreamIntegrationTest {
 	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		path = productConfig.getEndpoint() + ":" + port + "/api/products/";
 		final UserConfig.User user = userConfig.getUser();
@@ -192,10 +198,10 @@ public class DownstreamIntegrationTest {
 		mongoTemplate.updateMulti(query(where("_id").is("1234")), update("outletProduct", "N"), Product.class);
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() {
 		if (newlyCreatedProducts != null && newlyCreatedProducts.size() > 0) {
-			productRepository.delete(newlyCreatedProducts);
+			productRepository.deleteAll(newlyCreatedProducts);
 		}
 	}
 
@@ -235,6 +241,18 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON))
 				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
 				.body(PRODUCT_ID_PATH, equalTo(PRODUCT_ID));
+	}
+
+	@Test
+	public void getsProductsByBomId() {
+		given()
+				.config(relaxedValidationConfig)
+				.when()
+				.get(path + V1 + DETAILS_PATH + "bom/" + BOM_ID)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTINGS_PAGED_200_SCHEMA_JSON))
+				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, greaterThan(0));
 	}
 
 	@Test
@@ -386,7 +404,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -411,7 +429,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -440,7 +458,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -467,7 +485,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -496,7 +514,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 	@Test
@@ -527,7 +545,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
+				.statusCode(SC_NOT_ACCEPTABLE);
 	}
 
 
@@ -703,6 +721,46 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON))
 				.body(groupCountMatcher, equalTo(1))
 				.body(nestedGroupCountMatcher, equalTo(1));
+	}
+
+	@Test
+	public void searchProductsBasedOnAssortmentListType() {
+		final int pageNo = 0;
+		final int pageSize = 2;
+
+		given()
+				.config(relaxedValidationConfig)
+				.queryParam(PARAMETER_ID, PRODUCT_ID_REGEX)
+				.queryParam(PARAMETER_PAGE_NO, pageNo)
+				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
+				.queryParam("assortmentListType", "OUTLET")
+				.when()
+				.get(path + V1 + "search")
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
+				.root("products.listing")
+				.body("content.size()", equalTo(1))
+				.body("content[0].productId", is(PRODUCT_ID))
+				.body("totalElements", is(1))
+				.body("number", is(pageNo))
+				.body("size", is(pageSize))
+				.body("totalPages", is(1))
+				.body("numberOfElements", is(1))
+				.body("first", is(true))
+				.body("last", is(true));
+	}
+
+	@Test
+	public void getsProductsFilteredByAssortmentListType() {
+		given()
+				.config(relaxedValidationConfig)
+				.queryParam("assortmentListType", "OUTLET")
+				.when()
+				.get(path + V1 + "listing")
+				.then()
+				.statusCode(200)
+				.body("products.listing.totalElements", equalTo(initialData + newlyCreatedProducts.size()));
 	}
 
 

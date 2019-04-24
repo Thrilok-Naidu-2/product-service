@@ -4,11 +4,14 @@ import com.marksandspencer.dataextract.exception.RuntimeExceptionWrapper;
 import com.marksandspencer.dataextract.helper.Constant;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractQueries;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -16,10 +19,12 @@ import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
-import static org.junit.Assert.assertEquals;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class ChunkExtractorTest {
 
 	private static final String JSON_EXTRACT_FILE_PATH = "JSON_EXTRACT_FILE_PATH";
@@ -56,13 +61,18 @@ public class ChunkExtractorTest {
 		assertEquals(JSON_EXTRACT_FILE_PATH, chunksWithExtractFiles.get(chunkRequest));
 	}
 
-	@Test(expected = RuntimeExceptionWrapper.class)
+	@Test
 	public void extractChunk_throwsRuntimeExceptionForCheckedExceptions() throws IOException {
 		when(dataExtractQueries.findAll(chunkRequest, Constant.PRODUCT_LIVE_STATUS)).thenReturn(dataChunk);
 		when(dataChunk.getContent()).thenReturn(dataList);
+
 		when(dataExtractUtils.createJsonFile(dataList)).thenThrow(new IOException("Test"));
 
-		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
+		Assertions.assertThrows(RuntimeExceptionWrapper.class, () -> {
+			chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
+		});
 	}
+
+		//chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
 
 }

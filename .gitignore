@@ -14,14 +14,12 @@ hs_err_pid*
 /lib/*
 **/.gradle
 
-/keyrings/live/pubring.gpg~
-/keyrings/live/pubring.kbx~
-/keyrings/live/secring.gpg
+
 /webservice/src/main/resources/application-credentials.yml
 /stackTest/src/stackTest/resources/application-credentials.yml
 /extractor/src/main/resources/application-credentials.yml
 /dataextract/src/main/resources/application-credentials.yml
-/stackTest/src/stackTest/resources/productservice_keystore.jks
+
 **/build
 **/out
 **/node_modules
@@ -36,7 +34,9 @@ npm-debug.log
 /dataextract/gradle.properties
 dataextract-supplychain/gradle.properties
 /dataextract-supplychain/src/main/resources/application-credentials.yml
+
 /gradle.properties
+/aml/output/auth-header.txt
 
 /webservice/node_modules
 /webservice/deref.js
@@ -64,5 +64,8 @@ dataextract-supplychain/gradle.properties
 /dataextract-firstlive/node_modules
 /dataextract-firstlive/deref.js
 /dataextract-firstlive/package.json
+/webservice-meta/deref.js
+/webservice-meta/package.json
 /dataextract-firstlive/package-lock.json
 /dataextract-firstlive/gradle.properties
+/stackTest/src/stackTest/resources/keystore.jks

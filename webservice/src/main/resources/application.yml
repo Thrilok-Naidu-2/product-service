@@ -1,4 +1,6 @@
 product:
+  uuid:
+    key: 'x-transaction-id'
   apiKey: DummyKey
   endpoint: http://localhost
 security:
@@ -9,8 +11,7 @@ spring:
   data:
     mongodb:
       protocol: https
-      host: localhost
-      port: 27017
+      host: localhost:27017
       database: regDB
       documentDb: false
       collectionName: Product
@@ -21,9 +22,14 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+  Profiles:
+    active: dev
 logging:
-  level.ROOT: ERROR
-logging.level.com.marksandspencer: INFO
+  level:
+    ROOT: ERROR
+    com.marksandspencer: INFO
+    com.mongodb: INFO
+logging.level.product-service-webservice-aop: off
 eventhub:
   sasKeyName: mfs
   storageAccountName: centralservices
@@ -33,28 +39,51 @@ paging:
   postHierarchyLevel8Values:
     size:
       max: 100
+
+management:
+  endpoint:
+    prometheus:
+      enabled: true
+  endpoints:
+    enabled-by-default: false
+    #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
+    #we have enabled only prometheus which is not applicable for JMX. But kept the configuration to show possible config options.
+    #For more info ref: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints-enabling-endpoints
+    jmx:
+      exposure:
+        exclude: '*'
+    web:
+      base-path: /
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
+      exposure:
+        include: prometheus
+
 ---
 spring:
   profiles: test
   data:
     mongodb:
+      host: localhost
       port: 27027
   mongodb:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
+      version: 4.0.2
 
 ---
 spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_10
+      collectionName: Product_v4
+      replicaset: dev-es-azure-eun-0002-shard-0
+      port: 27017
 
 security:
   azureConn: true
@@ -64,12 +93,29 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03_Events_Test_3_Rerun
+      collectionName: Product_v6
+      replicaset: dev-es-azure-eun-0001-shard-0
+      port: 27017
+
+security:
+  azureConn: true
+
+---
+spring:
+  profiles: perf
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: Product_v6
+      replicaset: dev-es-azure-eun-0001-shard-0
+      port: 27017
 
 security:
   azureConn: true
@@ -79,12 +125,13 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
-      port: 27017
+      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
       username: botman
       database: prod-es-0001
       authentication-database: admin
       collectionName: Product_06
+      replicaset: prod-es-azure-eun-0001-shard-0
+      port: 27017
 
 security:
   azureConn: true

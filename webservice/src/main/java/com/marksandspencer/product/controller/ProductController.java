@@ -108,6 +108,21 @@ public class ProductController {
 		return new ResponseEntity<>(productService.getBomByProductId(productId), HttpStatus.OK);
 	}
 
+	@RequestMapping(value = "/v1/details/bom/{bomId}", method = RequestMethod.GET, produces = "application/json")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page."),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")})
+	public ResponseEntity<ProductList> getProductsByBomId(final Pageable pageable, @PathVariable final String bomId) {
+		final ProductList productList = new ProductList((PageImpl<ProductListing>) productService.getProductsByBomId(pageable, bomId));
+		return new ResponseEntity(productList, HttpStatus.OK);
+	}
+
 	/**
 	 * Search Product.
 	 * @return {@link ProductList}
@@ -162,7 +177,7 @@ public class ProductController {
 	public ResponseEntity<ProductList> getListingsByHierarchyLevel8WithStrokeFilter(final Pageable pageable, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber,
 																					@RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaHierarchyLevel8ValuesRequestPath, hierarchyLevel8Values);
-		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
+		final Pageable limitedPageable = PageRequest.of(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
 		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, hierarchyLevel8Values, STROKE_NUMBER, strokeNumber, REPLENISHMENT, convertReplenishmentMethod(replenishmentMethod));
 	}
 
@@ -188,7 +203,7 @@ public class ProductController {
 	public ResponseEntity<ProductList> getListingsByStrokeNumberWithColourCodeFilter(final Pageable pageable, @Valid @RequestBody final StrokeNumbers strokeNumbers, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode,
 																					 @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		validateSearchRequest(schemaStrokeNumbersRequestPath, strokeNumbers);
-		final Pageable limitedPageable = new PageRequest(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
+		final Pageable limitedPageable = PageRequest.of(pageable.getPageNumber(), Math.min(pageable.getPageSize(), maximumPageSizePostHierarchyLevel8Values), pageable.getSort());
 		return getProductListingByAttributeValuesWithOptionalFilter(limitedPageable, strokeNumbers, "colourCode", colourCode, REPLENISHMENT, convertReplenishmentMethod(replenishmentMethod));
 	}
 

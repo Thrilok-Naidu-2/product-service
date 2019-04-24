@@ -34,7 +34,7 @@ import java.util.List;
         "version"
         })
 // This is the annotation for MongoDB
-@Document(collection = "#{applicationConfig.getProductDeletedCollectionName()}")
+@Document(collection = "#{@applicationConfig.getProductDeletedCollectionName()}")
 public class ProductDeleted {
 
     /**
@@ -48,7 +48,7 @@ public class ProductDeleted {
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    @Indexed(name = "lastUpdatedSource_1")
+    @Indexed(name = "lastUpdatedSource_1", background = true)
     private Instant lastUpdatedSource;
 
     @JsonProperty

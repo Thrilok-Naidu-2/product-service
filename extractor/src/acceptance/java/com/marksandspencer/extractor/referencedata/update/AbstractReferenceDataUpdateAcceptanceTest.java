@@ -1,42 +1,54 @@
 package com.marksandspencer.extractor.referencedata.update;
 
-
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
+import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.listener.ContainerProperties;
+import org.springframework.kafka.listener.KafkaMessageListenerContainer;
+import org.springframework.kafka.listener.MessageListener;
+import org.springframework.kafka.test.utils.ContainerTestUtils;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
+import org.springframework.test.context.TestPropertySource;
 
 import java.util.Map;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.TimeUnit;
 
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+@TestPropertySource(properties = {"kafka.referenceDataDeltaEvent.enabled=true"})
 public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends ProductReferenceData> extends AbstractReferenceDataAcceptanceTest<T> {
 
-	@Value("${kafka.topic}")
-	protected String topic;
+	@Value("${kafka.i0016.topic}")
+	protected String i0016Topic;
 
 	@Value("${kafka.timeout}")
 	protected int kafkaTimeout;
 
-	private static KafkaTemplate<Product, String> template;
+	@Value("${kafka.referenceDataDeltaEvent.topic}")
+	protected String referenceDataDeltaEventTopic;
 
-	@ClassRule
-	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+	private KafkaTemplate<Product, String> i0016KafkaTemplate;
+
+	private KafkaTemplate<ReferenceDataDeltaEvent, String> refDataDeltaEventKafkaTemplate;
 
 	@Autowired
-	protected Listener productExtractor;
+	protected Listener kafkaListner;
 
 	@Autowired
 	protected ProductRepository productRepository;
@@ -45,44 +57,92 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 
 	protected abstract ReferenceDataCache getCache();
 
-	@BeforeClass
-	public static void setupBeforeClass() {
-		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-		final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-		template = new KafkaTemplate<>(pf);
+	public void setupkafka() {
+		Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
+		i0016KafkaTemplate = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(senderProps));
+		refDataDeltaEventKafkaTemplate = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(senderProps));
 	}
 
-	@Before
+	@BeforeAll
+	public static void setUpBeforeClass() {
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
+	}
+
+	@BeforeEach
 	@Override
 	public void setup() {
 		super.setup();
 		cache = getCache();
+		setupkafka();
 	}
 
-	@After
+	public void tearDownKafka() throws Exception {
+		System.setProperty("kafka.referenceDataDeltaEvent.enabled", "false");
+	}
+
+	@AfterEach
 	@Override
-	public void tearDown() {
+	public void tearDown() throws Exception {
 		super.tearDown();
 		productRepository.deleteAll();
 		cache.clear();
+		tearDownKafka();
 	}
 
 	protected void sendProductMessage(String fileName) throws Exception {
 		final String fileContents = FileUtils.readFile(fileName);
-		putMessageOnKafka(fileContents);
+		putProductMessageOnKafka(fileContents);
 	}
 
-	protected void putMessageOnKafka(final String message) throws InterruptedException {
-		template.send(topic, message);
-		productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-		productExtractor.resetLatch();
+	protected void putProductMessageOnKafka(final String message) throws InterruptedException {
+		i0016KafkaTemplate.send(i0016Topic, message);
+		i0016KafkaTemplate.flush();
+		kafkaListner.getI0016Latch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+		kafkaListner.resetI0016Latch();
+	}
+
+	protected void sendRefDataDeltaEventMessage(final String fileName) throws InterruptedException {
+		final String fileContents = FileUtils.readFile(fileName);
+		putMessageOnRefDataDeltaEventKafkaTopic(fileContents);
+	}
+
+	private void putMessageOnRefDataDeltaEventKafkaTopic(final String message) throws InterruptedException {
+		refDataDeltaEventKafkaTemplate.send(referenceDataDeltaEventTopic, message);
+		refDataDeltaEventKafkaTemplate.flush();
+		kafkaListner.getRefDataLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+		kafkaListner.resetRefDataLatch();
+		Thread.sleep(500);
 	}
 
 	protected void sendAndAssertReferenceDataMessage(String refDataMessageFile, String expectedRefDataFile) throws Exception {
 		sendAndProcessMqMessage(refDataMessageFile);
+		Thread.sleep(500);
 		assertReferenceDataIsAs(expectedRefDataFile);
 	}
 
-}
+	protected void createKafkaConsumer(final String consumerGroup, final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords) throws Exception {
+		final Map<String, Object> consumerProps = KafkaTestUtils.consumerProps(consumerGroup, "false", embeddedKafka);
+		final DefaultKafkaConsumerFactory<String, String> consumerFactory = new DefaultKafkaConsumerFactory<>(consumerProps);
+		ContainerProperties containerProperties = new ContainerProperties(referenceDataDeltaEventTopic);
+		KafkaMessageListenerContainer<String, String> referenceDataDeltaEventListenerContainer = new KafkaMessageListenerContainer<>(consumerFactory, containerProperties);
+		referenceDataDeltaEventListenerContainer.setupMessageListener((MessageListener<String, String>) record -> referenceDataDeltaEventRecords.add(record));
+		referenceDataDeltaEventListenerContainer.start();
+		ContainerTestUtils.waitForAssignment(referenceDataDeltaEventListenerContainer, 1);
+	}
 
+	protected ReferenceDataDeltaEvent pollKafkaTopicAndGetEventData(BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords) throws Exception {
+		ConsumerRecord<String, String> receivedReferenceDataDeltaEvent = getKafkaMessage(referenceDataDeltaEventRecords);
+		assertNotNull("Reference Data Delta Event not sent", receivedReferenceDataDeltaEvent);
+		return new ObjectMapper().readValue(receivedReferenceDataDeltaEvent.value(), ReferenceDataDeltaEvent.class);
+	}
+
+	protected void pollKafkaTopicAndAssertNoEventSent(BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords) throws Exception {
+		ConsumerRecord<String, String> receivedReferenceDataDeltaEvent = getKafkaMessage(referenceDataDeltaEventRecords);
+		assertNull("Reference Data Delta Event should not be sent", receivedReferenceDataDeltaEvent);
+	}
+
+	private ConsumerRecord<String, String> getKafkaMessage(BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords) throws Exception {
+		return referenceDataDeltaEventRecords.poll(1, TimeUnit.SECONDS);
+	}
+}

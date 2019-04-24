@@ -25,14 +25,13 @@ import java.time.LocalDate;
  The @Field annotations are the field names in the Mongo database we want to interact with.
  */
 // This is the annotation for MongoDB
-@Document(collection = "#{applicationConfig.getProductCollectionName()}")
+@Document(collection = "#{@applicationConfig.getProductCollectionName()}")
 public class Product {
 
 	/**
 	 * Please note the attributes below are currently not comprehensive of
 	 * the entire product object.
 	 */
-
 	@JsonProperty
 	private String messageId;
 
@@ -73,7 +72,6 @@ public class Product {
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate suspendedDate;
-
 
 	@JsonProperty
 	private ProductCategory productCategory;
@@ -236,6 +234,4 @@ public class Product {
 		result = 31 * result + (suspendedDate != null ? suspendedDate.hashCode() : 0);
 		return result;
 	}
-
-
 }

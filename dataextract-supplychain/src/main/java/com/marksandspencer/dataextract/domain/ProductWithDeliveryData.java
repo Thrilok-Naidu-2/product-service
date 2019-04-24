@@ -15,7 +15,7 @@ import org.springframework.data.mongodb.core.mapping.Field;
 		"productId",
 		"deliveryData"
 				})
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class ProductWithDeliveryData {
 
 	@JsonProperty

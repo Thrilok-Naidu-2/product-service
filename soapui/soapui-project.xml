@@ -1,35 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<con:soapui-project activeEnvironment="Default" name="product-service" resourceRoot="" soapui-version="5.3.0" abortOnError="false" runType="SEQUENTIAL" id="9e402c52-8912-4127-ab08-66d7bfafe2fb" xmlns:con="http://eviware.com/soapui/config">
+<con:soapui-project activeEnvironment="Default" name="product-service" resourceRoot="" soapui-version="5.5.0" abortOnError="false" runType="SEQUENTIAL" id="9e402c52-8912-4127-ab08-66d7bfafe2fb" xmlns:con="http://eviware.com/soapui/config">
 	<con:settings><con:setting id="com.eviware.soapui.impl.wsdl.actions.iface.tools.soapui.TestRunnerAction@values-local"><![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config">
-  <con:entry key="Environment" value="Default"/>
-  <con:entry key="Global Properties" value=""/>
-  <con:entry key="TestSuite" value="Product-Service-TestSuite"/>
-  <con:entry key="Password" value=""/>
-  <con:entry key="TestRunner Path" value=""/>
-  <con:entry key="Tool Args" value=""/>
-  <con:entry key="Ignore Errors" value="false"/>
-  <con:entry key="Host:Port" value=""/>
-  <con:entry key="user-settings.xml Password" value=""/>
-  <con:entry key="WSS Password Type" value=""/>
-  <con:entry key="Save Project" value="false"/>
-  <con:entry key="Enable UI" value="false"/>
-  <con:entry key="System Properties" value=""/>
-  <con:entry key="Domain" value=""/>
-  <con:entry key="Coverage Report" value="false"/>
-  <con:entry key="Export JUnit Results" value="false"/>
-  <con:entry key="Open Report" value="false"/>
-  <con:entry key="Project Properties" value=""/>
-  <con:entry key="Export All" value="false"/>
-  <con:entry key="Project Password" value=""/>
   <con:entry key="Report Format(s)" value=""/>
-  <con:entry key="TestCase" value="&lt;all>"/>
-  <con:entry key="Print Report" value="false"/>
-  <con:entry key="Username" value=""/>
-  <con:entry key="Root Folder" value=""/>
+  <con:entry key="Host:Port" value=""/>
+  <con:entry key="Export JUnit Results" value="false"/>
+  <con:entry key="Export All" value="false"/>
   <con:entry key="Save After" value="false"/>
   <con:entry key="Add Settings" value="false"/>
+  <con:entry key="WSS Password Type" value=""/>
+  <con:entry key="TestSuite" value="Product-Service-TestSuite"/>
   <con:entry key="Endpoint" value=""/>
   <con:entry key="Select Report Type" value=""/>
+  <con:entry key="System Properties" value=""/>
+  <con:entry key="Password" value=""/>
+  <con:entry key="Print Report" value="false"/>
+  <con:entry key="Open Report" value="false"/>
+  <con:entry key="Export JUnit Results with test properties" value="false"/>
+  <con:entry key="Global Properties" value=""/>
+  <con:entry key="Project Properties" value=""/>
+  <con:entry key="Project Password" value=""/>
+  <con:entry key="TestCase" value="&lt;all>"/>
+  <con:entry key="Username" value=""/>
+  <con:entry key="user-settings.xml Password" value=""/>
+  <con:entry key="TestRunner Path" value=""/>
+  <con:entry key="Environment" value="Default"/>
+  <con:entry key="Coverage Report" value="false"/>
+  <con:entry key="Enable UI" value="false"/>
+  <con:entry key="Root Folder" value=""/>
+  <con:entry key="Ignore Errors" value="false"/>
+  <con:entry key="Domain" value=""/>
+  <con:entry key="Tool Args" value=""/>
+  <con:entry key="Save Project" value="false"/>
 </xml-fragment>]]></con:setting></con:settings>
 
 
@@ -151,12 +152,7 @@
 	"strokeNumber": [
 	"2660"
 	]
-	}</con:request><con:originalUri>http://localhost/api/products/v1/grouping/strokes</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="c58f464c-f422-47e3-a7bd-f5daf896f697" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:username>${#Project#ENDPOINT_USERNAME}</con:username><con:password>${#Project#ENDPOINT_PASSWORD}</con:password><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:authType>Global HTTP Settings</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="grouping" value="colourCode" xmlns="http://eviware.com/soapui/config"/></con:parameters><con:parameterOrder><con:entry>grouping</con:entry></con:parameterOrder></con:restRequest></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="6a3e1383-2405-4eb6-8ead-3fef6748f24a" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Details_Product" searchProperties="true"><con:settings/><con:testStep type="restrequest" name="details_product_json" id="44023046-af1c-4b03-8dc8-c2137c7e24ae"><con:settings/><con:config service="product-service- http" resourcePath="/api/products/v1/details" methodName="details_product" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:restRequest name="details_product_json" id="ab2acec3-9c87-4e32-8d6b-e337fdf96040" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint><con:request>{
-	"productId": [
-	"000000022436169010",
-	"000000000060135345"
-	]
-	}</con:request><con:originalUri>http://localhost/api/products/v1/details</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="322bfbea-2bad-4bfa-a26e-3f3c272c3016" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:username>${#Project#ENDPOINT_USERNAME}</con:username><con:password>${#Project#ENDPOINT_PASSWORD}</con:password><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:authType>Global HTTP Settings</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/></con:restRequest></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="7f4d1397-65f9-4670-b5b7-a296568ac1e3" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Details_By_HierarchyLevel8Values" searchProperties="true"><con:settings/><con:testStep type="restrequest" name="details_by_item_json" id="41722dda-bc5d-4a26-a4f7-d28264bd21cc"><con:settings/><con:config service="product-service- http" resourcePath="/api/products/v1/details/hierarchyLevel8Values" methodName="details_by_hierarchyLevel8Values" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:restRequest name="details_by_item_json" id="d4e7ec7e-fb63-4324-a2c8-2a2817cd947b" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint><con:request>{
+	}</con:request><con:originalUri>http://localhost/api/products/v1/grouping/strokes</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="c58f464c-f422-47e3-a7bd-f5daf896f697" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:username>${#Project#ENDPOINT_USERNAME}</con:username><con:password>${#Project#ENDPOINT_PASSWORD}</con:password><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:authType>Global HTTP Settings</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="grouping" value="colourCode" xmlns="http://eviware.com/soapui/config"/></con:parameters><con:parameterOrder><con:entry>grouping</con:entry></con:parameterOrder></con:restRequest></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="7f4d1397-65f9-4670-b5b7-a296568ac1e3" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Details_By_HierarchyLevel8Values" searchProperties="true"><con:settings/><con:testStep type="restrequest" name="details_by_item_json" id="41722dda-bc5d-4a26-a4f7-d28264bd21cc"><con:settings/><con:config service="product-service- http" resourcePath="/api/products/v1/details/hierarchyLevel8Values" methodName="details_by_hierarchyLevel8Values" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:restRequest name="details_by_item_json" id="d4e7ec7e-fb63-4324-a2c8-2a2817cd947b" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint><con:request>{
 	"hierarchyLevel8": [
 	"G8-T0315L"
 	]

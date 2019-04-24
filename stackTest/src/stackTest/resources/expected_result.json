@@ -33,8 +33,8 @@
     "alcoholPercentage": 0
   },
   "size": {
-    "primarySizeDesc": "1SIZE",
-    "primarySizePosition": 1
+    "primarySizeDesc": "NotDefined",
+    "primarySizePosition": -1
   },
   "legacySize": {
     "primarySizeRange": "R2",
@@ -70,7 +70,9 @@
       "activationDate": "2016-11-14",
       "salesProfile": "2590",
       "salesProfileDesc": "MEALS",
-      "status": "Inactive"
+      "status": "Inactive",
+      "activeForOrderingStart": "2010-03-12",
+      "activeForOrderingEnd": "9999-12-30"
     }
   ],
   "version": [
@@ -81,8 +83,33 @@
       "width": "0.000",
       "unitsOfDimension": "MMT",
       "volume": "0.000",
-      "unitNetWeight": 55,
-      "drainedWeight": 33,
+      "unitNetWeight": 100,
+      "drainedWeight": 100,
+      "repStartDate":"2012-08-02",
+      "repEndDate":"9999-12-31",
+      "unitsOfVolume": "MMQ",
+      "grossWeight": "0.000",
+      "unitsOfWeight": "KGM",
+      "barcodes": {
+        "upc": [
+          "06478636"
+        ]
+      },
+      "comparativePricing": {
+        "value": 0
+      }
+    },
+    {
+      "version": 20120802,
+      "depth": "0.000",
+      "height": "0.000",
+      "width": "0.000",
+      "unitsOfDimension": "MMT",
+      "volume": "0.000",
+      "unitNetWeight": 100,
+      "drainedWeight": 100,
+      "repStartDate":"2012-08-02",
+      "repEndDate":"9999-12-31",
       "unitsOfVolume": "MMQ",
       "grossWeight": "0.000",
       "unitsOfWeight": "KGM",

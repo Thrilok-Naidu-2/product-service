@@ -4,15 +4,16 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
-import com.marksandspencer.extractor.domain.persistence.Colour;
-import com.marksandspencer.extractor.domain.persistence.LegacySize;
+
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
-import com.marksandspencer.extractor.domain.persistence.ProductHierarchy;
-import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
-import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
 import com.marksandspencer.extractor.domain.persistence.Tax;
+import com.marksandspencer.extractor.domain.persistence.LegacySize;
+import com.marksandspencer.extractor.domain.persistence.Colour;
+import com.marksandspencer.extractor.domain.persistence.ProductHierarchy;
+import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
+import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
@@ -28,13 +29,17 @@ import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
+import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
+
 
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.LOCAL_DATE_NOT_DEFINED;
@@ -74,6 +79,8 @@ public class I0016UpdateParserTest {
 	private final String barcodeMed = "12345678";
 
 	private final String barcodeLong = "1231231231231";
+
+    private final String barcodeUpcA = "182289010021";
 
 	private I0016UpdateParser i0016UpdateParser;
 
@@ -160,6 +167,42 @@ public class I0016UpdateParserTest {
 	private static final String HIERARCHY_NODE = "G8-T0441V";
 
 	private static final String EXPECTED_HIERARCHIES_PRODUCT = "G8-T0441V";
+
+	private static final String SITE = "Z102";
+
+	private static final String START_DATE = "20130927";
+
+	private static final String START_DATE1 = "20120927";
+
+	private static final String START_DATE2 = "20190928";
+
+	private static final String FUTURE_START_DATE = "20300927";
+
+	private static final String FUTURE_END_DATE = "20400927";
+
+	private static final String END_DATE = "20190927";
+
+	private static final String END_DATE1 = "20240927";
+
+	private static final String ARTICLE_NUMBER = "123456";
+
+	private static final LocalDate REPSTART_DATE = LocalDate.of(2013, Month.SEPTEMBER, 27);
+
+	private static final LocalDate REPSTART_DATE1 = LocalDate.of(2012, Month.SEPTEMBER, 27);
+
+	private static final Date REPSTART_FUTURE_DATE = Date.from(Instant.now().plus(1, ChronoUnit.DAYS));
+
+	private static final LocalDate REPEND_DATE = LocalDate.of(2019, Month.SEPTEMBER, 27);
+
+	private static final LocalDate REPEND_DATE2 = LocalDate.of(2018, Month.SEPTEMBER, 27);
+
+	private static final LocalDate REPEND_DATE3 = LocalDate.of(2019, Month.SEPTEMBER, 28);
+
+	private static final String CONTENT_UNIT = "contentUnitISO";
+
+	private static final String BASE_UOM = "KG";
+
+    private static final String LITRE = "L";
 
 	@Mock
 	ReferenceDataService referenceDataService;
@@ -469,7 +512,7 @@ public class I0016UpdateParserTest {
 		uom.setUoMArtText(uoMArtText);
 
 		I0016Message.Ean ean = new I0016Message.Ean();
-		ean.setIntlArticleNo("123456");
+		ean.setIntlArticleNo(ARTICLE_NUMBER);
 		ean.setIntlArticleNoCat(Z1);
 		List<I0016Message.Ean> eanList = new ArrayList<>();
 		eanList.add(ean);
@@ -552,7 +595,17 @@ public class I0016UpdateParserTest {
 		assertEquals("Barcode type ShortCode is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.SHORTCODE));
 	}
 
-	@Test
+    @Test
+    public void eanBarcodeShouldGiveUpcAType() {
+        final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+        final List<I0016Message.Uom> list = I0016MessageCreator.createUomList();
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(list);
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+        assertEquals("Barcode type upcA is not matching the inputted barcode", barcodeUpcA, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPCA));
+    }
+
+    @Test
 	public void ealBarcodeShouldGiveMultipleTypes() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> list = I0016MessageCreator.createUomList();
@@ -563,7 +616,9 @@ public class I0016UpdateParserTest {
 		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN8));
 		assertEquals("Barcode type EAN13 is not matching the inputted barcode", barcodeLong, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN13));
 		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPC));
-	}
+        assertEquals("Barcode type UPCA is not matching the inputted barcode", barcodeUpcA, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPCA));
+
+    }
 
 	@Test
 	public void shouldNotSetSizeIfAllAttributesNotAvailable() {
@@ -748,13 +803,13 @@ public class I0016UpdateParserTest {
 	public void shouldParseDeliveryDataToSave() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
         sapMessage.getPayload().getArticleHeader().getArticles().get(0).setAssortmentListType("B");
-        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setStorageConditions("B");;
+        sapMessage.getPayload().getArticleHeader().getArticles().get(0).setStorageConditions("B");
         final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
 		assertEquals(DeliveryMethodEnums.DeliveryType.REPLENISHMENT2, resultProductList.get(0).getDeliveryData().getDelMethDesc());
 		assertEquals(DeliveryMethodEnums.FutureDeliveryType.REPLENISHMENT2, resultProductList.get(0).getDeliveryData().getFutDelMethDesc());
 
-		
+
 	}
 
 	@Test
@@ -859,7 +914,7 @@ public class I0016UpdateParserTest {
 	public void shouldSetNotDefinedNonmappedCountry() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
-		final I0016Message.Site demandPlanning = new I0016Message.Site("Z100", "ACTIVE", "20171001", DEMAND_PLANNING_SALES_PROFILE, DEMAND_PLANNING_SALES_PROFILE_DESC);
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z100", "ACTIVE", "20171001", DEMAND_PLANNING_SALES_PROFILE, DEMAND_PLANNING_SALES_PROFILE_DESC, "20110623", "99991230");
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setSite(demandPlanningList);
@@ -878,7 +933,7 @@ public class I0016UpdateParserTest {
 	public void shouldNotSetDemandPlanningInvalidSite() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>(1);
-		final I0016Message.Site demandPlanning = new I0016Message.Site("Z200", "ACTIVE", "20171001", DEMAND_PLANNING_SALES_PROFILE, DEMAND_PLANNING_SALES_PROFILE_DESC);
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z200", "ACTIVE", "20171001", DEMAND_PLANNING_SALES_PROFILE, DEMAND_PLANNING_SALES_PROFILE_DESC, "20100623", "99991231");
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setSite(demandPlanningList);
@@ -892,7 +947,7 @@ public class I0016UpdateParserTest {
 	public void shouldNotSetDemandPlanningForNotDefinedCountryWithAllOtherInvalidValues() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>(1);
-		final I0016Message.Site demandPlanning = new I0016Message.Site("Z100", "INVALID", "00000000", "", "");
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z100", "INVALID", "00000000", "", "", "20080623", "99991230");
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setSite(demandPlanningList);
@@ -906,7 +961,7 @@ public class I0016UpdateParserTest {
 	public void shouldSaveNonDate() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
-		final I0016Message.Site demandPlanning = new I0016Message.Site("Z102", "ACTIVE", "00000000", DEMAND_PLANNING_SALES_PROFILE, DEMAND_PLANNING_SALES_PROFILE_DESC);
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z102", "ACTIVE", "00000000", DEMAND_PLANNING_SALES_PROFILE, DEMAND_PLANNING_SALES_PROFILE_DESC, "20150210", "99991230");
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setSite(demandPlanningList);
@@ -925,7 +980,7 @@ public class I0016UpdateParserTest {
 	public void shouldSaveSalesProfileNonDateNonStatus() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
-		final I0016Message.Site demandPlanning = new I0016Message.Site("Z102", null, "00000000", DEMAND_PLANNING_SALES_PROFILE, DEMAND_PLANNING_SALES_PROFILE_DESC);
+		final I0016Message.Site demandPlanning = new I0016Message.Site(SITE, null, "00000000", DEMAND_PLANNING_SALES_PROFILE, DEMAND_PLANNING_SALES_PROFILE_DESC, "20161212", "99991230");
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setSite(demandPlanningList);
@@ -941,7 +996,7 @@ public class I0016UpdateParserTest {
 	public void shouldSetDemandPlanningWithoutSalesProfile() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
-		final I0016Message.Site demandPlanning = new I0016Message.Site("Z106", "INACTIVE", "20171111", null, null);
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z102", "INACTIVE", "20171111", null, null, "20100623", "20990623");
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setSite(demandPlanningList);
@@ -957,7 +1012,7 @@ public class I0016UpdateParserTest {
 	public void shouldNotSetSalesProfileAndDescIfEmptyValuesPresent() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
-		final I0016Message.Site demandPlanning = new I0016Message.Site("Z117", "ACTIVE", "20161111", "", "");
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z117", "ACTIVE", "20161111", "", "", "20120314", "20501220");
 		demandPlanningList.add(demandPlanning);
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setSite(demandPlanningList);
@@ -1011,11 +1066,17 @@ public class I0016UpdateParserTest {
 
 		final I0016Message sapMessageWithKgm = I0016MessageCreator.createBareMinimumI0016Message();
 
-		sapMessageWithKgm.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM("KGM");
+		sapMessageWithKgm.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(BASE_UOM);
 		final List<Product> resultProductListKgm = i0016UpdateParser.parseMessage(sapMessageWithKgm);
 
 		assertEquals(ProductEnums.BaseTradeItemFormat.KGM, resultProductListKgm.get(0).getBaseTradeItemFormat());
 
+        final I0016Message sapMessageWithLitre = I0016MessageCreator.createBareMinimumI0016Message();
+
+        sapMessageWithLitre.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(LITRE);
+        final List<Product> resultProductListLitre = i0016UpdateParser.parseMessage(sapMessageWithLitre);
+
+        assertEquals(ProductEnums.BaseTradeItemFormat.LTR, resultProductListLitre.get(0).getBaseTradeItemFormat());
 	}
 
 	@Test
@@ -1057,18 +1118,12 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
-		uom.setUomName(EA);
-		uom.setLength("12");
-		uom.setHeight(TWO_AS_STRING);
-		uom.setWidth("3");
-		uom.setUoDiso("uoDiso");
-		uom.setVolume("volume");
-		uom.setVolumeUoMiso("volumeUoMiso");
-		uom.setGrossWeight("grossWeight");
-		uom.setWeightUoMiso("weightUoMiso");
+		Integer versionId = 0;
+		Integer	versionId1 = Integer.parseInt(START_DATE);
+		setUOMList(uom);
 
 		I0016Message.Ean ean = new I0016Message.Ean();
-		ean.setIntlArticleNo("123456");
+		ean.setIntlArticleNo(ARTICLE_NUMBER);
 		ean.setIntlArticleNoCat(Z1);
 		List<I0016Message.Ean> eanList = new ArrayList<>();
 		eanList.add(ean);
@@ -1085,29 +1140,173 @@ public class I0016UpdateParserTest {
 		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
 		foodsUnitWeight.setPackNetContent("12");
 		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
+		foodsUnitWeight.setSite("");
+		foodsUnitWeight.setStartDate(START_DATE);
+		foodsUnitWeight.setEndDate(END_DATE);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(Arrays.asList(foodsUnitWeight, foodsUnitWeight));
 
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO("contentUnitISO");
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO(CONTENT_UNIT);
 
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertTrue("12".equals(resultProductList.get(0).getVersion().get(0).getDepth()));
+		assertTrue("20".equals(resultProductList.get(0).getVersion().get(0).getDepth()));
 		assertTrue(TWO_AS_STRING.equals(resultProductList.get(0).getVersion().get(0).getHeight()));
-		assertTrue("3".equals(resultProductList.get(0).getVersion().get(0).getWidth()));
+		assertTrue("5".equals(resultProductList.get(0).getVersion().get(0).getWidth()));
 		assertTrue("uoDiso".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfDimension()));
-		assertTrue("volume".equals(resultProductList.get(0).getVersion().get(0).getVolume()));
-		assertTrue("volumeUoMiso".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfVolume()));
-		assertTrue("grossWeight".equals(resultProductList.get(0).getVersion().get(0).getGrossWeight()));
+		assertTrue("0.001".equals(resultProductList.get(0).getVersion().get(0).getVolume()));
+		assertTrue("DMQ".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfVolume()));
+		assertTrue("0.000".equals(resultProductList.get(0).getVersion().get(0).getGrossWeight()));
 		assertEquals(2.0, resultProductList.get(0).getVersion().get(0).getUnitNetWeight(), 0);
 		assertEquals(12.0, resultProductList.get(0).getVersion().get(0).getDrainedWeight(), 0);
-		assertTrue("weightUoMiso".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfWeight()));
+		assertTrue("KGN".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfWeight()));
 		assertEquals(1.0, resultProductList.get(0).getVersion().get(0).getComparativePricing().getValue(), 0);
 		assertTrue("contentUnitISO".equals(resultProductList.get(0).getVersion().get(0).getComparativePricing().getUnitsOfComparison()));
 
-		assertTrue("123456".equals(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().get(0)));
+		assertTrue(ARTICLE_NUMBER.equals(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().get(0)));
+		assertTrue(versionId.equals(resultProductList.get(0).getVersion().get(0).getVersion()));
+		assertTrue(versionId1.equals(resultProductList.get(0).getVersion().get(1).getVersion()));
+		assertTrue(REPSTART_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepStartDate()));
+		assertTrue(REPEND_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
 
 	}
+
+	@Test
+	public void shouldCreateMultipleVersionForSiteBlank() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		Integer versionId0 = 0;
+		Integer versionId1 = Integer.parseInt(START_DATE1);
+		setUOMList(uom);
+
+		I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo(ARTICLE_NUMBER);
+		ean.setIntlArticleNoCat(Z1);
+		List<I0016Message.Ean> eanList = new ArrayList<>();
+		eanList.add(ean);
+		uom.setEan(eanList);
+
+		uomList.add(uom);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
+		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
+		articleDescriptions.add(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
+
+		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<I0016Message.FoodsUnitWeight>();
+		setFoodUnitList(foodsUnitWeights);
+
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeights);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO(CONTENT_UNIT);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertTrue(versionId0.equals(resultProductList.get(0).getVersion().get(0).getVersion()));
+		assertTrue(REPSTART_DATE1.equals(resultProductList.get(0).getVersion().get(1).getRepStartDate()));
+		assertTrue(REPEND_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
+		assertEquals(2.0, resultProductList.get(0).getVersion().get(1).getUnitNetWeight(), 0);
+		assertEquals(13.0, resultProductList.get(0).getVersion().get(1).getDrainedWeight(), 0);
+		assertEquals(resultProductList.get(0).getVersion().get(0).getDepth(), resultProductList.get(0).getVersion().get(1).getDepth());
+		assertEquals(resultProductList.get(0).getVersion().get(0).getGrossWeight(), resultProductList.get(0).getVersion().get(1).getGrossWeight());
+		assertEquals(resultProductList.get(0).getVersion().get(0).getVolume(), resultProductList.get(0).getVersion().get(1).getVolume());
+		assertEquals(resultProductList.get(0).getVersion().size(), 4 );
+	}
+
+	@Test
+	public void shouldNotCreateZeroVersionForSiteBlankWithNoCurrentDate() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		Integer versionId0 = 0;
+		Integer versionId1 = Integer.parseInt(START_DATE1);
+		setUOMList(uom);
+
+		I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo(ARTICLE_NUMBER);
+		ean.setIntlArticleNoCat(Z1);
+		List<I0016Message.Ean> eanList = new ArrayList<>();
+		eanList.add(ean);
+		uom.setEan(eanList);
+
+		uomList.add(uom);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
+		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
+		articleDescriptions.add(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
+
+		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<I0016Message.FoodsUnitWeight>();
+		setFoodUnitList(foodsUnitWeights);
+		foodsUnitWeights.get(1).setEndDate("20180927");
+
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeights);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO(CONTENT_UNIT);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertTrue(REPEND_DATE3.equals(resultProductList.get(0).getVersion().get(1).getRepStartDate()));
+		assertTrue(REPEND_DATE2.equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
+		assertEquals(2.0, resultProductList.get(0).getVersion().get(1).getUnitNetWeight(), 0);
+		assertEquals(13.0, resultProductList.get(0).getVersion().get(1).getDrainedWeight(), 0);
+		assertEquals(resultProductList.get(0).getVersion().get(0).getDepth(), resultProductList.get(0).getVersion().get(1).getDepth());
+		assertEquals(resultProductList.get(0).getVersion().get(0).getGrossWeight(), resultProductList.get(0).getVersion().get(1).getGrossWeight());
+		assertEquals(resultProductList.get(0).getVersion().get(0).getVolume(), resultProductList.get(0).getVersion().get(1).getVolume());
+		assertEquals(resultProductList.get(0).getVersion().size(), 3 );
+	}
+
+	@Test
+	public void shouldCreateDefaultVersionForFutureDate() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		Integer versionId0 = 0;
+		setUOMList(uom);
+
+		I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo(ARTICLE_NUMBER);
+		ean.setIntlArticleNoCat(Z1);
+		List<I0016Message.Ean> eanList = new ArrayList<>();
+		eanList.add(ean);
+		uom.setEan(eanList);
+
+		uomList.add(uom);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
+		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
+		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
+		articleDescriptions.add(articleDescription);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
+
+		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<I0016Message.FoodsUnitWeight>();
+		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
+		SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
+		String formattedString = formatter.format(REPSTART_FUTURE_DATE);
+		foodsUnitWeight.setPackNetContent("12");
+		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
+		foodsUnitWeight.setSite(SITE);
+		foodsUnitWeight.setStartDate(formattedString);
+		foodsUnitWeight.setEndDate(END_DATE);
+
+
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setFoodsUnitWeight(foodsUnitWeights);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCompPriceUnit(ONE_AS_STRING);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO(CONTENT_UNIT);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+
+		assertTrue(versionId0.equals(resultProductList.get(0).getVersion().get(0).getVersion()));
+		assertNull((resultProductList.get(0).getVersion().get(0).getRepStartDate()));
+		assertNull((resultProductList.get(0).getVersion().get(0).getRepEndDate()));
+		assertNull( resultProductList.get(0).getVersion().get(0).getUnitNetWeight());
+
+	}
+
 
 	@Test
 	public void versionBarcodeExtraction() {
@@ -1127,6 +1326,11 @@ public class I0016UpdateParserTest {
 		ean = new I0016Message.Ean();
 		ean.setIntlArticleNo("UPC-Z2");
 		ean.setIntlArticleNoCat("Z2");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-ZF");
+		ean.setIntlArticleNoCat("ZF");
 		eanList.add(ean);
 
 		ean = new I0016Message.Ean();
@@ -1184,6 +1388,11 @@ public class I0016UpdateParserTest {
 		ean.setIntlArticleNoCat("ZE");
 		eanList.add(ean);
 
+		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-ZD");
+		ean.setIntlArticleNoCat("ZD");
+		eanList.add(ean);
+
 		uomList.add(uom);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
 		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
@@ -1196,6 +1405,7 @@ public class I0016UpdateParserTest {
 
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-Z1"));
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-Z2"));
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-ZF"));
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-Z9"));
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().contains("UPC-ZA"));
 
@@ -1212,7 +1422,10 @@ public class I0016UpdateParserTest {
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-Z7"));
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-Z8"));
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-ZE"));
-	}
+
+        assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpcA().contains("UPC-ZD"));
+
+    }
 
 	@Test
 	public void versionBarcodeExtractionDefaultValue() {
@@ -1243,7 +1456,9 @@ public class I0016UpdateParserTest {
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getShortCode().size() == 0);
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().size() == 0);
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan8().size() == 0);
-	}
+        assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpcA().size() == 0);
+
+    }
 
 	@Test
 	public void shouldSetValidOrder() {
@@ -1376,11 +1591,11 @@ public class I0016UpdateParserTest {
 	@Test
 	public void shouldParseNumberOfServings() {
 
-		List<Product> resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("8", "2"));
-		assertEquals("Number of servings is not matching", "4", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+		List<Product> resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("2", "8"));
+		assertEquals("Number of servings is not matching", "4.0", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
 
 		resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" 9 ", " 3 "));
-		assertEquals("Number of servings is not matching", "3", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+		assertEquals("Number of servings is not matching", "0.333", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
 	}
 
 	@Test
@@ -1389,6 +1604,16 @@ public class I0016UpdateParserTest {
 		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setAlcoholPercentage(ONE_AS_STRING);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(i0016Message);
 
+		assertEquals("Number of servings is not matching", "0.0", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+
+		i0016Message = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" 0 ", " 9 ");
+		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setAlcoholPercentage(ONE_AS_STRING);
+		resultProductList = i0016UpdateParser.parseMessage(i0016Message);
+		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
+
+		i0016Message = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" num ", " den ");
+		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setAlcoholPercentage(ONE_AS_STRING);
+		resultProductList = i0016UpdateParser.parseMessage(i0016Message);
 		assertNull("Number of servings is not null", resultProductList.get(0).getConsumerInformation().getNumberOfServings());
 
 		i0016Message = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("  ", "  ");
@@ -1422,7 +1647,7 @@ public class I0016UpdateParserTest {
 		sapMessage = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("8", "2");
 		resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertNull(resultProductList.get(0).getConsumerInformation().getAlcoholPercentage());
-		assertEquals( "4", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+		assertEquals( "0.25", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
 
 	}
 
@@ -1592,7 +1817,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Site> ageRestrictionList = new ArrayList<>(1);
 		final I0016Message.Site ageRestriction = new I0016Message.Site();
-		ageRestriction.setCountry("Z102");
+		ageRestriction.setCountry(SITE);
 		ageRestriction.setAgeRestrictionCode("");
 		ageRestrictionList.add(ageRestriction);
 
@@ -1621,7 +1846,7 @@ public class I0016UpdateParserTest {
 		final List<I0016Message.Site> ageRestrictionList = new ArrayList<>(2);
 
 		I0016Message.Site ageRestriction = new I0016Message.Site();
-		ageRestriction.setCountry("Z102");
+		ageRestriction.setCountry(SITE);
 		ageRestriction.setAgeRestrictionCode("18");
 		ageRestrictionList.add(ageRestriction);
 
@@ -2310,4 +2535,87 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertNull(resultProductList.get(0).getProductHierarchies());
 	}
+
+	private void setUOMList(I0016Message.Uom uom) {
+
+		uom.setUomName(EA);
+		uom.setLength("20");
+		uom.setHeight(TWO_AS_STRING);
+		uom.setWidth("5");
+		uom.setUoDiso("uoDiso");
+		uom.setVolume("0.001");
+		uom.setVolumeUoMiso("DMQ");
+		uom.setGrossWeight("0.000");
+		uom.setWeightUoMiso("KGN");
+
+	}
+
+	private void setFoodUnitList(List<I0016Message.FoodsUnitWeight> foodsUnitWeights) {
+		final I0016Message.FoodsUnitWeight foodsUnitWeight = new I0016Message.FoodsUnitWeight();
+		foodsUnitWeight.setPackNetContent("12");
+		foodsUnitWeight.setUnitNetWeight(TWO_AS_STRING);
+		foodsUnitWeight.setSite(SITE);
+		foodsUnitWeight.setStartDate(START_DATE);
+		foodsUnitWeight.setEndDate(END_DATE);
+
+		final I0016Message.FoodsUnitWeight foodsUnitWeight1 = new I0016Message.FoodsUnitWeight();
+		foodsUnitWeight1.setPackNetContent("13");
+		foodsUnitWeight1.setUnitNetWeight(TWO_AS_STRING);
+		foodsUnitWeight1.setSite("");
+		foodsUnitWeight1.setStartDate(START_DATE1);
+		foodsUnitWeight1.setEndDate(END_DATE);
+
+		final I0016Message.FoodsUnitWeight foodsUnitWeight2 = new I0016Message.FoodsUnitWeight();
+		foodsUnitWeight2.setPackNetContent("13");
+		foodsUnitWeight2.setUnitNetWeight(TWO_AS_STRING);
+		foodsUnitWeight2.setSite("");
+		foodsUnitWeight2.setStartDate(START_DATE2);
+		foodsUnitWeight2.setEndDate(END_DATE1);
+
+		final I0016Message.FoodsUnitWeight foodsUnitWeight3 = new I0016Message.FoodsUnitWeight();
+		foodsUnitWeight3.setPackNetContent("13");
+		foodsUnitWeight3.setUnitNetWeight(TWO_AS_STRING);
+		foodsUnitWeight3.setSite("");
+		foodsUnitWeight3.setStartDate(FUTURE_START_DATE);
+		foodsUnitWeight3.setEndDate(FUTURE_END_DATE);
+
+		foodsUnitWeights.add(foodsUnitWeight);
+		foodsUnitWeights.add(foodsUnitWeight1);
+		foodsUnitWeights.add(foodsUnitWeight2);
+		foodsUnitWeights.add(foodsUnitWeight3);
+	}
+
+	@Test
+	public void shouldSetDemandPlanningWithOrderStartAndEndDate() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z106", "INACTIVE", "20171111", null, null, "20101123", "99991130");
+		demandPlanningList.add(demandPlanning);
+
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setSite(demandPlanningList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		assertThat(resultProductList.get(0).getDemandPlanning().get(0).getActiveForOrderingStart(), is(LocalDate.of(2010, Month.NOVEMBER, 23)));
+		assertThat(resultProductList.get(0).getDemandPlanning().get(0).getActiveForOrderingEnd(), is(LocalDate.of(9999, Month.NOVEMBER, 30)));
+	}
+
+	@Test
+	public void shouldSetDemandPlanningWithNullOrderStartAndEndDate() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<I0016Message.Site> demandPlanningList = new ArrayList<>();
+		final I0016Message.Site demandPlanning = new I0016Message.Site("Z106", "INACTIVE", "20171111", null, null, "", "");
+		demandPlanningList.add(demandPlanning);
+
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setSite(demandPlanningList);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertEquals(1, resultProductList.get(0).getDemandPlanning().size());
+		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getActiveForOrderingStart());
+		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getActiveForOrderingEnd());
+
+	}
+
 }

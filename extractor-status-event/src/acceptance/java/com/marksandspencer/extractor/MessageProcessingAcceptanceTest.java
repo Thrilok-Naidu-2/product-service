@@ -6,21 +6,24 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.StatusEventRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.json.simple.parser.ParseException;
-import org.junit.After;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.core.ProducerFactory;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import javax.annotation.Resource;
 import java.time.Instant;
@@ -31,13 +34,15 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("acceptanceTest")
 @DirtiesContext
+@EmbeddedKafka(topics = {"sample-topic"})
+@ActiveProfiles("acceptanceTest")
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_STATUS_EVENT = "sample-status-event.json";
@@ -45,6 +50,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String FILE_NAME_SECOND_STATUS_EVENT = "sample-status-event-2.json";
 
     private List<StatusEventEntity> productStatusEventResult =  new ArrayList<>();
+
+    private static KafkaTemplate<String, String> template;
 
     @Value("${kafka.topic}")
     private String topic;
@@ -58,25 +65,32 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     private Listener statusEventExtractor;
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @Autowired
+    private EmbeddedKafkaBroker embeddedKafka;
 
-    private static KafkaTemplate<String, String> template;
-
-
-    @BeforeClass
-    public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        final DefaultKafkaProducerFactory<String, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        template = new KafkaTemplate<>(pf);
+    private KafkaTemplate<String, String> buildKafkaTemplate() {
+        Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
+        ProducerFactory<String, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        return new KafkaTemplate<>(pf);
     }
 
-    @After
+    @BeforeEach
+    public void setUp() {
+        this.template =  buildKafkaTemplate();
+        this.template.setDefaultTopic(topic);
+    }
+
+    @BeforeAll
+    public static void doFirst() {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
+    }
+
+    @AfterEach
     public void tearDown() {
         final Set<String> ids = getUniqueEventIdsFromMessages();
         for (String id : ids) {
-            statusEventRepository.delete(id);
+            statusEventRepository.deleteById(id);
         }
     }
 
@@ -127,7 +141,6 @@ public class MessageProcessingAcceptanceTest {
                 assertEquals(Instant.parse("2017-03-13T13:23:03Z"), productStatusEvent.getLastUpdatedSource());
                 assertEquals(Integer.valueOf(0), productStatusEvent.getVersion().get(0).getVersion());
                 assertEquals("06478636", productStatusEvent.getVersion().get(0).getBarcodes().getUpc().get(0));
-                assertEquals(true, productStatusEvent.isFirstStatusEvent());
             }
         }
     }
@@ -142,7 +155,6 @@ public class MessageProcessingAcceptanceTest {
                 assertEquals(Instant.parse("2017-03-14T13:23:03Z"), productStatusEvent.getLastUpdatedSource()) ;
                 assertEquals(Integer.valueOf(0), productStatusEvent.getVersion().get(0).getVersion());
                 assertEquals("06478636", productStatusEvent.getVersion().get(0).getBarcodes().getUpc().get(0));
-                assertEquals(false, productStatusEvent.isFirstStatusEvent());
             } else {
                 assertEquals("g23e5c6a-e1ad-599d-9485-671f6bbae99f", productStatusEvent.getEventId());
                 assertEquals("000000021200085999", productStatusEvent.getProductId());
@@ -151,7 +163,6 @@ public class MessageProcessingAcceptanceTest {
                 assertEquals(Instant.parse("2017-03-13T13:23:03Z"), productStatusEvent.getLastUpdatedSource()) ;
                 assertEquals(Integer.valueOf(0), productStatusEvent.getVersion().get(0).getVersion());
                 assertEquals("06478636", productStatusEvent.getVersion().get(0).getBarcodes().getUpc().get(0));
-                assertEquals(true, productStatusEvent.isFirstStatusEvent());
             }
         }
     }

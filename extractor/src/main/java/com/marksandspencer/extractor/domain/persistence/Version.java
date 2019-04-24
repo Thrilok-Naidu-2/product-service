@@ -1,14 +1,21 @@
 package com.marksandspencer.extractor.domain.persistence;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.mongodb.core.index.Indexed;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public class Version {
+public class Version implements Cloneable {
 
     private Integer version;
 
@@ -35,6 +42,16 @@ public class Version {
     private Barcodes barcodes;
 
     private ComparativePricing comparativePricing;
+
+    @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+    private LocalDate repStartDate;
+
+    @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+    private LocalDate repEndDate;
 
     public Integer getVersion() {
         return version;
@@ -140,6 +157,22 @@ public class Version {
         this.comparativePricing = comparativePricing;
     }
 
+    public LocalDate getRepStartDate() {
+        return repStartDate;
+    }
+
+    public void setRepStartDate(LocalDate repStartDate) {
+        this.repStartDate = repStartDate;
+    }
+
+    public LocalDate getRepEndDate() {
+        return repEndDate;
+    }
+
+    public void setRepEndDate(LocalDate repEndDate) {
+        this.repEndDate = repEndDate;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -162,6 +195,8 @@ public class Version {
                 .append(grossWeight, version1.grossWeight)
                 .append(barcodes, version1.barcodes)
                 .append(comparativePricing, version1.comparativePricing)
+                .append(repStartDate, version1.repStartDate)
+                .append(repEndDate, version1.repEndDate)
                 .isEquals();
     }
 
@@ -181,6 +216,8 @@ public class Version {
                 .append(unitsOfWeight)
                 .append(barcodes)
                 .append(comparativePricing)
+                .append(repStartDate)
+                .append(repEndDate)
                 .toHashCode();
     }
 
@@ -200,27 +237,33 @@ public class Version {
                 + ", unitsOfWeight=" + unitsOfWeight
                 + ", barcodes=" + barcodes
                 + ", comparativePricing=" + comparativePricing
+                + ", repStartDate=" + repStartDate
+                + ", repEndDate=" + repEndDate
                 + '}';
     }
 
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class Barcodes {
 
-        @Indexed(name = "shortCode_1")
+        @Indexed(name = "shortCode_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> shortCode;
 
-        @Indexed(name = "ean13_1")
+        @Indexed(name = "ean13_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> ean13;
 
-        @Indexed(name = "ean8_1")
+        @Indexed(name = "ean8_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> ean8;
 
-        @Indexed(name = "upc_1")
+        @Indexed(name = "upc_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> upc;
+
+        @Indexed(name = "upcA_1", background = true)
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+        private List<String> upcA;
 
         public List<String> getShortCode() {
             return shortCode;
@@ -254,6 +297,13 @@ public class Version {
             this.upc = upc;
         }
 
+        public List<String> getUpcA() {
+            return upcA;
+        }
+
+        public void setUpcA(List<String> upcA) {
+            this.upcA = upcA;
+        }
 
         @Override
         public boolean equals(Object o) {
@@ -268,6 +318,7 @@ public class Version {
                     .append(ean13, barcodes.ean13)
                     .append(ean8, barcodes.ean8)
                     .append(upc, barcodes.upc)
+                    .append(upcA, barcodes.upcA)
                     .isEquals();
         }
 
@@ -278,17 +329,19 @@ public class Version {
                     .append(ean13)
                     .append(ean8)
                     .append(upc)
+                    .append(upcA)
                     .toHashCode();
         }
 
         @Override
         public String toString() {
-            return "Barcodes{"
-                    + "shortCode=" + shortCode
-                    + ", ean13=" + ean13
-                    + ", ean8=" + ean8
-                    + ", upc=" + upc
-                    + '}';
+            return new ToStringBuilder(this)
+                    .append("shortCode", shortCode)
+                    .append("ean13", ean13)
+                    .append("ean8", ean8)
+                    .append("upc", upc)
+                    .append("upcA", upcA)
+                    .toString();
         }
     }
 
@@ -346,4 +399,7 @@ public class Version {
         }
     }
 
+    public Object clone() throws CloneNotSupportedException {
+        return super.clone();
+    }
 }

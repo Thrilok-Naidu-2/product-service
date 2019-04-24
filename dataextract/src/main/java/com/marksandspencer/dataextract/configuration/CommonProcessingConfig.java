@@ -1,53 +1,40 @@
 package com.marksandspencer.dataextract.configuration;
 
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Configuration;
+
 import javax.validation.constraints.NotNull;
+import java.util.HashMap;
 
-public abstract class CommonProcessingConfig implements ProcessingConfig {
+@ConfigurationProperties(prefix = "processing.productextract")
+@Configuration
+public class CommonProcessingConfig  {
 
-	@NotNull
-	private ProcessingType type;
-
-	/**
-	 * The extract interval in hours. Before the expiry of this period an existing extract is retuned to the used while after that a new extract is initiated.
-	 */
-	@NotNull
-	private int extractInterval;
+	private int maxHeartbeatAgeInSec;
 
 	/**
 	 * The estimated time of creation of a new extract. Not an exact value just a best guess. It is set based on previous runs per environment. Depends on the used dataset and the machine/environment specification.
 	 */
 	@NotNull
-	private int estimatedTimeToCreateInSec;
+	private HashMap<String, ProcessingConfig> processingConfigMap;
 
-	public CommonProcessingConfig(ProcessingType type) {
-		this.type = type;
+	public String getEstimatedTimeToCreateInSec(String extarctName) {
+		return processingConfigMap.get(extarctName).getEstimatedTimeToCreateInSec();
 	}
 
-	@Override
-	public ProcessingType getType() {
-		return type;
+	public int getMaxHeartbeatAgeInSec() {
+		return maxHeartbeatAgeInSec;
 	}
 
-	public void setType(final ProcessingType type) {
-		this.type = type;
+	public void setMaxHeartbeatAgeInSec(final int maxHeartbeatAgeInSec) {
+		this.maxHeartbeatAgeInSec = maxHeartbeatAgeInSec;
 	}
 
-	@Override
-	public int getExtractInterval() {
-		return extractInterval;
+	public HashMap<String, ProcessingConfig> getProcessingConfigMap() {
+		return processingConfigMap;
 	}
 
-	public void setExtractInterval(final int extractInterval) {
-		this.extractInterval = extractInterval;
+	public void setProcessingConfigMap(final HashMap<String, ProcessingConfig> processingConfigMap) {
+		this.processingConfigMap = processingConfigMap;
 	}
-
-	@Override
-	public int getEstimatedTimeToCreateInSec() {
-		return estimatedTimeToCreateInSec;
-	}
-
-	public void setEstimatedTimeToCreateInSec(final int estimatedTimeToCreateInSec) {
-		this.estimatedTimeToCreateInSec = estimatedTimeToCreateInSec;
-	}
-
 }

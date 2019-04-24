@@ -1,10 +1,5 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.domain.ChangeTypeEnums;
-import com.marksandspencer.domain.EventMetaData;
-import com.marksandspencer.eventhub.service.EventHubService;
-import com.marksandspencer.events.integrity.domain.EventHistory;
-import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.factory.ProductFactory;
@@ -12,6 +7,11 @@ import com.marksandspencer.extractor.factory.events.EventHistoryFactory;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
+import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
+import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
+import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
+import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
+import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -47,9 +47,9 @@ public class ProductUpdateHandlerTest {
 
 	private final ProductUpdateEventHandler productUpdateEventHandler = new ProductUpdateEventHandler();
 
-	private final EventHubService eventHubService = mock(EventHubService.class);
+	private final KafkaEventHubService kafkaEventHubService = mock(KafkaEventHubService.class);
 
-	private final EventIntegrityService eventIntegrityService = mock(EventIntegrityService.class);
+	private final KafkaEventIntegrityService eventIntegrityService = mock(KafkaEventIntegrityService.class);
 
 	private final ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();
 
@@ -70,7 +70,7 @@ public class ProductUpdateHandlerTest {
 	public void before() {
 		productUpdateHandler.setProductRepository(productRepository);
 		productUpdateHandler.setProductDeletedRepository(productDeletedRepository);
-		productUpdateEventHandler.setEventHubService(eventHubService);
+		productUpdateEventHandler.setKafkaEventHubService(kafkaEventHubService);
 		productUpdateEventHandler.setEventIntegrityService(eventIntegrityService);
 		productUpdateHandler.setProductUpdateEventHandler(productUpdateEventHandler);
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
@@ -84,7 +84,7 @@ public class ProductUpdateHandlerTest {
 		eventsAreValid(true);
 		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-		verify(eventHubService, times(2)).sendEvent(any(EventMetaData.class), eq(PRODUCT_CLOTHING_AND_HOME), eq(ChangeTypeEnums.UPDATE));
+		verify(kafkaEventHubService, times(2)).sendEvent(any(EventMetaData.class), eq(PRODUCT_CLOTHING_AND_HOME), eq(ChangeTypeEnums.UPDATE));
 		verify(productRepository, times(1)).save(PRODUCT_UPDATED);
 	}
 
@@ -94,7 +94,7 @@ public class ProductUpdateHandlerTest {
 		eventsAreValid(false);
 		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-		verify(eventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
+		verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
 	}
 
 	@Test
@@ -103,7 +103,7 @@ public class ProductUpdateHandlerTest {
 		eventsAreValid(true);
 		productUpdateHandler.saveProduct(PRODUCT, PRODUCT);
 
-		verify(eventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
+		verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
 		verify(productRepository, never()).save(PRODUCT_UPDATED);
 	}
 
@@ -113,7 +113,7 @@ public class ProductUpdateHandlerTest {
         eventsAreValid(true);
         productUpdateHandler.saveProduct(PRODUCT, null);
 
-        verify(eventHubService , never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
+        verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
         verify(productRepository , times(1)).save(PRODUCT);
     }
 

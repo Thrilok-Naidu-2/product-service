@@ -9,17 +9,16 @@ import com.marksandspencer.product.repository.ProductRepository;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -33,12 +32,13 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.path.json.JsonPath.from;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.is;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
@@ -134,7 +134,7 @@ public class ProductGroupingAcceptanceTest {
 
     private HashMap<String, HashMap<String, List<String>>> expectedNestedGroups = new HashMap<>();
 
-    @Before
+    @BeforeEach
     public void setup() {
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
@@ -142,9 +142,9 @@ public class ProductGroupingAcceptanceTest {
         buildTestFixure();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
-        productRepository.delete(newlyCreatedProducts.values());
+        productRepository.deleteAll(newlyCreatedProducts.values());
     }
 
     @Test
@@ -296,7 +296,7 @@ public class ProductGroupingAcceptanceTest {
         createAndAddProduct(ID_6, STROKE_NUMBER_1, COLOUR_CODE_2, PARENT_PRODUCT_ID_1, HIERARCHY_LEVEL_8_5);
 
         final int newCount = (int) productRepository.count();
-        Assert.assertThat(newCount, is(initialData + 6));
+        assertThat(newCount, is(initialData + 6));
     }
 
     private void createAndAddProduct(final String productId, final String strokeNumber, final String colourCode, final String parentProductId, final String hierarchyLevel8) {
@@ -416,7 +416,7 @@ public class ProductGroupingAcceptanceTest {
         final HashMap<String, List<String>> expectedNestedGroupsForGrouping = expectedNestedGroups.get(grouping);
         final List<HashMap<String, Object>> actualNestedGroupsForGrouping = (List<HashMap<String, Object>>) group.get(nestedGroupingAttribute);
         // check we have the same number of nested groups
-        Assert.assertThat(actualNestedGroupsForGrouping.size(), is(expectedNestedGroupsForGrouping.size()));
+        assertThat(actualNestedGroupsForGrouping.size(), is(expectedNestedGroupsForGrouping.size()));
 
         // check that each nested group matches
         actualNestedGroupsForGrouping.forEach(actualNestedGroup -> assertNestedGroupIsExpected(nestedGroupingAttribute, actualNestedGroup, expectedNestedGroupsForGrouping));
@@ -426,7 +426,7 @@ public class ProductGroupingAcceptanceTest {
         final String groupValue = (String) group.get(grouping);
         final List<String> expectedProductIds = expectedGroups.get(groupValue);
         final List<String> actualProductIds = (List<String>) group.get(LABEL_IDS);
-        Assert.assertThat(actualProductIds, containsInAnyOrder(expectedProductIds.toArray(new String[expectedProductIds.size()])));
+        assertThat(actualProductIds, containsInAnyOrder(expectedProductIds.toArray(new String[expectedProductIds.size()])));
     }
 
 }

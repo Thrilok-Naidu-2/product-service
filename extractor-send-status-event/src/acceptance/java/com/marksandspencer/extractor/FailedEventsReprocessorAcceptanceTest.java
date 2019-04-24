@@ -6,26 +6,33 @@ import com.marksandspencer.extractor.factory.events.ProductStatueEventFactory;
 import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.core.ProducerFactory;
+import org.springframework.kafka.listener.ContainerProperties;
 import org.springframework.kafka.listener.KafkaMessageListenerContainer;
 import org.springframework.kafka.listener.MessageListener;
-import org.springframework.kafka.listener.config.ContainerProperties;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
+
 import org.springframework.kafka.test.utils.ContainerTestUtils;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
 import java.util.Collections;
@@ -34,14 +41,12 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("acceptanceTest")
+@ExtendWith(SpringExtension.class)
+@SpringBootTest
 @DirtiesContext
+@EmbeddedKafka(topics = {"sample-topic"})
+@ActiveProfiles("acceptanceTest")
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "appender=logstashConsoleAppender", "elasticSearchUrl="})
 public class FailedEventsReprocessorAcceptanceTest {
 
 	@Value("${kafka.statusEvent.topic}")
@@ -53,25 +58,38 @@ public class FailedEventsReprocessorAcceptanceTest {
 	@Autowired
 	FailedEventReprocessor failedEventReprocessor;
 
-	@ClassRule
-	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+	@Autowired
+	private EmbeddedKafkaBroker embeddedKafka;
 
 	private static KafkaTemplate<Product, String> template;
 
 	private static KafkaMessageListenerContainer<String, String> productStatusEventListenerContainer;
 
+	@Value("${kafka.topic}")
+	private String topic;
+
 	@Autowired
 	private FailedProductStatusEventRepository failedProductStatusEventRepository;
 
-	@BeforeClass
-	public static void setUpBeforeClass() throws Exception {
-		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-		final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-		template = new KafkaTemplate<>(pf);
+	private KafkaTemplate<Product, String> buildKafkaTemplate() {
+		Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
+		ProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+		return new KafkaTemplate<>(pf);
 	}
 
-	@Before
+	@BeforeAll
+	public static void doFirst() {
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
+	}
+
+	@BeforeEach
+	public void setUp() {
+		this.template = buildKafkaTemplate();
+		this.template.setDefaultTopic(topic);
+		buildTestFixure();
+	}
+
 	public void buildTestFixure() {
 		ProductStatusEvent productStatusEvent = ProductStatueEventFactory.buildProductStatusEvent();
 		failedProductStatusEventRepository.save(productStatusEvent);
@@ -97,7 +115,7 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 	private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
 		ConsumerRecord<String, String> receivedProductStatusEvent = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
-		assertNotNull("Product Status Event not sent", receivedProductStatusEvent);
-		assertEquals("Reprocessed event not deleted from db", Collections.emptyList(), failedProductStatusEventRepository.findAll());
+		assertNotNull( receivedProductStatusEvent, "Product Status Event not sent");
+		assertEquals( Collections.emptyList(), failedProductStatusEventRepository.findAll(), "Reprocessed event not deleted from db");
 	}
 }

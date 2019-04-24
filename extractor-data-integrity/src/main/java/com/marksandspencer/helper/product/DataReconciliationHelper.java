@@ -13,6 +13,8 @@ import java.util.Collection;
 
 public class DataReconciliationHelper {
 
+	public static final long TOTAL_SECONDS_A_DAY = 86400;
+
 	/*
 	* This method accepts four lists as inputs.
 	* list1 and list2 will be compared for each values.
@@ -51,5 +53,19 @@ public class DataReconciliationHelper {
 			return Long.parseLong(string);
 		}
 		return 0L;
+	}
+
+	public static Instant resetFromDateTimeToZero(Instant dateFrom) {
+		long secToDeduct =  dateFrom.getEpochSecond() % TOTAL_SECONDS_A_DAY ;
+		long newStartSec = dateFrom.getEpochSecond() - secToDeduct ;
+		Instant newDateFrom = Instant.ofEpochSecond(newStartSec);
+		return newDateFrom;
+	}
+
+	public static Instant resetToDateTimeToMax(Instant dateFrom) {
+		long secToDeduct =  dateFrom.getEpochSecond() % TOTAL_SECONDS_A_DAY ;
+		long newStartSec = dateFrom.getEpochSecond() - secToDeduct ;
+		Instant newToDate = Instant.ofEpochSecond(newStartSec + (TOTAL_SECONDS_A_DAY - 1));
+		return newToDate;
 	}
 }

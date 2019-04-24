@@ -2,6 +2,7 @@ package com.marksandspencer.product.service.impl;
 
 import com.marksandspencer.product.domain.Group;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductEnums.Barcodes;
 import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
@@ -23,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import static org.apache.commons.lang3.StringUtils.isEmpty;
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
 @Service
@@ -42,6 +44,8 @@ public class ProductServiceImpl implements ProductService {
 
 	private static final String COLOUR_CODE = "colourCode";
 
+	private static final String PUNCTUATIONS = ".*";
+
 	private static final String INVALIDBARCODETYPE_MESSAGE = "Invalid barcodeType. No Product found with the entered barcodeType ";
 
 	public ProductServiceImpl(final ProductRepository productRepository) {
@@ -52,10 +56,11 @@ public class ProductServiceImpl implements ProductService {
 	public Page<ProductListing> getProductsListings(final Pageable pageable, final String updatedFromDate, String updatedToDate, String assortmentListType) {
 		Page<Product> pageProduct = null;
 		if (isNotEmpty(updatedFromDate) || isNotEmpty(updatedToDate) || isNotEmpty(assortmentListType)) {
+			String assortmentListTypeValue = getAssortmentListTypeValue(assortmentListType);
 
 			final Optional<Instant> updatedFrom = Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(updatedFromDate));
 			final Optional<Instant> updatedTo = Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(updatedToDate));
-			final Optional<String> assortmentListTypeOptional = isNotEmpty(assortmentListType) ? Optional.ofNullable(assortmentListType) : Optional.empty();
+			final Optional<String> assortmentListTypeOptional = isNotEmpty(assortmentListTypeValue) ? Optional.ofNullable(assortmentListTypeValue) : Optional.empty();
 
 			pageProduct = productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(updatedFrom, updatedTo, assortmentListTypeOptional, pageable);
 		} else {
@@ -80,6 +85,13 @@ public class ProductServiceImpl implements ProductService {
 			throw new NoProductFoundException("Product with id " + productId + " could not be found.");
 		}
 		return product;
+	}
+
+	@Override
+	public Page<ProductListing> getProductsByBomId(final Pageable pageable, final String bomId) {
+		final Page<Product> productList = productRepository.findByBomId(pageable, bomId);
+		Page<ProductListing> productListing =  productList.map(ProductListing::new);
+		return productListing;
 	}
 
 	public List<Product> getProductByAttribute(final String attribute, final List<String> values) {
@@ -156,7 +168,7 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public void deleteByProductId(final String productId) {
-		productRepository.delete(productRepository.findByProductId(productId).getProductId());
+		productRepository.deleteById(productRepository.findByProductId(productId).getProductId());
 	}
 
 	@Override
@@ -217,10 +229,29 @@ public class ProductServiceImpl implements ProductService {
 																final String updatedFromDate, final String updatedToDate, final Pageable pageable) {
 		final Instant updatedFrom = DateTimeExtractUtils.getInstantFromParsedDate(updatedFromDate);
 		final Instant updatedTo = DateTimeExtractUtils.getInstantFromParsedDate(updatedToDate);
+
+		String assortmentListTypeValue = getAssortmentListTypeValue(assortmentListType);
+
 		final Page<Product> pageProduct = productRepository
-				.findByParamsMatchRegex(productId, productDescription, barcode, barcodeType, stroke, colourCode, assortmentListType, status, updatedFrom, updatedTo, pageable);
+				.findByParamsMatchRegex(productId, productDescription, barcode, barcodeType, stroke, colourCode, assortmentListTypeValue, status, updatedFrom, updatedTo, pageable);
 
 		return pageProduct.map(ProductListing::new);
+	}
+
+	public String getAssortmentListTypeValue(String assortmentType) {
+		if (isEmpty(assortmentType)) {
+			return null;
+		} else if (ProductEnums.AssortmentListType.C_AND_H.name().matches(PUNCTUATIONS + assortmentType.toUpperCase() + PUNCTUATIONS)) {
+			return ProductEnums.AssortmentListType.C_AND_H.value();
+		} else if (ProductEnums.AssortmentListType.OUTLET.name().matches(PUNCTUATIONS + assortmentType.toUpperCase() + PUNCTUATIONS)) {
+			return ProductEnums.AssortmentListType.OUTLET.value();
+		} else if (ProductEnums.AssortmentListType.FOODS.name().matches(PUNCTUATIONS + assortmentType.toUpperCase() + PUNCTUATIONS)) {
+			return ProductEnums.AssortmentListType.FOODS.value();
+		} else if (ProductEnums.AssortmentListType.NOT_DEFINED.name().matches(PUNCTUATIONS + assortmentType.toUpperCase() + PUNCTUATIONS)) {
+			return ProductEnums.AssortmentListType.NOT_DEFINED.value();
+		} else {
+			return assortmentType;
+		}
 	}
 
 	@Override

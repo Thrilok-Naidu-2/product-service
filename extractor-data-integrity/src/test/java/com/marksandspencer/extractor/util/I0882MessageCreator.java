@@ -8,7 +8,6 @@ import com.thoughtworks.xstream.XStream;
 
 public class I0882MessageCreator {
 
-
 	public static final String FILE_NAME_PRODUCT = "sample-I0016.xml";
 
 	public static final String FILE_NAME_PRODUCT_MD_INTERFACE_MISSING = "sample-I0016-mdinterface-missing.xml";
@@ -33,7 +32,6 @@ public class I0882MessageCreator {
 		return (I0882Message) xStream.fromXML(xml);
 	}
 
-
 	public static I0882Message createI0882MessageWithoutMdInterface() {
 		String xml = FileUtils.readFile(FILE_NAME_PRODUCT_MD_INTERFACE_MISSING);
 		return (I0882Message) xStream.fromXML(xml);
@@ -44,12 +42,10 @@ public class I0882MessageCreator {
 		return (I0882Message) xStream.fromXML(xml);
 	}
 
-
 	public static I0882Message createI0882MessageWithInvalidDateRange() {
 		String xml = FileUtils.readFile(FILE_NAME_PRODUCT_INVALID_DATE_RANGE);
 		return (I0882Message) xStream.fromXML(xml);
 	}
-
 
 	public static I0882Message createI0882MessageWithDateRangeExceedsMaximum() {
 		String xml = FileUtils.readFile(FILE_NAME_PRODUCT_DATE_RANGE_EXCEEDS_MAXIMUM);

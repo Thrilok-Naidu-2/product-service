@@ -3,13 +3,11 @@ product:
   endpoint: http://localhost
 security:
   azureConn: false
-  ignored: /metrics
 spring.profiles.include: 'credentials'
 spring:
   data:
     mongodb:
-      host: localhost
-      port: 27017
+      host: localhost:27017
       database: regDB
       collectionName: StatusEventEntity_v1
       maxConnectionIdleTimeInMs: 1740000
@@ -22,10 +20,10 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
-logging.level.dataextract-firstlive-service-aop: INFO
+logging.level.product-service-dataextract-firstlive-aop: off
 
 processing:
-  statusEventExtract:
+  statuseventextract:
     type: CHUNKED
     extractInterval:  16
     estimatedTimeToCreateInSec: 10
@@ -53,11 +51,28 @@ storage:
         blobName: productstatusevent.json
         blobNameZipped: productstatusevent.json.gz
 
+management:
+  endpoint:
+    prometheus:
+      enabled: true
+  endpoints:
+    enabled-by-default: false
+    jmx:
+      exposure:
+        exclude: '*'
+    web:
+      base-path: /
+      path-mapping:
+        prometheus: metrics
+      exposure:
+        include: prometheus
+
 ---
 spring:
   profiles: test
   data:
     mongodb:
+      host: localhost
       port: 27027
 
 ---
@@ -65,11 +80,13 @@ spring:
   profiles: acceptancetest
   data:
     mongodb:
+      host: localhost
       port: 27027
+      collectionName: StatusEventEntity_v1
   mongodb:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
+      version: 4.0.2
 
 processing:
   statusEventExtract:
@@ -87,12 +104,13 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       username: botman
       database: stage-es-0001
       authentication-database: admin
       collectionName: StatusEventEntity_v4
+      replicaset: dev-es-azure-eun-0002-shard-0
+      port: 27017
 
 processing:
   statusEventExtract:
@@ -111,12 +129,13 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: StatusEventEntity_v4
+      collectionName: StatusEventEntity_v5
+      replicaset: dev-es-azure-eun-0001-shard-0
+      port: 27017
 
 processing:
   statusEventExtract:
@@ -135,12 +154,13 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
-      port: 27017
+      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
       username: botman
       database: prod-es-0001
       authentication-database: admin
       collectionName: StatusEventEntity_v4
+      replicaset: prod-es-azure-eun-0001-shard-0
+      port: 27017
 
 processing:
   statusEventExtract:

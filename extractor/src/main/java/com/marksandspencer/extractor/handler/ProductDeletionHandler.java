@@ -32,7 +32,7 @@ public class ProductDeletionHandler {
 
     public static final String LOGGING_FIELD_DELETIONIDS = "deletionIds";
 
-    @Value("${eventhub.sendEvents}")
+    @Value("${kafkaeventhub.sendEvents}")
     private boolean sendEvents;
 
     @Autowired
@@ -88,7 +88,7 @@ public class ProductDeletionHandler {
 
     private void deleteExistingProduct(final String id) {
         try {
-            productRepository.delete(id);
+            productRepository.deleteById(id);
             logger.info("Product with ID: " + id + " deleted successfully");
         } catch (Exception e) {
             logger.error("Product with ID: " + id + " was not deleted successfully", e);
@@ -157,15 +157,21 @@ public class ProductDeletionHandler {
 
         final ProductDeleted productDeleted = buildProductDeleted(product);
 
+        getDetailsFromExistingProduct(existingProduct, productDeleted);
+
+        saveProductDeleted(productDeleted);
+        deleteExistingProduct(product.getProductId());
+
+    }
+
+    private void getDetailsFromExistingProduct(Product existingProduct, ProductDeleted productDeleted) {
+        productDeleted.setLastActiveOffset(existingProduct.getOffset());
+        productDeleted.setLastActiveDate(existingProduct.getLastUpdatedSource());
         List<Version> existingProductVersions = existingProduct.getVersion();
         if (notEmptyCollection(existingProductVersions)) {
             List<ProductDeletedVersion> versions = existingProductVersions.stream().map(this::copyExistingVersiontoDeletedVersion).collect(Collectors.toList());
             productDeleted.setVersion(versions);
         }
-
-        saveProductDeleted(productDeleted);
-        deleteExistingProduct(product.getProductId());
-
     }
 
     private ProductDeleted buildProductDeleted(final Product product) {
@@ -202,6 +208,7 @@ public class ProductDeletionHandler {
             barcodes.setEan13(existingBarcodes.getEan13());
             barcodes.setEan8(existingBarcodes.getEan8());
             barcodes.setUpc(existingBarcodes.getUpc());
+            barcodes.setUpcA(existingBarcodes.getUpcA());
             productDeletedVersion.setBarcodes(barcodes);
         }
         return productDeletedVersion;

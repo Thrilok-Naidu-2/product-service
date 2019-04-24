@@ -1,22 +1,23 @@
 product:
   apiKey: DummyKey
   endpoint: http://localhost
-security:
-  user.name: mfs
-  ignored: /metrics
-  azureConn: false
-spring.profiles.include: 'credentials'
+
 spring:
+  main:
+    allow-bean-definition-overriding: true
+  security:
+    user:
+      name: mfs
+      roles: USER
   profiles:
-    active: dev
+    include: credentials
   data:
     mongodb:
-      host: localhost
-      port: 27017
+      host: localhost:27017
       database: regDB
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
-      eventHistoryCollectionName: EventHistory
+      kafkaEventHistoryCollectionName: KafkaEventHistory
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -25,30 +26,44 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: debug
+    level:
+      root: WARN
+      com.marksandspencer: INFO
+      product-service-extractor-aop: off
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  topic: I0016
-  group: local_prodex_03
+  i0016:
+    topic: I0016
+    group: local_prodex_03
   concurrency: 2
+  acks: all
+  maxrequest-size: "25000000"
   handler:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
+  referenceDataDeltaEvent:
+    topic: ProductRefDataDeltaEvent
+    enabled: true
+    group: local_refdata_delta_event_product_group_1
+scheduler:
+  delay:
+    failedReferenceDataDeltaEventReprocessor: 3600000
 
-eventhub:
+spring.autoconfigure.exclude: org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+
+kafkaeventhub:
+  kafka:
+    topic: eventhub
+  scheduler:
+    delay: 60000
   sendEvents: true
   statusChangeUpdateEvents: true
   attributeChangeUpdateEvents: false
   deleteEvents: true
-  sasKeyName: es
-  storageAccountName: es-dev-eventhub
-  nameSpaceName: es-eventhub
-  eventHubName: es-eventhub
 
 mq:
-  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  host1: 10.105.116.25
+  host2: 10.105.116.26
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
   queue-manager1: AZMQES01
@@ -61,33 +76,66 @@ parser:
   I0016:
     itemIdHierarchyLevel: "08"
 server:
-  port: 1993
+  port: 8080
 
+
+management:
+  endpoint:
+    prometheus:
+      enabled: true
+  endpoints:
+    enabled-by-default: false
+    #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
+    #we have enabled only prometheus which is not applicable for JMX. But kept the configuration to show possible config options.
+    #For more info ref: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints-enabling-endpoints
+    jmx:
+      exposure:
+        exclude: '*'
+    web:
+      base-path: /
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
+      exposure:
+        include: prometheus
+
+security:
+  azureConn: false
 ---
 spring:
   profiles: test
   data:
     mongodb:
+      host: localhost
       port: 27077
   artemis:
     mode: embedded
   mongodb:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
+      version: 4.0.2
+kafka:
+  referenceDataDeltaEvent:
+    topic: ProductRefDataDeltaEvent
+    enabled: false
 
 ---
 spring:
   profiles: acceptanceTest
   data:
     mongodb:
+      host: localhost
       port: 27017
   artemis:
     mode: embedded
   mongodb:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
+      version: 4.0.2
+kafka:
+  referenceDataDeltaEvent:
+    topic: ProductRefDataDeltaEvent
+    enabled: false
 
 mq:
   host1: localhost
@@ -103,13 +151,14 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       port: 27017
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Product_v3_10
-      productDeletedCollectionName: ProductDeleted_03
+      collectionName: Product_v4
+      productDeletedCollectionName: ProductDeleted_04
+      replicaset: dev-es-azure-eun-0002-shard-0
 security:
   azureConn: true
 
@@ -117,31 +166,43 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0016
-  group: stage_productextractor_17
+  i0016:
+    topic: I0016
+    group: stage_productextractor_18
   concurrency: 2
   handler:
     baseProductUrl: product-service-stage.dev.platform.mnscorp.net
+  referenceDataDeltaEvent:
+    topic: ProductRefDataDeltaEvent
+    enabled: true
+    group: stage_refdata_delta_event_product_group_1
 
 mq:
-  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  host1: 10.105.116.25
+  host2: 10.105.116.26
   queue-manager1: AZMQES01
   queue-manager2: AZMQES02
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.STAGE.ERQ
+
+kafkaeventhub:
+  kafka:
+    topic: eventhub
+  scheduler:
+    delay: 3600000
 ---
 spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       port: 27017
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v3_03_Events_Test_3_Rerun
-      productDeletedCollectionName: ProductDeleted_01_Events_Test_3_Rerun
+      collectionName: Product_v7
+      productDeletedCollectionName: ProductDeleted_v7
+      replicaset: dev-es-azure-eun-0001-shard-0
 
 security:
   azureConn: true
@@ -149,25 +210,36 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0016_dev
-  group: dev_productextractor_10_events_test_rerun_new_12
+  i0016:
+    topic: I0016_dev
+    group: dev_productextractor_13
   concurrency: 2
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
+  referenceDataDeltaEvent:
+    topic: ProductRefDataDeltaEvent_dev
+    enabled: true
+    group: dev_refdata_delta_event_product_group_1
 
 mq:
-  host1: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
-  host2: dev-eun-mqqm-es-pip-0002.northeurope.cloudapp.azure.com
+  host1: 10.105.116.25
+  host2: 10.105.116.26
   queue-manager1: AZMQES01
   queue-manager2: AZMQES02
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
+
+kafkaeventhub:
+  kafka:
+    topic: eventhub_dev
+  scheduler:
+    delay: 3600000
 ---
 spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
+      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
       port: 27017
       username: botman
       database: prod-es-0001
@@ -175,6 +247,7 @@ spring:
       #collectionName to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
       collectionName: Product_06
       productDeletedCollectionName: ProductDeleted_02
+      replicaset: prod-es-azure-eun-0001-shard-0
 
 security:
   azureConn: true
@@ -183,15 +256,26 @@ kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   #Topic & Group to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
-  topic: I0016
-  group: prod_product_08
+  i0016:
+    topic: I0016
+    group: prod_product_08
   concurrency: 2
   handler:
     baseProductUrl: product-service.prod.services.mnscorp.net
+  referenceDataDeltaEvent:
+    topic: ProductRefDataDeltaEvent
+    enabled: true
+    group: prod_refdata_delta_event_product_group_1
 
 mq:
   host1: prod-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
   queue-manager1: AZMQES01
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
+
+kafkaeventhub:
+  kafka:
+    topic: eventhub
+  scheduler:
+    delay: 3600000
 ---

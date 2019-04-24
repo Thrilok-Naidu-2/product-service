@@ -12,6 +12,8 @@ public class ProductReferenceDataFactory {
 
     private static final String secondarySizeOutOfSequenceFile = "referencedata/persistence/size/secondary/messages/I0022_secondarySizeOutOfSequence.xml";
 
+    private static final String flexibleAttributeOutOfSequenceFile = "referencedata/persistence/flexibleattribute/messages/I0022_flexibleAttributeOutOfSequence.xml";
+
     public static String getColourOutOfSequenceMessage() {
         return  FileUtils.readFile(colourSizeOutOfSequenceFile);
     }
@@ -22,6 +24,10 @@ public class ProductReferenceDataFactory {
 
     public static String getSecondarySizeOutOfSequenceMessage() {
         return  FileUtils.readFile(secondarySizeOutOfSequenceFile);
+    }
+
+    public static String getFlexibleAttributeOutOfSequenceMessage() {
+        return  FileUtils.readFile(flexibleAttributeOutOfSequenceFile);
     }
 
 }

@@ -1,0 +1,37 @@
+{
+  "eventId": "2c3eb8f6-041d-4457-a267-ba49cb15767d",
+  "eventName": "ProductColourDelta",
+  "eventType": "UPDATE",
+  "eventTime": "2018-12-28T09:36:48.158Z",
+  "eventMessages": [
+    {
+      "referenceDataDelta": {
+        "@type": "ColoursDelta",
+        "coloursAdded": {},
+        "coloursRemoved": {
+          "G3": {
+            "code": "G3",
+            "descriptions": [
+              {
+                "language": "EN",
+                "description": "DARK LILAC",
+                "id": "000584"
+              }
+            ]
+          },
+          "JG": {
+            "code": "JG",
+            "descriptions": [
+              {
+                "language": "EN",
+                "description": "DARK AQUA",
+                "id": "000002"
+              }
+            ]
+          }
+        },
+        "coloursChanged": {}
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@ plugins {
 mainClassName = "com.marksandspencer.dataextract.Application"
 
 jar {
+    enabled = true
     baseName = 'product-dataextract-supplychain-service'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
@@ -14,29 +15,43 @@ jar {
     }
 }
 
-// overrides root with extra property
-integrationTest {
-    systemProperties = System.properties
-    systemProperty 'spring.profiles.active', 'test'
-    runWithMongoDb = true
-}
-
 dependencies {
     compile "org.javers:javers-core:3.1.0"
     compile "com.thoughtworks.xstream:xstream:1.4.9"
-//    compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.5.9.RELEASE"
     compile "com.fasterxml.jackson.dataformat:jackson-dataformat-csv:2.8.6"
     compile "net.logstash.logback:logstash-logback-encoder:4.8"
     compile "ch.qos.logback:logback-access:1.2.1"
     compile "com.microsoft.azure:azure-storage:6.0.0"
-
     compile "com.marksandspencer:blob-framework:0.6"
-    compile "com.marksandspencer:common-utils:1.0.9"
-
-    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
-
+    compile "com.marksandspencer:common-utils:1.0.61"
+    compile "commons-io:commons-io:2.6"
 }
 
 mongo {
     logging 'console'
+}
+
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+
+springBoot {
+    mainClassName = 'com.marksandspencer.dataextract.Application'
+}
+
+bootJar {
+    enabled = false
+}
+
+test {
+    useJUnitPlatform()
+}
+
+acceptanceTest {
+    useJUnitPlatform()
+}
+
+integrationTest {
+    useJUnitPlatform()
 }

@@ -2,17 +2,19 @@ package com.marksandspencer.dataextract.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 import com.marksandspencer.dataextract.service.DataExtractService;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -20,16 +22,16 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import java.time.Instant;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.startsWith;
-import static org.junit.Assert.assertThat;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public abstract class AbstractExtractControllerTest {
 
 	protected static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
@@ -46,7 +48,7 @@ public abstract class AbstractExtractControllerTest {
 
 	protected static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
-	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT);
+	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT, null);
 
 	protected static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
 
@@ -61,18 +63,29 @@ public abstract class AbstractExtractControllerTest {
 	@Mock
 	protected DataExtractStatus dataExtractStatus;
 
+	@Mock
+	private ProductRequest productRequest;
+
+	@Mock
+	private ProductRequestBuilder productRequestBuilder;
+
 	protected abstract AbstractExtractController getController();
 
 	protected abstract String getPath();
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		mockMvc = MockMvcBuilders.standaloneSetup(getController()).build();
+
+		dataExtractStatus = new DataExtractStatus( null , null , null , null, null, null);
+		productRequest = new ProductRequest();
 	}
 
 	@Test
 	public void shouldReturnResponseBasedOnStatus() throws Exception {
-		when(dataExtractService.extractData()).thenReturn(dataExtractStatus);
+
+		buildProductRequest();
+		when(dataExtractService.extractData(productRequest)).thenReturn(dataExtractStatus);
 		when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
 		when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
@@ -85,7 +98,7 @@ public abstract class AbstractExtractControllerTest {
 	@Test
 	public void shouldReturnErrorMessageForException() throws Exception {
 		Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
-		when(dataExtractService.extractData()).thenThrow(throwable);
+		when(dataExtractService.extractData(productRequest)).thenThrow(throwable);
 		when(responseBuilder.createErrorResponse(anyString())).thenReturn(ERROR_RESPONSE);
 
 		mockMvc
@@ -104,4 +117,11 @@ public abstract class AbstractExtractControllerTest {
 		return new ObjectMapper().writeValueAsString(response);
 	}
 
+	private void buildProductRequest() {
+
+		when(productRequestBuilder.extractQueryName(anyString())).thenReturn(productRequestBuilder);
+
+		when(productRequestBuilder.url(anyString())).thenReturn(productRequestBuilder);
+		when(productRequestBuilder.build()).thenReturn(productRequest);
+	}
 }

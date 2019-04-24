@@ -71,13 +71,14 @@ import java.util.Map;
         "productHierarchies"
         })
 // This is the annotation for MongoDB
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 @CompoundIndexes( {
         @CompoundIndex(def = "{'colourCode':1, 'strokeNumber':1}", name = "colourCode_1_strokeNumber_1"),
         @CompoundIndex(def = "{'colourCode':1, 'outletProduct':1, 'strokeNumber':1}", name = "colourCode_1_outletProduct_1_strokeNumber_1"),
         @CompoundIndex(def = "{'hierarchyLevel8':1, 'outletProduct':1, 'strokeNumber':1}", name = "hierarchyLevel8_1_outletProduct_1_strokeNumber_1"),
         @CompoundIndex(def = "{'legacySize.primarySizeRange':1, 'legacySize.primarySizeIndex':1}", name = "legacySize.primarySizeRange_1_legacySize.primarySizeIndex_1"),
-        @CompoundIndex(def = "{'legacySize.secondarySizeRange':1, 'legacySize.secondarySizeIndex':1}", name = "legacySize.secondarySizeRange_1_legacySize.secondarySizeIndex_1")
+        @CompoundIndex(def = "{'legacySize.secondarySizeRange':1, 'legacySize.secondarySizeIndex':1}", name = "legacySize.secondarySizeRange_1_legacySize.secondarySizeIndex_1"),
+        @CompoundIndex(def = "{'barcodes.UPC':1}", name = "barcodes.UPC_1", background = true)
         })
 public class Product {
 
@@ -107,7 +108,7 @@ public class Product {
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    @Indexed(name = "lastUpdatedSource_1")
+    @Indexed(name = "lastUpdatedSource_1", background = true)
     private Instant lastUpdatedSource;
 
     @JsonProperty
@@ -131,21 +132,20 @@ public class Product {
     private ProductEnums.ProductCategory productCategory;
 
     @JsonProperty
-    @Indexed(name = "barcode_1")
     private Map<ProductEnums.BarcodeType, String> barcodes;
 
     @JsonProperty
     private String status;
 
     @JsonProperty
-    @Indexed(name = "assortmentListType_1")
+    @Indexed(name = "assortmentListType_1", background = true)
     private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
     private Boolean barcodeIndicator;
 
     @JsonProperty
-    @Indexed(name = "strokeNumber_1")
+    @Indexed(name = "strokeNumber_1", background = true)
     private String strokeNumber;
 
     @JsonProperty
@@ -155,7 +155,7 @@ public class Product {
     private String colourDesc;
 
     @JsonProperty
-    @Indexed(name = "colourCode_1")
+    @Indexed(name = "colourCode_1", background = true)
     private String colourCode;
 
     @JsonProperty
@@ -174,7 +174,7 @@ public class Product {
     private Customs customs;
 
     @JsonProperty
-    @Indexed(name = "productDescription_1")
+    @Indexed(name = "productDescription_1", background = true)
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Product.Description> productDescriptions;
 
@@ -255,7 +255,7 @@ public class Product {
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    @Indexed(name = "boms_1")
+    @Indexed(name = "boms_1", background = true)
     private List<BillOfMaterial> boms;
 
     @JsonProperty
@@ -818,10 +818,36 @@ public class Product {
         private LocalDate activationDate;
 
         @JsonProperty
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        private LocalDate activeForOrderingStart;
+
+        @JsonProperty
+        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+        private LocalDate activeForOrderingEnd;
+
+        @JsonProperty
         private String salesProfile;
 
         @JsonProperty
         private String salesProfileDesc;
+
+        public LocalDate getActiveForOrderingStart() {
+            return activeForOrderingStart;
+        }
+
+        public void setActiveForOrderingStart(final LocalDate activeForOrderingStart) {
+            this.activeForOrderingStart = activeForOrderingStart;
+        }
+
+        public LocalDate getActiveForOrderingEnd() {
+            return activeForOrderingEnd;
+        }
+
+        public void setActiveForOrderingEnd(final LocalDate activeForOrderingEnd) {
+            this.activeForOrderingEnd = activeForOrderingEnd;
+        }
 
         public String getCountry() {
             return country;
@@ -867,6 +893,9 @@ public class Product {
             sb.append(", activationDate=").append(activationDate);
             sb.append(", salesProfile='").append(salesProfile).append('\'');
             sb.append(", salesProfileDesc='").append(salesProfileDesc).append('\'');
+            sb.append(", activeForOrderingStart='").append(activeForOrderingStart).append('\'');
+            sb.append(", activeForOrderingEnd='").append(activeForOrderingEnd).append('\'');
+
             sb.append('}');
             return sb.toString();
         }
@@ -1116,7 +1145,7 @@ public class Product {
         private Double alcoholPercentage;
 
         @JsonProperty
-        private Integer numberOfServings;
+        private Double numberOfServings;
 
         public Double getAlcoholPercentage() {
             return alcoholPercentage;
@@ -1126,11 +1155,11 @@ public class Product {
             this.alcoholPercentage = alcoholPercentage;
         }
 
-        public Integer getNumberOfServings() {
+        public Double getNumberOfServings() {
             return numberOfServings;
         }
 
-        public void setNumberOfServings(Integer numberOfServings) {
+        public void setNumberOfServings(Double numberOfServings) {
             this.numberOfServings = numberOfServings;
         }
 

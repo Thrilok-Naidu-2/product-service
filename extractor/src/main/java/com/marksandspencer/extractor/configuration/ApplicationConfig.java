@@ -1,33 +1,51 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.marksandspencer.eventhub.service.EventHubService;
-import com.marksandspencer.events.integrity.service.EventIntegrityService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
+import com.marksandspencer.extractor.utils.ProductEnumMapping;
+import com.marksandspencer.extractor.utils.SizeLookupKeyToStringConverter;
+import com.marksandspencer.extractor.utils.StringToSizeLookupKeyConverter;
+import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
+import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
+import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
+import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
+import com.mongodb.MongoClientURI;
 import com.thoughtworks.xstream.XStream;
-import io.prometheus.client.exporter.MetricsServlet;
-import io.prometheus.client.hotspot.DefaultExports;
-import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.actuate.endpoint.PublicMetrics;
-import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.FilterType;
+import org.springframework.context.annotation.Profile;
+import org.springframework.data.convert.CustomConversions;
+import org.springframework.data.mongodb.MongoDbFactory;
+import org.springframework.data.mongodb.config.EnableMongoAuditing;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
+import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
+import org.springframework.data.web.config.EnableSpringDataWebSupport;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import java.util.Collection;
+import java.util.Arrays;
 
 @EnableWebMvc
+@EnableSpringDataWebSupport
 @EnableCaching
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"})
-public class ApplicationConfig extends WebMvcConfigurerAdapter {
+@EnableMongoAuditing
+@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor", "com.marksandspencer.kafkaeventhub" }, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
+public class ApplicationConfig implements WebMvcConfigurer {
+
+	private static final String APPLICATION_NAME = "product-service-extractor";
+
+	private static final String APPLICATION_NAME_TEST = "product-service-extractor-test";
 
 	/**
 	 * This is used in the Product persistence class when setting the name of the collection in the database.
@@ -44,26 +62,83 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.productDeletedCollectionName}")
 	private String productDeletedCollectionName;
 
+	@Value("${spring.data.mongodb.kafkaEventHistoryCollectionName}")
+	private String kafkaEventHistoryCollectionName;
+
+	@Value("${security.azureConn:false}")
+	private boolean azureConn;
+
 	@Bean
-	public EventIntegrityService eventIntegrityService() {
-		return new EventIntegrityService();
+	public KafkaEventIntegrityService eventIntegrityService() {
+		return new KafkaEventIntegrityService();
 	}
 
 	@Bean
-	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
-										   @Value("${eventhub.sasKeyName}") final String sasKeyName,
-										   @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
-										   @Value("${eventhub.eventHubName}") final String eventHubName) {
-		return new EventHubService(sasKey, sasKeyName, nameSpaceName, eventHubName, null);
+	@Profile("!test")
+	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
+
+		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions
+				.builder()
+				.sslEnabled(azureConn)
+				.applicationName(APPLICATION_NAME)
+				.maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 	}
 
 	@Bean
-	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		if (securityConfig.getAzureConn()) {
-			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-		} else {
-			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-		}
+	@Profile("!test")
+	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+		return new MongoClient(mongoClientURI(databaseConfig));
+	}
+
+	@Bean
+	@Profile("test")
+	public MongoClientOptions mongoClientOptions() {
+		return MongoClientOptions
+				.builder()
+				.sslEnabled(azureConn)
+				.applicationName(APPLICATION_NAME_TEST)
+				.maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+	}
+
+	@Bean
+	public XStream i0016XStream() {
+		return XStreamFactory.buildXStream(I0016Message.class);
+	}
+
+	@Bean
+	public XStream i0022XStream() {
+		return XStreamFactory.buildXStream(I0022Message.class);
+	}
+
+	@Override
+	public void addCorsMappings(CorsRegistry registry) {
+		registry
+				.addMapping("/**")
+				.allowedOrigins("*")
+				.allowedMethods("GET", "POST");
+	}
+
+	@Bean
+	ValidationJsonUtils validationJsonUtils() {
+		return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
+	}
+
+	@Bean
+	public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
+									   EnumToStringConverter enumToStringConverter,
+									   EnumConverterFactory converterFactory,
+									   StringToSizeLookupKeyConverter stringToSizeLookupKeyConverter,
+									   SizeLookupKeyToStringConverter sizeLookupKeyToStringConverter,
+									   ProductEnumMapping enumMap) {
+		enumMap.initializeEnumValues();
+		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
+
+		mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(stringToSizeLookupKeyConverter, sizeLookupKeyToStringConverter, enumToStringConverter, converterFactory)));
+
+		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
+		mappingMongoConverter.afterPropertiesSet();
+
+		return mongoTemplate;
 	}
 
 	public String getCollectionName() {
@@ -82,36 +157,11 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		this.productDeletedCollectionName = productDeletedCollectionName;
 	}
 
-	@Bean
-	public XStream i0016XStream() {
-		return XStreamFactory.buildXStream(I0016Message.class);
+	public String getKafkaEventHistoryCollectionName() {
+		return kafkaEventHistoryCollectionName;
 	}
 
-	@Bean
-	public XStream i0022XStream() {
-		return XStreamFactory.buildXStream(I0022Message.class);
-	}
-
-	@Bean
-	SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
-		final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
-		springBootMetricsCollector.register();
-		return springBootMetricsCollector;
-	}
-
-	/**
-	 * Servlet registration bean.
-	 *
-	 * @return the servlet registration bean
-	 */
-	@Bean
-	ServletRegistrationBean servletRegistrationBean() {
-		DefaultExports.initialize();
-		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
-	}
-
-	@Bean
-	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
+	public void setKafkaEventHistoryCollectionName(String kafkaEventHistoryCollectionName) {
+		this.kafkaEventHistoryCollectionName = kafkaEventHistoryCollectionName;
 	}
 }

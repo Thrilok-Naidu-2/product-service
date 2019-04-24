@@ -1,8 +1,10 @@
 package com.marksandspencer.product.factory;
 
 import com.marksandspencer.product.domain.ProductStatusEvent;
+import com.marksandspencer.product.domain.ProductStatusEventListing;
 import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.helper.Constant;
+import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -26,10 +28,18 @@ public class ProductStatusEventFactory {
 		product.setProductId(productId);
 		product.setAssortmentListType("Outlet");
 		product.setStatus(Constant.PRODUCT_LIVE_STATUS);
-		product.setFirstStatusEvent(true);
 		product.setVersion(getVersionList());
-        product.setStatusActiveDate(getFormattedTimestamp());
+		product.setStatusActiveDate(getFormattedTimestamp());
 		return product;
+	}
+
+	private static ProductStatusEventListing getProductStatusEventList() {
+		final ProductStatusEventListing productStatusEventListing = new ProductStatusEventListing();
+		productStatusEventListing.setProductId("111111111100011111");
+		productStatusEventListing.setStatus("05");
+		productStatusEventListing.setAssortmentListType("Outlet");
+
+		return productStatusEventListing;
 	}
 
 	private static List<Version> getVersionList() {
@@ -57,4 +67,12 @@ public class ProductStatusEventFactory {
 		return list;
 	}
 
+	public static PageImpl<ProductStatusEventListing> getProductStatusEventsListing() {
+		final List<ProductStatusEventListing> list = new ArrayList<>();
+		list.add(getProductStatusEventList());
+
+		final PageImpl<ProductStatusEventListing> pageProductListings;
+		pageProductListings = new PageImpl<>(list);
+		return pageProductListings;
+	}
 }

@@ -74,14 +74,15 @@ public class DataIntegrityResult {
 	private List<String> additionalVarArticlesInMongo;
 
 	@JsonProperty
-	@Indexed(name = "lastUpdated_1")
+	@Indexed(name = "lastUpdated_1", background = true)
+	@LastModifiedDate
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private Instant lastUpdated;
 
 	@JsonProperty
 	@LastModifiedDate
-	@Indexed(name = "lastUpdatedSource_1")
+	@Indexed(name = "lastUpdatedSource_1", background = true)
 	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 	@JsonSerialize(using = CustomInstantIsoSerializer.class)
 	private Instant lastUpdatedSource;

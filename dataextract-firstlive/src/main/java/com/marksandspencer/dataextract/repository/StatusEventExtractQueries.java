@@ -19,12 +19,12 @@ public class StatusEventExtractQueries implements DataExtractQueries<ProductStat
 
 	@Override
 	public long count(final String status) {
-		return statusEventRepository.countByStatusAndFirstStatusEventAndAssortmentListTypeIn(status, true, Constant.VALID_ASSORTMENTLISTTYPES);
+		return statusEventRepository.countByStatusAndAssortmentListTypeIn(status, Constant.VALID_ASSORTMENTLISTTYPES);
 	}
 
 	@Override
 	public Page<ProductStatusEvent> findAll(final Pageable pageable, final String status) {
-		return statusEventRepository.findByStatusAndFirstStatusEventAndAssortmentListTypeIn(status, true, Constant.VALID_ASSORTMENTLISTTYPES, pageable);
+		return statusEventRepository.findByStatusAndAssortmentListTypeIn(status, Constant.VALID_ASSORTMENTLISTTYPES, pageable);
 	}
 
 }
