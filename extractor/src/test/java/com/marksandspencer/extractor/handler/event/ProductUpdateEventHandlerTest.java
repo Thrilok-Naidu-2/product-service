@@ -3,16 +3,17 @@ package com.marksandspencer.extractor.handler.event;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 
-import static junit.framework.TestCase.assertEquals;
-import static junit.framework.TestCase.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 
 public class ProductUpdateEventHandlerTest {
 
@@ -55,8 +56,8 @@ public class ProductUpdateEventHandlerTest {
         ReflectionTestUtils.setField(productUpdateEventHandler, BASE_URL, URL);
         final EventMetaData eventMetaData = productUpdateEventHandler.buildUpdateEvent(PRODUCT_UPDATED, changedAttributes);
 
-        assertTrue("Changed Attributes map should have one entry", eventMetaData.getChangedAttributes().size() == 1);
-        assertTrue("EventTrigger should be SAP", eventMetaData.getChangedAttributes().get("status").equals("05"));
+        assertTrue(eventMetaData.getChangedAttributes().size() == 1, "Changed Attributes map should have one entry");
+        assertTrue(eventMetaData.getChangedAttributes().get("status").equals("05"), "EventTrigger should be SAP");
         assertEquals(eventMetaData.getEventTrigger().getSourceTriggerId(), PRODUCT_UPDATED.getMessageId());
         assertEquals(eventMetaData.getEventTrigger().getTriggerTimestamp().toString(), PRODUCT_UPDATED.getLastUpdatedSource().toString());
     }

@@ -4,11 +4,11 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.ColoursLookupDataExtractor;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.HashMap;
 import java.util.List;
@@ -17,10 +17,10 @@ import java.util.Map;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colour_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colour_1_2;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colour_2_1;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class ColoursDeltaExtractorTest {
 
 	private static final String CHANGED_DESCRIPTION = "CHANGED_DESCRIPTION";

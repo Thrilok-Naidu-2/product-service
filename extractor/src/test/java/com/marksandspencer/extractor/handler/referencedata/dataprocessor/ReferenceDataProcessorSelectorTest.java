@@ -3,16 +3,21 @@ package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType;
 import com.marksandspencer.extractor.parser.referencedata.I0022MessageUtils;
-import org.junit.Test;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.runners.MockitoJUnitRunner;
 
-import static org.junit.Assert.assertSame;
+
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class ReferenceDataProcessorSelectorTest {
 
 	@Mock
@@ -72,11 +77,10 @@ public class ReferenceDataProcessorSelectorTest {
 		assertSame(flexibleAttributesDataProcessor, referenceDataProcessor);
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void propagatesException() {
 		when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(null);
-
-		referenceDataProcessorSelector.selectDataProcessor(i0022Message);
+		assertThrows(Exception.class, ()->referenceDataProcessorSelector.selectDataProcessor(i0022Message));
 	}
 
 }

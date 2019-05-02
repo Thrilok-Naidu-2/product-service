@@ -8,23 +8,24 @@ import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.FlexibleAttributeRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.Instant;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class MqMessageHandlerTest {
 
     @Mock
@@ -51,7 +52,7 @@ public class MqMessageHandlerTest {
 
     private static final Instant TIME_2 = Instant.parse("2018-09-01T09:00:00.00Z");
 
-    @Before
+    @BeforeEach
     public void setup() {
         mqMessageHandler = new MqMessageHandler(i0022MessageUtils, colourRepository, primarySizeRepository, secondarySizeRepository, flexibleAttributeRepository);
     }
@@ -118,10 +119,10 @@ public class MqMessageHandlerTest {
         verify(flexibleAttributeRepository, times(1)).findTopByOrderByLastUpdated();
     }
 
-    @Test(expected = Exception.class)
+    @Test
     public void propagatesException() {
         when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(null);
-        mqMessageHandler.getDatabaseRecord(i0022Message);
+        assertThrows(Exception.class, ()-> mqMessageHandler.getDatabaseRecord(i0022Message));
     }
 
 }

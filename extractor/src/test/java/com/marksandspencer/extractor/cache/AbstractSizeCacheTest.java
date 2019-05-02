@@ -4,8 +4,9 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
@@ -29,9 +30,10 @@ import static com.marksandspencer.extractor.domain.persistence.referencedata.Siz
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_1_2_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_2_1_1;
 import static java.util.Collections.emptyList;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.mockito.Matchers.anyList;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -57,7 +59,7 @@ public abstract class AbstractSizeCacheTest<T extends SizeCategory> {
 
     protected abstract SizeCache<T> createCache(SizesLookupDataExtractor lookupDataExtractor);
 
-    @Before
+    @BeforeEach
     public void setup() {
         repository = getRepository();
         sizeCache = createCache(lookupDataExtractor);

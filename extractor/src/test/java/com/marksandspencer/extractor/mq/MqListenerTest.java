@@ -2,24 +2,25 @@ package com.marksandspencer.extractor.mq;
 
 import com.marksandspencer.extractor.exception.ReferenceDataParseException;
 import com.marksandspencer.extractor.handler.referencedata.message.I0022MessageProcessor;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import javax.jms.JMSException;
 import javax.jms.TextMessage;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class MqListenerTest {
 
 	private static final String JMS_MESSAGE_ID = "JMSMessageID";
@@ -37,7 +38,7 @@ public class MqListenerTest {
 
 	private String receivedMessageId;
 
-	@Before
+	@BeforeEach
 	public void setup() throws JMSException {
 		when(message.getJMSMessageID()).thenReturn(JMS_MESSAGE_ID);
 		when(message.getJMSCorrelationID()).thenReturn(JMS_CORRELATION_ID);
@@ -65,10 +66,9 @@ public class MqListenerTest {
 		assertEquals(JMS_MESSAGE_ID, receivedMessageId);
 	}
 
-	@Test(expected = ReferenceDataParseException.class)
+	@Test
 	public void shouldPropagateMessageProcessingException() throws Exception {
-		doThrow(new ReferenceDataParseException("Test exception")).when(messageProcessor).processMessage(message);
-
+		assertThrows(ReferenceDataParseException.class, ()-> (messageProcessor).processMessage(message), "Test exception");
 		mqListener.messageProcessing(message, "shouldPropagateMessageProcessingException");
 	}
 

@@ -9,22 +9,23 @@ import com.marksandspencer.extractor.handler.referencedata.delta.updater.Primary
 import com.marksandspencer.extractor.handler.referencedata.delta.updater.SecondarySizesDeltaUpdater;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static com.marksandspencer.extractor.factory.ReferenceDataDeltaEventFactory.buildColourReferenceDataDeltaEvent;
 import static com.marksandspencer.extractor.factory.ReferenceDataDeltaEventFactory.buildInvalidReferenceDataDeltaEvent;
 import static com.marksandspencer.extractor.factory.ReferenceDataDeltaEventFactory.buildPrimarySizeReferenceDataDeltaEvent;
 import static com.marksandspencer.extractor.factory.ReferenceDataDeltaEventFactory.buildSecondarySizeReferenceDataDeltaEvent;
-import static org.mockito.Matchers.anyObject;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class ReferenceDataDeltaEventMessageHandlerTest {
 	@Mock
 	private KafkaMessageParser kafkaMessageParser;
@@ -68,13 +69,13 @@ public class ReferenceDataDeltaEventMessageHandlerTest {
 		verify(secondarySizesDeltaUpdater, times(1)).updateDelta((SizesDelta) secondarySizeReferenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta());
 	}
 
-	@Test(expected = ReferenceDataDeltaEventException.class)
+	@Test
 	public void testProcessMessageHandlesException() throws Exception {
 		final ReferenceDataDeltaEvent invalidReferenceDataDeltaEvent = buildInvalidReferenceDataDeltaEvent();
-		when(kafkaMessageParser.parseReferenceDataDeltaEvent(record)).thenReturn(invalidReferenceDataDeltaEvent);;
-		referenceDataDeltaEventMessageHandler.process(record);
-		verify(coloursDeltaUpdater, times(0)).updateDelta(anyObject());
-		verify(primarySizesDeltaUpdater, times(0)).updateDelta(anyObject());
-		verify(secondarySizesDeltaUpdater, times(0)).updateDelta(anyObject());
+		when(kafkaMessageParser.parseReferenceDataDeltaEvent(record)).thenReturn(invalidReferenceDataDeltaEvent);
+		assertThrows(ReferenceDataDeltaEventException.class, () ->referenceDataDeltaEventMessageHandler.process(record));
+		verify(coloursDeltaUpdater, times(0)).updateDelta(any());
+		verify(primarySizesDeltaUpdater, times(0)).updateDelta(any());
+		verify(secondarySizesDeltaUpdater, times(0)).updateDelta(any());
 	}
 }

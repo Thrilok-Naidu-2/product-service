@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.List;
@@ -37,7 +37,7 @@ import static com.marksandspencer.extractor.domain.persistence.referencedata.Siz
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_1_1_4;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_1_2_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_2_1_1;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class SizesLookupDataExtractorTest {
 
