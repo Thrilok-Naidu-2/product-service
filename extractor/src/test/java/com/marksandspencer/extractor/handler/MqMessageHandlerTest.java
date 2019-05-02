@@ -122,7 +122,7 @@ public class MqMessageHandlerTest {
     @Test
     public void propagatesException() {
         when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(null);
-        assertThrows(Exception.class, ()-> mqMessageHandler.getDatabaseRecord(i0022Message));
+        assertThrows(Exception.class, () -> mqMessageHandler.getDatabaseRecord(i0022Message));
     }
 
 }

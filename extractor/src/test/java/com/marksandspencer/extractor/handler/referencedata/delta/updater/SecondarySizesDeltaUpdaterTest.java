@@ -5,11 +5,9 @@ import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.runners.MockitoJUnitRunner;
 
 import static com.marksandspencer.extractor.factory.ReferenceDataDeltaFactory.getDefaultSizes;
 import static java.util.Collections.emptyMap;

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import static org.mockito.ArgumentMatchers.any;
+
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -22,6 +22,7 @@ import java.util.List;
 import static com.marksandspencer.extractor.factory.ReferenceDataDeltaEventFactory.buildColourReferenceDataDeltaEvent;
 import static com.marksandspencer.extractor.factory.ReferenceDataDeltaEventFactory.buildPrimarySizeReferenceDataDeltaEvent;
 import static com.marksandspencer.extractor.factory.ReferenceDataDeltaEventFactory.buildSecondarySizeReferenceDataDeltaEvent;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;

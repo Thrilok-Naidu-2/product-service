@@ -3,14 +3,11 @@ package com.marksandspencer.extractor.handler.referencedata.delta.updater;
 import com.marksandspencer.extractor.cache.ColourCache;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.repository.ProductRepository;
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.runners.MockitoJUnitRunner;
 
 import static com.marksandspencer.extractor.factory.ReferenceDataDeltaFactory.getDefaultColours;
 import static java.util.Collections.emptyMap;

@@ -68,7 +68,7 @@ public class MqListenerTest {
 
 	@Test
 	public void shouldPropagateMessageProcessingException() throws Exception {
-		assertThrows(ReferenceDataParseException.class, ()-> (messageProcessor).processMessage(message), "Test exception");
+		assertThrows(ReferenceDataParseException.class, () -> (messageProcessor).processMessage(message), "Test exception");
 		mqListener.messageProcessing(message, "shouldPropagateMessageProcessingException");
 	}
 

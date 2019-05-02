@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -30,7 +29,6 @@ import static com.marksandspencer.extractor.domain.persistence.referencedata.Siz
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_1_2_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_2_1_1;
 import static java.util.Collections.emptyList;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.anyList;

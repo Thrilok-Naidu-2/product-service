@@ -73,7 +73,7 @@ public class ReferenceDataDeltaEventMessageHandlerTest {
 	public void testProcessMessageHandlesException() throws Exception {
 		final ReferenceDataDeltaEvent invalidReferenceDataDeltaEvent = buildInvalidReferenceDataDeltaEvent();
 		when(kafkaMessageParser.parseReferenceDataDeltaEvent(record)).thenReturn(invalidReferenceDataDeltaEvent);
-		assertThrows(ReferenceDataDeltaEventException.class, () ->referenceDataDeltaEventMessageHandler.process(record));
+		assertThrows(ReferenceDataDeltaEventException.class, () -> referenceDataDeltaEventMessageHandler.process(record));
 		verify(coloursDeltaUpdater, times(0)).updateDelta(any());
 		verify(primarySizesDeltaUpdater, times(0)).updateDelta(any());
 		verify(secondarySizesDeltaUpdater, times(0)).updateDelta(any());
