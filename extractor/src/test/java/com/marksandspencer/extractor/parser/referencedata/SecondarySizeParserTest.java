@@ -2,7 +2,10 @@ package com.marksandspencer.extractor.parser.referencedata;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class SecondarySizeParserTest extends AbstractSizeParserTest<SecondarySizeCategory> {
 
 	@Override

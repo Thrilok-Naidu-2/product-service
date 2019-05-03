@@ -9,22 +9,28 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.FlexibleAt
 import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 import java.util.List;
 
 import static com.marksandspencer.extractor.domain.persistence.referencedata.FlexibleAttributeFactory.getDefaultFlexibleAttributes;
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class FlexibleAttributeParserTest {
 
 	private static final int FIRST_IDOC_INDEX = 0;
@@ -40,9 +46,10 @@ public class FlexibleAttributeParserTest {
 	@Mock
 	private M030Service m030Service;
 
+
 	private FlexibleAttributeParser flexibleAttributeParser;
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		flexibleAttributeParser = new FlexibleAttributeParser(new I0022MessageUtils(new CommonUtils(), m030Service));
 		setupM030Service();
@@ -83,60 +90,53 @@ public class FlexibleAttributeParserTest {
 		expected(expectedFlexibleAttributes);
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_Code() {
 		givenDefaultFlexibleAttributesMessage();
 		firstFlexibleAttributeNode().setNodeId("");
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_Id() {
 		givenDefaultFlexibleAttributesMessage();
 		firstFlexibleAttributeNode().setNodeName("");
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_groupDescriptionLanguage() {
 		givenDefaultFlexibleAttributesMessage();
 		firstFlexibleAttributeNode().getDescriptions().get(0).setLanguage("");
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_groupDescriptionText() {
 		givenDefaultFlexibleAttributesMessage();
 		firstFlexibleAttributeNode().getDescriptions().get(0).setNodeDesc("");
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_attributeId() {
 		givenDefaultFlexibleAttributesMessage();
-		firstAttributeNode().setObjName("");
-		whenMessageParsed();
+		firstAttributeNodeAndValues().setObjName("");
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_attributeDescriptionLanguage() {
 		givenDefaultFlexibleAttributesMessage();
-		firstAttributeNode().getDescriptions().get(0).setLanguage("");
-		whenMessageParsed();
+		firstAttributeNodeAndValues().getDescriptions().get(0).setLanguage("");
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_attributeDescriptionText() {
 		givenDefaultFlexibleAttributesMessage();
-		firstAttributeNode().getDescriptions().get(0).setObjDesc("");
-		whenMessageParsed();
-	}
-
-	@Test(expected = Exception.class)
-	public void shouldThrowExceptionIfNotSet_attributeDescriptionId() {
-		givenDefaultFlexibleAttributesMessage();
-		firstAttributeNode().getDescriptions().get(0).setObjId("");
-		whenMessageParsed();
+		firstAttributeNodeAndValues().getDescriptions().get(0).setObjDesc("");
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
 	private void givenDefaultFlexibleAttributesMessage() {
@@ -159,6 +159,16 @@ public class FlexibleAttributeParserTest {
 
 	private CharacteristicsValue firstAttributeNode() {
 		return firstFlexibleAttributeNode().getValues().get(0);
+	}
+
+	private CharacteristicsNode firstFlexibleAttributeNodeAndValues() {
+		CharacteristicsNode flexibleAttributeNode = getNode(FIRST_IDOC_INDEX, 1);
+		assertEquals(I0022FlexibleAttributeMessageFactory.ATTRIBUTE_VALUE_NODE_LEVEL, flexibleAttributeNode.getNodeLevel());
+		return flexibleAttributeNode;
+	}
+
+	private CharacteristicsValue firstAttributeNodeAndValues() {
+		return firstFlexibleAttributeNodeAndValues().getValues().get(0);
 	}
 
 	private boolean isAttributeNode(final I0022Message.CharacteristicsNode node) {

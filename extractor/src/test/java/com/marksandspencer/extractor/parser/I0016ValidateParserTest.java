@@ -272,7 +272,7 @@ public class I0016ValidateParserTest {
 		assertEquals(1, splitTaxList.size());
 
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, splitTaxList.get(0).getClassificationValue());
-		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0);
+		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0.1);
 
 		ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
 		assertTrue(getReportResponse(result), result.isSuccess());
@@ -289,7 +289,7 @@ public class I0016ValidateParserTest {
 		assertEquals(1, splitTaxList.size());
 
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, splitTaxList.get(0).getCategoryValue());
-		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0);
+		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0.1);
 
 		result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
 		assertTrue(getReportResponse(result), result.isSuccess());

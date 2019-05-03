@@ -4,16 +4,15 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
-
+import com.marksandspencer.extractor.domain.persistence.Colour;
+import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
+import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
-import com.marksandspencer.extractor.domain.persistence.Tax;
-import com.marksandspencer.extractor.domain.persistence.LegacySize;
-import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.ProductHierarchy;
-import com.marksandspencer.extractor.domain.persistence.DeliveryMethodEnums;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
+import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
@@ -25,10 +24,11 @@ import com.marksandspencer.utils.xstream.CommonUtils;
 import org.hamcrest.collection.IsEmptyCollection;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
-
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 import java.text.SimpleDateFormat;
 import java.time.Instant;
@@ -41,7 +41,6 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
-
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.LOCAL_DATE_NOT_DEFINED;
 import static java.util.Arrays.asList;
@@ -49,7 +48,6 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -60,7 +58,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class I0016UpdateParserTest {
 
 	private static final String Y_STRING = "Y";
@@ -546,7 +545,7 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setAlcoholPercentage("0.0 ");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals(0.0, resultProductList.get(0).getConsumerInformation().getAlcoholPercentage(), 0);
+		assertEquals(0.0, resultProductList.get(0).getConsumerInformation().getAlcoholPercentage(), 0.1);
 	}
 
 	@Test
@@ -555,7 +554,7 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(I0016MessageCreator.createUomList());
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPC));
+		assertEquals(barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPC), "Barcode type UPC is not matching the inputted barcode");
 	}
 
 	@Test
@@ -565,7 +564,7 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(list);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Barcode type EAN13 is not matching the inputted barcode", barcodeLong, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN13));
+		assertEquals(barcodeLong, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN13), "Barcode type EAN13 is not matching the inputted barcode");
 	}
 
 	@Test
@@ -575,7 +574,7 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(list);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN8));
+		assertEquals(barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN8), "Barcode type EAN8 is not matching the inputted barcode");
 	}
 
 	@Test
@@ -585,7 +584,7 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(list);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Barcode type ShortCode is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.SHORTCODE));
+		assertEquals(barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.SHORTCODE), "Barcode type ShortCode is not matching the inputted barcode");
 	}
 
 	@Test
@@ -595,7 +594,7 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(list);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Barcode type upcA is not matching the inputted barcode", barcodeUpcA, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPCA));
+		assertEquals( barcodeUpcA,  resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPCA), "Barcode type upcA is not matching the inputted barcode");
 	}
 
 	@Test
@@ -605,11 +604,11 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(list);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBaseUoM(EA);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals("Barcode type SHORTCODE is not matching the inputted barcode", barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.SHORTCODE));
-		assertEquals("Barcode type EAN8 is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN8));
-		assertEquals("Barcode type EAN13 is not matching the inputted barcode", barcodeLong, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN13));
-		assertEquals("Barcode type UPC is not matching the inputted barcode", barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPC));
-		assertEquals("Barcode type UPCA is not matching the inputted barcode", barcodeUpcA, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPCA));
+		assertEquals(barcodeShort, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.SHORTCODE), "Barcode type SHORTCODE is not matching the inputted barcode");
+		assertEquals(barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN8), "Barcode type EAN8 is not matching the inputted barcode");
+		assertEquals(barcodeLong, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.EAN13), "Barcode type EAN13 is not matching the inputted barcode");
+		assertEquals(barcodeMed, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPC), "Barcode type UPC is not matching the inputted barcode");
+		assertEquals(barcodeUpcA, resultProductList.get(0).getBarcodes().get(ProductEnums.BarcodeType.UPCA), "Barcode type UPCA is not matching the inputted barcode");
 
 	}
 
@@ -1150,10 +1149,10 @@ public class I0016UpdateParserTest {
 		assertTrue("0.001".equals(resultProductList.get(0).getVersion().get(0).getVolume()));
 		assertTrue("DMQ".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfVolume()));
 		assertTrue("0.000".equals(resultProductList.get(0).getVersion().get(0).getGrossWeight()));
-		assertEquals(2.0, resultProductList.get(0).getVersion().get(0).getUnitNetWeight(), 0);
-		assertEquals(12.0, resultProductList.get(0).getVersion().get(0).getDrainedWeight(), 0);
+		assertEquals(2.0, resultProductList.get(0).getVersion().get(0).getUnitNetWeight(), 0.1);
+		assertEquals(12.0, resultProductList.get(0).getVersion().get(0).getDrainedWeight(), 0.1);
 		assertTrue("KGN".equals(resultProductList.get(0).getVersion().get(0).getUnitsOfWeight()));
-		assertEquals(1.0, resultProductList.get(0).getVersion().get(0).getComparativePricing().getValue(), 0);
+		assertEquals(1.0, resultProductList.get(0).getVersion().get(0).getComparativePricing().getValue(), 0.1);
 		assertTrue("contentUnitISO".equals(resultProductList.get(0).getVersion().get(0).getComparativePricing().getUnitsOfComparison()));
 
 		assertTrue(ARTICLE_NUMBER.equals(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().get(0)));
@@ -1200,8 +1199,8 @@ public class I0016UpdateParserTest {
 		assertTrue(versionId0.equals(resultProductList.get(0).getVersion().get(0).getVersion()));
 		assertTrue(REPSTART_DATE1.equals(resultProductList.get(0).getVersion().get(1).getRepStartDate()));
 		assertTrue(REPEND_DATE.equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
-		assertEquals(2.0, resultProductList.get(0).getVersion().get(1).getUnitNetWeight(), 0);
-		assertEquals(13.0, resultProductList.get(0).getVersion().get(1).getDrainedWeight(), 0);
+		assertEquals(2.0, resultProductList.get(0).getVersion().get(1).getUnitNetWeight(), 0.1);
+		assertEquals(13.0, resultProductList.get(0).getVersion().get(1).getDrainedWeight(), 0.1);
 		assertEquals(resultProductList.get(0).getVersion().get(0).getDepth(), resultProductList.get(0).getVersion().get(1).getDepth());
 		assertEquals(resultProductList.get(0).getVersion().get(0).getGrossWeight(), resultProductList.get(0).getVersion().get(1).getGrossWeight());
 		assertEquals(resultProductList.get(0).getVersion().get(0).getVolume(), resultProductList.get(0).getVersion().get(1).getVolume());
@@ -1459,7 +1458,7 @@ public class I0016UpdateParserTest {
 
 		assertTrue("CAT".equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getCategoryValue()));
 		assertTrue(THREE_AS_STRING.equals(resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getClassificationValue()));
-		assertEquals(2.0, resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getPercentage(), 0);
+		assertEquals(2.0d, resultProductList.get(0).getTax().get(0).getSplitTaxRate().get(0).getPercentage(), 0.1d);
 	}
 
 	@Test
@@ -1541,10 +1540,10 @@ public class I0016UpdateParserTest {
 	public void shouldParseNumberOfServings() {
 
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing("2", "8"));
-		assertEquals("Number of servings is not matching", "4.0", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+		assertEquals("4.0", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString(), "Number of servings is not matching");
 
 		resultProductList = i0016UpdateParser.parseMessage(I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" 9 ", " 3 "));
-		assertEquals("Number of servings is not matching", "0.333", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+		assertEquals( "0.333", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString(), "Number of servings is not matching");
 	}
 
 	@Test
@@ -1553,7 +1552,7 @@ public class I0016UpdateParserTest {
 		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setAlcoholPercentage(ONE_AS_STRING);
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(i0016Message);
 
-		assertEquals("Number of servings is not matching", "0.0", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString());
+		assertEquals( "0.0", resultProductList.get(0).getConsumerInformation().getNumberOfServings().toString(), "Number of servings is not matching");
 
 		i0016Message = I0016MessageCreator.createBareMinimumI0016MessageWithNumberOfServing(" 0 ", " 9 ");
 		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setAlcoholPercentage(ONE_AS_STRING);
@@ -2385,9 +2384,8 @@ public class I0016UpdateParserTest {
 	@Test
 	public void shouldThrowNumberFormatExceptionForInvalidComponentQty() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		assertThrows(NumberFormatException.class, () -> sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBomList(Arrays.asList(new I0016Message.Bom("000000000060064573", "8W", "GR"))));
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals(8, resultProductList.get(0).getBoms().size());
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBomList(Arrays.asList(new I0016Message.Bom("000000000060064573", "8W", "GR")));
+		assertThrows(NumberFormatException.class, () -> i0016UpdateParser.parseMessage(sapMessage));
 	}
 
 	@Test

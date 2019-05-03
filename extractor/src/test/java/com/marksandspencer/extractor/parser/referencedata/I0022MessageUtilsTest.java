@@ -5,20 +5,21 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceD
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static com.marksandspencer.extractor.domain.mq.I0022MessageFactory.i0022_idoc;
 import static com.marksandspencer.extractor.domain.mq.I0022MessageFactory.i0022_message;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Most of the logic of I0022MessageUtils is tested indirectly by the parser tests. This test class focuses only on that bits that worth testing and not covered by other unit tests.
  */
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class I0022MessageUtilsTest {
 
 	private static final String COLOUR_MESSAGE = ReferenceDataType.COLOUR.getcode();
@@ -65,7 +66,7 @@ public class I0022MessageUtilsTest {
 		assertEquals(COLOUR_MESSAGE, messageTypeCode);
 	}
 
-	@Test(expected = ReferenceDataProcessingException.class)
+	@Test
 	public void messageCanNotHaveDifferentMessageTypes() {
 
 		I0022Message i0022Message = i0022_message(
@@ -73,35 +74,35 @@ public class I0022MessageUtilsTest {
 				i0022_idoc(PSIZE_MESSAGE)
 		);
 
-		i0022MessageUtils.getMessageTypeCode(i0022Message);
+		assertThrows(ReferenceDataProcessingException.class, () -> i0022MessageUtils.getMessageTypeCode(i0022Message));
 	}
 
-	@Test(expected = ReferenceDataProcessingException.class)
+	@Test
 	public void messageShouldHaveAtLeastOneIdocWithMessageType_noIdoc() {
 
 		I0022Message i0022Message = i0022_message();
 
-		i0022MessageUtils.getMessageTypeCode(i0022Message);
+		assertThrows(ReferenceDataProcessingException.class, () -> i0022MessageUtils.getMessageTypeCode(i0022Message));
 	}
 
-	@Test(expected = ReferenceDataProcessingException.class)
+	@Test
 	public void messageShouldHaveAtLeastOneIdocWithMessageType_typeNull() {
 
 		I0022Message i0022Message = i0022_message(
 				i0022_idoc(null)
 		);
 
-		i0022MessageUtils.getMessageTypeCode(i0022Message);
+		assertThrows(ReferenceDataProcessingException.class, () -> i0022MessageUtils.getMessageTypeCode(i0022Message));
 	}
 
-	@Test(expected = ReferenceDataProcessingException.class)
+	@Test
 	public void messageShouldHaveAtLeastOneIdocWithMessageType_typeEmpty() {
 
 		I0022Message i0022Message = i0022_message(
 				i0022_idoc("")
 		);
 
-		i0022MessageUtils.getMessageTypeCode(i0022Message);
+		assertThrows(ReferenceDataProcessingException.class, () -> i0022MessageUtils.getMessageTypeCode(i0022Message));
 	}
 
 	@Test
@@ -152,14 +153,14 @@ public class I0022MessageUtilsTest {
 		assertEquals(ReferenceDataType.FLEXIBLE_ATTRIBUTE, referenceDataType);
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void getReferenceDataType_other() {
 
 		I0022Message i0022Message = i0022_message(
 				i0022_idoc(OTHER_MESSAGE)
 		);
 
-		i0022MessageUtils.getReferenceDataType(i0022Message);
+		assertThrows(Exception.class, () -> i0022MessageUtils.getReferenceDataType(i0022Message));
 	}
 
 }
