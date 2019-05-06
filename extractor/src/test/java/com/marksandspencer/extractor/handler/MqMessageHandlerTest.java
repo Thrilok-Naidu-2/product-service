@@ -13,14 +13,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.junit.jupiter.MockitoSettings;
-import org.mockito.quality.Strictness;
 
 import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -28,7 +28,6 @@ import static org.mockito.Mockito.when;
 
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
 public class MqMessageHandlerTest {
 
     @Mock
@@ -84,9 +83,9 @@ public class MqMessageHandlerTest {
 
     @Test
     public void shouldReturnTrueWhenDatabaseRecordIsNull() {
-        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.COLOUR);
-        when(i0022MessageUtils.getMessageTimestamp(i0022Message)).thenReturn(TIME_1);
-        when(colourRepository.findTopByOrderByLastUpdated()).thenReturn(null);
+        doReturn(ReferenceDataType.COLOUR).when(i0022MessageUtils).getReferenceDataType(i0022Message);
+        lenient().doReturn(TIME_1).when(i0022MessageUtils).getMessageTimestamp(i0022Message);
+        doReturn(null).when(colourRepository).findTopByOrderByLastUpdated();
 
         assertTrue(mqMessageHandler.shouldProcess(i0022Message));
     }

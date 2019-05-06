@@ -14,8 +14,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.junit.jupiter.MockitoSettings;
-import org.mockito.quality.Strictness;
 
 import java.util.List;
 
@@ -29,10 +27,9 @@ import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFI
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.lenient;
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
 public abstract class AbstractSizeParserTest<T extends SizeCategory> {
 
 	private static final int FIRST_IDOC_INDEX = 0;
@@ -69,8 +66,8 @@ public abstract class AbstractSizeParserTest<T extends SizeCategory> {
 	}
 
 	private void setupM030Service() {
-		when(m030Service.getTwoCharLangCodeFromOneCharLangKey(I0022SizeMessageFactory.LANG_EN)).thenReturn(SizeFactory.LANG_EN);
-		when(m030Service.getTwoCharLangCodeFromOneCharLangKey(I0022SizeMessageFactory.LANG_FR)).thenReturn(SizeFactory.LANG_FR);
+		lenient().doReturn(SizeFactory.LANG_EN).when(m030Service).getTwoCharLangCodeFromOneCharLangKey(I0022SizeMessageFactory.LANG_EN);
+		lenient().doReturn(SizeFactory.LANG_FR).when(m030Service).getTwoCharLangCodeFromOneCharLangKey(I0022SizeMessageFactory.LANG_FR);
 	}
 
 	@Test

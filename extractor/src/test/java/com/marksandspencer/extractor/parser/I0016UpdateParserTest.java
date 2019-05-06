@@ -27,8 +27,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.junit.jupiter.MockitoSettings;
-import org.mockito.quality.Strictness;
 
 import java.text.SimpleDateFormat;
 import java.time.Instant;
@@ -56,10 +54,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
 public class I0016UpdateParserTest {
 
 	private static final String Y_STRING = "Y";
@@ -648,8 +646,8 @@ public class I0016UpdateParserTest {
 		addSizeParameters(sapMessage);
 		article.setPrimSizeRange(EMPTY_STRING);
 		com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize();
-		when(referenceDataService.getPrimarySize(anyString(), anyString())).thenReturn(size);
-		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
+		lenient().doReturn(size).when(referenceDataService).getPrimarySize(anyString(), anyString());
+		lenient().doReturn(size).when(referenceDataService).getSecondarySize(anyString(), anyString());
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(LoggingConstants.STRING_NOT_DEFINED));
 		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), Integer.valueOf(LoggingConstants.INT_NOT_DEFINED));
@@ -665,8 +663,8 @@ public class I0016UpdateParserTest {
 		addSizeParameters(sapMessage);
 		article.setPrimarySizeIndex(EMPTY_STRING);
 		com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize();
-		when(referenceDataService.getPrimarySize(anyString(), anyString())).thenReturn(size);
-		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
+		lenient().doReturn(size).when(referenceDataService).getPrimarySize(anyString(), anyString());
+		lenient().doReturn(size).when(referenceDataService).getSecondarySize(anyString(), anyString());
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(LoggingConstants.STRING_NOT_DEFINED));
 		assertEquals(resultProductList.get(0).getSize().getPrimarySizePosition(), Integer.valueOf(LoggingConstants.INT_NOT_DEFINED));
@@ -682,8 +680,8 @@ public class I0016UpdateParserTest {
 		addSizeParameters(sapMessage);
 		article.setSecSizeRange(EMPTY_STRING);
 		com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize();
-		when(referenceDataService.getPrimarySize(anyString(), anyString())).thenReturn(size);
-		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
+		lenient().doReturn(size).when(referenceDataService).getPrimarySize(anyString(), anyString());
+		lenient().doReturn(size).when(referenceDataService).getSecondarySize(anyString(), anyString());
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(SIZE_DESC_1));
 		assertThat(resultProductList.get(0).getSize().getPrimarySizePosition(), is(SIZE_POSITION_REF_DATA));
@@ -699,8 +697,9 @@ public class I0016UpdateParserTest {
 		addSizeParameters(sapMessage);
 		article.setSecondarySizeIndex(EMPTY_STRING);
 		com.marksandspencer.extractor.domain.persistence.referencedata.Size size = getDefaultSize();
-		when(referenceDataService.getPrimarySize(anyString(), anyString())).thenReturn(size);
-		when(referenceDataService.getSecondarySize(anyString(), anyString())).thenReturn(size);
+		lenient().doReturn(size).when(referenceDataService).getPrimarySize(anyString(), anyString());
+		lenient().doReturn(size).when(referenceDataService).getSecondarySize(anyString(), anyString());
+
 		List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertThat(resultProductList.get(0).getSize().getPrimarySizeDesc(), is(SIZE_DESC_1));
 		assertThat(resultProductList.get(0).getSize().getPrimarySizePosition(), is(SIZE_POSITION_REF_DATA));

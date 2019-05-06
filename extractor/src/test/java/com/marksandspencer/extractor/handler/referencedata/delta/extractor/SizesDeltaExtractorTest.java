@@ -10,8 +10,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.junit.jupiter.MockitoSettings;
-import org.mockito.quality.Strictness;
 
 import java.util.HashMap;
 import java.util.List;
@@ -33,10 +31,9 @@ import static com.marksandspencer.extractor.domain.persistence.referencedata.Siz
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_1_2_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory.size_2_1_1;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.doReturn;
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
 public class SizesDeltaExtractorTest {
 
 	public static final String CHANGED_VALUE = "CHANGED_VALUE";
@@ -56,9 +53,9 @@ public class SizesDeltaExtractorTest {
 	@Test
 	public void shouldGetNoDeltaForSameSizes() {
 
-		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultSizes());
+		doReturn(getDefaultSizes()).when(lookupDataExtractor).extractLookupData(currentReferenceData);
 
-		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(getDefaultSizes());
+		doReturn(getDefaultSizes()).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
 		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
@@ -70,7 +67,7 @@ public class SizesDeltaExtractorTest {
 	@Test
 	public void shouldGetAddedSizes() {
 
-		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultSizes());
+		doReturn(getDefaultSizes()).when(lookupDataExtractor).extractLookupData(currentReferenceData);
 
 		Map<SizeLookupKey, Size> addedSizes = new HashMap<>();
 		addedSizes.put(key(RANGE_CODE_1_2, SIZE_INDEX_PADDED_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
@@ -79,7 +76,7 @@ public class SizesDeltaExtractorTest {
 		Map<SizeLookupKey, Size> newSizes = getDefaultSizes();
 		newSizes.putAll(addedSizes);
 
-		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(newSizes);
+		doReturn(newSizes).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
 		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
@@ -91,13 +88,13 @@ public class SizesDeltaExtractorTest {
 	@Test
 	public void shouldGetRemovedSizes() {
 
-		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultSizes());
+		doReturn(getDefaultSizes()).when(lookupDataExtractor).extractLookupData(currentReferenceData);
 
 		Map<SizeLookupKey, Size> newSizes = getDefaultSizes();
 		newSizes.remove(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2));
 		newSizes.remove(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1));
 
-		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(newSizes);
+		doReturn(newSizes).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
 		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
@@ -113,13 +110,13 @@ public class SizesDeltaExtractorTest {
 	@Test
 	public void shouldGetChangedSizesForChangedPosition() {
 
-		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultSizes());
+		doReturn(getDefaultSizes()).when(lookupDataExtractor).extractLookupData(currentReferenceData);
 
 		Map<SizeLookupKey, Size> newSizes = getDefaultSizes();
 		newSizes.get(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2)).setPosition(CHANGED_VALUE);
 		newSizes.get(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1)).setPosition(CHANGED_VALUE);
 
-		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(newSizes);
+		doReturn(newSizes).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
 		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
@@ -135,13 +132,13 @@ public class SizesDeltaExtractorTest {
 	@Test
 	public void shouldGetChangedSizesForChangedDescription() {
 
-		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultSizes());
+		doReturn(getDefaultSizes()).when(lookupDataExtractor).extractLookupData(currentReferenceData);
 
 		Map<SizeLookupKey, Size> newSizes = getDefaultSizes();
 		newSizes.get(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2)).getDescriptions().get(0).setDescription(CHANGED_VALUE);
 		newSizes.get(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1)).getDescriptions().get(0).setDescription(CHANGED_VALUE);
 
-		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(newSizes);
+		doReturn(newSizes).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
 		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
