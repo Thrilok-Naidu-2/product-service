@@ -721,7 +721,7 @@ public class I0016UpdateParser {
 
 		if (article.getFoodsUnitWeight() != null && !article.getFoodsUnitWeight().isEmpty() && checkIsSiteBlankPresent(article)) {
             article.getFoodsUnitWeight().stream().forEach(foodsUnitWeight -> {
-				if (((foodsUnitWeight.getSite().isEmpty()) || (isBlank(foodsUnitWeight.getSite()))) && ((LocalDate.now().isAfter(formatDate(foodsUnitWeight.getStartDate()))))) {
+				if (((foodsUnitWeight.getSite().isEmpty()) || (isBlank(foodsUnitWeight.getSite())))) {
 					if (!checkFoodUnitWeightExistForStartDate(foodsUnitWeights, foodsUnitWeight.getStartDate())) {
 						foodsUnitWeights.add(foodsUnitWeight);
 					} else {
@@ -738,13 +738,16 @@ public class I0016UpdateParser {
                     }
                 });
 
-                int lastIndex = foodsUnitWeights.size() - 1;
-                version.setVersion(versionId);
-                version.setRepStartDate(formatDate(foodsUnitWeights.get(lastIndex).getStartDate()));
-                version.setRepEndDate(formatDate(foodsUnitWeights.get(lastIndex).getEndDate()));
-                version.setUnitNetWeight(convertToInteger(foodsUnitWeights.get(lastIndex).getUnitNetWeight()));
-                version.setDrainedWeight(convertToInteger(foodsUnitWeights.get(lastIndex).getPackNetContent()));
-                versions.add(version);
+                I0016Message.FoodsUnitWeight foodsUnitWeightIndex = foodsUnitWeights.stream().filter(foodsUnitWeight -> findCurrentDateVersion(foodsUnitWeight)).findFirst().orElse(null);
+
+                if ( null != foodsUnitWeightIndex) {
+                    version.setVersion(versionId);
+                    version.setRepStartDate(formatDate(foodsUnitWeightIndex.getStartDate()));
+                    version.setRepEndDate(formatDate(foodsUnitWeightIndex.getEndDate()));
+                    version.setUnitNetWeight(convertToInteger(foodsUnitWeightIndex.getUnitNetWeight()));
+                    version.setDrainedWeight(convertToInteger(foodsUnitWeightIndex.getPackNetContent()));
+                    versions.add(version);
+                }
 
                 foodsUnitWeights.stream().forEach(foodsUnitWeight -> {
                     Version versionCopy = new Version();
@@ -773,6 +776,15 @@ public class I0016UpdateParser {
 		}
 
 	}
+
+	private boolean findCurrentDateVersion(I0016Message.FoodsUnitWeight foodsUnitWeight) {
+
+        if (((LocalDate.now().isAfter(formatDate(foodsUnitWeight.getStartDate()))) && (LocalDate.now().isBefore(formatDate(foodsUnitWeight.getEndDate()))))
+                || (LocalDate.now().isEqual(formatDate(foodsUnitWeight.getStartDate()))) || (LocalDate.now().isEqual(formatDate(foodsUnitWeight.getEndDate()))) ) {
+            return true;
+        }
+        return false;
+    }
 
     private boolean checkIsSiteBlankPresent(final I0016Message.Article article) {
 
