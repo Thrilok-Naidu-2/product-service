@@ -1,0 +1,82 @@
+package com.marksandspencer.extractor.service.impl;
+
+import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.logging.ProductLoggingConstants;
+import com.marksandspencer.extractor.repository.ProductRepository;
+import org.apache.commons.collections.ListUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class ProductVersionUpdaterService {
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	ProductRepository productRepository;
+
+	@Autowired
+	public ProductVersionUpdaterService(final ProductRepository productRepository) {
+		this.productRepository = productRepository;
+	}
+
+	public void updateCurrentVersionForFoodProducts() {
+		List<Product> foodProductsWithIncorrectCurrentVersion = productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now());
+		List<Product> foodProductsWithNoCurrentVersion = productRepository.findFoodProductsWithNoCurrentVersion();
+		List<Product> productList = ListUtils.union(foodProductsWithIncorrectCurrentVersion, foodProductsWithNoCurrentVersion);
+
+		productList.stream().forEach(this::updateCurrentVersion);
+	}
+
+	private void updateCurrentVersion(Product product) {
+		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
+		try {
+			Version currentVersion = findCurrentVersion0(product.getVersion());
+			List<Version> versionList = removeExistingVersion0(product.getVersion());
+			setCurrentVersion0(product, versionList, currentVersion);
+			productRepository.save(product);
+			logger.info("Product version 0 updated successfully");
+		} catch (Exception e) {
+			logger.info(e.getMessage());
+		} finally {
+			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
+		}
+	}
+
+	private Version findCurrentVersion0(List<Version> versionList) throws Exception {
+		return versionList
+				.stream()
+				.filter(this::isCurrentVersion)
+				.findFirst()
+				.orElseThrow(() -> new Exception("No version 0 found for Product"));
+	}
+
+	private boolean isCurrentVersion(Version version) {
+		LocalDate today = LocalDate.now();
+		return (version.getRepStartDate().isAfter(today) && version.getRepEndDate().isBefore(today))
+				|| (version.getRepStartDate().isEqual(today) && version.getRepEndDate().isEqual(today));
+	}
+
+	private List<Version> removeExistingVersion0(List<Version> versionList) {
+		return versionList
+				.stream()
+				.filter(this::isNotVersion0)
+				.collect(Collectors.toList());
+	}
+
+	private boolean isNotVersion0(Version version) {
+		return version.getVersion() != 0;
+	}
+
+	private void setCurrentVersion0(Product product, List<Version> versionList, Version version0) {
+		versionList.add(0, version0);
+		product.setVersion(versionList);
+	}
+}
