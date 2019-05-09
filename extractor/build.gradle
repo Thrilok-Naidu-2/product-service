@@ -37,7 +37,7 @@ dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.11.1"
     compile "org.springframework.kafka:spring-kafka:2.2.0.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:2.2.0.RELEASE"
-    compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.63'
+    compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.69'
     compile group: 'com.internetitem', name: 'logback-elasticsearch-appender', version: '1.6'
 
     compile "javax.jms:javax.jms-api:2.0.1"

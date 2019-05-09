@@ -5,10 +5,10 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.repository.ProductRepository;
-import org.junit.After;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.test.EmbeddedKafkaBroker;
@@ -16,7 +16,7 @@ import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -27,9 +27,9 @@ import static com.marksandspencer.extractor.domain.persistence.referencedata.Col
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyMap;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest
 @ActiveProfiles("test")
 @DirtiesContext
@@ -103,13 +103,13 @@ public class ProductColoursBulkUpdaterTest {
 	@Autowired
 	public EmbeddedKafkaBroker embeddedKafka;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() {
 		System.setProperty("appender", "logstashConsoleAppender");
 		System.setProperty("elasticSearchUrl", "");
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() {
 		deleteTestFixtures();
 	}

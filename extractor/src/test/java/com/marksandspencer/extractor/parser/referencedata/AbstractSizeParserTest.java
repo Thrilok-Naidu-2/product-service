@@ -9,11 +9,11 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCatego
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeFactory;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
@@ -24,11 +24,12 @@ import static com.marksandspencer.extractor.domain.SizeFactoryConstants.SIZE_CAT
 import static com.marksandspencer.extractor.domain.mq.I0022SizeMessageFactory.getDefaultI0022SizeMessage;
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.lenient;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public abstract class AbstractSizeParserTest<T extends SizeCategory> {
 
 	private static final int FIRST_IDOC_INDEX = 0;
@@ -58,15 +59,15 @@ public abstract class AbstractSizeParserTest<T extends SizeCategory> {
 
 	private SizeParser<T> parser;
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		parser = parser(new I0022MessageUtils(new CommonUtils(), m030Service));
 		setupM030Service();
 	}
 
 	private void setupM030Service() {
-		when(m030Service.getTwoCharLangCodeFromOneCharLangKey(I0022SizeMessageFactory.LANG_EN)).thenReturn(SizeFactory.LANG_EN);
-		when(m030Service.getTwoCharLangCodeFromOneCharLangKey(I0022SizeMessageFactory.LANG_FR)).thenReturn(SizeFactory.LANG_FR);
+		lenient().doReturn(SizeFactory.LANG_EN).when(m030Service).getTwoCharLangCodeFromOneCharLangKey(I0022SizeMessageFactory.LANG_EN);
+		lenient().doReturn(SizeFactory.LANG_FR).when(m030Service).getTwoCharLangCodeFromOneCharLangKey(I0022SizeMessageFactory.LANG_FR);
 	}
 
 	@Test
@@ -175,94 +176,94 @@ public abstract class AbstractSizeParserTest<T extends SizeCategory> {
 	}
 
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_categoryId() {
 		givenDefaultSizeMessage();
 
 		firstCategoryNode().setNodeId("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_categoryName() {
 		givenDefaultSizeMessage();
 
 		firstCategoryNode().setNodeName("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_categoryDescriptionLanguage() {
 		givenDefaultSizeMessage();
 
 		firstCategoryNode().getDescriptions().get(0).setLanguage("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_categoryDescriptionText() {
 		givenDefaultSizeMessage();
 
 		firstCategoryNode().getDescriptions().get(0).setNodeDesc("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_rangeId() {
 		givenDefaultSizeMessage();
 
 		firstRangeNode().setNodeId("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_rangeCode() {
 		givenDefaultSizeMessage();
 
 		firstRangeNode().setNodeName("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_sizePosition() {
 		givenDefaultSizeMessage();
 
 		firstSize().setField4("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_sizeDescriptionLanguage() {
 		givenDefaultSizeMessage();
 
 		firstSize().getDescriptions().get(0).setLanguage("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_sizeDescriptionText() {
 		givenDefaultSizeMessage();
 
 		firstSize().getDescriptions().get(0).setObjDesc("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_sizeDescriptionId() {
 		givenDefaultSizeMessage();
 
 		firstSize().getDescriptions().get(0).setObjId("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
 	private void givenDefaultSizeMessage() {

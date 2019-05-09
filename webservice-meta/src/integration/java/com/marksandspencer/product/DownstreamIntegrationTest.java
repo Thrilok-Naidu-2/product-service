@@ -126,7 +126,8 @@ public class DownstreamIntegrationTest {
 	@AfterEach
 	public void tearDown() {
 		if (newlyCreatedProducts != null && newlyCreatedProducts.size() > 0) {
-			productRepository.deleteAll(newlyCreatedProducts);
+			productRepository.deleteAll();
+			productIntegrityDataRepository.deleteAll();
 		}
 	}
 

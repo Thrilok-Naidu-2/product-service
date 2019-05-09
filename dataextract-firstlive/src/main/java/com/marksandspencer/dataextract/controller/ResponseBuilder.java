@@ -12,6 +12,7 @@ import org.apache.commons.lang3.NotImplementedException;
 import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 public class ResponseBuilder {
 
@@ -81,16 +82,16 @@ public class ResponseBuilder {
     }
 
     private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
-        final Instant startedAt = dataExtractStatus.getExtractTime();
-        final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
+        final Instant startedAt = dataExtractStatus.getExtractTime().truncatedTo(ChronoUnit.MILLIS);
+        final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt).truncatedTo(ChronoUnit.MILLIS);
         final OngoingResponse response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt);
 
         return response;
     }
 
     private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
-        final Instant createdAt = dataExtractStatus.getExtractTime();
-        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt);
+        final Instant createdAt = dataExtractStatus.getExtractTime().truncatedTo(ChronoUnit.MILLIS);
+        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt).truncatedTo(ChronoUnit.MILLIS);
         final CompletedResponse response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
 
         return response;

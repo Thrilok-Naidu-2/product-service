@@ -9,11 +9,13 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGrou
 import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceDataType;
 import com.marksandspencer.utils.middleware.service.M030Service;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 import java.util.List;
 
@@ -21,11 +23,13 @@ import static com.marksandspencer.extractor.domain.mq.I0022ColourMessageFactory.
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.getDefaultColourGroups;
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static junit.framework.TestCase.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class ColourParserTest {
 
 	private static final int FIRST_IDOC_INDEX = 0;
@@ -47,7 +51,7 @@ public class ColourParserTest {
 
 	private ColourParser colourParser;
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		colourParser = new ColourParser(new I0022MessageUtils(new CommonUtils(), m030Service));
 		setupM030Service();
@@ -123,76 +127,76 @@ public class ColourParserTest {
 		expected(expectedColours);
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_groupId() {
 		givenDefaultColoursMessage();
 
 		firstGroupNode().setNodeId("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_groupCode() {
 		givenDefaultColoursMessage();
 
 		firstGroupNode().setNodeName("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_groupDescriptionLanguage() {
 		givenDefaultColoursMessage();
 
 		firstGroupNode().getDescriptions().get(0).setLanguage("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_groupDescriptionText() {
 		givenDefaultColoursMessage();
 
 		firstGroupNode().getDescriptions().get(0).setNodeDesc("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_colourCode() {
 		givenDefaultColoursMessage();
 
 		firstColour().setObjName("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_colourDescriptionLanguage() {
 		givenDefaultColoursMessage();
 
 		firstColour().getDescriptions().get(0).setLanguage("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_colourDescriptionText() {
 		givenDefaultColoursMessage();
 
 		firstColour().getDescriptions().get(0).setObjDesc("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
-	@Test(expected = Exception.class)
+	@Test
 	public void shouldThrowExceptionIfNotSet_colourDescriptionId() {
 		givenDefaultColoursMessage();
 
 		firstColour().getDescriptions().get(0).setObjId("");
 
-		whenMessageParsed();
+		assertThrows(Exception.class, () -> whenMessageParsed());
 	}
 
 	private void givenDefaultColoursMessage() {

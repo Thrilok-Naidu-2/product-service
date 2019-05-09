@@ -142,7 +142,7 @@ public class DataExtractUtils {
 		String sourceFileContent = readFileToString(sourceFile, UTF_8);
 
 		sourceFileContent = stripStart(sourceFileContent, "[");
-		sourceFileContent = stripEnd(sourceFileContent, "\n]");
+		sourceFileContent = stripEnd(sourceFileContent, "]\r\n");
 
 		writeStringToFile(destinationFile, sourceFileContent, UTF_8, APPEND);
 	}

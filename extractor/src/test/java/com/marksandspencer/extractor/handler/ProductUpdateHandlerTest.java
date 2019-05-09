@@ -12,13 +12,12 @@ import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
 import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
 import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
 import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyObject;
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -66,7 +65,7 @@ public class ProductUpdateHandlerTest {
 	private static final EventHistory EVENT_HISTORY = EventHistoryFactory.buildEventHistory();
 
 
-	@Before
+	@BeforeEach
 	public void before() {
 		productUpdateHandler.setProductRepository(productRepository);
 		productUpdateHandler.setProductDeletedRepository(productDeletedRepository);
@@ -94,7 +93,7 @@ public class ProductUpdateHandlerTest {
 		eventsAreValid(false);
 		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-		verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
+		verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), any());
 	}
 
 	@Test
@@ -103,7 +102,7 @@ public class ProductUpdateHandlerTest {
 		eventsAreValid(true);
 		productUpdateHandler.saveProduct(PRODUCT, PRODUCT);
 
-		verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
+		verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), any());
 		verify(productRepository, never()).save(PRODUCT_UPDATED);
 	}
 
@@ -113,7 +112,7 @@ public class ProductUpdateHandlerTest {
         eventsAreValid(true);
         productUpdateHandler.saveProduct(PRODUCT, null);
 
-        verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
+        verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), any());
         verify(productRepository , times(1)).save(PRODUCT);
     }
 

@@ -11,8 +11,8 @@ import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import java.io.IOException;
@@ -20,9 +20,9 @@ import java.util.Collections;
 import java.util.List;
 
 import static junit.framework.TestCase.assertTrue;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class I0016ValidateParserTest {
 
@@ -33,7 +33,7 @@ public class I0016ValidateParserTest {
 	@Mock
 	private ReferenceDataService referenceDataService;
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		i0016UpdateParser = new I0016UpdateParser(new CommonUtils(), referenceDataService);
 	}
@@ -201,7 +201,7 @@ public class I0016ValidateParserTest {
 		assertEquals(0, resultProductList.get(0).getTax().size());
 
 		ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
-		assertFalse(getReportResponse(result), result.isSuccess());
+		assertFalse(result.isSuccess(), getReportResponse(result));
 
 		tax.setInputTaxInd("1");
 		tax.setOutputTaxClass1("s");
@@ -272,7 +272,7 @@ public class I0016ValidateParserTest {
 		assertEquals(1, splitTaxList.size());
 
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, splitTaxList.get(0).getClassificationValue());
-		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0);
+		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0.1);
 
 		ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
 		assertTrue(getReportResponse(result), result.isSuccess());
@@ -289,7 +289,7 @@ public class I0016ValidateParserTest {
 		assertEquals(1, splitTaxList.size());
 
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, splitTaxList.get(0).getCategoryValue());
-		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0);
+		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0.1);
 
 		result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
 		assertTrue(getReportResponse(result), result.isSuccess());

@@ -3,16 +3,17 @@ package com.marksandspencer.extractor.handler.event;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 
-import static junit.framework.TestCase.assertEquals;
-import static junit.framework.TestCase.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 
 public class ProductDeleteEventHandlerTest {
 
@@ -68,8 +69,8 @@ public class ProductDeleteEventHandlerTest {
         ReflectionTestUtils.setField(productDeleteEventHandler, BASE_URL, URL);
         final EventMetaData eventMetaData = productDeleteEventHandler.buildDeleteEvent(PRODUCT_UPDATED, changedAttributes);
 
-        assertTrue("Changed Attributes map should have one entry", eventMetaData.getChangedAttributes().size() == 1);
-        assertTrue("Changed Attributes map should have UPC", eventMetaData.getChangedAttributes().get(UPC).equals(UPC_VALUE));
+        assertTrue(eventMetaData.getChangedAttributes().size() == 1, "Changed Attributes map should have one entry");
+        assertTrue(eventMetaData.getChangedAttributes().get(UPC).equals(UPC_VALUE), "Changed Attributes map should have UPC");
         assertEquals(eventMetaData.getEventTrigger().getSourceTriggerId(), PRODUCT_UPDATED.getMessageId());
         assertEquals(eventMetaData.getEventTrigger().getTriggerTimestamp().toString(), PRODUCT_UPDATED.getLastUpdatedSource().toString());
     }
