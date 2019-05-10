@@ -89,9 +89,9 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       username: botman
-      database: prod-es-0001
+      database: stage-es-0001
       authentication-database: admin
-      productCollectionName: Product_12
+      productCollectionName: Product_v4
       replicaset: dev-es-azure-eun-0002-shard-0
 security:
   azureConn: true

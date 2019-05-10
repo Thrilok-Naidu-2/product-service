@@ -13,13 +13,16 @@ import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDelete
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 import static java.util.Arrays.asList;
-
 
 @Component
 public class ProductFactory {
@@ -172,6 +175,119 @@ public class ProductFactory {
         return product;
     }
 
+    public static List<Product> getProductsWithIncorrectVersion0() {
+        return getProductsWithVersionAs(() -> versionsWithIncorrectVersion0());
+    }
+
+    public static List<Product> getProductsWithNoVersion0() {
+        return getProductsWithVersionAs(() -> versionsWithNoVersion0());
+    }
+
+    public static List<Product> getProductsWithCorrectVersion0() {
+        return getProductsWithVersionAs(() -> versionsWithCorrectVersion0());
+    }
+
+    public static List<Product> getProductsWithNoCurrentVersion() {
+        return getProductsWithVersionAs(() -> versionsWithNoCurrentVersion());
+    }
+
+    public static List<Product> getProductsWithVersion0Removed() {
+        return getProductsWithVersionAs(() -> versionsWithVersion0Removed());
+    }
+
+    public static List<Product> getProductsWithVersionAs(Supplier<List<Version>> versions) {
+        Product product = getProduct_001();
+        product.setVersion(versions.get());
+
+        return Arrays.asList(product);
+    }
+
+    public static List<Version> versionsWithIncorrectVersion0() {
+        List<Version> versions = getVersions();
+
+        return versions;
+    }
+
+    public static List<Version> versionsWithNoVersion0() {
+        List<Version> versions = getVersions();
+        //Removing the version-0
+        versions.remove(0);
+
+        return versions;
+    }
+
+    public static List<Version> versionsWithCorrectVersion0() {
+        List<Version> versions = getVersions();
+        //Making the version at index 2 as the current version, i.e. version-0
+        versions.set(0, versions.get(2));
+        versions.get(0).setVersion(0);
+
+        return versions;
+    }
+
+    public static List<Version> versionsWithNoCurrentVersion() {
+        List<Version> versions = getVersions();
+        versions.get(2).setRepStartDate(LocalDate.now().minus(10, ChronoUnit.DAYS));
+        versions.get(2).setRepEndDate(LocalDate.now().minus(1, ChronoUnit.DAYS));
+
+        return versions;
+    }
+
+    public static List<Version> versionsWithVersion0Removed() {
+        List<Version> versions = getVersions();
+        versions.remove(0);
+        versions.get(1).setRepStartDate(LocalDate.now().minus(10, ChronoUnit.DAYS));
+        versions.get(1).setRepEndDate(LocalDate.now().minus(1, ChronoUnit.DAYS));
+
+        return versions;
+    }
+
+    public static List<Version> getVersions() {
+        Version version0 = getVersion();
+        version0.setRepEndDate(LocalDate.now().minus(1, ChronoUnit.DAYS));
+
+        Version version1 = getVersion();
+        version1.setVersion(20140927);
+        version1.setUnitNetWeight(57);
+        version1.setDrainedWeight(37);
+        version1.setRepEndDate(LocalDate.now().minus(1, ChronoUnit.DAYS));
+
+        Version version2 = getVersion();
+        version2.setVersion(20190929);
+        version2.setUnitNetWeight(59);
+        version2.setDrainedWeight(39);
+        version2.setRepStartDate(LocalDate.now());
+
+        return new ArrayList<>(Arrays.asList(version0, version1, version2));
+    }
+
+    private static Version getVersion() {
+        final Version.Barcodes barcodes = new Version.Barcodes();
+        barcodes.setUpc(Arrays.asList("06478638"));
+        barcodes.setEan13(Arrays.asList("4445615533451"));
+        barcodes.setEan8(Arrays.asList("12345678"));
+        barcodes.setShortCode(Arrays.asList("123"));
+        Version version = new Version();
+        version.setBarcodes(barcodes);
+        version.setVersion(0);
+        version.setDepth("360.00");
+        version.setHeight("220.00");
+        version.setWidth("640.00");
+        version.setUnitsOfDimension("mm");
+        version.setGrossWeight("5.00");
+        version.setUnitNetWeight(55);
+        version.setDrainedWeight(33);
+        version.setRepStartDate(LocalDate.parse("2014-09-27"));
+        version.setRepEndDate(LocalDate.parse("2099-09-27"));
+        version.setUnitsOfWeight("KGM");
+        version.setVolume("73728000.00");
+        version.setUnitsOfVolume("MQ");
+        Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
+        comparativePricing.setUnitsOfComparison("MMQ");
+        comparativePricing.setValue(Double.valueOf(33));
+        version.setComparativePricing(comparativePricing);
+        return version;
+    }
 
     public static Colour colour(String code, ColourDescription... descriptions) {
         return new Colour(ProductEnums.ColourChart.MANDS, code, asList(descriptions));

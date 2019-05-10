@@ -1,32 +1,31 @@
 package com.marksandspencer.product.factory;
 
 import com.marksandspencer.product.domain.BillOfMaterial;
+import com.marksandspencer.product.domain.Colour;
+import com.marksandspencer.product.domain.ColourDescription;
+import com.marksandspencer.product.domain.Customs;
+import com.marksandspencer.product.domain.DeliveryData;
+import com.marksandspencer.product.domain.DeliveryMethodEnums;
+import com.marksandspencer.product.domain.FreshChilled;
+import com.marksandspencer.product.domain.Group;
+import com.marksandspencer.product.domain.Hierarchies;
+import com.marksandspencer.product.domain.LegacySize;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductEnums;
-import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.Group;
-import com.marksandspencer.product.domain.Season;
-import com.marksandspencer.product.domain.Version;
-import com.marksandspencer.product.domain.StrokeDescription;
 import com.marksandspencer.product.domain.ProductGroups;
-import com.marksandspencer.product.domain.StoreDisplaySales;
-import com.marksandspencer.product.domain.FreshChilled;
-import com.marksandspencer.product.domain.Customs;
+import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.ProductRestrictions;
-import com.marksandspencer.product.domain.LegacySize;
-import com.marksandspencer.product.domain.Colour;
-import com.marksandspencer.product.domain.ColourDescription;
-import com.marksandspencer.product.domain.Hierarchies;
+import com.marksandspencer.product.domain.Season;
+import com.marksandspencer.product.domain.StoreDisplaySales;
+import com.marksandspencer.product.domain.StrokeDescription;
 import com.marksandspencer.product.domain.Tax;
+import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
+import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.domain.wrappers.response.ProductWithDeliveryDataList;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
-import com.marksandspencer.product.domain.DeliveryData;
-import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
-import com.marksandspencer.product.domain.DeliveryMethodEnums;
-
 import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
@@ -404,59 +403,6 @@ public class ProductFactory {
 		comparativePricing.setValue(Double.valueOf(33));
 		version.setComparativePricing(comparativePricing);
 		return version;
-	}
-
-	public static List<Version> getMultipleVersion() {
-		final Version.Barcodes barcodes = new Version.Barcodes();
-		List<Version> versions = new ArrayList<Version>();
-		barcodes.setUpc(Arrays.asList("06478639"));
-		barcodes.setEan13(Arrays.asList("4445615533451"));
-		barcodes.setEan8(Arrays.asList("12345678"));
-		barcodes.setShortCode(Arrays.asList("123"));
-
-		Version version = new Version();
-		version.setBarcodes(barcodes);
-		version.setDepth("360.00");
-		version.setHeight("220.00");
-		version.setWidth("640.00");
-		version.setUnitsOfDimension("mm");
-		version.setGrossWeight("5.00");
-		version.setUnitNetWeight(55);
-		version.setDrainedWeight(33);
-		version.setRepStartDate(LocalDate.parse("2014-09-27"));
-		version.setRepEndDate(LocalDate.parse("2099-09-27"));
-		version.setVersion(0);
-		version.setUnitsOfWeight("KGM");
-		version.setVolume("73728000.00");
-		version.setUnitsOfVolume(UNITS_OF_VOLUME);
-		Version.ComparativePricing comparativePricing = new Version.ComparativePricing();
-		comparativePricing.setUnitsOfComparison("MMQ");
-		comparativePricing.setValue(Double.valueOf(33));
-		version.setComparativePricing(comparativePricing);
-
-		versions.add(version);
-
-		version = new Version();
-		version.setBarcodes(barcodes);
-		version.setDepth("360.00");
-		version.setHeight("220.00");
-		version.setWidth("640.00");
-		version.setUnitsOfDimension("mm");
-		version.setGrossWeight("5.00");
-		version.setUnitNetWeight(57);
-		version.setDrainedWeight(37);
-		version.setRepStartDate(LocalDate.parse("2013-09-27"));
-		version.setRepEndDate(LocalDate.parse("2099-09-27"));
-		version.setVersion(Integer.parseInt("20130927"));
-		version.setUnitsOfWeight("KGM");
-		version.setVolume("73728000.00");
-		version.setUnitsOfVolume(UNITS_OF_VOLUME);
-		comparativePricing = new Version.ComparativePricing();
-		comparativePricing.setUnitsOfComparison("MMQ");
-		comparativePricing.setValue(Double.valueOf(33));
-		version.setComparativePricing(comparativePricing);
-		versions.add(version);
-		return versions;
 	}
 
 	private static void setProductTax(Product product) {

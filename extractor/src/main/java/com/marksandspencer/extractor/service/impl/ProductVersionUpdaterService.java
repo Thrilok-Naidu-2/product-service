@@ -32,7 +32,7 @@ public class ProductVersionUpdaterService {
 		List<Product> foodProductsWithNoCurrentVersion = productRepository.findFoodProductsWithNoCurrentVersion();
 		List<Product> productList = ListUtils.union(foodProductsWithIncorrectCurrentVersion, foodProductsWithNoCurrentVersion);
 
-		productList.stream().forEach(this::updateCurrentVersion);
+		productList.forEach(this::updateCurrentVersion);
 	}
 
 	private void updateCurrentVersion(Product product) {
@@ -42,12 +42,15 @@ public class ProductVersionUpdaterService {
 			List<Version> versionList = removeExistingVersion0(product.getVersion());
 			setCurrentVersion0(product, versionList, currentVersion);
 			productRepository.save(product);
-			logger.info("Product version 0 updated successfully");
 		} catch (Exception e) {
 			logger.info(e.getMessage());
+			List<Version> versionList = removeExistingVersion0(product.getVersion());
+			product.setVersion(versionList);
+			productRepository.save(product);
 		} finally {
 			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
 		}
+		logger.info("Product version updated successfully");
 	}
 
 	private Version findCurrentVersion0(List<Version> versionList) throws Exception {
@@ -61,7 +64,7 @@ public class ProductVersionUpdaterService {
 	private boolean isCurrentVersion(Version version) {
 		LocalDate today = LocalDate.now();
 		return (version.getRepStartDate().isAfter(today) && version.getRepEndDate().isBefore(today))
-				|| (version.getRepStartDate().isEqual(today) && version.getRepEndDate().isEqual(today));
+				|| (version.getRepStartDate().isEqual(today) || version.getRepEndDate().isEqual(today));
 	}
 
 	private List<Version> removeExistingVersion0(List<Version> versionList) {
@@ -76,6 +79,7 @@ public class ProductVersionUpdaterService {
 	}
 
 	private void setCurrentVersion0(Product product, List<Version> versionList, Version version0) {
+		version0.setVersion(0);
 		versionList.add(0, version0);
 		product.setVersion(versionList);
 	}
