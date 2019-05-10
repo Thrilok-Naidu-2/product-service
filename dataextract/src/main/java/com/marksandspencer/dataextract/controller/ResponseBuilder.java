@@ -13,6 +13,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 public class ResponseBuilder {
 
@@ -95,9 +96,9 @@ public class ResponseBuilder {
     }
 
     private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
-        final Instant startedAt = dataExtractStatus.getExtractTime();
+        final Instant startedAt = dataExtractStatus.getExtractTime().truncatedTo(ChronoUnit.MILLIS);
 
-        final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt, dataExtractStatus.getExtractName());
+        final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt, dataExtractStatus.getExtractName()).truncatedTo(ChronoUnit.MILLIS);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
 
@@ -108,9 +109,9 @@ public class ResponseBuilder {
 
     private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
 
-        final Instant createdAt = dataExtractStatus.getExtractTime();
+        final Instant createdAt = dataExtractStatus.getExtractTime().truncatedTo(ChronoUnit.MILLIS);
 
-        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt, dataExtractStatus.getExtractName());
+        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt, dataExtractStatus.getExtractName()).truncatedTo(ChronoUnit.MILLIS);
 
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();

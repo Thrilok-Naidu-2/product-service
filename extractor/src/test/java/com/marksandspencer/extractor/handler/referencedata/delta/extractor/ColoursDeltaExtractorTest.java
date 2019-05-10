@@ -4,11 +4,11 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.ColoursLookupDataExtractor;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.HashMap;
 import java.util.List;
@@ -17,10 +17,11 @@ import java.util.Map;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colour_1_1;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colour_1_2;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colour_2_1;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class ColoursDeltaExtractorTest {
 
 	private static final String CHANGED_DESCRIPTION = "CHANGED_DESCRIPTION";
@@ -40,9 +41,8 @@ public class ColoursDeltaExtractorTest {
 	@Test
 	public void shouldGetNoDeltaForSameColours() {
 
-		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultColours());
-
-		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(getDefaultColours());
+		doReturn(getDefaultColours()).when(lookupDataExtractor).extractLookupData(currentReferenceData);
+		doReturn(getDefaultColours()).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
 		ColoursDelta delta = coloursDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
@@ -54,7 +54,7 @@ public class ColoursDeltaExtractorTest {
 	@Test
 	public void shouldGetAddedColours() {
 
-		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultColours());
+		doReturn(getDefaultColours()).when(lookupDataExtractor).extractLookupData(currentReferenceData);
 
 		Colour newColour1 = createNewColour(1);
 		Colour newColour2 = createNewColour(2);
@@ -66,7 +66,7 @@ public class ColoursDeltaExtractorTest {
 		Map<String, Colour> newColours = getDefaultColours();
 		newColours.putAll(addedColours);
 
-		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(newColours);
+		doReturn(newColours).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
 		ColoursDelta delta = coloursDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
@@ -84,7 +84,7 @@ public class ColoursDeltaExtractorTest {
 		newColours.remove(colour_1_1().getCode());
 		newColours.remove(colour_1_2().getCode());
 
-		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(newColours);
+		doReturn(newColours).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
 		ColoursDelta delta = coloursDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
 
@@ -106,7 +106,7 @@ public class ColoursDeltaExtractorTest {
 		newColours.get(colour_1_1().getCode()).getDescriptions().get(0).setDescription(CHANGED_DESCRIPTION);
 		newColours.get(colour_2_1().getCode()).getDescriptions().get(0).setDescription(CHANGED_DESCRIPTION);
 
-		when(lookupDataExtractor.extractLookupData(newReferenceData)).thenReturn(newColours);
+		doReturn(newColours).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
 		ColoursDelta delta = coloursDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
 

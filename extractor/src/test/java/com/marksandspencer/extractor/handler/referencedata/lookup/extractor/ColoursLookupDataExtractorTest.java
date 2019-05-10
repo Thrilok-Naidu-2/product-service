@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.handler.referencedata.lookup.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.List;
@@ -15,7 +15,8 @@ import static com.marksandspencer.extractor.domain.persistence.referencedata.Col
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.getDefaultColourGroups;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.getDefaultColoursForAllGroups;
 import static java.util.stream.Collectors.toMap;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 
 public class ColoursLookupDataExtractorTest {
 

@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 public class ResponseBuilder {
 
@@ -109,8 +110,8 @@ public class ResponseBuilder {
 
     private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus, final String extractType) {
         OngoingResponse response = null;
-        final Instant startedAt = dataExtractStatus.getExtractTime();
-        final Instant expectedAt = DataExtractTimeUtils.getExpectedTime(startedAt, parallelDataExtractUtils.getEstimatedTimeToCreateInSec(extractType));
+        final Instant startedAt = dataExtractStatus.getExtractTime().truncatedTo(ChronoUnit.MILLIS);
+        final Instant expectedAt = DataExtractTimeUtils.getExpectedTime(startedAt, parallelDataExtractUtils.getEstimatedTimeToCreateInSec(extractType)).truncatedTo(ChronoUnit.MILLIS);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
 
         if (StringUtils.equals(dataExtractStatus.getExtractName(), PARALLEL_PRODUCT_SUPPLY_CHAIN_LIST)) {
@@ -124,8 +125,8 @@ public class ResponseBuilder {
 
     private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus, final String extractType) {
         CompletedResponse response = null;
-        final Instant createdAt = dataExtractStatus.getExtractTime();
-        final Instant expiresAt = DataExtractTimeUtils.getExpiryTime(dataExtractStatus.getExtractTime(), parallelDataExtractUtils.getExtractInterval(extractType));
+        final Instant createdAt = dataExtractStatus.getExtractTime().truncatedTo(ChronoUnit.MILLIS);
+        final Instant expiresAt = DataExtractTimeUtils.getExpiryTime(dataExtractStatus.getExtractTime(), parallelDataExtractUtils.getExtractInterval(extractType)).truncatedTo(ChronoUnit.MILLIS);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
 
         if (StringUtils.equals(dataExtractStatus.getExtractName(), PARALLEL_PRODUCT_SUPPLY_CHAIN_LIST)) {

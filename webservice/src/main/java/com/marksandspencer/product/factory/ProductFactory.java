@@ -32,6 +32,7 @@ import org.springframework.data.domain.PageImpl;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -76,7 +77,7 @@ public class ProductFactory {
 		descriptionList_one.add(description_one);
 		list_one.setProductDescriptions(descriptionList_one);
 		list_one.setProductType(ProductEnums.ProductType.FASHION);
-		list_one.setLastUpdatedSource(Instant.now());
+		list_one.setLastUpdatedSource(Instant.now().truncatedTo(ChronoUnit.MILLIS));
 		final Product.Barcodes barcodes_one = new Product.Barcodes();
 		barcodes_one.setUpc("06478637");
 		list_one.setBarcodes(barcodes_one);
@@ -93,7 +94,7 @@ public class ProductFactory {
 		descriptionList_two.add(description_two);
 		list_two.setProductDescriptions(descriptionList_two);
 		list_two.setProductType(ProductEnums.ProductType.FASHION);
-		list_two.setLastUpdatedSource(Instant.now());
+		list_two.setLastUpdatedSource(Instant.now().truncatedTo(ChronoUnit.MILLIS));
 		final Product.Barcodes barcodes_two = new Product.Barcodes();
 		barcodes_two.setUpc("06478638");
 		list_two.setBarcodes(barcodes_two);
@@ -123,7 +124,7 @@ public class ProductFactory {
 		descriptionList_one.add(description_one);
 		list_one.setProductDescriptions(descriptionList_one);
 		list_one.setProductType(ProductEnums.ProductType.FASHION);
-		list_one.setLastUpdatedSource(Instant.now());
+		list_one.setLastUpdatedSource(Instant.now().truncatedTo(ChronoUnit.MILLIS));
 		final Product.Barcodes barcodes_one = new Product.Barcodes();
 		barcodes_one.setUpc("06478637");
 		list_one.setBarcodes(barcodes_one);
@@ -140,7 +141,7 @@ public class ProductFactory {
 		descriptionList_two.add(description_two);
 		list_two.setProductDescriptions(descriptionList_two);
 		list_two.setProductType(ProductEnums.ProductType.FASHION);
-		list_two.setLastUpdatedSource(Instant.now());
+		list_two.setLastUpdatedSource(Instant.now().truncatedTo(ChronoUnit.MILLIS));
 		final Product.Barcodes barcodes_two = new Product.Barcodes();
 		barcodes_two.setUpc("06478638");
 		list_two.setBarcodes(barcodes_two);
@@ -542,7 +543,7 @@ public class ProductFactory {
 	}
 
 	private static Instant getFormattedTimestamp() {
-        return Instant.now();
+        return Instant.now().truncatedTo(ChronoUnit.MILLIS);
     }
 
 	private static LocalDate getFormattedDate() {

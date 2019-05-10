@@ -64,8 +64,8 @@ kafkaeventhub:
   deleteEvents: true
 
 mq:
-  host1: 10.105.116.25
-  host2: 10.105.116.26
+  host1: 10.105.61.41
+  host2: 10.105.61.42
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
   queue-manager1: AZMQES01
@@ -180,8 +180,8 @@ kafka:
     group: stage_refdata_delta_event_product_group_1
 
 mq:
-  host1: 10.105.116.25
-  host2: 10.105.116.26
+  host1: 10.105.61.41
+  host2: 10.105.61.42
   queue-manager1: AZMQES01
   queue-manager2: AZMQES02
   port: 9414
@@ -224,8 +224,8 @@ kafka:
     group: dev_refdata_delta_event_product_group_1
 
 mq:
-  host1: 10.105.116.25
-  host2: 10.105.116.26
+  host1: 10.105.61.41
+  host2: 10.105.61.42
   queue-manager1: AZMQES01
   queue-manager2: AZMQES02
   port: 9414
