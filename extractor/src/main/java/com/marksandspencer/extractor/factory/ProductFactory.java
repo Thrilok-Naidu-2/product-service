@@ -176,23 +176,23 @@ public class ProductFactory {
     }
 
     public static List<Product> getProductsWithIncorrectVersion0() {
-        return getProductsWithVersionAs(() -> versionsWithIncorrectVersion0());
+        return getProductsWithVersionAs(ProductFactory::versionsWithIncorrectVersion0);
     }
 
     public static List<Product> getProductsWithNoVersion0() {
-        return getProductsWithVersionAs(() -> versionsWithNoVersion0());
+        return getProductsWithVersionAs(ProductFactory::versionsWithNoVersion0);
     }
 
     public static List<Product> getProductsWithCorrectVersion0() {
-        return getProductsWithVersionAs(() -> versionsWithCorrectVersion0());
+        return getProductsWithVersionAs(ProductFactory::versionsWithCorrectVersion0);
     }
 
     public static List<Product> getProductsWithNoCurrentVersion() {
-        return getProductsWithVersionAs(() -> versionsWithNoCurrentVersion());
+        return getProductsWithVersionAs(ProductFactory::versionsWithNoCurrentVersion);
     }
 
     public static List<Product> getProductsWithVersion0Removed() {
-        return getProductsWithVersionAs(() -> versionsWithVersion0Removed());
+        return getProductsWithVersionAs(ProductFactory::versionsWithVersion0Removed);
     }
 
     public static List<Product> getProductsWithVersionAs(Supplier<List<Version>> versions) {
