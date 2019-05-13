@@ -23,12 +23,10 @@ public class ProductFactory {
 
     public static String getI0016Message_SingleArticle_001() {
         return  FileUtils.readFile(productFileName);
-
     }
 
     public static String getI0016Message_SingleArticle_001_Changed() {
         return  FileUtils.readFile(productFileName_changed);
-
     }
 
     public  static Product getProduct_001() {
@@ -42,6 +40,8 @@ public class ProductFactory {
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Chocolate Cake");
+        description.setTextDescType(ProductEnums.TextDescType.TILL);
+        description.setTextLanguage("EN");
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
         product.setStatus("Production");
@@ -95,10 +95,14 @@ public class ProductFactory {
     }
 
     public static List<Product> getProductsWithVersionAs(Supplier<List<Version>> versions) {
-        Product product = getProduct_001();
-        product.setVersion(versions.get());
+        Product product1 = getProduct_001();
+        product1.setAssortmentListType(ProductEnums.AssortmentListType.FOODS);
+        product1.setVersion(versions.get());
 
-        return Arrays.asList(product);
+        Product product2 = getProduct_001_Changed();
+        product2.setProductId("000000021200085998");
+
+        return Arrays.asList(product1, product2);
     }
 
     public static List<Version> versionsWithIncorrectVersion0() {

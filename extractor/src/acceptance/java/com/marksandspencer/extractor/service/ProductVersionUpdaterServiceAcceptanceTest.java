@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.service.impl.ProductVersionUpdaterService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,32 +52,35 @@ public class ProductVersionUpdaterServiceAcceptanceTest {
 	}
 
 	@Test
+	@DisplayName("If version-0 set currently has an end date that is in the past, then version 0 should be updated to the version is currently active")
 	public void shouldUpdateVersionForFoodProductsWithIncorrectVersion0() {
 		List<Product> productsWithIncorrectVersion0 = getProductsWithIncorrectVersion0();
 		productRepository.saveAll(productsWithIncorrectVersion0);
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
 		Product productInDb = productRepository.findById(productsWithIncorrectVersion0.get(0).getProductId()).get();
 		Product expectedProduct = getProductsWithCorrectVersion0().get(0);
-		assertEquals(productInDb, expectedProduct);
+		assertEquals(expectedProduct, productInDb);
 	}
 
 	@Test
+	@DisplayName("If there is no version-0 set currently, then version 0 should be updated to the version is currently active")
 	public void shouldUpdateVersionForFoodProductsWithNoVersion0() {
 		List<Product> productsWithNoVersion0 = getProductsWithNoVersion0();
 		productRepository.saveAll(productsWithNoVersion0);
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
 		Product productInDb = productRepository.findById(productsWithNoVersion0.get(0).getProductId()).get();
 		Product expectedProduct = getProductsWithCorrectVersion0().get(0);
-		assertEquals(productInDb, expectedProduct);
+		assertEquals(expectedProduct, productInDb);
 	}
 
 	@Test
+	@DisplayName("If version-0 set currently has an end date that is in the past and there is no currently active version, then version-0 should be removed")
 	public void shouldRemoveVersion0ForFoodProductsIfNoCurrentVersionExists() {
 		List<Product> productsWithNoCurrentVersion = getProductsWithNoCurrentVersion();
 		productRepository.saveAll(productsWithNoCurrentVersion);
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
 		Product productInDb = productRepository.findById(productsWithNoCurrentVersion.get(0).getProductId()).get();
 		Product expectedProduct = getProductsWithVersion0Removed().get(0);
-		assertEquals(productInDb, expectedProduct);
+		assertEquals(expectedProduct, productInDb);
 	}
 }
