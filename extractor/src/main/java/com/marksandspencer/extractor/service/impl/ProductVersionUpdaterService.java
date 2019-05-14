@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.service.impl;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.exception.NoCurrentVersionFoundException;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.apache.commons.collections.ListUtils;
@@ -28,11 +29,13 @@ public class ProductVersionUpdaterService {
 	}
 
 	public void updateCurrentVersionForFoodProducts() {
+		logger.info("Version 0 update job : Started");
 		List<Product> foodProductsWithIncorrectCurrentVersion = productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now());
 		List<Product> foodProductsWithNoCurrentVersion = productRepository.findFoodProductsWithNoCurrentVersion();
 		List<Product> productList = ListUtils.union(foodProductsWithIncorrectCurrentVersion, foodProductsWithNoCurrentVersion);
 
 		productList.forEach(this::updateCurrentVersion);
+		logger.info("Version 0 update job : Completed");
 	}
 
 	private void updateCurrentVersion(Product product) {
@@ -42,7 +45,7 @@ public class ProductVersionUpdaterService {
 			List<Version> versionList = removeExistingVersion0(product.getVersion());
 			setCurrentVersion0(product, versionList, currentVersion);
 			productRepository.save(product);
-		} catch (Exception e) {
+		} catch (NoCurrentVersionFoundException e) {
 			logger.info(e.getMessage());
 			List<Version> versionList = removeExistingVersion0(product.getVersion());
 			product.setVersion(versionList);
@@ -53,12 +56,12 @@ public class ProductVersionUpdaterService {
 		logger.info("Product version updated successfully");
 	}
 
-	private Version findCurrentVersion0(List<Version> versionList) throws Exception {
+	private Version findCurrentVersion0(List<Version> versionList) throws NoCurrentVersionFoundException {
 		return versionList
 				.stream()
 				.filter(this::isCurrentVersion)
 				.findFirst()
-				.orElseThrow(() -> new Exception("No version 0 found for Product"));
+				.orElseThrow(() -> new NoCurrentVersionFoundException("No version 0 found for Product"));
 	}
 
 	private boolean isCurrentVersion(Version version) {
