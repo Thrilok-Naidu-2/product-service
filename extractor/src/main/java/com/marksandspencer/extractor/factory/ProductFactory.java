@@ -175,8 +175,8 @@ public class ProductFactory {
         return product;
     }
 
-    public static List<Product> getProductsWithIncorrectVersion0() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithIncorrectVersion0);
+    public static List<Product> getProductsWithExpiredVersion0() {
+        return getProductsWithVersionAs(ProductFactory::versionsWithExpiredVersion0);
     }
 
     public static List<Product> getProductsWithNoVersion0() {
@@ -202,7 +202,7 @@ public class ProductFactory {
         return Arrays.asList(product);
     }
 
-    public static List<Version> versionsWithIncorrectVersion0() {
+    public static List<Version> versionsWithExpiredVersion0() {
         List<Version> versions = getVersions();
 
         return versions;

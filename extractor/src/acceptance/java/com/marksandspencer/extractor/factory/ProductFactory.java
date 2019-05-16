@@ -74,8 +74,8 @@ public class ProductFactory {
 
     }
 
-    public static List<Product> getProductsWithIncorrectVersion0() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithIncorrectVersion0);
+    public static List<Product> getProductsWithExpiredVersion0() {
+        return getProductsWithVersionAs(ProductFactory::versionsWithExpiredVersion0);
     }
 
     public static List<Product> getProductsWithNoVersion0() {
@@ -94,18 +94,22 @@ public class ProductFactory {
         return getProductsWithVersionAs(ProductFactory::versionsWithVersion0Removed);
     }
 
-    public static List<Product> getProductsWithVersionAs(Supplier<List<Version>> versions) {
-        Product product1 = getProduct_001();
-        product1.setAssortmentListType(ProductEnums.AssortmentListType.FOODS);
-        product1.setVersion(versions.get());
-
-        Product product2 = getProduct_001_Changed();
-        product2.setProductId("000000021200085998");
-
-        return Arrays.asList(product1, product2);
+    public static List<Product> getProductsWithFutureVersionAndCorrectVersion0() {
+        return getProductsWithVersionAs(ProductFactory::versionsWithFutureVersionAndCorrectVersion0);
     }
 
-    public static List<Version> versionsWithIncorrectVersion0() {
+    public static List<Product> getProductsWithVersionAs(Supplier<List<Version>> versions) {
+        Product productWithModifiedVersion = getProduct_001();
+        productWithModifiedVersion.setAssortmentListType(ProductEnums.AssortmentListType.FOODS);
+        productWithModifiedVersion.setVersion(versions.get());
+
+        Product productWithDefaultVersion = getProduct_001();
+        productWithDefaultVersion.setProductId("000000021200085998");
+
+        return Arrays.asList(productWithModifiedVersion, productWithDefaultVersion);
+    }
+
+    public static List<Version> versionsWithExpiredVersion0() {
         List<Version> versions = getVersions();
 
         return versions;
@@ -113,7 +117,6 @@ public class ProductFactory {
 
     public static List<Version> versionsWithNoVersion0() {
         List<Version> versions = getVersions();
-        //Removing the version-0
         versions.remove(0);
 
         return versions;
@@ -121,7 +124,6 @@ public class ProductFactory {
 
     public static List<Version> versionsWithCorrectVersion0() {
         List<Version> versions = getVersions();
-        //Making the version at index 2 as the current version, i.e. version-0
         versions.set(0, versions.get(2));
         versions.get(0).setVersion(0);
 
@@ -141,6 +143,24 @@ public class ProductFactory {
         versions.remove(0);
         versions.get(1).setRepStartDate(LocalDate.now().minus(10, ChronoUnit.DAYS));
         versions.get(1).setRepEndDate(LocalDate.now().minus(1, ChronoUnit.DAYS));
+
+        return versions;
+    }
+
+    public static List<Version> versionsWithFutureVersionAndCorrectVersion0() {
+        List<Version> versions = getVersions();
+
+        versions.get(0).setVersion(0);
+        versions.get(0).setRepEndDate(LocalDate.now());
+        versions.get(2).setRepEndDate(LocalDate.now());
+
+        Version version3 = getVersion();
+        version3.setVersion(20990929);
+        version3.setUnitNetWeight(79);
+        version3.setDrainedWeight(89);
+        version3.setRepStartDate(LocalDate.now().plus(1, ChronoUnit.DAYS));
+
+        versions.add(version3);
 
         return versions;
     }

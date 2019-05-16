@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.exception.NoCurrentVersionFoundException;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.repository.ProductRepository;
+import com.marksandspencer.extractor.repository.ProductVersionUpdater;
 import org.apache.commons.collections.ListUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,9 +24,12 @@ public class ProductVersionUpdaterService {
 
 	ProductRepository productRepository;
 
+	ProductVersionUpdater productVersionUpdater;
+
 	@Autowired
-	public ProductVersionUpdaterService(final ProductRepository productRepository) {
+	public ProductVersionUpdaterService(final ProductRepository productRepository, ProductVersionUpdater productVersionUpdater) {
 		this.productRepository = productRepository;
+		this.productVersionUpdater = productVersionUpdater;
 	}
 
 	public void updateCurrentVersionForFoodProducts() {
@@ -44,12 +48,12 @@ public class ProductVersionUpdaterService {
 			Version currentVersion = findCurrentVersion0(product.getVersion());
 			List<Version> versionList = removeExistingVersion0(product.getVersion());
 			setCurrentVersion0(product, versionList, currentVersion);
-			productRepository.save(product);
+			productVersionUpdater.update(product);
 		} catch (NoCurrentVersionFoundException e) {
 			logger.info(e.getMessage());
 			List<Version> versionList = removeExistingVersion0(product.getVersion());
 			product.setVersion(versionList);
-			productRepository.save(product);
+			productVersionUpdater.update(product);
 		} finally {
 			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
 		}
