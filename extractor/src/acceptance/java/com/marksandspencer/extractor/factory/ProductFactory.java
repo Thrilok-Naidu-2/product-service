@@ -75,33 +75,33 @@ public class ProductFactory {
     }
 
     public static List<Product> getProductsWithExpiredVersion0() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithExpiredVersion0);
+        return getProductsWithVersionAs(versionsWithExpiredVersion0());
     }
 
     public static List<Product> getProductsWithNoVersion0() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithNoVersion0);
+        return getProductsWithVersionAs(versionsWithNoVersion0());
     }
 
     public static List<Product> getProductsWithCorrectVersion0() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithCorrectVersion0);
+        return getProductsWithVersionAs(versionsWithCorrectVersion0());
     }
 
     public static List<Product> getProductsWithNoCurrentVersion() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithNoCurrentVersion);
+        return getProductsWithVersionAs(versionsWithNoCurrentVersion());
     }
 
     public static List<Product> getProductsWithVersion0Removed() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithVersion0Removed);
+        return getProductsWithVersionAs(versionsWithVersion0Removed());
     }
 
     public static List<Product> getProductsWithFutureVersionAndCorrectVersion0() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithFutureVersionAndCorrectVersion0);
+        return getProductsWithVersionAs(versionsWithFutureVersionAndCorrectVersion0());
     }
 
-    public static List<Product> getProductsWithVersionAs(Supplier<List<Version>> versions) {
+    public static List<Product> getProductsWithVersionAs(List<Version> versions) {
         Product productWithModifiedVersion = getProduct_001();
         productWithModifiedVersion.setAssortmentListType(ProductEnums.AssortmentListType.FOODS);
-        productWithModifiedVersion.setVersion(versions.get());
+        productWithModifiedVersion.setVersion(versions);
 
         Product productWithDefaultVersion = getProduct_001();
         productWithDefaultVersion.setProductId("000000021200085998");
