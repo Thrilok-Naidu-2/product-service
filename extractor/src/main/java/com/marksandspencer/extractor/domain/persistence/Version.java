@@ -53,6 +53,27 @@ public class Version implements Cloneable {
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate repEndDate;
 
+    public Version(Version version) {
+        this.version = version.version;
+        this.depth = version.depth;
+        this.height = version.height;
+        this.width = version.width;
+        this.unitsOfDimension = version.unitsOfDimension;
+        this.volume = version.volume;
+        this.unitsOfVolume = version.unitsOfVolume;
+        this.grossWeight = version.grossWeight;
+        this.unitNetWeight = version.unitNetWeight;
+        this.drainedWeight = version.drainedWeight;
+        this.unitsOfWeight = version.unitsOfWeight;
+        this.barcodes = version.barcodes;
+        this.comparativePricing = version.comparativePricing;
+        this.repStartDate = version.repStartDate;
+        this.repEndDate = version.repEndDate;
+    }
+
+    public Version() {
+    }
+
     public Integer getVersion() {
         return version;
     }

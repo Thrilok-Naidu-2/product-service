@@ -25,16 +25,16 @@ import static org.mockito.Mockito.when;
 public class ProductVersionUpdaterServiceTest {
 
 	@Mock
-	ProductRepository productRepository;
+	private ProductRepository productRepository;
 
 	@Mock
-	ProductVersionUpdater productVersionUpdater;
+	private ProductVersionUpdater productVersionUpdater;
 
 	@InjectMocks
-	ProductVersionUpdaterService productVersionUpdaterService;
+	private ProductVersionUpdaterService productVersionUpdaterService;
 
 	@Test
-	public void shouldUpdateVersionForFoodProductsWithIncorrectVersion0() {
+	public void shouldUpdateVersionForExpiredVersion0() {
 		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(getProductsWithExpiredVersion0());
 		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(Collections.emptyList());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
@@ -43,7 +43,7 @@ public class ProductVersionUpdaterServiceTest {
 	}
 
 	@Test
-	public void shouldUpdateVersionForFoodProductsWithNoVersion0() {
+	public void shouldUpdateVersionForNoVersion0() {
 		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(Collections.emptyList());
 		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(getProductsWithNoVersion0());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
@@ -52,7 +52,7 @@ public class ProductVersionUpdaterServiceTest {
 	}
 
 	@Test
-	public void shouldRemoveVersion0ForFoodProductsIfNoCurrentVersionExists() {
+	public void shouldRemoveVersion0IfNoCurrentVersionExists() {
 		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(getProductsWithNoCurrentVersion());
 		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(Collections.emptyList());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();

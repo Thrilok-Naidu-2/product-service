@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class ProductVersionUpdater {
 
-	MongoTemplate mongoTemplate;
+	private MongoTemplate mongoTemplate;
 
 	@Autowired
 	public ProductVersionUpdater(final MongoTemplate mongoTemplate) {

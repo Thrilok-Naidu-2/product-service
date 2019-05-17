@@ -16,7 +16,7 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 
 	List<Product> findAllByProductIdIn(List<String> productIds);
 
-	@Query(value = "{assortmentListType: \"Foods\", version: {$elemMatch: {version: 0, $or: [{repStartDate: {$gte :?0}}, {repEndDate: {$lte :?0}}]}}}")
+	@Query(value = "{assortmentListType: \"Foods\", version: {$elemMatch: {version: 0, $or: [{repStartDate: {$gt :?0}}, {repEndDate: {$lt :?0}}]}}}")
 	List<Product> findFoodProductsWithIncorrectCurrentVersion(LocalDate date);
 
 	@Query(value = "{assortmentListType: \"Foods\", version: {$not: {$elemMatch:{version: 0}}}}")

@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
+import com.marksandspencer.utils.files.FileUtils;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -20,12 +21,23 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
 
 import static java.util.Arrays.asList;
 
 @Component
 public class ProductFactory {
+
+    private static final String productFileName = "sample-product.xml";
+
+    private static final String productFileName_changed = "sample-product-updated.xml";
+
+    public static String getI0016Message_SingleArticle_001() {
+        return  FileUtils.readFile(productFileName);
+    }
+
+    public static String getI0016Message_SingleArticle_001_Changed() {
+        return  FileUtils.readFile(productFileName_changed);
+    }
 
     private static final String DEFAULT_PRODUCT_ID = "000000021200085999";
 
@@ -176,30 +188,43 @@ public class ProductFactory {
     }
 
     public static List<Product> getProductsWithExpiredVersion0() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithExpiredVersion0);
+        return getProductsWithVersionAs(versionsWithExpiredVersion0());
     }
 
     public static List<Product> getProductsWithNoVersion0() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithNoVersion0);
+        return getProductsWithVersionAs(versionsWithNoVersion0());
     }
 
     public static List<Product> getProductsWithCorrectVersion0() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithCorrectVersion0);
+        return getProductsWithVersionAs(versionsWithCorrectVersion0());
     }
 
     public static List<Product> getProductsWithNoCurrentVersion() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithNoCurrentVersion);
+        return getProductsWithVersionAs(versionsWithNoCurrentVersion());
     }
 
     public static List<Product> getProductsWithVersion0Removed() {
-        return getProductsWithVersionAs(ProductFactory::versionsWithVersion0Removed);
+        return getProductsWithVersionAs(versionsWithVersion0Removed());
     }
 
-    public static List<Product> getProductsWithVersionAs(Supplier<List<Version>> versions) {
-        Product product = getProduct_001();
-        product.setVersion(versions.get());
+    public static List<Product> getProductsWithFutureVersionAndVersion0HavingEndDateToday() {
+        return getProductsWithVersionAs(versionsWithFutureVersionAndVersion0HavingEndDateToday());
+    }
 
-        return Arrays.asList(product);
+    public static List<Product> getProductsWithFutureVersionAndVersion0HavingStartDateToday() {
+        return getProductsWithVersionAs(versionsWithFutureVersionAndVersion0HavingStartDateToday());
+    }
+
+    public static List<Product> getProductsWithVersionAs(List<Version> versions) {
+        Product productWithModifiedVersion = getProduct_001();
+        productWithModifiedVersion.setAssortmentListType(ProductEnums.AssortmentListType.FOODS);
+        productWithModifiedVersion.setVersion(versions);
+
+        Product productWithDefaultVersion = getProduct_001();
+        productWithDefaultVersion.setProductId("000000021200085998");
+        productWithDefaultVersion.setVersion(Arrays.asList(getVersion()));
+
+        return Arrays.asList(productWithModifiedVersion, productWithDefaultVersion);
     }
 
     public static List<Version> versionsWithExpiredVersion0() {
@@ -210,7 +235,6 @@ public class ProductFactory {
 
     public static List<Version> versionsWithNoVersion0() {
         List<Version> versions = getVersions();
-        //Removing the version-0
         versions.remove(0);
 
         return versions;
@@ -218,8 +242,7 @@ public class ProductFactory {
 
     public static List<Version> versionsWithCorrectVersion0() {
         List<Version> versions = getVersions();
-        //Making the version at index 2 as the current version, i.e. version-0
-        versions.set(0, versions.get(2));
+        versions.set(0, new Version(versions.get(2)));
         versions.get(0).setVersion(0);
 
         return versions;
@@ -238,6 +261,46 @@ public class ProductFactory {
         versions.remove(0);
         versions.get(1).setRepStartDate(LocalDate.now().minus(10, ChronoUnit.DAYS));
         versions.get(1).setRepEndDate(LocalDate.now().minus(1, ChronoUnit.DAYS));
+
+        return versions;
+    }
+
+    public static List<Version> versionsWithFutureVersionAndVersion0HavingEndDateToday() {
+        List<Version> versions = getVersions();
+
+        versions.get(2).setRepStartDate(LocalDate.now().minus(10, ChronoUnit.DAYS));
+        versions.get(2).setRepEndDate(LocalDate.now());
+
+        versions.set(0, new Version(versions.get(2)));
+        versions.get(0).setVersion(0);
+
+        Version version3 = getVersion();
+        version3.setVersion(20990929);
+        version3.setUnitNetWeight(79);
+        version3.setDrainedWeight(89);
+        version3.setRepStartDate(LocalDate.now().plus(1, ChronoUnit.DAYS));
+
+        versions.add(version3);
+
+        return versions;
+    }
+
+    public static List<Version> versionsWithFutureVersionAndVersion0HavingStartDateToday() {
+        List<Version> versions = getVersions();
+
+        versions.get(2).setRepStartDate(LocalDate.now());
+        versions.get(2).setRepEndDate(LocalDate.now().plus(9, ChronoUnit.DAYS));
+
+        versions.set(0, new Version(versions.get(2)));
+        versions.get(0).setVersion(0);
+
+        Version version3 = getVersion();
+        version3.setVersion(20990929);
+        version3.setUnitNetWeight(79);
+        version3.setDrainedWeight(89);
+        version3.setRepStartDate(LocalDate.now().plus(10, ChronoUnit.DAYS));
+
+        versions.add(version3);
 
         return versions;
     }
@@ -304,5 +367,4 @@ public class ProductFactory {
     public static LegacySize legacySize(String primarySizeRange, int primarySizeIndex, String secondarySizeRange, Integer secondarySizeIndex) {
         return new LegacySize(primarySizeRange, primarySizeIndex, secondarySizeRange, secondarySizeIndex);
     }
-
 }

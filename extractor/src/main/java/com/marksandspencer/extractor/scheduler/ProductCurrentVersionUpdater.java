@@ -11,7 +11,6 @@ public class ProductCurrentVersionUpdater {
 	@Autowired
 	ProductVersionUpdaterService productVersionUpdaterService;
 
-	/* Runs every day at 00:00 */
 	@Scheduled(cron = "${scheduler.cron.currentVersionUpdater}")
 	public void updateCurrentVersionForFoodProducts() {
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();

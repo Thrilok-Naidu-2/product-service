@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.service.impl;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.Version;
-import com.marksandspencer.extractor.exception.NoCurrentVersionFoundException;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.repository.ProductVersionUpdater;
@@ -15,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -22,9 +22,9 @@ public class ProductVersionUpdaterService {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	ProductRepository productRepository;
+	private ProductRepository productRepository;
 
-	ProductVersionUpdater productVersionUpdater;
+	private ProductVersionUpdater productVersionUpdater;
 
 	@Autowired
 	public ProductVersionUpdaterService(final ProductRepository productRepository, ProductVersionUpdater productVersionUpdater) {
@@ -44,34 +44,32 @@ public class ProductVersionUpdaterService {
 
 	private void updateCurrentVersion(Product product) {
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
-		try {
-			Version currentVersion = findCurrentVersion0(product.getVersion());
-			List<Version> versionList = removeExistingVersion0(product.getVersion());
-			setCurrentVersion0(product, versionList, currentVersion);
-			productVersionUpdater.update(product);
-		} catch (NoCurrentVersionFoundException e) {
-			logger.info(e.getMessage());
-			List<Version> versionList = removeExistingVersion0(product.getVersion());
-			product.setVersion(versionList);
-			productVersionUpdater.update(product);
-		} finally {
-			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
+		Optional<Version> currentVersion0 = findCurrentVersion0(product.getVersion());
+		List<Version> updatedVersions = removeExistingVersion0(product.getVersion());
+
+		if (currentVersion0.isPresent()) {
+			Version newVersion0 = new Version(currentVersion0.get());
+			newVersion0.setVersion(0);
+			updatedVersions.add(0, newVersion0);
+		} else {
+			logger.warn("No current version 0 found for Product");
 		}
+		product.setVersion(updatedVersions);
+		productVersionUpdater.update(product);
 		logger.info("Product version updated successfully");
+		MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
 	}
 
-	private Version findCurrentVersion0(List<Version> versionList) throws NoCurrentVersionFoundException {
+	private Optional<Version> findCurrentVersion0(List<Version> versionList) {
 		return versionList
 				.stream()
 				.filter(this::isCurrentVersion)
-				.findFirst()
-				.orElseThrow(() -> new NoCurrentVersionFoundException("No version 0 found for Product"));
+				.findFirst();
 	}
 
 	private boolean isCurrentVersion(Version version) {
 		LocalDate today = LocalDate.now();
-		return (version.getRepStartDate().isAfter(today) && version.getRepEndDate().isBefore(today))
-				|| (version.getRepStartDate().isEqual(today) || version.getRepEndDate().isEqual(today));
+		return (!version.getRepStartDate().isAfter(today)) && (!version.getRepEndDate().isBefore(today));
 	}
 
 	private List<Version> removeExistingVersion0(List<Version> versionList) {
@@ -83,11 +81,5 @@ public class ProductVersionUpdaterService {
 
 	private boolean isNotVersion0(Version version) {
 		return version.getVersion() != 0;
-	}
-
-	private void setCurrentVersion0(Product product, List<Version> versionList, Version version0) {
-		version0.setVersion(0);
-		versionList.add(0, version0);
-		product.setVersion(versionList);
 	}
 }
