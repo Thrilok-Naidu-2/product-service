@@ -250,8 +250,9 @@ public class ProductFactory {
 
     public static List<Version> versionsWithNoCurrentVersion() {
         List<Version> versions = getVersions();
-        versions.get(2).setRepStartDate(LocalDate.now().minus(10, ChronoUnit.DAYS));
-        versions.get(2).setRepEndDate(LocalDate.now().minus(1, ChronoUnit.DAYS));
+        //Set this for the future, we already have one expired
+        versions.get(2).setRepStartDate(LocalDate.now().plus(1, ChronoUnit.DAYS));
+        versions.get(2).setRepEndDate(LocalDate.now().plus(2, ChronoUnit.DAYS));
 
         return versions;
     }
@@ -259,8 +260,9 @@ public class ProductFactory {
     public static List<Version> versionsWithVersion0Removed() {
         List<Version> versions = getVersions();
         versions.remove(0);
-        versions.get(1).setRepStartDate(LocalDate.now().minus(10, ChronoUnit.DAYS));
-        versions.get(1).setRepEndDate(LocalDate.now().minus(1, ChronoUnit.DAYS));
+        //Set this for the future, we already have one expired
+        versions.get(1).setRepStartDate(LocalDate.now().plus(1, ChronoUnit.DAYS));
+        versions.get(1).setRepEndDate(LocalDate.now().plus(2, ChronoUnit.DAYS));
 
         return versions;
     }
