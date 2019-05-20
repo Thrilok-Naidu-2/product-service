@@ -292,11 +292,11 @@ public class Version implements Cloneable, Serializable {
         }
 
         public Barcodes(Barcodes barcodes) {
-            if (barcodes.shortCode != null) this.shortCode = new ArrayList<>(barcodes.shortCode);
-            if (barcodes.ean13 != null) this.ean13 = new ArrayList<>(barcodes.ean13);
-            if (barcodes.ean8 != null) this.ean8 = new ArrayList<>(barcodes.ean8);
-            if (barcodes.upc != null) this.upc = new ArrayList<>(barcodes.upc);
-            if (barcodes.upcA != null) this.upcA = new ArrayList<>(barcodes.upcA);
+            this.shortCode = copyList(barcodes.shortCode);
+            this.ean13 = copyList(barcodes.ean13);
+            this.ean8 = copyList(barcodes.ean8);
+            this.upc = copyList(barcodes.upc);
+            this.upcA = copyList(barcodes.upcA);
         }
 
         public List<String> getShortCode() {
@@ -444,5 +444,12 @@ public class Version implements Cloneable, Serializable {
     @Override
     public Object clone() throws CloneNotSupportedException {
         return super.clone();
+    }
+
+    public static List<String> copyList(List list) {
+        if (list != null) {
+            return new ArrayList<>(list);
+        }
+        return null;
     }
 }
