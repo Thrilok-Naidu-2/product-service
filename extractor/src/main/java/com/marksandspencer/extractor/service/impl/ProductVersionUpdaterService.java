@@ -48,7 +48,7 @@ public class ProductVersionUpdaterService {
 		List<Version> updatedVersions = removeExistingVersion0(product.getVersion());
 		try {
 			if (currentVersion0.isPresent()) {
-				Version newVersion0 = (Version) currentVersion0.get().clone();
+				Version newVersion0 = new Version(currentVersion0.get());
 				newVersion0.setVersion(0);
 				updatedVersions.add(0, newVersion0);
 			} else {

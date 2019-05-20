@@ -54,6 +54,27 @@ public class Version implements Cloneable {
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate repEndDate;
 
+    public Version() {
+    }
+
+    public Version(Version version) {
+        this.version = version.version;
+        this.depth = version.depth;
+        this.height = version.height;
+        this.width = version.width;
+        this.unitsOfDimension = version.unitsOfDimension;
+        this.volume = version.volume;
+        this.unitsOfVolume = version.unitsOfVolume;
+        this.grossWeight = version.grossWeight;
+        this.unitNetWeight = version.unitNetWeight;
+        this.drainedWeight = version.drainedWeight;
+        this.unitsOfWeight = version.unitsOfWeight;
+        this.barcodes = new Barcodes(version.barcodes);
+        this.comparativePricing = new ComparativePricing(version.comparativePricing);
+        this.repStartDate = version.repStartDate;
+        this.repEndDate = version.repEndDate;
+    }
+
     public Integer getVersion() {
         return version;
     }
@@ -345,15 +366,15 @@ public class Version implements Cloneable {
                     .toString();
         }
 
-        @Override
-        public Object clone() throws CloneNotSupportedException {
-            Barcodes barcodes = new Barcodes();
-            barcodes.setEan8(new ArrayList<>(this.ean8));
-            barcodes.setEan13(new ArrayList<>(this.ean13));
-            barcodes.setShortCode(new ArrayList<>(this.shortCode));
-            barcodes.setUpc(new ArrayList<>(this.upc));
-            barcodes.setUpcA(new ArrayList<>(this.upcA));
-            return barcodes;
+        public Barcodes() {
+        }
+
+        public Barcodes(Barcodes barcodes) {
+            if (barcodes.shortCode != null) this.shortCode = new ArrayList<>(barcodes.shortCode);
+            if (barcodes.ean13 != null) this.ean13 = new ArrayList<>(barcodes.ean13);
+            if (barcodes.ean8 != null) this.ean8 = new ArrayList<>(barcodes.ean8);
+            if (barcodes.upc != null) this.upc = new ArrayList<>(barcodes.upc);
+            if (barcodes.upcA != null) this.upcA = new ArrayList<>(barcodes.upcA);
         }
     }
 
@@ -410,9 +431,12 @@ public class Version implements Cloneable {
                     + '}';
         }
 
-        @Override
-        public Object clone() throws CloneNotSupportedException {
-            return super.clone();
+        public ComparativePricing() {
+        }
+
+        public ComparativePricing(ComparativePricing comparativePricing) {
+            this.value = comparativePricing.value;
+            this.unitsOfComparison = comparativePricing.unitsOfComparison;
         }
     }
 

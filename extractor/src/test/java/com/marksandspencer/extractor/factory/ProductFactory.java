@@ -195,7 +195,7 @@ public class ProductFactory {
         return getProductsWithVersionAs(versionsWithNoVersion0());
     }
 
-    public static List<Product> getProductsWithCorrectVersion0() throws CloneNotSupportedException {
+    public static List<Product> getProductsWithCorrectVersion0() {
         return getProductsWithVersionAs(versionsWithCorrectVersion0());
     }
 
@@ -207,11 +207,11 @@ public class ProductFactory {
         return getProductsWithVersionAs(versionsWithVersion0Removed());
     }
 
-    public static List<Product> getProductsWithFutureVersionAndVersion0HavingEndDateToday() throws CloneNotSupportedException {
+    public static List<Product> getProductsWithFutureVersionAndVersion0HavingEndDateToday() {
         return getProductsWithVersionAs(versionsWithFutureVersionAndVersion0HavingEndDateToday());
     }
 
-    public static List<Product> getProductsWithFutureVersionAndVersion0HavingStartDateToday() throws CloneNotSupportedException {
+    public static List<Product> getProductsWithFutureVersionAndVersion0HavingStartDateToday() {
         return getProductsWithVersionAs(versionsWithFutureVersionAndVersion0HavingStartDateToday());
     }
 
@@ -240,9 +240,9 @@ public class ProductFactory {
         return versions;
     }
 
-    public static List<Version> versionsWithCorrectVersion0() throws CloneNotSupportedException {
+    public static List<Version> versionsWithCorrectVersion0() {
         List<Version> versions = getVersions();
-        versions.set(0, (Version) versions.get(2).clone());
+        versions.set(0, new Version(versions.get(2)));
         versions.get(0).setVersion(0);
 
         return versions;
@@ -267,13 +267,13 @@ public class ProductFactory {
         return versions;
     }
 
-    public static List<Version> versionsWithFutureVersionAndVersion0HavingEndDateToday() throws CloneNotSupportedException {
+    public static List<Version> versionsWithFutureVersionAndVersion0HavingEndDateToday() {
         List<Version> versions = getVersions();
 
         versions.get(2).setRepStartDate(LocalDate.now().minus(10, ChronoUnit.DAYS));
         versions.get(2).setRepEndDate(LocalDate.now());
 
-        versions.set(0, (Version) versions.get(2).clone());
+        versions.set(0, new Version(versions.get(2)));
         versions.get(0).setVersion(0);
 
         Version version3 = getVersion();
@@ -287,13 +287,13 @@ public class ProductFactory {
         return versions;
     }
 
-    public static List<Version> versionsWithFutureVersionAndVersion0HavingStartDateToday() throws CloneNotSupportedException {
+    public static List<Version> versionsWithFutureVersionAndVersion0HavingStartDateToday() {
         List<Version> versions = getVersions();
 
         versions.get(2).setRepStartDate(LocalDate.now());
         versions.get(2).setRepEndDate(LocalDate.now().plus(9, ChronoUnit.DAYS));
 
-        versions.set(0, (Version) versions.get(2).clone());
+        versions.set(0, new Version(versions.get(2)));
         versions.get(0).setVersion(0);
 
         Version version3 = getVersion();
