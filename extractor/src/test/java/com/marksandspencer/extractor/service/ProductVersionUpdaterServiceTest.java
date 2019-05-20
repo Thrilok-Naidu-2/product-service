@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.service;
 
+import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.repository.ProductVersionUpdater;
 import com.marksandspencer.extractor.service.impl.ProductVersionUpdaterService;
@@ -17,6 +18,7 @@ import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWi
 import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithNoCurrentVersion;
 import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithNoVersion0;
 import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithVersion0Removed;
+import static java.util.Arrays.asList;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -59,4 +61,47 @@ public class ProductVersionUpdaterServiceTest {
 
 		verify(productVersionUpdater, times(1)).update(getProductsWithVersion0Removed().get(0));
 	}
+
+	@Test
+	public void shouldNotAddVersion0IfNoCurrentVersionExists() {
+		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(getProductsWithVersion0Removed());
+		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(Collections.emptyList());
+		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
+
+		verify(productVersionUpdater, times(1)).update(getProductsWithVersion0Removed().get(0));
+	}
+
+	@Test
+	public void shouldHandleMixedTypes() {
+
+		String id1 = "ID1";
+		String id2 = "ID2";
+
+		String parentId1 = "PID1";
+		String parentId2 = "PID2";
+
+		Product productWithExpiredVersion0 = getProductsWithExpiredVersion0().get(0);
+		productWithExpiredVersion0.setProductId(id1);
+		productWithExpiredVersion0.setParentProductId(parentId1);
+
+		Product productWithNoVersion0 = getProductsWithNoVersion0().get(0);
+		productWithNoVersion0.setProductId(id2);
+		productWithNoVersion0.setParentProductId(parentId2);
+
+		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(asList(productWithExpiredVersion0));
+		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(asList(productWithNoVersion0));
+		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
+
+		Product expectedUpdatedProductForExpiredVersion0 = getProductsWithCorrectVersion0().get(0);
+		expectedUpdatedProductForExpiredVersion0.setProductId(id1);
+		expectedUpdatedProductForExpiredVersion0.setParentProductId(parentId1);
+
+		Product expectedUpdatedProductForMissingVersion0 = getProductsWithCorrectVersion0().get(0);
+		expectedUpdatedProductForMissingVersion0.setProductId(id2);
+		expectedUpdatedProductForMissingVersion0.setParentProductId(parentId2);
+
+		verify(productVersionUpdater, times(1)).update(expectedUpdatedProductForExpiredVersion0);
+		verify(productVersionUpdater, times(1)).update(expectedUpdatedProductForMissingVersion0);
+	}
+
 }
