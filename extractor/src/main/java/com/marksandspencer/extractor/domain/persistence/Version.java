@@ -11,12 +11,13 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.mongodb.core.index.Indexed;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public class Version implements Cloneable {
+public class Version implements Cloneable, Serializable {
 
     private Integer version;
 
@@ -287,6 +288,17 @@ public class Version implements Cloneable {
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> upcA;
 
+        public Barcodes() {
+        }
+
+        public Barcodes(Barcodes barcodes) {
+            if (barcodes.shortCode != null) this.shortCode = new ArrayList<>(barcodes.shortCode);
+            if (barcodes.ean13 != null) this.ean13 = new ArrayList<>(barcodes.ean13);
+            if (barcodes.ean8 != null) this.ean8 = new ArrayList<>(barcodes.ean8);
+            if (barcodes.upc != null) this.upc = new ArrayList<>(barcodes.upc);
+            if (barcodes.upcA != null) this.upcA = new ArrayList<>(barcodes.upcA);
+        }
+
         public List<String> getShortCode() {
             return shortCode;
         }
@@ -365,17 +377,6 @@ public class Version implements Cloneable {
                     .append("upcA", upcA)
                     .toString();
         }
-
-        public Barcodes() {
-        }
-
-        public Barcodes(Barcodes barcodes) {
-            if (barcodes.shortCode != null) this.shortCode = new ArrayList<>(barcodes.shortCode);
-            if (barcodes.ean13 != null) this.ean13 = new ArrayList<>(barcodes.ean13);
-            if (barcodes.ean8 != null) this.ean8 = new ArrayList<>(barcodes.ean8);
-            if (barcodes.upc != null) this.upc = new ArrayList<>(barcodes.upc);
-            if (barcodes.upcA != null) this.upcA = new ArrayList<>(barcodes.upcA);
-        }
     }
 
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -384,6 +385,14 @@ public class Version implements Cloneable {
         private Double value;
 
         private String unitsOfComparison;
+
+        public ComparativePricing() {
+        }
+
+        public ComparativePricing(ComparativePricing comparativePricing) {
+            this.value = comparativePricing.value;
+            this.unitsOfComparison = comparativePricing.unitsOfComparison;
+        }
 
         public Double getValue() {
             return value;
@@ -429,14 +438,6 @@ public class Version implements Cloneable {
                     + "value=" + value
                     + ", unitsOfComparison='" + unitsOfComparison + '\''
                     + '}';
-        }
-
-        public ComparativePricing() {
-        }
-
-        public ComparativePricing(ComparativePricing comparativePricing) {
-            this.value = comparativePricing.value;
-            this.unitsOfComparison = comparativePricing.unitsOfComparison;
         }
     }
 
