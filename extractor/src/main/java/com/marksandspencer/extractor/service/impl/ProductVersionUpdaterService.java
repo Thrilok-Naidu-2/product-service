@@ -46,18 +46,22 @@ public class ProductVersionUpdaterService {
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
 		Optional<Version> currentVersion0 = findCurrentVersion0(product.getVersion());
 		List<Version> updatedVersions = removeExistingVersion0(product.getVersion());
-
-		if (currentVersion0.isPresent()) {
-			Version newVersion0 = new Version(currentVersion0.get());
-			newVersion0.setVersion(0);
-			updatedVersions.add(0, newVersion0);
-		} else {
-			logger.warn("No current version 0 found for Product");
+		try {
+			if (currentVersion0.isPresent()) {
+				Version newVersion0 = (Version) currentVersion0.get().clone();
+				newVersion0.setVersion(0);
+				updatedVersions.add(0, newVersion0);
+			} else {
+				logger.warn("No current version 0 found for Product");
+			}
+			product.setVersion(updatedVersions);
+			productVersionUpdater.update(product);
+			logger.info("Product version updated successfully");
+		} catch (Exception e) {
+			logger.error("Error while setting version 0 : ", e.getMessage());
+		} finally {
+			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
 		}
-		product.setVersion(updatedVersions);
-		productVersionUpdater.update(product);
-		logger.info("Product version updated successfully");
-		MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
 	}
 
 	private Optional<Version> findCurrentVersion0(List<Version> versionList) {

@@ -12,6 +12,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.mongodb.core.index.Indexed;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -52,27 +53,6 @@ public class Version implements Cloneable {
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate repEndDate;
-
-    public Version(Version version) {
-        this.version = version.version;
-        this.depth = version.depth;
-        this.height = version.height;
-        this.width = version.width;
-        this.unitsOfDimension = version.unitsOfDimension;
-        this.volume = version.volume;
-        this.unitsOfVolume = version.unitsOfVolume;
-        this.grossWeight = version.grossWeight;
-        this.unitNetWeight = version.unitNetWeight;
-        this.drainedWeight = version.drainedWeight;
-        this.unitsOfWeight = version.unitsOfWeight;
-        this.barcodes = version.barcodes;
-        this.comparativePricing = version.comparativePricing;
-        this.repStartDate = version.repStartDate;
-        this.repEndDate = version.repEndDate;
-    }
-
-    public Version() {
-    }
 
     public Integer getVersion() {
         return version;
@@ -264,7 +244,7 @@ public class Version implements Cloneable {
     }
 
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    public static class Barcodes {
+    public static class Barcodes implements Cloneable {
 
         @Indexed(name = "shortCode_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -364,10 +344,21 @@ public class Version implements Cloneable {
                     .append("upcA", upcA)
                     .toString();
         }
+
+        @Override
+        public Object clone() throws CloneNotSupportedException {
+            Barcodes barcodes = new Barcodes();
+            barcodes.setEan8(new ArrayList<>(this.ean8));
+            barcodes.setEan13(new ArrayList<>(this.ean13));
+            barcodes.setShortCode(new ArrayList<>(this.shortCode));
+            barcodes.setUpc(new ArrayList<>(this.upc));
+            barcodes.setUpcA(new ArrayList<>(this.upcA));
+            return barcodes;
+        }
     }
 
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    public static class ComparativePricing {
+    public static class ComparativePricing implements Cloneable {
 
         private Double value;
 
@@ -418,8 +409,14 @@ public class Version implements Cloneable {
                     + ", unitsOfComparison='" + unitsOfComparison + '\''
                     + '}';
         }
+
+        @Override
+        public Object clone() throws CloneNotSupportedException {
+            return super.clone();
+        }
     }
 
+    @Override
     public Object clone() throws CloneNotSupportedException {
         return super.clone();
     }

@@ -34,7 +34,7 @@ public class ProductVersionUpdaterServiceTest {
 	private ProductVersionUpdaterService productVersionUpdaterService;
 
 	@Test
-	public void shouldUpdateVersionForExpiredVersion0() {
+	public void shouldUpdateVersionForExpiredVersion0() throws CloneNotSupportedException {
 		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(getProductsWithExpiredVersion0());
 		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(Collections.emptyList());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
@@ -43,7 +43,7 @@ public class ProductVersionUpdaterServiceTest {
 	}
 
 	@Test
-	public void shouldUpdateVersionForNoVersion0() {
+	public void shouldUpdateVersionForNoVersion0() throws CloneNotSupportedException {
 		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(Collections.emptyList());
 		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(getProductsWithNoVersion0());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
