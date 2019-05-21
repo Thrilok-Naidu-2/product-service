@@ -804,7 +804,7 @@
 					"type": "boolean"
 				},
 				"catchweightType": {
-					"description": "Defines the type of catchweight. Mapped from I0016/ArticleHeader/Article/POS/UnitType, where SalesOrg = 1000. CW = Catchweight, LI = LooseItem, LW = LooseWeighed, SL = Sliced",
+					"description": "Defines the type of catchweight. Mapped from I0016/ArticleHeader/Article/POS/UnitType, where SalesOrg = 1000. CW = Catchweight, LI = LooseItem, LW = LooseWeighed, SL = Sliced. CW implies that the product is bought in eachs and sold in KG - hence cost price is in each and selling price in KGs. This leads to a necessity that to calculate margin an average price in eaches is required",
 					"type": "string",
 					"enum": [
 						"Catchweight",
