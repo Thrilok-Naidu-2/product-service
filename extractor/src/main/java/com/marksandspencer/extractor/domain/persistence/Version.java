@@ -12,6 +12,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.mongodb.core.index.Indexed;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -52,6 +53,27 @@ public class Version implements Cloneable {
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate repEndDate;
+
+    public Version() {
+    }
+
+    public Version(Version version) {
+        this.version = version.version;
+        this.depth = version.depth;
+        this.height = version.height;
+        this.width = version.width;
+        this.unitsOfDimension = version.unitsOfDimension;
+        this.volume = version.volume;
+        this.unitsOfVolume = version.unitsOfVolume;
+        this.grossWeight = version.grossWeight;
+        this.unitNetWeight = version.unitNetWeight;
+        this.drainedWeight = version.drainedWeight;
+        this.unitsOfWeight = version.unitsOfWeight;
+        this.barcodes = new Barcodes(version.barcodes);
+        this.comparativePricing = new ComparativePricing(version.comparativePricing);
+        this.repStartDate = version.repStartDate;
+        this.repEndDate = version.repEndDate;
+    }
 
     public Integer getVersion() {
         return version;
@@ -243,7 +265,7 @@ public class Version implements Cloneable {
     }
 
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    public static class Barcodes {
+    public static class Barcodes implements Cloneable {
 
         @Indexed(name = "shortCode_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -264,6 +286,17 @@ public class Version implements Cloneable {
         @Indexed(name = "upcA_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> upcA;
+
+        public Barcodes() {
+        }
+
+        public Barcodes(Barcodes barcodes) {
+            this.shortCode = copyList(barcodes.shortCode);
+            this.ean13 = copyList(barcodes.ean13);
+            this.ean8 = copyList(barcodes.ean8);
+            this.upc = copyList(barcodes.upc);
+            this.upcA = copyList(barcodes.upcA);
+        }
 
         public List<String> getShortCode() {
             return shortCode;
@@ -346,11 +379,19 @@ public class Version implements Cloneable {
     }
 
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    public static class ComparativePricing {
+    public static class ComparativePricing implements Cloneable {
 
         private Double value;
 
         private String unitsOfComparison;
+
+        public ComparativePricing() {
+        }
+
+        public ComparativePricing(ComparativePricing comparativePricing) {
+            this.value = comparativePricing.value;
+            this.unitsOfComparison = comparativePricing.unitsOfComparison;
+        }
 
         public Double getValue() {
             return value;
@@ -399,7 +440,15 @@ public class Version implements Cloneable {
         }
     }
 
+    @Override
     public Object clone() throws CloneNotSupportedException {
         return super.clone();
+    }
+
+    public static List<String> copyList(List list) {
+        if (list != null) {
+            return new ArrayList<>(list);
+        }
+        return null;
     }
 }
