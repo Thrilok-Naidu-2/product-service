@@ -25,7 +25,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.util.ReflectionTestUtils.setField;
 
-
 public class ProductUpdateHandlerTest {
 
 	private static final String BASE_URL = "baseUrl";
@@ -63,7 +62,6 @@ public class ProductUpdateHandlerTest {
 	private static final String SEND_ATTRIBUTE_CHANGE_EVENTS = "sendAttributeChangeEvents";
 
 	private static final EventHistory EVENT_HISTORY = EventHistoryFactory.buildEventHistory();
-
 
 	@BeforeEach
 	public void before() {

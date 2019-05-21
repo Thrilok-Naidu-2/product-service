@@ -48,6 +48,8 @@ kafka:
 scheduler:
   delay:
     failedReferenceDataDeltaEventReprocessor: 3600000
+  cron:
+    currentVersionUpdater: "0 0 0 * * ?" #Runs every day at 00:00
 
 spring.autoconfigure.exclude: org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
 
