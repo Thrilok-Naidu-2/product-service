@@ -688,7 +688,7 @@ traits: !include common/common-traits.yaml
   type: general-types
   get:
     displayName: GET_all_products_extract
-    description: Getting the all products extract
+    description: Getting the all products extract. Expiry time of the data-extractblob is 16 hours.
     securedBy: basic
     is: [with-common-error-responses-json]
     responses:
@@ -707,7 +707,7 @@ traits: !include common/common-traits.yaml
     type: general-types
     get:
       displayName: GET_all_food_products_extract
-      description: Getting all food products extract
+      description: Getting all food products extract.  Expiry time of the data-extract blob is 1 hour.
       securedBy: basic
       is: [with-common-error-responses-json]
       responses:
@@ -726,7 +726,7 @@ traits: !include common/common-traits.yaml
     type: general-types
     get:
       displayName: GET_all_clothing_and_home_products_extract
-      description: Getting all C&H products extract
+      description: Getting all C&H products extract. Expiry time of the data-extract blob is 5 hour
       securedBy: basic
       is: [with-common-error-responses-json]
       responses:
@@ -745,7 +745,7 @@ traits: !include common/common-traits.yaml
     type: general-types
     get:
       displayName: GET_all_bom_products_extract
-      description: Getting all BOM products extract
+      description: Getting all BOM products extract. Expiry time of the data-extract blob is 1 hour
       securedBy: basic
       is: [with-common-error-responses-json]
       responses:
@@ -764,7 +764,7 @@ traits: !include common/common-traits.yaml
     type: general-types
     get:
       displayName: GET_Products_Deleted_extract
-      description: Getting deleted products from the past 14 days
+      description: Getting deleted products from the past 14 days. Expiry time of the data-extract blob is 16 hours.
       securedBy: basic
       is: [with-common-error-responses-json]
       responses:
@@ -783,7 +783,7 @@ traits: !include common/common-traits.yaml
       type: general-types
       get:
         displayName: GET_Products_Firstlive_extract
-        description: Getting first live details of products with status 05.
+        description: Getting first live details of products with status 05. Expiry time of the data-extract blob is 16 hours
         securedBy: basic
         is: [with-common-error-responses-json]
         responses:
@@ -810,7 +810,7 @@ traits: !include common/common-traits.yaml
       get:
         (deprecate): To be moved to SupplyChain domain
         displayName: GET_all_products-supplyChain_method_extract
-        description: Getting the all products supplyChain method extract
+        description: Getting the all products supplyChain method extract. Expiry time of the data-extract blob is 16 hours.
         securedBy: basic
         is: [with-common-error-responses-json]
         responses:
@@ -832,7 +832,7 @@ traits: !include common/common-traits.yaml
       get:
         (deprecate): To be moved to SupplyChain domain
         displayName: GET_all_products-delivery_data_extract
-        description: Getting the all products delivery data extract
+        description: Getting the all products delivery data extract. Expiry time of the data-extract blob is 16 hours.
         securedBy: basic
         is: [with-common-error-responses-json]
         responses:
