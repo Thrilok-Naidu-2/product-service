@@ -34,4 +34,4 @@
 * Trigger new build for stacktest
 * Trigger new build for test blue green 2
 * triggering new build
-* trigger build to test updated kubectl version in helm-bash
+* trigger build to test updated kubectl version in helm-bash 2
