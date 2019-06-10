@@ -1250,14 +1250,15 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
-		assertTrue(REPEND_DATE3.equals(resultProductList.get(0).getVersion().get(1).getRepStartDate()));
-		assertTrue(REPEND_DATE2.equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
-		assertEquals(2.0, resultProductList.get(0).getVersion().get(1).getUnitNetWeight(), 0.1);
-		assertEquals(13.0, resultProductList.get(0).getVersion().get(1).getDrainedWeight(), 0.1);
+		assertTrue(REPEND_DATE3.equals(resultProductList.get(0).getVersion().get(2).getRepStartDate()));
+		assertTrue(REPEND_DATE2.equals(resultProductList.get(0).getVersion().get(1).getRepEndDate()));
+		assertNull(equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
+		assertEquals(2.0, resultProductList.get(0).getVersion().get(2).getUnitNetWeight(), 0.1);
+		assertEquals(13.0, resultProductList.get(0).getVersion().get(2).getDrainedWeight(), 0.1);
 		assertEquals(resultProductList.get(0).getVersion().get(0).getDepth(), resultProductList.get(0).getVersion().get(1).getDepth());
 		assertEquals(resultProductList.get(0).getVersion().get(0).getGrossWeight(), resultProductList.get(0).getVersion().get(1).getGrossWeight());
 		assertEquals(resultProductList.get(0).getVersion().get(0).getVolume(), resultProductList.get(0).getVersion().get(1).getVolume());
-		assertEquals(resultProductList.get(0).getVersion().size(), 3 );
+		assertEquals(resultProductList.get(0).getVersion().size(), 4 );
 	}
 
 	@Test

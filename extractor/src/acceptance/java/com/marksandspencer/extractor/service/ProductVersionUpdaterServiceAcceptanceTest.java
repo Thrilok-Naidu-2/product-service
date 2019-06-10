@@ -23,8 +23,8 @@ import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWi
 import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithFutureVersionAndVersion0HavingEndDateToday;
 import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithFutureVersionAndVersion0HavingStartDateToday;
 import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithNoCurrentVersion;
-import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithNoVersion0;
-import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithVersion0Removed;
+import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithNoVersion0Weights;
+import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithVersion0WeightsRemoved;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -67,7 +67,7 @@ public class ProductVersionUpdaterServiceAcceptanceTest {
 	@Test
 	@DisplayName("If there is no version-0 set currently, then version 0 should be updated to the version is currently active")
 	public void shouldUpdateVersionForNoVersion0() {
-		List<Product> productsWithNoVersion0 = getProductsWithNoVersion0();
+		List<Product> productsWithNoVersion0 = getProductsWithNoVersion0Weights();
 		productRepository.saveAll(productsWithNoVersion0);
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
 		Product productInDb = productRepository.findById(productsWithNoVersion0.get(0).getProductId()).get();
@@ -82,7 +82,7 @@ public class ProductVersionUpdaterServiceAcceptanceTest {
 		productRepository.saveAll(productsWithNoCurrentVersion);
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
 		Product productInDb = productRepository.findById(productsWithNoCurrentVersion.get(0).getProductId()).get();
-		Product expectedProduct = getProductsWithVersion0Removed().get(0);
+		Product expectedProduct = getProductsWithVersion0WeightsRemoved().get(0);
 		assertEquals(expectedProduct, productInDb);
 	}
 

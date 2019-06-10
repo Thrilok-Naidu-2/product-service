@@ -191,8 +191,8 @@ public class ProductFactory {
         return getProductsWithVersionAs(versionsWithExpiredVersion0());
     }
 
-    public static List<Product> getProductsWithNoVersion0() {
-        return getProductsWithVersionAs(versionsWithNoVersion0());
+    public static List<Product> getProductsWithNoVersion0Weights() {
+        return getProductsWithVersionAs(versionsWithNoVersion0Weights());
     }
 
     public static List<Product> getProductsWithCorrectVersion0() {
@@ -203,8 +203,8 @@ public class ProductFactory {
         return getProductsWithVersionAs(versionsWithNoCurrentVersion());
     }
 
-    public static List<Product> getProductsWithVersion0Removed() {
-        return getProductsWithVersionAs(versionsWithVersion0Removed());
+    public static List<Product> getProductsWithVersion0WeightsRemoved() {
+        return getProductsWithVersionAs(versionsWithVersion0WeightsRemoved());
     }
 
     public static List<Product> getProductsWithFutureVersionAndVersion0HavingEndDateToday() {
@@ -233,9 +233,13 @@ public class ProductFactory {
         return versions;
     }
 
-    public static List<Version> versionsWithNoVersion0() {
+    public static List<Version> versionsWithNoVersion0Weights() {
         List<Version> versions = getVersions();
-        versions.remove(0);
+
+        versions.get(0).setRepStartDate(null);
+        versions.get(0).setRepEndDate(null);
+        versions.get(0).setUnitNetWeight(null);
+        versions.get(0).setDrainedWeight(null);
 
         return versions;
     }
@@ -257,12 +261,17 @@ public class ProductFactory {
         return versions;
     }
 
-    public static List<Version> versionsWithVersion0Removed() {
+    public static List<Version> versionsWithVersion0WeightsRemoved() {
         List<Version> versions = getVersions();
-        versions.remove(0);
+
+        versions.get(0).setRepStartDate(null);
+        versions.get(0).setRepEndDate(null);
+        versions.get(0).setUnitNetWeight(null);
+        versions.get(0).setDrainedWeight(null);
+
         //Set this for the future, we already have one expired
-        versions.get(1).setRepStartDate(LocalDate.now().plus(1, ChronoUnit.DAYS));
-        versions.get(1).setRepEndDate(LocalDate.now().plus(2, ChronoUnit.DAYS));
+        versions.get(2).setRepStartDate(LocalDate.now().plus(1, ChronoUnit.DAYS));
+        versions.get(2).setRepEndDate(LocalDate.now().plus(2, ChronoUnit.DAYS));
 
         return versions;
     }
@@ -318,7 +327,7 @@ public class ProductFactory {
         version1.setRepEndDate(LocalDate.now().minus(1, ChronoUnit.DAYS));
 
         Version version2 = getVersion();
-        version2.setVersion(20190929);
+        version2.setVersion(20190927);
         version2.setUnitNetWeight(59);
         version2.setDrainedWeight(39);
         version2.setRepStartDate(LocalDate.now());
@@ -327,11 +336,7 @@ public class ProductFactory {
     }
 
     private static Version getVersion() {
-        final Version.Barcodes barcodes = new Version.Barcodes();
-        barcodes.setUpc(Arrays.asList("06478638"));
-        barcodes.setEan13(Arrays.asList("4445615533451"));
-        barcodes.setEan8(Arrays.asList("12345678"));
-        barcodes.setShortCode(Arrays.asList("123"));
+        final Version.Barcodes barcodes = barcodes();
         Version version = new Version();
         version.setBarcodes(barcodes);
         version.setVersion(0);
@@ -352,6 +357,16 @@ public class ProductFactory {
         comparativePricing.setValue(Double.valueOf(33));
         version.setComparativePricing(comparativePricing);
         return version;
+    }
+
+    public static Version.Barcodes barcodes() {
+        final Version.Barcodes barcodes = new Version.Barcodes();
+        barcodes.setUpc(Arrays.asList("06478638"));
+        barcodes.setEan13(Arrays.asList("4445615533451"));
+        barcodes.setEan8(Arrays.asList("12345678"));
+        barcodes.setShortCode(Arrays.asList("123"));
+
+        return barcodes;
     }
 
     public static Colour colour(String code, ColourDescription... descriptions) {

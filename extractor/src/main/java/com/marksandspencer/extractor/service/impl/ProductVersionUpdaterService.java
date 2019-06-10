@@ -53,9 +53,11 @@ public class ProductVersionUpdaterService {
 				newVersion0 = new Version(currentVersion0.get());
 			} else {
 				logger.warn("No current version 0 found for Product");
-				newVersion0 = new Version();
-				Version.Barcodes barcodesCopy = new Version.Barcodes(Iterables.getLast(product.getVersion()).getBarcodes());
-				newVersion0.setBarcodes(barcodesCopy);
+				newVersion0 = new Version(Iterables.getLast(product.getVersion()));
+				newVersion0.setRepStartDate(null);
+				newVersion0.setRepEndDate(null);
+				newVersion0.setUnitNetWeight(null);
+				newVersion0.setDrainedWeight(null);
 			}
 			newVersion0.setVersion(0);
 			updatedVersions.add(0, newVersion0);
@@ -78,7 +80,7 @@ public class ProductVersionUpdaterService {
 
 	private boolean isCurrentVersion(Version version) {
 		LocalDate today = LocalDate.now();
-		return (!version.getRepStartDate().isAfter(today)) && (!version.getRepEndDate().isBefore(today));
+		return (version.getRepStartDate() != null && version.getRepEndDate() != null && !version.getRepStartDate().isAfter(today)) && (!version.getRepEndDate().isBefore(today));
 	}
 
 	private List<Version> removeExistingVersion0(List<Version> versionList) {
