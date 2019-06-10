@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.service.impl;
 
+import com.google.common.collect.Iterables;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
@@ -46,14 +47,18 @@ public class ProductVersionUpdaterService {
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
 		Optional<Version> currentVersion0 = findCurrentVersion0(product.getVersion());
 		List<Version> updatedVersions = removeExistingVersion0(product.getVersion());
+		Version newVersion0;
 		try {
 			if (currentVersion0.isPresent()) {
-				Version newVersion0 = new Version(currentVersion0.get());
-				newVersion0.setVersion(0);
-				updatedVersions.add(0, newVersion0);
+				newVersion0 = new Version(currentVersion0.get());
 			} else {
 				logger.warn("No current version 0 found for Product");
+				newVersion0 = new Version();
+				Version.Barcodes barcodesCopy = new Version.Barcodes(Iterables.getLast(product.getVersion()).getBarcodes());
+				newVersion0.setBarcodes(barcodesCopy);
 			}
+			newVersion0.setVersion(0);
+			updatedVersions.add(0, newVersion0);
 			product.setVersion(updatedVersions);
 			productVersionUpdater.update(product);
 			logger.info("Product version updated successfully");

@@ -36,7 +36,7 @@ public class ProductVersionUpdaterServiceTest {
 	private ProductVersionUpdaterService productVersionUpdaterService;
 
 	@Test
-	public void shouldUpdateVersionForExpiredVersion0() {
+	public void shouldUpdateVersionForExpiredVersion0Weights() {
 		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(getProductsWithExpiredVersion0());
 		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(Collections.emptyList());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
@@ -45,7 +45,7 @@ public class ProductVersionUpdaterServiceTest {
 	}
 
 	@Test
-	public void shouldUpdateVersionForNoVersion0() {
+	public void shouldUpdateVersionForNoVersion0Weights() {
 		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(Collections.emptyList());
 		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(getProductsWithNoVersion0());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
@@ -54,7 +54,7 @@ public class ProductVersionUpdaterServiceTest {
 	}
 
 	@Test
-	public void shouldRemoveVersion0IfNoCurrentVersionExists() {
+	public void shouldRemoveVersion0WeightsIfNoCurrentVersionExists() {
 		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(getProductsWithNoCurrentVersion());
 		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(Collections.emptyList());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
@@ -63,7 +63,7 @@ public class ProductVersionUpdaterServiceTest {
 	}
 
 	@Test
-	public void shouldNotAddVersion0IfNoCurrentVersionExists() {
+	public void shouldNotAddVersion0WeightsIfNoCurrentVersionExists() {
 		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(getProductsWithVersion0Removed());
 		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(Collections.emptyList());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
