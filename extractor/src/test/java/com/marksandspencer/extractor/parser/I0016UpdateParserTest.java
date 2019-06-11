@@ -1217,7 +1217,7 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void shouldNotCreateZeroVersionForSiteBlankWithNoCurrentDate() {
+	public void shouldNotCreateVersion0WeightForSiteBlankWithNoCurrentDate() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
@@ -1250,15 +1250,19 @@ public class I0016UpdateParserTest {
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 
+		assertEquals(resultProductList.get(0).getVersion().size(), 4);
 		assertTrue(REPEND_DATE3.equals(resultProductList.get(0).getVersion().get(2).getRepStartDate()));
 		assertTrue(REPEND_DATE2.equals(resultProductList.get(0).getVersion().get(1).getRepEndDate()));
-		assertNull(equals(resultProductList.get(0).getVersion().get(0).getRepEndDate()));
-		assertEquals(2.0, resultProductList.get(0).getVersion().get(2).getUnitNetWeight(), 0.1);
-		assertEquals(13.0, resultProductList.get(0).getVersion().get(2).getDrainedWeight(), 0.1);
+		assertNull(resultProductList.get(0).getVersion().get(0).getRepStartDate());
+		assertNull(resultProductList.get(0).getVersion().get(0).getRepEndDate());
+		assertNull(resultProductList.get(0).getVersion().get(0).getUnitNetWeight());
+		assertNull(resultProductList.get(0).getVersion().get(0).getDrainedWeight());
+		assertTrue(ARTICLE_NUMBER.equals(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpc().get(0)));
 		assertEquals(resultProductList.get(0).getVersion().get(0).getDepth(), resultProductList.get(0).getVersion().get(1).getDepth());
 		assertEquals(resultProductList.get(0).getVersion().get(0).getGrossWeight(), resultProductList.get(0).getVersion().get(1).getGrossWeight());
 		assertEquals(resultProductList.get(0).getVersion().get(0).getVolume(), resultProductList.get(0).getVersion().get(1).getVolume());
-		assertEquals(resultProductList.get(0).getVersion().size(), 4 );
+		assertEquals(2.0, resultProductList.get(0).getVersion().get(2).getUnitNetWeight(), 0.1);
+		assertEquals(13.0, resultProductList.get(0).getVersion().get(2).getDrainedWeight(), 0.1);
 	}
 
 	@Test

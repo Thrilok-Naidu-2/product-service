@@ -36,7 +36,7 @@ public class ProductVersionUpdaterServiceTest {
 	private ProductVersionUpdaterService productVersionUpdaterService;
 
 	@Test
-	public void shouldUpdateVersionForExpiredVersion0Weights() {
+	public void shouldUpdateVersionForExpiredVersion0() {
 		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(getProductsWithExpiredVersion0());
 		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(Collections.emptyList());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
