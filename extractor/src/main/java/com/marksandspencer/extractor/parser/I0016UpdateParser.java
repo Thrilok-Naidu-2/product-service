@@ -741,13 +741,14 @@ public class I0016UpdateParser {
                 I0016Message.FoodsUnitWeight foodsUnitWeightIndex = foodsUnitWeights.stream().filter(foodsUnitWeight -> findCurrentDateVersion(foodsUnitWeight)).findFirst().orElse(null);
 
                 if ( null != foodsUnitWeightIndex) {
-                    version.setVersion(versionId);
                     version.setRepStartDate(formatDate(foodsUnitWeightIndex.getStartDate()));
                     version.setRepEndDate(formatDate(foodsUnitWeightIndex.getEndDate()));
                     version.setUnitNetWeight(convertToInteger(foodsUnitWeightIndex.getUnitNetWeight()));
                     version.setDrainedWeight(convertToInteger(foodsUnitWeightIndex.getPackNetContent()));
-                    versions.add(version);
                 }
+
+                version.setVersion(versionId);
+                versions.add(version);
 
                 foodsUnitWeights.stream().forEach(foodsUnitWeight -> {
                     Version versionCopy = new Version();

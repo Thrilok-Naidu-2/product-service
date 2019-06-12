@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.service.impl;
 
+import com.google.common.collect.Iterables;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
@@ -46,14 +47,20 @@ public class ProductVersionUpdaterService {
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
 		Optional<Version> currentVersion0 = findCurrentVersion0(product.getVersion());
 		List<Version> updatedVersions = removeExistingVersion0(product.getVersion());
+		Version newVersion0;
 		try {
 			if (currentVersion0.isPresent()) {
-				Version newVersion0 = new Version(currentVersion0.get());
-				newVersion0.setVersion(0);
-				updatedVersions.add(0, newVersion0);
+				newVersion0 = new Version(currentVersion0.get());
 			} else {
 				logger.warn("No current version 0 found for Product");
+				newVersion0 = new Version(Iterables.getLast(product.getVersion()));
+				newVersion0.setRepStartDate(null);
+				newVersion0.setRepEndDate(null);
+				newVersion0.setUnitNetWeight(null);
+				newVersion0.setDrainedWeight(null);
 			}
+			newVersion0.setVersion(0);
+			updatedVersions.add(0, newVersion0);
 			product.setVersion(updatedVersions);
 			productVersionUpdater.update(product);
 			logger.info("Product version updated successfully");
@@ -73,7 +80,7 @@ public class ProductVersionUpdaterService {
 
 	private boolean isCurrentVersion(Version version) {
 		LocalDate today = LocalDate.now();
-		return (!version.getRepStartDate().isAfter(today)) && (!version.getRepEndDate().isBefore(today));
+		return (version.getRepStartDate() != null && version.getRepEndDate() != null && !version.getRepStartDate().isAfter(today)) && (!version.getRepEndDate().isBefore(today));
 	}
 
 	private List<Version> removeExistingVersion0(List<Version> versionList) {

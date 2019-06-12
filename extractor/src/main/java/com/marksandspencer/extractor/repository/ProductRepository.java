@@ -19,7 +19,7 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 	@Query(value = "{assortmentListType: \"Foods\", version: {$elemMatch: {version: 0, $or: [{repStartDate: {$gt :?0}}, {repEndDate: {$lt :?0}}]}}}")
 	List<Product> findFoodProductsWithIncorrectCurrentVersion(LocalDate date);
 
-	@Query(value = "{assortmentListType: \"Foods\", version: {$not: {$elemMatch:{version: 0}}}}")
+	@Query(value = "{assortmentListType: \"Foods\", version: {$elemMatch: {version: 0, repStartDate : {$exists : false}, repEndDate : {$exists : false}}}}")
 	List<Product> findFoodProductsWithNoCurrentVersion();
 
 }

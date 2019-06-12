@@ -16,8 +16,8 @@ import java.util.Collections;
 import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithCorrectVersion0;
 import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithExpiredVersion0;
 import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithNoCurrentVersion;
-import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithNoVersion0;
-import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithVersion0Removed;
+import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithNoVersion0Weights;
+import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithVersion0WeightsRemoved;
 import static java.util.Arrays.asList;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -45,30 +45,30 @@ public class ProductVersionUpdaterServiceTest {
 	}
 
 	@Test
-	public void shouldUpdateVersionForNoVersion0() {
+	public void shouldUpdateVersionForNoVersion0Weights() {
 		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(Collections.emptyList());
-		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(getProductsWithNoVersion0());
+		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(getProductsWithNoVersion0Weights());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
 
 		verify(productVersionUpdater, times(1)).update(getProductsWithCorrectVersion0().get(0));
 	}
 
 	@Test
-	public void shouldRemoveVersion0IfNoCurrentVersionExists() {
+	public void shouldRemoveVersion0WeightsIfNoCurrentVersionExists() {
 		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(getProductsWithNoCurrentVersion());
 		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(Collections.emptyList());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
 
-		verify(productVersionUpdater, times(1)).update(getProductsWithVersion0Removed().get(0));
+		verify(productVersionUpdater, times(1)).update(getProductsWithVersion0WeightsRemoved().get(0));
 	}
 
 	@Test
-	public void shouldNotAddVersion0IfNoCurrentVersionExists() {
-		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(getProductsWithVersion0Removed());
+	public void shouldNotAddVersion0WeightsIfNoCurrentVersionExists() {
+		when(productRepository.findFoodProductsWithIncorrectCurrentVersion(LocalDate.now())).thenReturn(getProductsWithVersion0WeightsRemoved());
 		when(productRepository.findFoodProductsWithNoCurrentVersion()).thenReturn(Collections.emptyList());
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
 
-		verify(productVersionUpdater, times(1)).update(getProductsWithVersion0Removed().get(0));
+		verify(productVersionUpdater, times(1)).update(getProductsWithVersion0WeightsRemoved().get(0));
 	}
 
 	@Test
@@ -84,7 +84,7 @@ public class ProductVersionUpdaterServiceTest {
 		productWithExpiredVersion0.setProductId(id1);
 		productWithExpiredVersion0.setParentProductId(parentId1);
 
-		Product productWithNoVersion0 = getProductsWithNoVersion0().get(0);
+		Product productWithNoVersion0 = getProductsWithNoVersion0Weights().get(0);
 		productWithNoVersion0.setProductId(id2);
 		productWithNoVersion0.setParentProductId(parentId2);
 
