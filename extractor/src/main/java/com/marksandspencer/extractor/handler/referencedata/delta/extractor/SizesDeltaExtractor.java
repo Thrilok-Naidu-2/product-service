@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler.referencedata.delta.extractor;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
+import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor;
 import org.slf4j.Logger;
@@ -20,7 +21,7 @@ public class SizesDeltaExtractor<T extends SizeCategory> implements DeltaExtract
 
 	private final SizesLookupDataExtractor lookupDataExtractor;
 
-	public SizesDeltaExtractor(final SizesLookupDataExtractor lookupDataExtractor) {
+	SizesDeltaExtractor(final SizesLookupDataExtractor lookupDataExtractor) {
 		this.lookupDataExtractor = lookupDataExtractor;
 	}
 
@@ -29,6 +30,24 @@ public class SizesDeltaExtractor<T extends SizeCategory> implements DeltaExtract
 		Map<SizeLookupKey, Size> currentSizes = lookupDataExtractor.extractLookupData(currentReferenceData);
 
 		Map<SizeLookupKey, Size> newSizes = lookupDataExtractor.extractLookupData(newReferenceData);
+
+		return extractDelta(currentSizes, newSizes);
+	}
+
+	@Override
+	public DeltaWithStats<SizesDelta> getDeltaWithStats(final List<? extends T> currentReferenceData, final List<? extends T> newReferenceData) {
+		Map<SizeLookupKey, Size> currentSizes = lookupDataExtractor.extractLookupData(currentReferenceData);
+
+		Map<SizeLookupKey, Size> newSizes = lookupDataExtractor.extractLookupData(newReferenceData);
+
+		SizesDelta delta = extractDelta(currentSizes, newSizes);
+
+		int totalChangeCount = delta.getSizesAdded().size() + delta.getSizesRemoved().size() + delta.getSizesChanged().size();
+
+		return new DeltaWithStats<>(currentSizes.size(), newSizes.size(), totalChangeCount, delta);
+	}
+
+	private SizesDelta extractDelta(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
 
 		Map<SizeLookupKey, Size> added = extractAddedSizes(currentSizes, newSizes);
 
