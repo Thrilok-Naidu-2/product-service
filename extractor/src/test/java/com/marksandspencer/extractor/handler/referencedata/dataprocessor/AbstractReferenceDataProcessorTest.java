@@ -2,8 +2,11 @@ package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
+import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
+import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
 import com.marksandspencer.extractor.exception.ReferenceDataParseException;
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
+import com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
@@ -26,7 +29,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-public abstract class AbstractReferenceDataProcessorTest<T> {
+public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceDataDelta, T extends ProductReferenceData> {
 
 	@Mock
 	private I0022Message i0022Message;
@@ -48,6 +51,8 @@ public abstract class AbstractReferenceDataProcessorTest<T> {
 	protected abstract ReferenceDataProcessor processor();
 
 	protected abstract ReferenceDataDeltaProcessor<T> deltaProcessor();
+
+	protected abstract DeltaExtractor<R, T> deltaExtractor();
 
 	@Test
 	public void shouldProcessInRightOrder() {

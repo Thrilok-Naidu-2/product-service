@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Map;
@@ -15,8 +14,7 @@ import java.util.Map;
 import static com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractorUtils.changedItems;
 import static com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractorUtils.itemsNotInOther;
 
-@Component
-public class SizesDeltaExtractor implements DeltaExtractor<SizesDelta, SizeCategory> {
+public class SizesDeltaExtractor<T extends SizeCategory> implements DeltaExtractor<SizesDelta, T> {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -26,7 +24,7 @@ public class SizesDeltaExtractor implements DeltaExtractor<SizesDelta, SizeCateg
 		this.lookupDataExtractor = lookupDataExtractor;
 	}
 
-	public SizesDelta getDelta(final List<? extends SizeCategory> currentReferenceData, final List<? extends SizeCategory> newReferenceData) {
+	public SizesDelta getDelta(final List<? extends T> currentReferenceData, final List<? extends T> newReferenceData) {
 
 		Map<SizeLookupKey, Size> currentSizes = lookupDataExtractor.extractLookupData(currentReferenceData);
 

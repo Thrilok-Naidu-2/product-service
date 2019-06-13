@@ -3,6 +3,9 @@ package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 import com.marksandspencer.extractor.cache.ColourCache;
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
+import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
+import com.marksandspencer.extractor.handler.referencedata.delta.extractor.ColoursDeltaExtractor;
+import com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.ColoursDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ColoursUpdater;
@@ -14,7 +17,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
-public class ColoursDataProcessorTest extends AbstractReferenceDataProcessorTest<ColourGroup> {
+public class ColoursDataProcessorTest extends AbstractReferenceDataProcessorTest<ColoursDelta, ColourGroup> {
 
 	@Mock
 	private ColourRepository repository;
@@ -30,6 +33,9 @@ public class ColoursDataProcessorTest extends AbstractReferenceDataProcessorTest
 
 	@Mock
 	private ColoursDeltaProcessor deltaProcessor;
+
+	@Mock
+	private ColoursDeltaExtractor deltaExtractor;
 
 	@InjectMocks
 	private ColoursDataProcessor processor;
@@ -63,5 +69,10 @@ public class ColoursDataProcessorTest extends AbstractReferenceDataProcessorTest
 	@Override
 	protected ReferenceDataDeltaProcessor<ColourGroup> deltaProcessor() {
 		return deltaProcessor;
+	}
+
+	@Override
+	protected DeltaExtractor<ColoursDelta, ColourGroup> deltaExtractor() {
+		return deltaExtractor;
 	}
 }

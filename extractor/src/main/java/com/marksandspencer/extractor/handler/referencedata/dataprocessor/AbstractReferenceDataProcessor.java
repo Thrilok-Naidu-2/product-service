@@ -2,6 +2,9 @@ package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
+import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
+import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
+import com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
@@ -13,7 +16,7 @@ import java.util.List;
 
 import static org.apache.commons.collections.CollectionUtils.isEmpty;
 
-public abstract class AbstractReferenceDataProcessor<T> implements ReferenceDataProcessor {
+public abstract class AbstractReferenceDataProcessor<R extends ReferenceDataDelta, T extends ProductReferenceData> implements ReferenceDataProcessor {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -27,12 +30,21 @@ public abstract class AbstractReferenceDataProcessor<T> implements ReferenceData
 
 	private final ReferenceDataDeltaProcessor<T> deltaProcessor;
 
-	public AbstractReferenceDataProcessor(final MongoRepository<T, String> repository, final ReferenceDataParser<T> parser, final ReferenceDataUpdater updater, final ReferenceDataCache cache, final ReferenceDataDeltaProcessor<T> deltaProcessor) {
+	private final DeltaExtractor<R, T> deltaExtractor;
+
+	public AbstractReferenceDataProcessor(
+			final MongoRepository<T, String> repository,
+			final ReferenceDataParser<T> parser,
+			final ReferenceDataUpdater updater,
+			final ReferenceDataCache cache,
+			final ReferenceDataDeltaProcessor<T> deltaProcessor,
+			final DeltaExtractor<R, T> deltaExtractor) {
 		this.repository = repository;
 		this.parser = parser;
 		this.updater = updater;
 		this.cache = cache;
 		this.deltaProcessor = deltaProcessor;
+		this.deltaExtractor = deltaExtractor;
 	}
 
 	@Override
