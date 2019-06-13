@@ -15,7 +15,7 @@ import static com.marksandspencer.extractor.handler.referencedata.delta.extracto
 import static com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractorUtils.itemsNotInOther;
 
 @Component
-public class ColoursDeltaExtractor {
+public class ColoursDeltaExtractor implements DeltaExtractor<ColoursDelta, ColourGroup> {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -25,7 +25,8 @@ public class ColoursDeltaExtractor {
 		this.lookupDataExtractor = lookupDataExtractor;
 	}
 
-	public ColoursDelta getDelta(final List<ColourGroup> currentReferenceData, final List<ColourGroup> newReferenceData) {
+	@Override
+	public ColoursDelta getDelta(final List<? extends ColourGroup> currentReferenceData, final List<? extends ColourGroup> newReferenceData) {
 
 		Map<String, Colour> currentColours = lookupDataExtractor.extractLookupData(currentReferenceData);
 

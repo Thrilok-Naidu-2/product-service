@@ -16,7 +16,7 @@ import static com.marksandspencer.extractor.handler.referencedata.delta.extracto
 import static com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractorUtils.itemsNotInOther;
 
 @Component
-public class SizesDeltaExtractor {
+public class SizesDeltaExtractor implements DeltaExtractor<SizesDelta, SizeCategory> {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -26,7 +26,7 @@ public class SizesDeltaExtractor {
 		this.lookupDataExtractor = lookupDataExtractor;
 	}
 
-	public <T extends SizeCategory> SizesDelta getDelta(final List<T> currentReferenceData, final List<T> newReferenceData) {
+	public SizesDelta getDelta(final List<? extends SizeCategory> currentReferenceData, final List<? extends SizeCategory> newReferenceData) {
 
 		Map<SizeLookupKey, Size> currentSizes = lookupDataExtractor.extractLookupData(currentReferenceData);
 
