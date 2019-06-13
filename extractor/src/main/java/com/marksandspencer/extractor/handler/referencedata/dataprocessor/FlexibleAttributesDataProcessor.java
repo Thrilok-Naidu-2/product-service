@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.referencedata.delta.FlexibleAttribut
 import com.marksandspencer.extractor.handler.referencedata.delta.extractor.FlexibleAttributesDeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.FlexibleAttributesDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.FlexibleAttributesUpdater;
+import com.marksandspencer.extractor.handler.referencedata.validate.ReferenceDataChangeValidator;
 import com.marksandspencer.extractor.parser.referencedata.FlexibleAttributeParser;
 import com.marksandspencer.extractor.repository.referencedata.FlexibleAttributeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +22,8 @@ public class FlexibleAttributesDataProcessor extends AbstractReferenceDataProces
 			final FlexibleAttributesUpdater updater,
 			final FlexibleAttributeCache cache,
 			final FlexibleAttributesDeltaProcessor deltaProcessor,
-			final FlexibleAttributesDeltaExtractor deltaExtractor) {
-		super(repository, parser, updater, cache, deltaProcessor, deltaExtractor);
+			final FlexibleAttributesDeltaExtractor deltaExtractor,
+			final ReferenceDataChangeValidator changeValidator) {
+		super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
 	}
 }

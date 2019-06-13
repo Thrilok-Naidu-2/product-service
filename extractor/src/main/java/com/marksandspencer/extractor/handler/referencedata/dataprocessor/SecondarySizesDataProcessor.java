@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.handler.referencedata.delta.extractor.SecondarySizesDeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.SecondarySizesDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.SecondarySizesUpdater;
+import com.marksandspencer.extractor.handler.referencedata.validate.SizeChangeValidator;
 import com.marksandspencer.extractor.parser.referencedata.SecondarySizeParser;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +22,8 @@ public class SecondarySizesDataProcessor extends AbstractReferenceDataProcessor<
 			final SecondarySizesUpdater updater,
 			final SecondarySizeCache cache,
 			final SecondarySizesDeltaProcessor deltaProcessor,
-			final SecondarySizesDeltaExtractor deltaExtractor) {
-		super(repository, parser, updater, cache, deltaProcessor, deltaExtractor);
+			final SecondarySizesDeltaExtractor deltaExtractor,
+			final SizeChangeValidator changeValidator) {
+		super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
 	}
 }

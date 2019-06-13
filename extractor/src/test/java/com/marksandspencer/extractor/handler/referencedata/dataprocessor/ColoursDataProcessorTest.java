@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.handler.referencedata.delta.processor.Colou
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ColoursUpdater;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
+import com.marksandspencer.extractor.handler.referencedata.validate.ColoursChangeValidator;
 import com.marksandspencer.extractor.parser.referencedata.ColourParser;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
@@ -36,6 +37,9 @@ public class ColoursDataProcessorTest extends AbstractReferenceDataProcessorTest
 
 	@Mock
 	private ColoursDeltaExtractor deltaExtractor;
+
+	@Mock
+	private ColoursChangeValidator changeValidator;
 
 	@InjectMocks
 	private ColoursDataProcessor processor;

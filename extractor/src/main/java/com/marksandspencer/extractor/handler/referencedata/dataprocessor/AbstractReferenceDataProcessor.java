@@ -3,10 +3,12 @@ package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
+import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
 import com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
+import com.marksandspencer.extractor.handler.referencedata.validate.ReferenceDataChangeValidator;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,19 +34,23 @@ public abstract class AbstractReferenceDataProcessor<R extends ReferenceDataDelt
 
 	private final DeltaExtractor<R, T> deltaExtractor;
 
+	private final ReferenceDataChangeValidator<R> changeValidator;
+
 	public AbstractReferenceDataProcessor(
 			final MongoRepository<T, String> repository,
 			final ReferenceDataParser<T> parser,
 			final ReferenceDataUpdater updater,
 			final ReferenceDataCache cache,
 			final ReferenceDataDeltaProcessor<T> deltaProcessor,
-			final DeltaExtractor<R, T> deltaExtractor) {
+			final DeltaExtractor<R, T> deltaExtractor,
+			final ReferenceDataChangeValidator<R> changeValidator) {
 		this.repository = repository;
 		this.parser = parser;
 		this.updater = updater;
 		this.cache = cache;
 		this.deltaProcessor = deltaProcessor;
 		this.deltaExtractor = deltaExtractor;
+		this.changeValidator = changeValidator;
 	}
 
 	@Override
@@ -55,6 +61,10 @@ public abstract class AbstractReferenceDataProcessor<R extends ReferenceDataDelt
 		List<T> currentReferenceData = repository.findAll();
 
 		List<T> newReferenceData = parser.parse(i0022Message);
+
+		DeltaWithStats<R> deltaWithStats = deltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
+
+		changeValidator.validate(deltaWithStats);
 
 		updater.update(newReferenceData);
 

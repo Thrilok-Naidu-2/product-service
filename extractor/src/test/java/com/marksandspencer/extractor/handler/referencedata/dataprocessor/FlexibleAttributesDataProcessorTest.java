@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.handler.referencedata.delta.processor.Flexi
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.FlexibleAttributesUpdater;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
+import com.marksandspencer.extractor.handler.referencedata.validate.FlexibleAttributesChangeValidator;
 import com.marksandspencer.extractor.parser.referencedata.FlexibleAttributeParser;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
 import com.marksandspencer.extractor.repository.referencedata.FlexibleAttributeRepository;
@@ -36,6 +37,9 @@ public class FlexibleAttributesDataProcessorTest extends AbstractReferenceDataPr
 
 	@Mock
 	private FlexibleAttributesDeltaExtractor deltaExtractor;
+
+	@Mock
+	private FlexibleAttributesChangeValidator changeValidator;
 
 	@InjectMocks
 	private FlexibleAttributesDataProcessor processor;
