@@ -4,12 +4,9 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCatego
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.handler.referencedata.delta.extractor.SizesDeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.event.AbstractReferenceDataDeltasEventHandler;
-import com.marksandspencer.extractor.handler.referencedata.event.PrimarySizeDeltasEventHandler;
-import com.marksandspencer.extractor.handler.referencedata.event.SecondarySizeDeltasEventHandler;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
@@ -21,49 +18,40 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-public class SizesDeltaProcessorTest {
+public abstract class SizesDeltaProcessorTest<T extends SizeCategory> {
 
-	@Mock
-	private List<SizeCategory> currentReferenceData;
+	private List<T> currentReferenceData;
 
-	@Mock
-	private List<SizeCategory> newReferenceData;
+	private List<T> newReferenceData;
 
-	@Mock
-	private SizesDeltaExtractor deltaExtractor;
-
-	@Mock
-	private PrimarySizeDeltasEventHandler primarySizeDeltasEventHandler;
-
-	@InjectMocks
-	private PrimarySizesDeltaProcessor primarySizesDeltaUpdater;
-
-	@Mock
-	private SecondarySizeDeltasEventHandler secondarySizeDeltasEventHandler;
-
-	@InjectMocks
-	private SecondarySizesDeltaProcessor secondarySizesDeltaUpdater;
+	private SizesDeltaExtractor<T> sizesDeltaExtractor;
 
 	private AbstractReferenceDataDeltasEventHandler sizeDeltasEventHandler;
 
-	private AbstractSizesDeltaProcessor sizesDeltaUpdater;
+	private AbstractSizesDeltaProcessor<T> sizesDeltaUpdater;
 
-	@Test
-	public void shouldProcessProductPrimarySizeReferenceDataDeltaEvent() {
-		sizeDeltasEventHandler = primarySizeDeltasEventHandler;
-		sizesDeltaUpdater = primarySizesDeltaUpdater;
+	protected abstract List<T> getCurrentReferenceData();
 
-		shouldProcessProductSizeReferenceDataDeltaEventForAddedSizeDelta();
-		shouldProcessProductSizeReferenceDataDeltaEventForRemovedSizeDelta();
-		shouldProcessProductSizeReferenceDataDeltaEventForChangedSizeDelta();
-		shouldNotProcessProductSizeReferenceDataDeltaEventForNoSizeDelta();
+	protected abstract List<T> getNewReferenceData();
+
+	protected abstract SizesDeltaExtractor<T> getSizesDeltaExtractor();
+
+	protected abstract AbstractReferenceDataDeltasEventHandler getSizeDeltasEventHandler();
+
+	protected abstract AbstractSizesDeltaProcessor<T> getSizesDeltaUpdater();
+
+	@BeforeEach
+	public void update() {
+
+		currentReferenceData = getCurrentReferenceData();
+		newReferenceData = getNewReferenceData();
+		sizesDeltaExtractor = getSizesDeltaExtractor();
+		sizeDeltasEventHandler = getSizeDeltasEventHandler();
+		sizesDeltaUpdater = getSizesDeltaUpdater();
 	}
 
 	@Test
-	public void shouldProcessProductSecondarySizeReferenceDataDeltaEvent() {
-		sizeDeltasEventHandler = secondarySizeDeltasEventHandler;
-		sizesDeltaUpdater = secondarySizesDeltaUpdater;
-
+	public void shouldProcessProductSizeReferenceDataDeltaEvent() {
 		shouldProcessProductSizeReferenceDataDeltaEventForAddedSizeDelta();
 		shouldProcessProductSizeReferenceDataDeltaEventForRemovedSizeDelta();
 		shouldProcessProductSizeReferenceDataDeltaEventForChangedSizeDelta();
@@ -74,7 +62,7 @@ public class SizesDeltaProcessorTest {
 
 		SizesDelta addedSizeDelta = new SizesDelta(getDefaultSizes(), emptyMap(), emptyMap());
 
-		when(deltaExtractor.getDelta(currentReferenceData, newReferenceData)).thenReturn(addedSizeDelta);
+		when(sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData)).thenReturn(addedSizeDelta);
 		sizesDeltaUpdater.processDelta(currentReferenceData, newReferenceData);
 
 		verify(sizeDeltasEventHandler, times(1)).process(addedSizeDelta);
@@ -84,7 +72,7 @@ public class SizesDeltaProcessorTest {
 
 		SizesDelta removedSizeDelta = new SizesDelta(emptyMap(), getDefaultSizes(), emptyMap());
 
-		when(deltaExtractor.getDelta(currentReferenceData, newReferenceData)).thenReturn(removedSizeDelta);
+		when(sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData)).thenReturn(removedSizeDelta);
 		sizesDeltaUpdater.processDelta(currentReferenceData, newReferenceData);
 
 		verify(sizeDeltasEventHandler, times(1)).process(removedSizeDelta);
@@ -94,7 +82,7 @@ public class SizesDeltaProcessorTest {
 
 		SizesDelta changedSizeDelta = new SizesDelta(emptyMap(), emptyMap(), getDefaultSizes());
 
-		when(deltaExtractor.getDelta(currentReferenceData, newReferenceData)).thenReturn(changedSizeDelta);
+		when(sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData)).thenReturn(changedSizeDelta);
 		sizesDeltaUpdater.processDelta(currentReferenceData, newReferenceData);
 
 		verify(sizeDeltasEventHandler, times(1)).process(changedSizeDelta);
@@ -102,11 +90,12 @@ public class SizesDeltaProcessorTest {
 
 	public void shouldNotProcessProductSizeReferenceDataDeltaEventForNoSizeDelta() {
 
-		SizesDelta changedPrimarySizeDelta = new SizesDelta(emptyMap(), emptyMap(), emptyMap());
+		SizesDelta changedSizeDelta = new SizesDelta(emptyMap(), emptyMap(), emptyMap());
 
-		when(deltaExtractor.getDelta(currentReferenceData, newReferenceData)).thenReturn(changedPrimarySizeDelta);
+		when(sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData)).thenReturn(changedSizeDelta);
 		sizesDeltaUpdater.processDelta(currentReferenceData, newReferenceData);
 
-		verify(sizeDeltasEventHandler, times(0)).process(changedPrimarySizeDelta);
+		verify(sizeDeltasEventHandler, times(0)).process(changedSizeDelta);
 	}
+
 }
