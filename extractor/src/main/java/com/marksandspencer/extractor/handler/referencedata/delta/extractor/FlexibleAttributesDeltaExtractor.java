@@ -15,14 +15,6 @@ public class FlexibleAttributesDeltaExtractor implements DeltaExtractor<Flexible
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Override
-	public FlexibleAttributesDelta getDelta(final List<? extends FlexibleAttribute> currentReferenceData, final List<? extends FlexibleAttribute> newReferenceData) {
-
-		logger.info("NOP. Flexible attribute Delta Extractor is not supported yet.");
-
-		return null;
-	}
-
-	@Override
 	public DeltaWithStats<FlexibleAttributesDelta> getDeltaWithStats(final List<? extends FlexibleAttribute> currentReferenceData, final List<? extends FlexibleAttribute> newReferenceData) {
 		logger.info("NOP. Flexible attribute Delta Extractor is not supported yet.");
 

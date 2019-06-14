@@ -27,16 +27,6 @@ public class ColoursDeltaExtractor implements DeltaExtractor<ColoursDelta, Colou
 	}
 
 	@Override
-	public ColoursDelta getDelta(final List<? extends ColourGroup> currentReferenceData, final List<? extends ColourGroup> newReferenceData) {
-
-		Map<String, Colour> currentColours = lookupDataExtractor.extractLookupData(currentReferenceData);
-
-		Map<String, Colour> newColours = lookupDataExtractor.extractLookupData(newReferenceData);
-
-		return extractDelta(currentColours, newColours);
-	}
-
-	@Override
 	public DeltaWithStats<ColoursDelta> getDeltaWithStats(final List<? extends ColourGroup> currentReferenceData, final List<? extends ColourGroup> newReferenceData) {
 		Map<String, Colour> currentColours = lookupDataExtractor.extractLookupData(currentReferenceData);
 
