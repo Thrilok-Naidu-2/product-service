@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler.referencedata.dataprocessor;
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
+import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
 import com.marksandspencer.extractor.exception.ReferenceDataParseException;
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
@@ -41,6 +42,9 @@ public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceData
 	@Mock
 	private List<T> newReferenceData;
 
+	@Mock
+	private DeltaWithStats<R> deltaWithStats;
+
 	protected abstract MongoRepository<T, String> repository();
 
 	protected abstract ReferenceDataParser<T> parser();
@@ -64,11 +68,17 @@ public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceData
 
 		when(parser().parse(i0022Message)).thenReturn(newReferenceData);
 
+		when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
+
 		processor().processData(i0022Message);
 
-		InOrder inOrder = inOrder(repository(), updater(), cache(), deltaProcessor());
+		InOrder inOrder = inOrder(repository(), deltaExtractor(), changeValidator(), updater(), cache(), deltaProcessor());
 
 		inOrder.verify(repository()).findAll();
+
+		inOrder.verify(deltaExtractor()).getDeltaWithStats(currentReferenceData, newReferenceData);
+
+		inOrder.verify(changeValidator()).validate(deltaWithStats);
 
 		inOrder.verify(updater()).update(newReferenceData);
 

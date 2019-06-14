@@ -55,7 +55,7 @@ public abstract class AbstractReferenceDataProcessor<R extends ReferenceDataDelt
 
 	@Override
 	public void processData(final I0022Message i0022Message) {
-		//The processing order of the different stages is important.
+		// !!! The processing order of the different stages is important. !!!
 
 		//We need the get the current reference data before we save the new one.
 		List<T> currentReferenceData = repository.findAll();
@@ -66,23 +66,27 @@ public abstract class AbstractReferenceDataProcessor<R extends ReferenceDataDelt
 
 		changeValidator.validate(deltaWithStats);
 
+		//We should persist the new data only if the changes are passed validation
 		updater.update(newReferenceData);
 
 		//The cache should be refresh after the new reference data is saved.
 		cache.refresh();
 
+		//Update should happen only after the data is persisted and the cache is refreshed, to avoid/minimize potential race conditions between bulk update and SAP message processing.
 		processDelta(currentReferenceData, newReferenceData);
 	}
 
 	private void processDelta(final List<T> currentReferenceData, List<T> newReferenceData) {
 		if (isEmpty(currentReferenceData)) {
+			//This is the case of initial load, when we would like to persist the data but do not do bulk update.
 			// We do not calculate and update delta for initial loads.
-			// This is to avoid the situation of bulk update of all products at initial load, because it would be very expensive.
+			// This is to avoid the situation of bulk update of all products at initial load, because it would be very expensive and unnecessary.
 			logger.info("Skipping delta update because no existing reference data was found. Avoiding full update.");
 			return;
 		}
 
 		if (isEmpty(newReferenceData)) {
+			//TODO: This case check may not needed any more, cause the change validation should cover it. Remove if proved that is not needed
 			//We would like to avoid removing all reference data from all products because of any unexpected data error.
 			// It would be expensive to set it back.
 			logger.error("Skipping delta update because no new reference data was found. Unexpected state of data.");
