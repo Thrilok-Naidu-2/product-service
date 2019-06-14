@@ -22,6 +22,9 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 public class FlexibleAttributesDataProcessorTest extends AbstractReferenceDataProcessorTest<FlexibleAttributesDelta, FlexibleAttribute> {
 
 	@Mock
+	private FlexibleAttributesDelta delta;
+
+	@Mock
 	private FlexibleAttributeRepository repository;
 
 	@Mock
@@ -72,7 +75,7 @@ public class FlexibleAttributesDataProcessorTest extends AbstractReferenceDataPr
 	}
 
 	@Override
-	protected ReferenceDataDeltaProcessor<FlexibleAttribute> deltaProcessor() {
+	protected ReferenceDataDeltaProcessor<FlexibleAttributesDelta> deltaProcessor() {
 		return deltaProcessor;
 	}
 
@@ -84,5 +87,10 @@ public class FlexibleAttributesDataProcessorTest extends AbstractReferenceDataPr
 	@Override
 	protected ReferenceDataChangeValidator<FlexibleAttributesDelta> changeValidator() {
 		return changeValidator;
+	}
+
+	@Override
+	protected FlexibleAttributesDelta getDelta() {
+		return delta;
 	}
 }

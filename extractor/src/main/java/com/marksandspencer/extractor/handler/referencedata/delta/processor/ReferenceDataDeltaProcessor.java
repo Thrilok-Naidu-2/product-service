@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.handler.referencedata.delta.processor;
 
-import java.util.List;
+import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
 
-public interface ReferenceDataDeltaProcessor<T> {
+public interface ReferenceDataDeltaProcessor<R extends ReferenceDataDelta> {
 
-	void processDelta(final List<T> currentReferenceData, List<T> newReferenceData);
+	void processDelta(final R delta);
 }
