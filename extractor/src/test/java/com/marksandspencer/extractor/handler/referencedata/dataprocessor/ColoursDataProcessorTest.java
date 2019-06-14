@@ -11,6 +11,7 @@ import com.marksandspencer.extractor.handler.referencedata.delta.processor.Refer
 import com.marksandspencer.extractor.handler.referencedata.update.ColoursUpdater;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
 import com.marksandspencer.extractor.handler.referencedata.validate.ColoursChangeValidator;
+import com.marksandspencer.extractor.handler.referencedata.validate.ReferenceDataChangeValidator;
 import com.marksandspencer.extractor.parser.referencedata.ColourParser;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
@@ -78,5 +79,10 @@ public class ColoursDataProcessorTest extends AbstractReferenceDataProcessorTest
 	@Override
 	protected DeltaExtractor<ColoursDelta, ColourGroup> deltaExtractor() {
 		return deltaExtractor;
+	}
+
+	@Override
+	protected ReferenceDataChangeValidator<ColoursDelta> changeValidator() {
+		return changeValidator;
 	}
 }

@@ -9,6 +9,7 @@ import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
 import com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
+import com.marksandspencer.extractor.handler.referencedata.validate.ReferenceDataChangeValidator;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -53,6 +54,8 @@ public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceData
 	protected abstract ReferenceDataDeltaProcessor<T> deltaProcessor();
 
 	protected abstract DeltaExtractor<R, T> deltaExtractor();
+
+	protected  abstract ReferenceDataChangeValidator<R> changeValidator();
 
 	@Test
 	public void shouldProcessInRightOrder() {

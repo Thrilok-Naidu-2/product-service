@@ -10,7 +10,8 @@ import com.marksandspencer.extractor.handler.referencedata.delta.processor.Prima
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.PrimarySizesUpdater;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
-import com.marksandspencer.extractor.handler.referencedata.validate.SizeChangeValidator;
+import com.marksandspencer.extractor.handler.referencedata.validate.PrimarySizeChangeValidator;
+import com.marksandspencer.extractor.handler.referencedata.validate.ReferenceDataChangeValidator;
 import com.marksandspencer.extractor.parser.referencedata.PrimarySizeParser;
 import com.marksandspencer.extractor.parser.referencedata.ReferenceDataParser;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
@@ -39,7 +40,7 @@ public class PrimarySizesDataProcessorTest extends AbstractReferenceDataProcesso
 	private PrimarySizesDeltaExtractor deltaExtractor;
 
 	@Mock
-	private SizeChangeValidator changeValidator;
+	private PrimarySizeChangeValidator changeValidator;
 
 	@InjectMocks
 	private PrimarySizesDataProcessor processor;
@@ -77,5 +78,10 @@ public class PrimarySizesDataProcessorTest extends AbstractReferenceDataProcesso
 	@Override
 	protected DeltaExtractor<SizesDelta, PrimarySizeCategory> deltaExtractor() {
 		return deltaExtractor;
+	}
+
+	@Override
+	protected ReferenceDataChangeValidator<SizesDelta> changeValidator() {
+		return changeValidator;
 	}
 }

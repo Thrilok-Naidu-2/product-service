@@ -1,8 +1,15 @@
 package com.marksandspencer.extractor.handler.referencedata.validate;
 
+import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.FlexibleAttributesDelta;
 import org.springframework.stereotype.Component;
 
 @Component
 public class FlexibleAttributesChangeValidator extends ReferenceDataChangeValidator<FlexibleAttributesDelta> {
+
+	@Override
+	public void validate(DeltaWithStats<FlexibleAttributesDelta> deltaWithStats) {
+		//NOP. We do not validate flexible attributes atm, because we do not update them either.
+	}
+
 }
