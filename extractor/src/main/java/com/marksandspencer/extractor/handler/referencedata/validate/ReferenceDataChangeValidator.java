@@ -12,7 +12,7 @@ public class ReferenceDataChangeValidator<T extends ReferenceDataDelta> {
 
 	public void validate(DeltaWithStats<T> deltaWithStats) {
 
-		if (deltaWithStats.getOrigCount() == 0) {
+		if (deltaWithStats != null && deltaWithStats.getOrigCount() == 0) {
 			//Pass it to enable initial load of reference data
 			return;
 		}
