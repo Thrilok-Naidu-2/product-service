@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class SecondarySizesChangeValidator extends ReferenceDataChangeValidator<SizesDelta> {
 
-	public SecondarySizesChangeValidator(@Value("${referenceDataDeltaThreshold.secondarySize}") Integer secondarySizeReferenceDataDeltaThreshold) {
-		super(secondarySizeReferenceDataDeltaThreshold);
+	public SecondarySizesChangeValidator(@Value("${referenceDataDelta.maxChangePercentage.secondarySize}") Integer secondarySizesMaxChangePercentage) {
+		super(secondarySizesMaxChangePercentage);
 	}
 }
