@@ -22,6 +22,9 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 public class ColoursDataProcessorTest extends AbstractReferenceDataProcessorTest<ColoursDelta, ColourGroup> {
 
 	@Mock
+	private ColoursDelta delta;
+
+	@Mock
 	private ColourRepository repository;
 
 	@Mock
@@ -72,7 +75,7 @@ public class ColoursDataProcessorTest extends AbstractReferenceDataProcessorTest
 	}
 
 	@Override
-	protected ReferenceDataDeltaProcessor<ColourGroup> deltaProcessor() {
+	protected ReferenceDataDeltaProcessor<ColoursDelta> deltaProcessor() {
 		return deltaProcessor;
 	}
 
@@ -84,5 +87,10 @@ public class ColoursDataProcessorTest extends AbstractReferenceDataProcessorTest
 	@Override
 	protected ReferenceDataChangeValidator<ColoursDelta> changeValidator() {
 		return changeValidator;
+	}
+
+	@Override
+	protected ColoursDelta getDelta() {
+		return delta;
 	}
 }

@@ -8,8 +8,6 @@ import java.util.List;
 
 public interface DeltaExtractor<R extends ReferenceDataDelta, T extends ProductReferenceData> {
 
-	R getDelta(final List<? extends T> currentReferenceData, final List<? extends T> newReferenceData);
-
 	DeltaWithStats<R> getDeltaWithStats(final List<? extends T> currentReferenceData, final List<? extends T> newReferenceData);
 
 }

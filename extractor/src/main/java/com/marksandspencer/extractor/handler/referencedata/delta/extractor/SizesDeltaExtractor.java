@@ -25,15 +25,6 @@ public class SizesDeltaExtractor<T extends SizeCategory> implements DeltaExtract
 		this.lookupDataExtractor = lookupDataExtractor;
 	}
 
-	public SizesDelta getDelta(final List<? extends T> currentReferenceData, final List<? extends T> newReferenceData) {
-
-		Map<SizeLookupKey, Size> currentSizes = lookupDataExtractor.extractLookupData(currentReferenceData);
-
-		Map<SizeLookupKey, Size> newSizes = lookupDataExtractor.extractLookupData(newReferenceData);
-
-		return extractDelta(currentSizes, newSizes);
-	}
-
 	@Override
 	public DeltaWithStats<SizesDelta> getDeltaWithStats(final List<? extends T> currentReferenceData, final List<? extends T> newReferenceData) {
 		Map<SizeLookupKey, Size> currentSizes = lookupDataExtractor.extractLookupData(currentReferenceData);

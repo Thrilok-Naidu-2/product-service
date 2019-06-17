@@ -22,6 +22,9 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 public class SecondarySizesDataProcessorTest extends AbstractReferenceDataProcessorTest<SizesDelta, SecondarySizeCategory> {
 
 	@Mock
+	private SizesDelta delta;
+
+	@Mock
 	private SecondarySizeRepository repository;
 
 	@Mock
@@ -71,7 +74,7 @@ public class SecondarySizesDataProcessorTest extends AbstractReferenceDataProces
 	}
 
 	@Override
-	protected ReferenceDataDeltaProcessor<SecondarySizeCategory> deltaProcessor() {
+	protected ReferenceDataDeltaProcessor<SizesDelta> deltaProcessor() {
 		return deltaProcessor;
 	}
 
@@ -83,6 +86,11 @@ public class SecondarySizesDataProcessorTest extends AbstractReferenceDataProces
 	@Override
 	protected ReferenceDataChangeValidator<SizesDelta> changeValidator() {
 		return changeValidator;
+	}
+
+	@Override
+	protected SizesDelta getDelta() {
+		return delta;
 	}
 
 }
