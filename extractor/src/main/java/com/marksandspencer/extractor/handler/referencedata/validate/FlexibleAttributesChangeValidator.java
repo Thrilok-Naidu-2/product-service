@@ -11,5 +11,4 @@ public class FlexibleAttributesChangeValidator extends ReferenceDataChangeValida
 	public void validate(DeltaWithStats<FlexibleAttributesDelta> deltaWithStats) {
 		//NOP. We do not validate flexible attributes atm, because we do not update them either.
 	}
-
 }

@@ -80,6 +80,11 @@ parser:
 server:
   port: 8080
 
+referenceDataDelta:
+  maxChangePercentage:
+    colour: 100
+    primarySize: 100
+    secondarySize: 100
 
 management:
   endpoint:

@@ -31,7 +31,8 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
-@TestPropertySource(properties = {"kafka.referenceDataDeltaEvent.enabled=true"})
+
+@TestPropertySource(properties = {"kafka.referenceDataDeltaEvent.enabled=true", "referenceDataDelta.maxChangePercentage.colour=100", "referenceDataDelta.maxChangePercentage.primarySize=100", "referenceDataDelta.maxChangePercentage.secondarySize=100"})
 public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends ProductReferenceData> extends AbstractReferenceDataAcceptanceTest<T> {
 
 	@Value("${kafka.i0016.topic}")
