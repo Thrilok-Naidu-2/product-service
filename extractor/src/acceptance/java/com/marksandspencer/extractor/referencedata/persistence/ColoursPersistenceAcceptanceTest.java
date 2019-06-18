@@ -5,12 +5,16 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
+import com.marksandspencer.extractor.handler.referencedata.validate.ColoursChangeValidator;
+import com.marksandspencer.extractor.handler.referencedata.validate.ReferenceDataChangeValidator;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.context.ApplicationContext;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.util.ReflectionUtils;
 
 import java.util.Arrays;
 
@@ -71,6 +75,8 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
     private final String colourOutOfSequence = ProductReferenceDataFactory.getColourOutOfSequenceMessage();
 
+    @Autowired
+    ApplicationContext applicationContext;
 
     @Autowired
     private ColourRepository colourRepository;
@@ -225,6 +231,36 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
     }
 
     @Test
+    public void shouldNotAddColoursIfDeltaExceedingThreshold() throws Exception {
+        setDeltaMaxChangePercentage(20);
+
+        sendAndAssertDefaultMessage();
+
+        prepareForNextMqMessage();
+
+        sendAndProcessMqMessage(I0022_COLOUR_ADDED);
+        assertReferenceDataIsAs(RESULT_COLOUR_DEFAULT);
+
+        //Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
+        setDeltaMaxChangePercentage(9999);
+    }
+
+    @Test
+    public void shouldNotRemoveColoursIfDeltaExceedingThreshold() throws Exception {
+        setDeltaMaxChangePercentage(20);
+
+        sendAndAssertDefaultMessage();
+
+        prepareForNextMqMessage();
+
+        sendAndProcessMqMessage(I0022_COLOUR_REMOVED);
+        assertReferenceDataIsAs(RESULT_COLOUR_DEFAULT);
+
+        //Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
+        setDeltaMaxChangePercentage(9999);
+    }
+
+    @Test
     public void shouldChangeColourDescription() throws Exception {
         sendAndAssertDefaultMessage();
 
@@ -252,6 +288,10 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
         sendAndProcessMqMessage(I0022_COLOUR_DESCRIPTION_REMOVED);
         assertReferenceDataIsAs(RESULT_COLOUR_DESCRIPTION_REMOVED);
+    }
+
+    private void setDeltaMaxChangePercentage(int thresholdPercentage) throws NoSuchFieldException {
+        ReflectionUtils.setField(ReferenceDataChangeValidator.class.getField("maxChangePercentage"), applicationContext.getBean(ColoursChangeValidator.class), thresholdPercentage);
     }
 
 }

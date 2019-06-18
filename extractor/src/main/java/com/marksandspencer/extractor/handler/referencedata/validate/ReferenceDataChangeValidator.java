@@ -6,7 +6,7 @@ import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
 
 public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta> {
 
-	private int maxChangePercentage;
+	public int maxChangePercentage;
 
 	public ReferenceDataChangeValidator() {
 	}
@@ -25,7 +25,7 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 	}
 
 	private boolean exceededMaxChangePercentage(DeltaWithStats<T> deltaWithStats) {
-		return ((getChangeCount(deltaWithStats) / deltaWithStats.getOrigCount()) * 100) > maxChangePercentage;
+		return ((getChangeCount(deltaWithStats) * 100) / deltaWithStats.getOrigCount()) >= maxChangePercentage;
 	}
 
 	protected abstract int getChangeCount(DeltaWithStats<T> deltaWithStats);
