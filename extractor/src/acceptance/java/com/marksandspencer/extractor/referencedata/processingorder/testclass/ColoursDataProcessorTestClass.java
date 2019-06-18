@@ -13,15 +13,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
-import java.util.concurrent.atomic.AtomicInteger;
-
 @Component
 @Profile("asyncTest")
-public class ColoursDataProcessorTestClass extends ColoursDataProcessor {
+public class ColoursDataProcessorTestClass extends ColoursDataProcessor implements DelayableDataProcessor {
 
-	private static AtomicInteger delayInMs =  new AtomicInteger(2000);
-
-	private static int delayReduceAmount = 1000;
+	private DecrementingDelay decrementingDelay;
 
 	@Autowired
 	public ColoursDataProcessorTestClass(
@@ -40,7 +36,7 @@ public class ColoursDataProcessorTestClass extends ColoursDataProcessor {
 	public void processData(final I0022Message i0022Message) {
 
 		try {
-			Thread.sleep(getSleepTimeInMs());
+			Thread.sleep(decrementingDelay.getDelayInMs());
 		} catch (InterruptedException e) {
 			throw new RuntimeException(e);
 		}
@@ -48,15 +44,8 @@ public class ColoursDataProcessorTestClass extends ColoursDataProcessor {
 		super.processData(i0022Message);
 	}
 
-	private long getSleepTimeInMs() {
-		return delayInMs.getAndAdd(-1 * delayReduceAmount);
-	}
-
-	public static void setDelayInMs(final int delay) {
-		delayInMs = new AtomicInteger(delay);
-	}
-
-	public static void setDelayReduceAmount(final int amount) {
-		delayReduceAmount = amount;
+	@Override
+	public void setDecrementingDelay(final DecrementingDelay decrementingDelay) {
+		this.decrementingDelay = decrementingDelay;
 	}
 }

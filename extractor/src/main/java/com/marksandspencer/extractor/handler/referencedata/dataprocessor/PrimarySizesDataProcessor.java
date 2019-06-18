@@ -10,9 +10,11 @@ import com.marksandspencer.extractor.handler.referencedata.validate.PrimarySizeC
 import com.marksandspencer.extractor.parser.referencedata.PrimarySizeParser;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 @Component
+@Profile("!asyncTest")
 public class PrimarySizesDataProcessor extends AbstractReferenceDataProcessor<SizesDelta, PrimarySizeCategory> {
 
 	@Autowired

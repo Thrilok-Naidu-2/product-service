@@ -10,9 +10,11 @@ import com.marksandspencer.extractor.handler.referencedata.validate.SecondarySiz
 import com.marksandspencer.extractor.parser.referencedata.SecondarySizeParser;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 @Component
+@Profile("!asyncTest")
 public class SecondarySizesDataProcessor extends AbstractReferenceDataProcessor<SizesDelta, SecondarySizeCategory> {
 
 	@Autowired
