@@ -34,9 +34,7 @@ public class ColoursDeltaExtractor implements DeltaExtractor<ColoursDelta, Colou
 
 		ColoursDelta delta = extractDelta(currentColours, newColours);
 
-		int totalChangeCount = delta.getColoursAdded().size() + delta.getColoursRemoved().size() + delta.getColoursChanged().size();
-
-		return new DeltaWithStats<>(currentColours.size(), newColours.size(), totalChangeCount, delta);
+		return new DeltaWithStats<>(currentColours.size(), newColours.size(), delta);
 	}
 
 	private ColoursDelta extractDelta(Map<String, Colour> currentColours, Map<String, Colour> newColours) {

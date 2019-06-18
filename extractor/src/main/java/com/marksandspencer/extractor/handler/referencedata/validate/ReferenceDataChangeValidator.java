@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
 
-public class ReferenceDataChangeValidator<T extends ReferenceDataDelta> {
+public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta> {
 
 	private int maxChangePercentage;
 
@@ -16,7 +16,7 @@ public class ReferenceDataChangeValidator<T extends ReferenceDataDelta> {
 	}
 
 	public void validate(DeltaWithStats<T> deltaWithStats) {
-		if (deltaWithStats != null && deltaWithStats.getOrigCount() == 0) {
+		if (deltaWithStats == null || deltaWithStats.getOrigCount() == 0) {
 			return;
 		}
 		if (exceededMaxChangePercentage(deltaWithStats)) {
@@ -25,6 +25,8 @@ public class ReferenceDataChangeValidator<T extends ReferenceDataDelta> {
 	}
 
 	private boolean exceededMaxChangePercentage(DeltaWithStats<T> deltaWithStats) {
-		return ((deltaWithStats.getTotalChangeCount() / deltaWithStats.getOrigCount()) * 100) > maxChangePercentage;
+		return ((getChangeCount(deltaWithStats) / deltaWithStats.getOrigCount()) * 100) > maxChangePercentage;
 	}
+
+	protected abstract int getChangeCount(DeltaWithStats<T> deltaWithStats);
 }

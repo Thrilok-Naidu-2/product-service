@@ -1,32 +1,49 @@
 package com.marksandspencer.extractor.handler.referencedata.validate;
 
-import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
 import org.junit.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import static com.marksandspencer.extractor.factory.ReferenceDataDeltaFactory.getDefaultColourDelta;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @ExtendWith(MockitoExtension.class)
 public class ColoursChangeValidatorTest {
 
-	private int colourDeltaMaxChangePercentage = 5;
+	private int colourDeltaMaxChangePercentage = 20;
 
 	private ReferenceDataChangeValidator coloursChangeValidator = new ColoursChangeValidator(colourDeltaMaxChangePercentage);
 
 	@Test
 	public void shouldThrowExceptionWhenDeltaExceedMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 15, 20, new ColoursDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(2, 4, getDefaultColourDelta());
 		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> coloursChangeValidator.validate(deltaWithStats));
 		assertEquals("Reference data delta has exceeded the threshold percentage", exception.getMessage());
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, 4, new ColoursDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, getDefaultColourDelta());
+		coloursChangeValidator.validate(deltaWithStats);
+	}
+
+	@Test
+	public void shouldNotThrowExceptionWhenNoDeltaStats() {
+		coloursChangeValidator.validate(null);
+	}
+
+	@Test
+	public void shouldNotThrowExceptionWhenNoDelta() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, null);
+		coloursChangeValidator.validate(deltaWithStats);
+	}
+
+	@Test
+	public void shouldNotThrowExceptionWhenNoCurrentRefData() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, getDefaultColourDelta());
 		coloursChangeValidator.validate(deltaWithStats);
 	}
 }

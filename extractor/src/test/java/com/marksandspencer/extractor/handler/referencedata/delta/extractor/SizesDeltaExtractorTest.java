@@ -69,7 +69,6 @@ public class SizesDeltaExtractorTest {
 
 		assertEquals(defaultSizes.size(), deltaWithStats.getOrigCount());
 		assertEquals(defaultSizes.size(), deltaWithStats.getNewCount());
-		assertEquals(0, deltaWithStats.getTotalChangeCount());
 	}
 
 	@Test
@@ -95,7 +94,6 @@ public class SizesDeltaExtractorTest {
 
 		assertEquals(getDefaultSizes().size(), deltaWithStats.getOrigCount());
 		assertEquals(newSizes.size(), deltaWithStats.getNewCount());
-		assertEquals(addedSizes.size(), deltaWithStats.getTotalChangeCount());
 	}
 
 	@Test
@@ -122,7 +120,6 @@ public class SizesDeltaExtractorTest {
 
 		assertEquals(getDefaultSizes().size(), deltaWithStats.getOrigCount());
 		assertEquals(newSizes.size(), deltaWithStats.getNewCount());
-		assertEquals(removedSizes.size(), deltaWithStats.getTotalChangeCount());
 	}
 
 	@Test
@@ -149,7 +146,6 @@ public class SizesDeltaExtractorTest {
 
 		assertEquals(getDefaultSizes().size(), deltaWithStats.getOrigCount());
 		assertEquals(newSizes.size(), deltaWithStats.getNewCount());
-		assertEquals(changedSizes.size(), deltaWithStats.getTotalChangeCount());
 	}
 
 	@Test
@@ -176,7 +172,6 @@ public class SizesDeltaExtractorTest {
 
 		assertEquals(getDefaultSizes().size(), deltaWithStats.getOrigCount());
 		assertEquals(newSizes.size(), deltaWithStats.getNewCount());
-		assertEquals(changedSizes.size(), deltaWithStats.getTotalChangeCount());
 	}
 
 	@Test
@@ -203,7 +198,6 @@ public class SizesDeltaExtractorTest {
 
 		assertEquals(getDefaultSizes().size(), deltaWithStats.getOrigCount());
 		assertEquals(newSizes.size(), deltaWithStats.getNewCount());
-		assertEquals(3, deltaWithStats.getTotalChangeCount());
 	}
 
 	private Map<SizeLookupKey, Size> getDefaultSizes() {

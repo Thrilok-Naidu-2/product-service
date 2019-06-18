@@ -65,7 +65,7 @@ public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceData
 
 	@BeforeEach
 	public void setup() {
-		deltaWithStats = new DeltaWithStats<>(1, 1, 1, getDelta());
+		deltaWithStats = new DeltaWithStats<>(1, 1, getDelta());
 	}
 
 	@Test
@@ -180,7 +180,7 @@ public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceData
 	@Test
 	public void shouldNotUpdateDeltaIfHasNoCurrentReferenceData() {
 
-		deltaWithStats = new DeltaWithStats<>(0, 1, 1, getDelta());
+		deltaWithStats = new DeltaWithStats<>(0, 1, getDelta());
 
 		shouldNotUpdateDelta();
 	}
@@ -188,7 +188,7 @@ public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceData
 	@Test
 	public void shouldNotUpdateDeltaIfHasNoNewReferenceData() {
 
-		deltaWithStats = new DeltaWithStats<>(1, 0, 1, getDelta());
+		deltaWithStats = new DeltaWithStats<>(1, 0, getDelta());
 
 		shouldNotUpdateDelta();
 	}
@@ -204,7 +204,7 @@ public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceData
 	@Test
 	public void shouldNotUpdateDeltaIfCouldNotFindDelta() {
 
-		deltaWithStats = new DeltaWithStats<>(1, 1, 1, null);
+		deltaWithStats = new DeltaWithStats<>(1, 1, null);
 
 		shouldNotUpdateDelta();
 	}

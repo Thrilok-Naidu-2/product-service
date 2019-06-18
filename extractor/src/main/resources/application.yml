@@ -82,9 +82,9 @@ server:
 
 referenceDataDelta:
   maxChangePercentage:
-    colour: 100
-    primarySize: 100
-    secondarySize: 100
+    colour: 20
+    primarySize: 20
+    secondarySize: 20
 
 management:
   endpoint:
