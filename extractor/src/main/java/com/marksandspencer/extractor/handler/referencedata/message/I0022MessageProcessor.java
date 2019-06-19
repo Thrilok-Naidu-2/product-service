@@ -44,7 +44,7 @@ public class I0022MessageProcessor {
 		//A simple way to serialize message processing for the same type of messages.
 		//The message reception and unmarshalling happen parallel earlier,
 		//but parsing and any further processing after this point are serial.
-		//NOTE: Do not use intrinsic lock on the same dataProcessor object, anywhere in the code, to avoid deadlock.
+		//NOTE: Do not use intrinsic lock on the same dataProcessor object, anywhere else in the code, to avoid deadlock.
 		synchronized (dataProcessor) {
 			if (mqMessageHandler.shouldProcess(i0022Message)) {
 				dataProcessor.processData(i0022Message);

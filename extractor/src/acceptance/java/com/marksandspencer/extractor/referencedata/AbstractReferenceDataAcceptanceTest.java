@@ -103,11 +103,16 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     }
 
     protected void sendAndProcessMqMessage(String messageFile) throws Exception {
+
+        sendMqMessage(messageFile);
+
+        waitForCompletion(MAX_WAIT_FOR_MQ_MESSAGE_PROCESSING);
+    }
+
+    protected void sendMqMessage(String messageFile) throws Exception {
         String fileContent = FileUtils.readFile(messageFile);
 
         jmsTemplate.convertAndSend(queue, fileContent);
-
-        waitForCompletion(MAX_WAIT_FOR_MQ_MESSAGE_PROCESSING);
     }
 
     protected void waitForCompletion(int sendMessageDelay) {
