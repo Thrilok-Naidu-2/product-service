@@ -22,7 +22,7 @@ public abstract class AbstractProductAttributeBulkUpdater {
 
 	protected final MongoTemplate mongoTemplate;
 
-	protected abstract List<Pair<Query, Update>> createUpdateOperations(ReferenceDataDelta delta);
+	public abstract List<Pair<Query, Update>> createUpdateOperations(ReferenceDataDelta delta);
 
 	public AbstractProductAttributeBulkUpdater(final MongoTemplate mongoTemplate) {
 		this.mongoTemplate = mongoTemplate;

@@ -41,7 +41,7 @@ public abstract class AbstractProductSizesBulkUpdater extends AbstractProductAtt
 	}
 
 	@Override
-	protected List<Pair<Query, Update>> createUpdateOperations(ReferenceDataDelta delta) {
+	public List<Pair<Query, Update>> createUpdateOperations(ReferenceDataDelta delta) {
 		SizesDelta sizesDelta = (SizesDelta) delta;
 
 		List<Pair<Query, Update>> updateOperations = new ArrayList<>();

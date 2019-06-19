@@ -7,6 +7,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class FlexibleAttributesChangeValidator extends ReferenceDataChangeValidator<FlexibleAttributesDelta> {
 
+	public FlexibleAttributesChangeValidator() {
+		super(0, 0, null, null);
+	}
+
 	@Override
 	public void validate(DeltaWithStats<FlexibleAttributesDelta> deltaWithStats) {
 		//NOP. We do not validate flexible attributes atm, because we do not update them either.

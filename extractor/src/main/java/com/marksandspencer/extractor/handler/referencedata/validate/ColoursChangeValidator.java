@@ -1,13 +1,17 @@
 package com.marksandspencer.extractor.handler.referencedata.validate;
 
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
+import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductColoursBulkUpdater;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Component;
 
 @Component
 public class ColoursChangeValidator extends ReferenceDataChangeValidator<ColoursDelta> {
 
-	public ColoursChangeValidator(@Value("${referenceDataDelta.maxChangePercentage.colour}") Integer colourDeltaMaxChangePercentage) {
-		super(colourDeltaMaxChangePercentage);
+	@Autowired
+	public ColoursChangeValidator(@Value("${referenceDataDelta.maxChangePercentage.colour}") Integer colourDeltaMaxChangePercentage, @Value("${referenceDataDelta.maxChangePercentage.productCutOff}") Integer maxProductChangeCutOff, final MongoTemplate mongoTemplate, final ProductColoursBulkUpdater productColoursBulkUpdater) {
+		super(colourDeltaMaxChangePercentage, maxProductChangeCutOff, mongoTemplate,productColoursBulkUpdater);
 	}
 }

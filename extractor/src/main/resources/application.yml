@@ -85,6 +85,7 @@ referenceDataDelta:
     colour: 100
     primarySize: 100
     secondarySize: 100
+    productCutOff: 100
 
 management:
   endpoint:
