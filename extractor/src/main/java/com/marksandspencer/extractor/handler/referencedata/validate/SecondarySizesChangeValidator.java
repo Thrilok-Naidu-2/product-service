@@ -14,6 +14,6 @@ public class SecondarySizesChangeValidator extends ReferenceDataChangeValidator<
 
 	@Override
 	protected int getChangeCount(final DeltaWithStats<SizesDelta> deltaWithStats) {
-		return deltaWithStats.getDelta() == null ? 0 : deltaWithStats.getDelta().getSizesAdded().size() + deltaWithStats.getDelta().getSizesRemoved().size();
+		return deltaWithStats.getDelta().getSizesAdded().size() + deltaWithStats.getDelta().getSizesRemoved().size();
 	}
 }
