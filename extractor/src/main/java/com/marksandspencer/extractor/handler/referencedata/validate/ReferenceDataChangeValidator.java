@@ -14,7 +14,7 @@ import java.util.List;
 
 public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta> {
 
-	private int maxChangePercentage;
+	public int maxChangePercentage;
 
 	private int maxProductChangePercentage;
 
@@ -30,7 +30,7 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 	}
 
 	public void validate(DeltaWithStats<T> deltaWithStats) {
-		if (deltaWithStats != null && deltaWithStats.getOrigCount() == 0) {
+		if (deltaWithStats == null || deltaWithStats.getOrigCount() == 0) {
 			return;
 		}
 		if (exceededMaxChangePercentage(deltaWithStats)) {
@@ -53,11 +53,13 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 			return false;
 		} else {
 			int percentageToUpdate = (productUpdateCount * 100) / totalProductsCount;
-			return percentageToUpdate > maxProductChangePercentage;
+			return percentageToUpdate >= maxProductChangePercentage;
 		}
 	}
 
 	private boolean exceededMaxChangePercentage(DeltaWithStats<T> deltaWithStats) {
-		return ((deltaWithStats.getTotalChangeCount() / deltaWithStats.getOrigCount()) * 100) > maxChangePercentage;
+		return ((getChangeCount(deltaWithStats) * 100) / deltaWithStats.getOrigCount()) >= maxChangePercentage;
 	}
+
+	protected abstract int getChangeCount(DeltaWithStats<T> deltaWithStats);
 }

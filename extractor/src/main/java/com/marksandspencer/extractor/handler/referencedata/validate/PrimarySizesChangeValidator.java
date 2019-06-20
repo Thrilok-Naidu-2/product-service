@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.handler.referencedata.validate;
 
+import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductPrimarySizesBulkUpdater;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,5 +14,10 @@ public class PrimarySizesChangeValidator extends ReferenceDataChangeValidator<Si
 	@Autowired
 	public PrimarySizesChangeValidator(@Value("${referenceDataDelta.maxChangePercentage.primarySize}") int primarySizesMaxChangePercentage, @Value("${referenceDataDelta.maxChangePercentage.productCutOff}") Integer maxProductChangeCutOff, final MongoTemplate mongoTemplate, final ProductPrimarySizesBulkUpdater productPrimarySizesBulkUpdater) {
 		super(primarySizesMaxChangePercentage, maxProductChangeCutOff, mongoTemplate, productPrimarySizesBulkUpdater);
+	}
+
+	@Override
+	protected int getChangeCount(final DeltaWithStats<SizesDelta> deltaWithStats) {
+		return deltaWithStats.getDelta() == null ? 0 : deltaWithStats.getDelta().getSizesAdded().size() + deltaWithStats.getDelta().getSizesRemoved().size();
 	}
 }

@@ -33,9 +33,7 @@ public class SizesDeltaExtractor<T extends SizeCategory> implements DeltaExtract
 
 		SizesDelta delta = extractDelta(currentSizes, newSizes);
 
-		int totalChangeCount = delta.getSizesAdded().size() + delta.getSizesRemoved().size() + delta.getSizesChanged().size();
-
-		return new DeltaWithStats<>(currentSizes.size(), newSizes.size(), totalChangeCount, delta);
+		return new DeltaWithStats<>(currentSizes.size(), newSizes.size(), delta);
 	}
 
 	private SizesDelta extractDelta(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {

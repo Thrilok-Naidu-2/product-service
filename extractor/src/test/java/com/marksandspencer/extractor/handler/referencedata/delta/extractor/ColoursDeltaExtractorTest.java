@@ -56,7 +56,6 @@ public class ColoursDeltaExtractorTest {
 
 		assertEquals(defaultColours.size(), deltaWithStats.getOrigCount());
 		assertEquals(defaultColours.size(), deltaWithStats.getNewCount());
-		assertEquals(0, deltaWithStats.getTotalChangeCount());
 	}
 
 	@Test
@@ -85,7 +84,6 @@ public class ColoursDeltaExtractorTest {
 
 		assertEquals(getDefaultColours().size(), deltaWithStats.getOrigCount());
 		assertEquals(newColours.size(), deltaWithStats.getNewCount());
-		assertEquals(addedColours.size(), deltaWithStats.getTotalChangeCount());
 	}
 
 	@Test
@@ -112,7 +110,6 @@ public class ColoursDeltaExtractorTest {
 
 		assertEquals(getDefaultColours().size(), deltaWithStats.getOrigCount());
 		assertEquals(newColours.size(), deltaWithStats.getNewCount());
-		assertEquals(removedColours.size(), deltaWithStats.getTotalChangeCount());
 	}
 
 	@Test
@@ -139,7 +136,6 @@ public class ColoursDeltaExtractorTest {
 
 		assertEquals(getDefaultColours().size(), deltaWithStats.getOrigCount());
 		assertEquals(newColours.size(), deltaWithStats.getNewCount());
-		assertEquals(changedColours.size(), deltaWithStats.getTotalChangeCount());
 	}
 
 	@Test
@@ -167,7 +163,6 @@ public class ColoursDeltaExtractorTest {
 
 		assertEquals(getDefaultColours().size(), deltaWithStats.getOrigCount());
 		assertEquals(newColours.size(), deltaWithStats.getNewCount());
-		assertEquals(3, deltaWithStats.getTotalChangeCount());
 	}
 
 	private Map<String, Colour> getDefaultColours() {
