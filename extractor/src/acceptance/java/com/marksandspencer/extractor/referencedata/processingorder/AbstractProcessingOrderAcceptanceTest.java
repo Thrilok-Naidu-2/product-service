@@ -12,7 +12,7 @@ public abstract class AbstractProcessingOrderAcceptanceTest<T extends ProductRef
 
 	private static final int DELAY_INITIAL_VALUE_MS = 2000;
 
-	private static final int DELAY_DECREMENT_BETWEEN_ATTEMPTS = 1000;
+	private static final int DELAY_DECREMENT_BETWEEN_ATTEMPTS = 2000;
 
 	protected abstract String firstMessageFile();
 
