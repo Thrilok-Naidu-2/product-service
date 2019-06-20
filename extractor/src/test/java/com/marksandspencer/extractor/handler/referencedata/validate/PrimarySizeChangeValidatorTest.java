@@ -18,26 +18,8 @@ public class PrimarySizeChangeValidatorTest {
 	private ReferenceDataChangeValidator primarySizeChangeValidator = new PrimarySizesChangeValidator(primarySizeDeltaMaxChangePercentage);
 
 	@Test
-	public void shouldThrowExceptionWhenDeltaExceedMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 5, getDefaultSizeDelta());
-		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
-		assertEquals("Reference data delta has exceeded the threshold percentage", exception.getMessage());
-	}
-
-	@Test
 	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultSizeDelta());
-		primarySizeChangeValidator.validate(deltaWithStats);
-	}
-
-	@Test
-	public void shouldNotThrowExceptionWhenNoDeltaStats() {
-		primarySizeChangeValidator.validate(null);
-	}
-
-	@Test
-	public void shouldNotThrowExceptionWhenNoDelta() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, null);
 		primarySizeChangeValidator.validate(deltaWithStats);
 	}
 
@@ -45,5 +27,25 @@ public class PrimarySizeChangeValidatorTest {
 	public void shouldNotThrowExceptionWhenNoCurrentRefData() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, getDefaultSizeDelta());
 		primarySizeChangeValidator.validate(deltaWithStats);
+	}
+
+	@Test
+	public void shouldThrowExceptionWhenDeltaExceedMaxChangePercentage() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 5, getDefaultSizeDelta());
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
+		assertEquals("Reference data delta has exceeded the threshold percentage", exception.getMessage());
+	}
+
+	@Test
+	public void shouldThrowExceptionWhenNoDeltaStats() {
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(null));
+		assertEquals("No change in reference data to process", exception.getMessage());
+	}
+
+	@Test
+	public void shouldThrowExceptionWhenNoDelta() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, null);
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
+		assertEquals("No change in reference data to process", exception.getMessage());
 	}
 }
