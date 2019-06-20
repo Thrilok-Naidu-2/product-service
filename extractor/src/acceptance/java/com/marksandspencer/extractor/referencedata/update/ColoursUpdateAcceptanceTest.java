@@ -90,7 +90,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = 999;
 
-	private static final int HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE = 999;
+	private static final int HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 
 	private static final int LOW_PRODUCT_MAX_CHANGE_PERCENTAGE = 20;
 
@@ -120,6 +120,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 	public void setup() throws NoSuchFieldException {
 		super.setup();
 		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
+		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
 	}
 
 	@Test

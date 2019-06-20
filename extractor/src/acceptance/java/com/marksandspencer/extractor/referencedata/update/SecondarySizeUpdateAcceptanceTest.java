@@ -101,7 +101,7 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 
-	private static final int HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE = 999;
+	private static final int HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 
 	private static final int LOW_PRODUCT_MAX_CHANGE_PERCENTAGE = 5;
 
@@ -131,6 +131,7 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 	public void setup() throws NoSuchFieldException {
 		super.setup();
 		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
+		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
 	}
 
 	@Test
