@@ -94,7 +94,7 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     }
 
     @BeforeEach
-    public void setup() {
+    public void setup() throws NoSuchFieldException {
         setUpM30Records();
         mqListener.addFinishedCallback(mqMessageFinishedCallback);
         referenceDataRepository = getReferenceDataRepository();

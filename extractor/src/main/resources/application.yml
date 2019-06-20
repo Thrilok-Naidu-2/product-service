@@ -153,12 +153,6 @@ mq:
   username: admin
   receive-timeout: 10000
 
-referenceDataDelta:
-  maxChangePercentage:
-    colour: 999
-    primarySize: 999
-    secondarySize: 999
-
 ---
 spring:
   profiles: stage

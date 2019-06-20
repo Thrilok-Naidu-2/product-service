@@ -6,10 +6,12 @@ import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
+import com.marksandspencer.extractor.handler.referencedata.validate.PrimarySizesChangeValidator;
 import com.marksandspencer.extractor.handler.referencedata.validate.SecondarySizesChangeValidator;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -97,7 +99,7 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 	private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
 
-	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = 999;
+	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 
 	@Autowired
 	private SecondarySizeRepository secondarySizeRepository;
@@ -118,6 +120,13 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 	@Override
 	protected ReferenceDataCache getCache() {
 		return secondarySizeCache;
+	}
+
+	@BeforeEach
+	@Override
+	public void setup() throws NoSuchFieldException {
+		super.setup();
+		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
 	}
 
 	@Test
@@ -295,8 +304,6 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_REMOVED_SIZES, RESULT_SECONDARY_SIZE_DEFAULT);
 
 		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
-
-		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
 	}
 
 	@Test
