@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class ColoursChangeValidator extends ReferenceDataChangeValidator<ColoursDelta> {
 
-	public ColoursChangeValidator(@Value("${referenceDataDelta.maxChangePercentage.colour}") Integer colourDeltaMaxChangePercentage) {
-		super(colourDeltaMaxChangePercentage);
+	public ColoursChangeValidator(@Value("${referenceDataDelta.maxChangePercentage.colour}") Integer maxChangePercentage) {
+		super(maxChangePercentage);
 	}
 
 	@Override

@@ -13,9 +13,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 @ExtendWith(MockitoExtension.class)
 public class SecondarySizeChangeValidatorTest {
 
-	private int secondarySizeDeltaMaxChangePercentage = 20;
+	private int maxChangePercentage = 20;
 
-	private ReferenceDataChangeValidator secondarySizeChangeValidator = new SecondarySizesChangeValidator(secondarySizeDeltaMaxChangePercentage);
+	private ReferenceDataChangeValidator secondarySizeChangeValidator = new SecondarySizesChangeValidator(maxChangePercentage);
 
 	@Test
 	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {

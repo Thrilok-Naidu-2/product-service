@@ -13,9 +13,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 @ExtendWith(MockitoExtension.class)
 public class ColoursChangeValidatorTest {
 
-	private int colourDeltaMaxChangePercentage = 20;
+	private int maxChangePercentage = 20;
 
-	private ReferenceDataChangeValidator coloursChangeValidator = new ColoursChangeValidator(colourDeltaMaxChangePercentage);
+	private ReferenceDataChangeValidator coloursChangeValidator = new ColoursChangeValidator(maxChangePercentage);
 
 	@Test
 	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
