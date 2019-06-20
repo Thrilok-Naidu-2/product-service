@@ -13,11 +13,11 @@ public class PrimarySizesChangeValidator extends ReferenceDataChangeValidator<Si
 
 	@Autowired
 	public PrimarySizesChangeValidator(
-			@Value("${referenceDataDelta.maxChangePercentage.primarySize}") int primarySizesMaxChangePercentage,
+			@Value("${referenceDataDelta.maxChangePercentage.primarySize}") int maxChangePercentage,
 			@Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
 			final MongoTemplate mongoTemplate,
 			final ProductPrimarySizesBulkUpdater productPrimarySizesBulkUpdater) {
-		super(primarySizesMaxChangePercentage, maxProductChangePercentage, mongoTemplate, productPrimarySizesBulkUpdater);
+		super(maxChangePercentage, maxProductChangePercentage, mongoTemplate, productPrimarySizesBulkUpdater);
 	}
 
 	@Override

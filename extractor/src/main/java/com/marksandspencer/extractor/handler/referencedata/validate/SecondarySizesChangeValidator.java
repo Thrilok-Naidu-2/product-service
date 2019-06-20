@@ -13,11 +13,11 @@ public class SecondarySizesChangeValidator extends ReferenceDataChangeValidator<
 
 	@Autowired
 	public SecondarySizesChangeValidator(
-			@Value("${referenceDataDelta.maxChangePercentage.secondarySize}") Integer secondarySizesMaxChangePercentage,
+			@Value("${referenceDataDelta.maxChangePercentage.secondarySize}") Integer maxChangePercentage,
 			@Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
 			final MongoTemplate mongoTemplate,
 			final ProductSecondarySizesBulkUpdater productSecondarySizesBulkUpdater) {
-		super(secondarySizesMaxChangePercentage, maxProductChangePercentage, mongoTemplate, productSecondarySizesBulkUpdater);
+		super(maxChangePercentage, maxProductChangePercentage, mongoTemplate, productSecondarySizesBulkUpdater);
 	}
 
 	@Override

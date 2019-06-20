@@ -13,11 +13,11 @@ public class ColoursChangeValidator extends ReferenceDataChangeValidator<Colours
 
 	@Autowired
 	public ColoursChangeValidator(
-			@Value("${referenceDataDelta.maxChangePercentage.colour}") Integer colourDeltaMaxChangePercentage,
+			@Value("${referenceDataDelta.maxChangePercentage.colour}") Integer maxChangePercentage,
 			@Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
 			final MongoTemplate mongoTemplate,
 			final ProductColoursBulkUpdater productColoursBulkUpdater) {
-		super(colourDeltaMaxChangePercentage, maxProductChangePercentage, mongoTemplate, productColoursBulkUpdater);
+		super(maxChangePercentage, maxProductChangePercentage, mongoTemplate, productColoursBulkUpdater);
 	}
 
 	@Override

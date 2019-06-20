@@ -53,7 +53,7 @@ public class ColoursChangeValidatorTest {
 
 	private static final String LANGUAGE_FIELD = "language";
 
-	private int colourDeltaMaxChangePercentage = 5;
+	private int maxChangePercentage = 20;
 
 	private int productMaxChangePercentage = 10;
 
@@ -65,7 +65,7 @@ public class ColoursChangeValidatorTest {
 
 	@BeforeAll
 	public void init() {
-		coloursChangeValidator = new ColoursChangeValidator(colourDeltaMaxChangePercentage, productMaxChangePercentage, mongoTemplate, productColoursBulkUpdater);
+		coloursChangeValidator = new ColoursChangeValidator(maxChangePercentage, productMaxChangePercentage, mongoTemplate, productColoursBulkUpdater);
 		MockitoAnnotations.initMocks(this);
 	}
 
@@ -77,26 +77,8 @@ public class ColoursChangeValidatorTest {
 	//private ReferenceDataChangeValidator coloursChangeValidator = new ColoursChangeValidator(colourDeltaMaxChangePercentage, productMaxChangePercentage, mongoTemplate, productColoursBulkUpdater );
 
 	@Test
-	public void shouldThrowExceptionWhenDeltaExceedMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(3, 4, getDefaultColourDelta());
-		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> coloursChangeValidator.validate(deltaWithStats));
-		assertEquals("Reference data delta has exceeded the threshold percentage", exception.getMessage());
-	}
-
-	@Test
 	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(20, 20, getDefaultColourDelta());
-		coloursChangeValidator.validate(deltaWithStats);
-	}
-
-	@Test
-	public void shouldNotThrowExceptionWhenNoDeltaStats() {
-		coloursChangeValidator.validate(null);
-	}
-
-	@Test
-	public void shouldNotThrowExceptionWhenNoDelta() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, null);
 		coloursChangeValidator.validate(deltaWithStats);
 	}
 
@@ -104,6 +86,26 @@ public class ColoursChangeValidatorTest {
 	public void shouldNotThrowExceptionWhenNoCurrentRefData() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, getDefaultColourDelta());
 		coloursChangeValidator.validate(deltaWithStats);
+	}
+
+	@Test
+	public void shouldThrowExceptionWhenDeltaExceedMaxChangePercentage() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(3, 4, getDefaultColourDelta());
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> coloursChangeValidator.validate(deltaWithStats));
+		assertEquals("Reference data delta has exceeded the threshold percentage", exception.getMessage());
+	}
+
+	@Test
+	public void shouldThrowExceptionWhenNoDeltaStats() {
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> coloursChangeValidator.validate(null));
+		assertEquals("No change in reference data to process", exception.getMessage());
+	}
+
+	@Test
+	public void shouldThrowExceptionWhenNoDelta() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, null);
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> coloursChangeValidator.validate(deltaWithStats));
+		assertEquals("No change in reference data to process", exception.getMessage());
 	}
 
 	@Test

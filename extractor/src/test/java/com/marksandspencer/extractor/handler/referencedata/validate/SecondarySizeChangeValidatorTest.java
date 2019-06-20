@@ -34,8 +34,19 @@ public class SecondarySizeChangeValidatorTest {
 
 	private int productMaxChangePercentage = 10;
 
-	private int secondarySizeDeltaMaxChangePercentage = 20;
+	private int maxChangePercentage = 20;
 
+	@Test
+	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultSizeDelta());
+		secondarySizeChangeValidator.validate(deltaWithStats);
+	}
+
+	@Test
+	public void shouldNotThrowExceptionWhenNoCurrentRefData() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, getDefaultSizeDelta());
+		secondarySizeChangeValidator.validate(deltaWithStats);
+	}
 	@Mock
 	private MongoTemplate mongoTemplate;
 
@@ -47,7 +58,7 @@ public class SecondarySizeChangeValidatorTest {
 
 	@BeforeAll
 	public void init() {
-		secondarySizeChangeValidator = new SecondarySizesChangeValidator(secondarySizeDeltaMaxChangePercentage, productMaxChangePercentage, mongoTemplate, productSecondarySizesBulkUpdater);
+		secondarySizeChangeValidator = new SecondarySizesChangeValidator(maxChangePercentage, productMaxChangePercentage, mongoTemplate, productSecondarySizesBulkUpdater);
 		MockitoAnnotations.initMocks(this);
 	}
 
@@ -59,26 +70,16 @@ public class SecondarySizeChangeValidatorTest {
 	}
 
 	@Test
-	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultSizeDelta());
-		secondarySizeChangeValidator.validate(deltaWithStats);
-	}
-
-	@Test
 	public void shouldNotThrowExceptionWhenNoDeltaStats() {
-		secondarySizeChangeValidator.validate(null);
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> secondarySizeChangeValidator.validate(null));
+		assertEquals("No change in reference data to process", exception.getMessage());
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenNoDelta() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, null);
-		secondarySizeChangeValidator.validate(deltaWithStats);
-	}
-
-	@Test
-	public void shouldNotThrowExceptionWhenNoCurrentRefData() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, getDefaultSizeDelta());
-		secondarySizeChangeValidator.validate(deltaWithStats);
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
+		assertEquals("No change in reference data to process", exception.getMessage());
 	}
 
 	@Test

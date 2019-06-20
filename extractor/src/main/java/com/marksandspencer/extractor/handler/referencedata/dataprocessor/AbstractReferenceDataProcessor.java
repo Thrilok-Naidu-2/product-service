@@ -75,20 +75,6 @@ public abstract class AbstractReferenceDataProcessor<R extends ReferenceDataDelt
 	}
 
 	private void processDelta(final DeltaWithStats<R> deltaWithStats) {
-		if (deltaWithStats == null || deltaWithStats.getDelta() == null) {
-			//TODO: This need to be handled somewhere else. Left here only for the current phase of refactoring. Probably should go to validator
-			logger.error("Skipping delta update because could not extract delta. Unexpected state of data.");
-			return;
-		}
-
-		if (deltaWithStats.getNewCount() == 0) {
-			//TODO: This case check may not needed any more, cause the change validation should cover it. Remove if proved that is not needed
-			//We would like to avoid removing all reference data from all products because of any unexpected data error.
-			// It would be expensive to set it back.
-			logger.error("Skipping delta update because no new reference data was found. Unexpected state of data.");
-			return;
-		}
-
 		if (deltaWithStats.getOrigCount() == 0) {
 			//This is the case of initial load, when we would like to persist the data but do not do bulk update.
 			// We do not calculate and update delta for initial loads.
@@ -99,5 +85,4 @@ public abstract class AbstractReferenceDataProcessor<R extends ReferenceDataDelt
 
 		deltaProcessor.processDelta(deltaWithStats.getDelta());
 	}
-
 }

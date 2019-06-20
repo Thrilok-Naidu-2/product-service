@@ -49,7 +49,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @EnableJms
 @DirtiesContext
 @EmbeddedKafka
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "referenceDataDelta.maxChangePercentage.colour=999", "referenceDataDelta.maxChangePercentage.primarySize=999", "referenceDataDelta.maxChangePercentage.secondarySize=999"})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductReferenceData> {
 
     protected static final int MAX_WAIT_FOR_MQ_MESSAGE_PROCESSING = 30000;
@@ -94,7 +94,7 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     }
 
     @BeforeEach
-    public void setup() {
+    public void setup() throws NoSuchFieldException {
         setUpM30Records();
         mqListener.addFinishedCallback(mqMessageFinishedCallback);
         referenceDataRepository = getReferenceDataRepository();

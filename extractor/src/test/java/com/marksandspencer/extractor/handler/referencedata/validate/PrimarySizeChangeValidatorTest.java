@@ -49,11 +49,11 @@ public class PrimarySizeChangeValidatorTest {
 	@Mock
 	private ProductPrimarySizesBulkUpdater productPrimarySizesBulkUpdater;
 
-	private int primarySizeDeltaMaxChangePercentage = 20;
+	private int maxChangePercentage = 20;
 
 	@BeforeAll
 	public void init() {
-		primarySizeChangeValidator = new PrimarySizesChangeValidator(primarySizeDeltaMaxChangePercentage, productMaxChangePercentage, mongoTemplate, productPrimarySizesBulkUpdater);
+		primarySizeChangeValidator = new PrimarySizesChangeValidator(maxChangePercentage, productMaxChangePercentage, mongoTemplate, productPrimarySizesBulkUpdater);
 		MockitoAnnotations.initMocks(this);
 	}
 
@@ -61,26 +61,8 @@ public class PrimarySizeChangeValidatorTest {
 	private ReferenceDataChangeValidator primarySizeChangeValidator;
 
 	@Test
-	public void shouldThrowExceptionWhenDeltaExceedMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 5, getDefaultSizeDelta());
-		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
-		assertEquals("Reference data delta has exceeded the threshold percentage", exception.getMessage());
-	}
-
-	@Test
 	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultSizeDelta());
-		primarySizeChangeValidator.validate(deltaWithStats);
-	}
-
-	@Test
-	public void shouldNotThrowExceptionWhenNoDeltaStats() {
-		primarySizeChangeValidator.validate(null);
-	}
-
-	@Test
-	public void shouldNotThrowExceptionWhenNoDelta() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, null);
 		primarySizeChangeValidator.validate(deltaWithStats);
 	}
 
@@ -90,6 +72,25 @@ public class PrimarySizeChangeValidatorTest {
 		primarySizeChangeValidator.validate(deltaWithStats);
 	}
 
+	@Test
+	public void shouldThrowExceptionWhenDeltaExceedMaxChangePercentage() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 5, getDefaultSizeDelta());
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
+		assertEquals("Reference data delta has exceeded the threshold percentage", exception.getMessage());
+	}
+
+	@Test
+	public void shouldThrowExceptionWhenNoDeltaStats() {
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(null));
+		assertEquals("No change in reference data to process", exception.getMessage());
+	}
+
+	@Test
+	public void shouldThrowExceptionWhenNoDelta() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, null);
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
+		assertEquals("No change in reference data to process", exception.getMessage());
+	}
 	@Test
 	public void shouldThrowExceptionWhenProductChangeExceedsMaxProductChange() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(5, 10, getDefaultSizeDelta());
