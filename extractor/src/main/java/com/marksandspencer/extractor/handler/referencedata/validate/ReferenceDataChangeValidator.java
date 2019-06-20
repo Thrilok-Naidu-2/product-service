@@ -9,9 +9,6 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 	/*Keeping maxChangePercentage as a public member because we need to set it using ReflectionUtils in the acceptance tests*/
 	public int maxChangePercentage;
 
-	public ReferenceDataChangeValidator() {
-	}
-
 	public ReferenceDataChangeValidator(final int maxChangePercentage) {
 		this.maxChangePercentage = maxChangePercentage;
 	}
