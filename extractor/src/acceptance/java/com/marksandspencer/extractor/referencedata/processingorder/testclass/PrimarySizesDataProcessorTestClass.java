@@ -6,7 +6,7 @@ import com.marksandspencer.extractor.handler.referencedata.dataprocessor.Primary
 import com.marksandspencer.extractor.handler.referencedata.delta.extractor.PrimarySizesDeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.PrimarySizesDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.PrimarySizesUpdater;
-import com.marksandspencer.extractor.handler.referencedata.validate.PrimarySizeChangeValidator;
+import com.marksandspencer.extractor.handler.referencedata.validate.PrimarySizesChangeValidator;
 import com.marksandspencer.extractor.parser.referencedata.PrimarySizeParser;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +27,7 @@ public class PrimarySizesDataProcessorTestClass extends PrimarySizesDataProcesso
 			final PrimarySizeCache cache,
 			final PrimarySizesDeltaProcessor deltaProcessor,
 			final PrimarySizesDeltaExtractor deltaExtractor,
-			final PrimarySizeChangeValidator changeValidator) {
+			final PrimarySizesChangeValidator changeValidator) {
 		super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
 	}
 

@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.handler.referencedata.validate;
 
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -19,14 +19,14 @@ public class ColoursChangeValidatorTest {
 
 	@Test
 	public void shouldThrowExceptionWhenDeltaExceedMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(2, 4, getDefaultColourDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(3, 4, getDefaultColourDelta());
 		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> coloursChangeValidator.validate(deltaWithStats));
 		assertEquals("Reference data delta has exceeded the threshold percentage", exception.getMessage());
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, getDefaultColourDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(20, 20, getDefaultColourDelta());
 		coloursChangeValidator.validate(deltaWithStats);
 	}
 

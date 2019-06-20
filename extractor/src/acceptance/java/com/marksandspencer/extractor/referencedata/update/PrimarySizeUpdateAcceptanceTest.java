@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
+import com.marksandspencer.extractor.handler.referencedata.validate.PrimarySizesChangeValidator;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -95,6 +96,10 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	private static final int CHANGED_SIZE_4_POSITION = 1022;
 
 	private static final  String PRIMARY_SIZE_REFERENCE_DATA_DELTA_CONSUMER_GROUP = "primary_size_reference_data_delta_consumer_group_";
+
+	private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
+
+	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = 999;
 
 	@Autowired
 	private PrimarySizeRepository primarySizeRepository;
@@ -264,6 +269,38 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
 		assertPrimarySizesReferenceDataDeltaEvent(getRemovedPrimarySizeReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldNotSendProductPrimarySizesDeltaEventsForAddedRefDataDeltaExceedingThreshold() throws Exception {
+		setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_REMOVED_SIZES, RESULT_PRIMARY_SIZE_REMOVED_SIZES);
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_REMOVED_SIZES);
+
+		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+
+		//Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
+		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+	}
+
+	@Test
+	public void shouldNotSendProductPrimarySizesDeltaEventsForRemovedRefDataDeltaExceedingThreshold() throws Exception {
+		setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
+		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_REMOVED_SIZES, RESULT_PRIMARY_SIZE_DEFAULT);
+
+		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+
+		//Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
+		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
 	}
 
 	@Test

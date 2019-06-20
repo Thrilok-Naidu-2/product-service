@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.referencedata;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
+import com.marksandspencer.extractor.handler.referencedata.validate.ReferenceDataChangeValidator;
 import com.marksandspencer.extractor.mq.MqListener;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.domain.M030;
@@ -15,6 +16,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.ApplicationContext;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.jms.annotation.EnableJms;
 import org.springframework.jms.core.JmsTemplate;
@@ -24,6 +26,7 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.util.ReflectionUtils;
 
 import java.io.File;
 import java.io.IOException;
@@ -50,6 +53,9 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductReferenceData> {
 
     protected static final int MAX_WAIT_FOR_MQ_MESSAGE_PROCESSING = 30000;
+
+    @Autowired
+    ApplicationContext applicationContext;
 
     @Autowired
     protected MqListener mqListener;
@@ -191,5 +197,9 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     protected void stopResendingErroredMqMessages() throws Exception {
         embeddedActiveMQ.stop();
         embeddedActiveMQ.start();
+    }
+
+    protected void setDeltaMaxChangePercentage(int thresholdPercentage, Class referenceDataChangeValidator) throws NoSuchFieldException {
+        ReflectionUtils.setField(ReferenceDataChangeValidator.class.getField("maxChangePercentage"), applicationContext.getBean(referenceDataChangeValidator), thresholdPercentage);
     }
 }

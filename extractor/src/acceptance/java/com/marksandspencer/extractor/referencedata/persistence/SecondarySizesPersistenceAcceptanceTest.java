@@ -4,6 +4,7 @@ package com.marksandspencer.extractor.referencedata.persistence;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
+import com.marksandspencer.extractor.handler.referencedata.validate.SecondarySizesChangeValidator;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.junit.jupiter.api.Test;
@@ -65,6 +66,10 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
     private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_CHANGED = "referencedata/persistence/size/secondary/results/result-secondary-size-description-changed.json";
 
     private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/secondary/results/result-secondary-size-description-added.json";
+
+    private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
+
+    private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = 999;
 
     private final String secondarySizeOutOfSequence = ProductReferenceDataFactory.getSecondarySizeOutOfSequenceMessage();
 
@@ -141,6 +146,34 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
         sendAndProcessMqMessage(I0022_SECONDARY_SIZE_CATEGORY_REMOVED);
         assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_CATEGORY_REMOVED);
+    }
+
+    @Test
+    public void shouldNotAddSizeCategoryIfDeltaExceedingThreshold() throws Exception {
+        setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
+
+        sendAndAssertDefaultMessage();
+
+        prepareForNextMqMessage();
+
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_CATEGORY_ADDED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_DEFAULT);
+
+        setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
+    }
+
+    @Test
+    public void shouldNotRemoveSizeCategoryIfDeltaExceedingThreshold() throws Exception {
+        setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
+
+        sendAndAssertDefaultMessage();
+
+        prepareForNextMqMessage();
+
+        sendAndProcessMqMessage(I0022_SECONDARY_SIZE_CATEGORY_REMOVED);
+        assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_DEFAULT);
+
+        setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
     }
 
     @Test
