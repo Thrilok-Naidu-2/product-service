@@ -91,6 +91,14 @@ public class PrimarySizeChangeValidatorTest {
 		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
 		assertEquals("No change in reference data to process", exception.getMessage());
 	}
+
+	@Test
+	public void shouldThrowExceptionWhenNoNewReferenceData() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, null);
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
+		assertEquals("No change in reference data to process", exception.getMessage());
+	}
+
 	@Test
 	public void shouldThrowExceptionWhenProductChangeExceedsMaxProductChange() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(5, 10, getDefaultSizeDelta());

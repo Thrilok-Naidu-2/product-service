@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.handler.referencedata.validate.PrimarySizesChangeValidator;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -69,7 +70,7 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
     private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
 
-    private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = 999;
+    private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 
     private final String primarySizeOutOfSequence = ProductReferenceDataFactory.getPrimarySizeOutOfSequenceMessage();
 
@@ -84,6 +85,13 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
     @Override
     protected Class<PrimarySizeCategory[]> getReferenceDataArrayClass() {
         return PrimarySizeCategory[].class;
+    }
+
+    @BeforeEach
+    @Override
+    public void setup() throws NoSuchFieldException {
+        super.setup();
+        setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
     }
 
     @Test
@@ -156,9 +164,6 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
         sendAndProcessMqMessage(I0022_PRIMARY_SIZE_CATEGORY_ADDED);
         assertReferenceDataIsAs(RESULT_PRIMARY_SIZE_DEFAULT);
-
-        //Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
-        setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
     }
 
     @Test
@@ -171,9 +176,6 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
         sendAndProcessMqMessage(I0022_PRIMARY_SIZE_CATEGORY_REMOVED);
         assertReferenceDataIsAs(RESULT_PRIMARY_SIZE_DEFAULT);
-
-        //Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
-        setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
     }
 
     @Test

@@ -8,6 +8,7 @@ import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.handler.referencedata.validate.ColoursChangeValidator;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -72,7 +73,7 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
     private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
 
-    private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = 999;
+    private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 
     private final String colourOutOfSequence = ProductReferenceDataFactory.getColourOutOfSequenceMessage();
 
@@ -88,6 +89,14 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 	protected Class<ColourGroup[]> getReferenceDataArrayClass() {
 		return ColourGroup[].class;
 	}
+
+    @BeforeEach
+    @Override
+    public void setup() throws NoSuchFieldException {
+        super.setup();
+        setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
+    }
+
 
     @Test
     public void shouldNotProcessMessageThatIsOlderThanProductReferenceDataRecordInDb() throws Exception {
@@ -238,9 +247,6 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
         sendAndProcessMqMessage(I0022_COLOUR_ADDED);
         assertReferenceDataIsAs(RESULT_COLOUR_DEFAULT);
-
-        //Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
-        setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
     }
 
     @Test
@@ -253,9 +259,6 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
         sendAndProcessMqMessage(I0022_COLOUR_REMOVED);
         assertReferenceDataIsAs(RESULT_COLOUR_DEFAULT);
-
-        //Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
-        setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
     }
 
     @Test

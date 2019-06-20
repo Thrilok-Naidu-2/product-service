@@ -22,6 +22,6 @@ public class ColoursChangeValidator extends ReferenceDataChangeValidator<Colours
 
 	@Override
 	protected int getChangeCount(final DeltaWithStats<ColoursDelta> deltaWithStats) {
-		return deltaWithStats.getDelta() == null ? 0 : deltaWithStats.getDelta().getColoursAdded().size() + deltaWithStats.getDelta().getColoursRemoved().size();
+		return deltaWithStats.getDelta().getColoursAdded().size() + deltaWithStats.getDelta().getColoursRemoved().size();
 	}
 }

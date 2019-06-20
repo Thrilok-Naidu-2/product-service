@@ -185,30 +185,6 @@ public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceData
 		shouldNotUpdateDelta();
 	}
 
-	@Test
-	public void shouldNotUpdateDeltaIfHasNoNewReferenceData() {
-
-		deltaWithStats = new DeltaWithStats<>(1, 0, getDelta());
-
-		shouldNotUpdateDelta();
-	}
-
-	@Test
-	public void shouldNotUpdateDeltaIfCouldNotFindDeltaWithStats() {
-
-		deltaWithStats = null;
-
-		shouldNotUpdateDelta();
-	}
-
-	@Test
-	public void shouldNotUpdateDeltaIfCouldNotFindDelta() {
-
-		deltaWithStats = new DeltaWithStats<>(1, 1, null);
-
-		shouldNotUpdateDelta();
-	}
-
 	private void shouldNotUpdateDelta() {
 
 		when(repository().findAll()).thenReturn(currentReferenceData);

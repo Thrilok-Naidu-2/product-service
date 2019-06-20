@@ -47,6 +47,7 @@ public class SecondarySizeChangeValidatorTest {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, getDefaultSizeDelta());
 		secondarySizeChangeValidator.validate(deltaWithStats);
 	}
+
 	@Mock
 	private MongoTemplate mongoTemplate;
 
@@ -70,14 +71,21 @@ public class SecondarySizeChangeValidatorTest {
 	}
 
 	@Test
-	public void shouldNotThrowExceptionWhenNoDeltaStats() {
+	public void shouldThrowExceptionWhenNoDeltaStats() {
 		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> secondarySizeChangeValidator.validate(null));
 		assertEquals("No change in reference data to process", exception.getMessage());
 	}
 
 	@Test
-	public void shouldNotThrowExceptionWhenNoDelta() {
+	public void shouldThrowExceptionWhenNoDelta() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, null);
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
+		assertEquals("No change in reference data to process", exception.getMessage());
+	}
+
+	@Test
+	public void shouldThrowExceptionWhenNoNewReferenceData() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 0, null);
 		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
 		assertEquals("No change in reference data to process", exception.getMessage());
 	}
