@@ -100,7 +100,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 	private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
 
-	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = 999;
+	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 
 	@Autowired
 	private PrimarySizeRepository primarySizeRepository;

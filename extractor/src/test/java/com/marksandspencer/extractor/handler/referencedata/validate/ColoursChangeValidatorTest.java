@@ -48,4 +48,11 @@ public class ColoursChangeValidatorTest {
 		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> coloursChangeValidator.validate(deltaWithStats));
 		assertEquals("No change in reference data to process", exception.getMessage());
 	}
+
+	@Test
+	public void shouldThrowExceptionWhenNoNewReferenceData() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 0, null);
+		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> coloursChangeValidator.validate(deltaWithStats));
+		assertEquals("No change in reference data to process", exception.getMessage());
+	}
 }
