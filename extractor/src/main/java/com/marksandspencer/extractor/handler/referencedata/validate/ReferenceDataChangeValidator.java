@@ -42,18 +42,17 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 	}
 
 	public boolean exceedMaxProductChangePercentage(final DeltaWithStats<T> deltaWithStats) {
-		int productUpdateCount = 0;
+		Long productUpdateCount = 0L;
+		Long totalProductsCount = mongoTemplate.count(new Query(), Product.class);
+		if (totalProductsCount == 0) {
+			return false;
+		}
 		List<Pair<Query, Update>> updateOperations = productAttributeBulkUpdater.createUpdateOperations(deltaWithStats.getDelta());
 		for (Pair<Query, Update> updateOperation : updateOperations) {
 			productUpdateCount += (int) (mongoTemplate.count(updateOperation.getFirst(), Product.class));
 		}
-		int totalProductsCount = (int) (mongoTemplate.count(new Query(), Product.class));
-		if (totalProductsCount == 0) {
-			return false;
-		} else {
-			int percentageToUpdate = (productUpdateCount * 100) / totalProductsCount;
-			return percentageToUpdate >= maxProductChangePercentage;
-		}
+		Long percentageToUpdate = (productUpdateCount * 100) / totalProductsCount;
+		return percentageToUpdate >= maxProductChangePercentage;
 	}
 
 	private boolean exceededMaxChangePercentage(DeltaWithStats<T> deltaWithStats) {

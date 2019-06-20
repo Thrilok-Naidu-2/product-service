@@ -12,9 +12,12 @@ import org.springframework.stereotype.Component;
 public class SecondarySizesChangeValidator extends ReferenceDataChangeValidator<SizesDelta> {
 
 	@Autowired
-	public SecondarySizesChangeValidator(@Value("${referenceDataDelta.maxChangePercentage.secondarySize}") Integer secondarySizesMaxChangePercentage,
-										 @Value("${referenceDataDelta.maxChangePercentage.productCutOff}") Integer maxProductChangeCutOff, final MongoTemplate mongoTemplate, final ProductSecondarySizesBulkUpdater productSecondarySizesBulkUpdater) {
-		super(secondarySizesMaxChangePercentage, maxProductChangeCutOff, mongoTemplate, productSecondarySizesBulkUpdater);
+	public SecondarySizesChangeValidator(
+			@Value("${referenceDataDelta.maxChangePercentage.secondarySize}") Integer secondarySizesMaxChangePercentage,
+			@Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
+			final MongoTemplate mongoTemplate,
+			final ProductSecondarySizesBulkUpdater productSecondarySizesBulkUpdater) {
+		super(secondarySizesMaxChangePercentage, maxProductChangePercentage, mongoTemplate, productSecondarySizesBulkUpdater);
 	}
 
 	@Override

@@ -12,9 +12,12 @@ import org.springframework.stereotype.Component;
 public class ColoursChangeValidator extends ReferenceDataChangeValidator<ColoursDelta> {
 
 	@Autowired
-	public ColoursChangeValidator(@Value("${referenceDataDelta.maxChangePercentage.colour}") Integer colourDeltaMaxChangePercentage, @Value("${referenceDataDelta.maxChangePercentage.productCutOff}") Integer maxProductChangeCutOff,
-								  final MongoTemplate mongoTemplate, final ProductColoursBulkUpdater productColoursBulkUpdater) {
-		super(colourDeltaMaxChangePercentage, maxProductChangeCutOff, mongoTemplate, productColoursBulkUpdater);
+	public ColoursChangeValidator(
+			@Value("${referenceDataDelta.maxChangePercentage.colour}") Integer colourDeltaMaxChangePercentage,
+			@Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
+			final MongoTemplate mongoTemplate,
+			final ProductColoursBulkUpdater productColoursBulkUpdater) {
+		super(colourDeltaMaxChangePercentage, maxProductChangePercentage, mongoTemplate, productColoursBulkUpdater);
 	}
 
 	@Override
