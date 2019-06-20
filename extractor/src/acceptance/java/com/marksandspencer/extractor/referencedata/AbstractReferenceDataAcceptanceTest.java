@@ -202,4 +202,8 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     protected void setDeltaMaxChangePercentage(int thresholdPercentage, Class referenceDataChangeValidator) throws NoSuchFieldException {
         ReflectionUtils.setField(ReferenceDataChangeValidator.class.getField("maxChangePercentage"), applicationContext.getBean(referenceDataChangeValidator), thresholdPercentage);
     }
+
+    protected void setProductMaxChangePercentage(int thresholdPercentage, Class referenceDataChangeValidator) throws NoSuchFieldException {
+        ReflectionUtils.setField(ReferenceDataChangeValidator.class.getField("maxProductChangePercentage"), applicationContext.getBean(referenceDataChangeValidator), thresholdPercentage);
+    }
 }
