@@ -36,18 +36,6 @@ public class SecondarySizeChangeValidatorTest {
 
 	private int maxChangePercentage = 20;
 
-	@Test
-	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultSizeDelta());
-		secondarySizeChangeValidator.validate(deltaWithStats);
-	}
-
-	@Test
-	public void shouldNotThrowExceptionWhenNoCurrentRefData() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, getDefaultSizeDelta());
-		secondarySizeChangeValidator.validate(deltaWithStats);
-	}
-
 	@Mock
 	private MongoTemplate mongoTemplate;
 
@@ -62,6 +50,19 @@ public class SecondarySizeChangeValidatorTest {
 		secondarySizeChangeValidator = new SecondarySizesChangeValidator(maxChangePercentage, productMaxChangePercentage, mongoTemplate, productSecondarySizesBulkUpdater);
 		MockitoAnnotations.initMocks(this);
 	}
+
+	@Test
+	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultSizeDelta());
+		secondarySizeChangeValidator.validate(deltaWithStats);
+	}
+
+	@Test
+	public void shouldNotThrowExceptionWhenNoCurrentRefData() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, getDefaultSizeDelta());
+		secondarySizeChangeValidator.validate(deltaWithStats);
+	}
+
 
 	@Test
 	public void shouldThrowExceptionWhenDeltaExceedMaxChangePercentage() {

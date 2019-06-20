@@ -73,9 +73,6 @@ public class ColoursChangeValidatorTest {
 	@InjectMocks
 	private ReferenceDataChangeValidator coloursChangeValidator;
 
-
-	//private ReferenceDataChangeValidator coloursChangeValidator = new ColoursChangeValidator(colourDeltaMaxChangePercentage, productMaxChangePercentage, mongoTemplate, productColoursBulkUpdater );
-
 	@Test
 	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(20, 20, getDefaultColourDelta());
