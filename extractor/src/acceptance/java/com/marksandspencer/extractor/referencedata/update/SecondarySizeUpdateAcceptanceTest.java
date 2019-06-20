@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
+import com.marksandspencer.extractor.handler.referencedata.validate.SecondarySizesChangeValidator;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -93,6 +94,10 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 	private static final int CHANGED_SIZE_4_POSITION = 1032;
 
 	private static final  String SECONDARY_SIZE_REFERENCE_DATA_DELTA_CONSUMER_GROUP = "secondary_size_reference_data_delta_consumer_group_";
+
+	private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
+
+	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = 999;
 
 	@Autowired
 	private SecondarySizeRepository secondarySizeRepository;
@@ -262,6 +267,36 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
 		assertSecondarySizesReferenceDataDeltaEvent(getRemovedSecondarySizeReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldNotSendProductSecondarySizesDeltaEventsForAddedRefDataDeltaExceedingThreshold() throws Exception {
+		setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_REMOVED_SIZES, RESULT_SECONDARY_SIZE_REMOVED_SIZES);
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_REMOVED_SIZES);
+
+		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+
+		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
+	}
+
+	@Test
+	public void shouldNotSendProductSecondarySizesDeltaEventsForRemovedRefDataDeltaExceedingThreshold() throws Exception {
+		setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_REMOVED_SIZES, RESULT_SECONDARY_SIZE_DEFAULT);
+
+		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+
+		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
 	}
 
 	@Test

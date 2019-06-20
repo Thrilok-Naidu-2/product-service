@@ -10,9 +10,11 @@ import com.marksandspencer.extractor.handler.referencedata.validate.ColoursChang
 import com.marksandspencer.extractor.parser.referencedata.ColourParser;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 @Component
+@Profile("!asyncTest")
 public class ColoursDataProcessor extends AbstractReferenceDataProcessor<ColoursDelta, ColourGroup> {
 
 	@Autowired

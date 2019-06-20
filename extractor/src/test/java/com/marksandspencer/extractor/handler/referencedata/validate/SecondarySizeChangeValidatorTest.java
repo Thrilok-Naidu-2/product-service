@@ -60,7 +60,7 @@ public class SecondarySizeChangeValidatorTest {
 
 	@Test
 	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, getDefaultSizeDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultSizeDelta());
 		secondarySizeChangeValidator.validate(deltaWithStats);
 	}
 
