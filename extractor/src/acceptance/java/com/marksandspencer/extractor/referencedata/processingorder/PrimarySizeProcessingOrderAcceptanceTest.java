@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.referencedata.processingorder;
 
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
-import com.marksandspencer.extractor.handler.referencedata.validate.ColoursChangeValidator;
+import com.marksandspencer.extractor.handler.referencedata.validate.PrimarySizesChangeValidator;
 import com.marksandspencer.extractor.referencedata.processingorder.testclass.DelayableDataProcessor;
 import com.marksandspencer.extractor.referencedata.processingorder.testclass.PrimarySizesDataProcessorTestClass;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
@@ -61,6 +61,6 @@ public class PrimarySizeProcessingOrderAcceptanceTest extends AbstractProcessing
 	@Override
 	public void setup() throws NoSuchFieldException {
 		super.setup();
-		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
+		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
 	}
 }
