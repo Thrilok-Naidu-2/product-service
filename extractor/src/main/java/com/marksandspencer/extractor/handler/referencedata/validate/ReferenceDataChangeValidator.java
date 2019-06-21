@@ -6,8 +6,11 @@ import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 
 public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta> {
 
-	/*Keeping maxChangePercentage as a public member because we need to set it using ReflectionUtils in the acceptance tests*/
-	public int maxChangePercentage;
+	private int maxChangePercentage;
+
+	public void setMaxChangePercentage(final int maxChangePercentage) {
+		this.maxChangePercentage = maxChangePercentage;
+	}
 
 	public ReferenceDataChangeValidator(final int maxChangePercentage) {
 		this.maxChangePercentage = maxChangePercentage;
@@ -26,7 +29,7 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 	}
 
 	private boolean exceededMaxChangePercentage(DeltaWithStats<T> deltaWithStats) {
-		return ((getChangeCount(deltaWithStats) * 100) / deltaWithStats.getOrigCount()) >= maxChangePercentage;
+		return ((getChangeCount(deltaWithStats) * 100) / deltaWithStats.getOrigCount()) > maxChangePercentage;
 	}
 
 	protected abstract int getChangeCount(DeltaWithStats<T> deltaWithStats);

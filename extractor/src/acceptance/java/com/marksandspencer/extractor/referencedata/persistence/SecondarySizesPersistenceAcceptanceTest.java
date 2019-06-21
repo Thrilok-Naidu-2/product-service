@@ -68,7 +68,7 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
     private static final String RESULT_SECONDARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/secondary/results/result-secondary-size-description-added.json";
 
-    private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
+    private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 15;
 
     private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 

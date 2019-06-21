@@ -86,7 +86,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	private static final String COLOUR_REFERENCE_DATA_DELTA_CONSUMER_GROUP = "colour_reference_data_delta_consumer_group_";
 
-	private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
+	private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 15;
 
 	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 

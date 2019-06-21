@@ -71,7 +71,7 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
     private static final String RESULT_COLOUR_DESCRIPTION_REMOVED = "referencedata/persistence/colour/results/result-colour-description-removed.json";
 
-    private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
+    private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 15;
 
     private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 

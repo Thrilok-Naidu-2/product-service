@@ -26,7 +26,6 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.util.ReflectionUtils;
 
 import java.io.File;
 import java.io.IOException;
@@ -199,7 +198,8 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
         embeddedActiveMQ.start();
     }
 
-    protected void setDeltaMaxChangePercentage(int thresholdPercentage, Class referenceDataChangeValidator) throws NoSuchFieldException {
-        ReflectionUtils.setField(ReferenceDataChangeValidator.class.getField("maxChangePercentage"), applicationContext.getBean(referenceDataChangeValidator), thresholdPercentage);
+    protected void setDeltaMaxChangePercentage(int maxChangePercentage, Class referenceDataChangeValidatorClass) {
+        ReferenceDataChangeValidator referenceDataChangeValidator = (ReferenceDataChangeValidator) applicationContext.getBean(referenceDataChangeValidatorClass);
+        referenceDataChangeValidator.setMaxChangePercentage(maxChangePercentage);
     }
 }

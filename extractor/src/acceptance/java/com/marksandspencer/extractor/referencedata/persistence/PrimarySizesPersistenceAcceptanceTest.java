@@ -68,7 +68,7 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
     private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-description-added.json";
 
-    private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
+    private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 15;
 
     private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 
