@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
+import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 import com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
@@ -62,16 +63,21 @@ public abstract class AbstractReferenceDataProcessor<R extends ReferenceDataDelt
 
 		DeltaWithStats<R> deltaWithStats = deltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
 
-		changeValidator.validate(deltaWithStats);
+		try {
+			changeValidator.validate(deltaWithStats);
 
-		//We should persist the new data only if the changes are passed validation
-		updater.update(newReferenceData);
+			//We should persist the new data only if the changes are passed validation
+			updater.update(newReferenceData);
 
-		//The cache should be refresh after the new reference data is saved.
-		cache.refresh();
+			//The cache should be refresh after the new reference data is saved.
+			cache.refresh();
 
-		//Update should happen only after the data is persisted and the cache is refreshed, to avoid/minimize potential race conditions between bulk update and SAP message processing.
-		processDelta(deltaWithStats);
+			//Update should happen only after the data is persisted and the cache is refreshed, to avoid/minimize potential race conditions between bulk update and SAP message processing.
+			processDelta(deltaWithStats);
+
+		} catch (ReferenceDataValidationException exception) {
+			logger.error("ReferenceData Validation Exception : " + exception);
+		}
 	}
 
 	private void processDelta(final DeltaWithStats<R> deltaWithStats) {

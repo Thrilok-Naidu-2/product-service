@@ -97,7 +97,6 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
         setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
     }
 
-
     @Test
     public void shouldNotProcessMessageThatIsOlderThanProductReferenceDataRecordInDb() throws Exception {
         insertNewColourReferenceData();

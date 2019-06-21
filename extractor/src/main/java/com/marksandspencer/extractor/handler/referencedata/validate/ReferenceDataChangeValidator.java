@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.handler.referencedata.validate;
 
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
-import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
+import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 
 public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta> {
 
@@ -15,13 +15,13 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 
 	public void validate(DeltaWithStats<T> deltaWithStats) {
 		if (deltaWithStats == null || deltaWithStats.getDelta() == null || deltaWithStats.getNewCount() == 0) {
-			throw new ReferenceDataProcessingException("No change in reference data to process");
+			throw new ReferenceDataValidationException("No change in reference data to process");
 		}
 		if (deltaWithStats.getOrigCount() == 0) {
 			return;
 		}
 		if (exceededMaxChangePercentage(deltaWithStats)) {
-			throw new ReferenceDataProcessingException("Reference data delta has exceeded the threshold percentage");
+			throw new ReferenceDataValidationException("Reference data delta has exceeded the threshold percentage");
 		}
 	}
 
