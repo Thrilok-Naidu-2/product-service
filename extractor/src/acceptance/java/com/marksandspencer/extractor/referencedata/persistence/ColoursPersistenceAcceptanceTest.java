@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.referencedata.persistence;
 
-
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
@@ -8,7 +7,6 @@ import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.handler.referencedata.validate.ColoursChangeValidator;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -80,6 +78,9 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
     @Autowired
     private ColourRepository colourRepository;
 
+    @Autowired
+    private ColoursChangeValidator coloursChangeValidator;
+
 	@Override
 	protected MongoRepository<ColourGroup, String> getReferenceDataRepository() {
 		return colourRepository;
@@ -89,13 +90,6 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 	protected Class<ColourGroup[]> getReferenceDataArrayClass() {
 		return ColourGroup[].class;
 	}
-
-    @BeforeEach
-    @Override
-    public void setup() throws NoSuchFieldException {
-        super.setup();
-        setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
-    }
 
     @Test
     public void shouldNotProcessMessageThatIsOlderThanProductReferenceDataRecordInDb() throws Exception {
@@ -238,7 +232,7 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
     @Test
     public void shouldNotAddColoursIfDeltaExceedingThreshold() throws Exception {
-        setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
+        coloursChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
 
         sendAndAssertDefaultMessage();
 
@@ -246,11 +240,13 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
         sendAndProcessMqMessage(I0022_COLOUR_ADDED);
         assertReferenceDataIsAs(RESULT_COLOUR_DEFAULT);
+
+        coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
     }
 
     @Test
     public void shouldNotRemoveColoursIfDeltaExceedingThreshold() throws Exception {
-        setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
+        coloursChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
 
         sendAndAssertDefaultMessage();
 
@@ -258,6 +254,8 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
         sendAndProcessMqMessage(I0022_COLOUR_REMOVED);
         assertReferenceDataIsAs(RESULT_COLOUR_DEFAULT);
+
+        coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
     }
 
     @Test

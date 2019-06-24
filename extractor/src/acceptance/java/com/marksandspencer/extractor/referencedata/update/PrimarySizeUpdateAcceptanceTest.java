@@ -106,6 +106,9 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	private PrimarySizeRepository primarySizeRepository;
 
 	@Autowired
+	private PrimarySizesChangeValidator primarySizesChangeValidator;
+
+	@Autowired
 	private PrimarySizeCache primarySizeCache;
 
 	@Override
@@ -121,13 +124,6 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	@Override
 	protected ReferenceDataCache getCache() {
 		return primarySizeCache;
-	}
-
-	@BeforeEach
-	@Override
-	public void setup() throws NoSuchFieldException {
-		super.setup();
-		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
 	}
 
 	@Test
@@ -281,7 +277,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 	@Test
 	public void shouldNotSendProductPrimarySizesDeltaEventsForAddedRefDataDeltaExceedingThreshold() throws Exception {
-		setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+		primarySizesChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
 
 		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
 		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
@@ -292,12 +288,12 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
 
 		//Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
-		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+		primarySizesChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
 	}
 
 	@Test
 	public void shouldNotSendProductPrimarySizesDeltaEventsForRemovedRefDataDeltaExceedingThreshold() throws Exception {
-		setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+		primarySizesChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
 
 		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
 		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
@@ -308,7 +304,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
 
 		//Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
-		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+		primarySizesChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
 	}
 
 	@Test

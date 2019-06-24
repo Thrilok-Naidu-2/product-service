@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.handler.referencedata.validate.SecondarySizesChangeValidator;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -77,6 +76,9 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
     @Autowired
     private SecondarySizeRepository secondarySizeRepository;
 
+    @Autowired
+    private  SecondarySizesChangeValidator secondarySizesChangeValidator;
+
     @Override
     protected MongoRepository<SecondarySizeCategory, String> getReferenceDataRepository() {
         return secondarySizeRepository;
@@ -85,13 +87,6 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
     @Override
     protected Class<SecondarySizeCategory[]> getReferenceDataArrayClass() {
         return SecondarySizeCategory[].class;
-    }
-
-    @BeforeEach
-    @Override
-    public void setup() throws NoSuchFieldException {
-        super.setup();
-        setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
     }
 
     @Test
@@ -156,7 +151,7 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
     @Test
     public void shouldNotAddSizeCategoryIfDeltaExceedingThreshold() throws Exception {
-        setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
+        secondarySizesChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
 
         sendAndAssertDefaultMessage();
 
@@ -164,11 +159,13 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
         sendAndProcessMqMessage(I0022_SECONDARY_SIZE_CATEGORY_ADDED);
         assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_DEFAULT);
+
+        secondarySizesChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
     }
 
     @Test
     public void shouldNotRemoveSizeCategoryIfDeltaExceedingThreshold() throws Exception {
-        setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
+        secondarySizesChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
 
         sendAndAssertDefaultMessage();
 
@@ -176,6 +173,8 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
 
         sendAndProcessMqMessage(I0022_SECONDARY_SIZE_CATEGORY_REMOVED);
         assertReferenceDataIsAs(RESULT_SECONDARY_SIZE_DEFAULT);
+
+        secondarySizesChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
     }
 
     @Test

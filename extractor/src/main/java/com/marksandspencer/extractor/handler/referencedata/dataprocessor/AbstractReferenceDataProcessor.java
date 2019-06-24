@@ -66,7 +66,7 @@ public abstract class AbstractReferenceDataProcessor<R extends ReferenceDataDelt
 		try {
 			changeValidator.validate(deltaWithStats);
 		} catch (ReferenceDataValidationException exception) {
-			logger.error("ReferenceData Validation Exception : " + exception);
+			logger.error("ReferenceData Validation Exception : " + exception.getMessage(), exception);
 			return;
 		}
 

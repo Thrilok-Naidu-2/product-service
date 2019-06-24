@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.referencedata;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
-import com.marksandspencer.extractor.handler.referencedata.validate.ReferenceDataChangeValidator;
 import com.marksandspencer.extractor.mq.MqListener;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.domain.M030;
@@ -196,10 +195,5 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     protected void stopResendingErroredMqMessages() throws Exception {
         embeddedActiveMQ.stop();
         embeddedActiveMQ.start();
-    }
-
-    protected void setDeltaMaxChangePercentage(int maxChangePercentage, Class referenceDataChangeValidatorClass) {
-        ReferenceDataChangeValidator referenceDataChangeValidator = (ReferenceDataChangeValidator) applicationContext.getBean(referenceDataChangeValidatorClass);
-        referenceDataChangeValidator.setMaxChangePercentage(maxChangePercentage);
     }
 }
