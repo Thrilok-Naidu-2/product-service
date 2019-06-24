@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductBulkUpdateCount;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductSecondarySizesBulkUpdater;
 import org.junit.jupiter.api.BeforeAll;
+import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -67,31 +68,30 @@ public class SecondarySizeChangeValidatorTest {
 		secondarySizeChangeValidator.validate(deltaWithStats);
 	}
 
-
 	@Test
 	public void shouldThrowExceptionWhenDeltaExceedMaxChangePercentage() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(2, 4, getDefaultSizeDelta());
-		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
+		ReferenceDataValidationException exception = assertThrows(ReferenceDataValidationException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
 		assertEquals("Reference data delta has exceeded the threshold percentage", exception.getMessage());
 	}
 
 	@Test
 	public void shouldThrowExceptionWhenNoDeltaStats() {
-		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> secondarySizeChangeValidator.validate(null));
+		ReferenceDataValidationException exception = assertThrows(ReferenceDataValidationException.class, () -> secondarySizeChangeValidator.validate(null));
 		assertEquals("No change in reference data to process", exception.getMessage());
 	}
 
 	@Test
 	public void shouldThrowExceptionWhenNoDelta() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, null);
-		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
+		ReferenceDataValidationException exception = assertThrows(ReferenceDataValidationException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
 		assertEquals("No change in reference data to process", exception.getMessage());
 	}
 
 	@Test
 	public void shouldThrowExceptionWhenNoNewReferenceData() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 0, null);
-		ReferenceDataProcessingException exception = assertThrows(ReferenceDataProcessingException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
+		ReferenceDataValidationException exception = assertThrows(ReferenceDataValidationException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
 		assertEquals("No change in reference data to process", exception.getMessage());
 	}
 

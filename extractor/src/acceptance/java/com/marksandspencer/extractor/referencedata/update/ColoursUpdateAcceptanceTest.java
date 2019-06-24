@@ -86,7 +86,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	private static final String COLOUR_REFERENCE_DATA_DELTA_CONSUMER_GROUP = "colour_reference_data_delta_consumer_group_";
 
-	private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
+	private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 15;
 
 	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 
@@ -96,6 +96,9 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	@Autowired
 	private ColourRepository colourRepository;
+
+	@Autowired
+	private ColoursChangeValidator coloursChangeValidator;
 
 	@Autowired
 	private ColourCache colourCache;
@@ -113,14 +116,6 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 	@Override
 	protected ReferenceDataCache getCache() {
 		return colourCache;
-	}
-
-	@BeforeEach
-	@Override
-	public void setup() throws NoSuchFieldException {
-		super.setup();
-		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
-		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
 	}
 
 	@Test
@@ -261,7 +256,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	@Test
 	public void shouldNotSendColoursDeltaEventForAddedRefDataDeltaExceedingThreshold() throws Exception {
-		setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
+		coloursChangeValidator.setMaxProductChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
 
 		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
 		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
@@ -271,12 +266,12 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
 
-		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
+		coloursChangeValidator.setMaxProductChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
 	}
 
 	@Test
 	public void shouldNotSendColoursDeltaEventForRemovedRefDataDeltaExceedingThreshold() throws Exception {
-		setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
+		coloursChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
 
 		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
 		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
@@ -286,12 +281,12 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
 
-		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
+		coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
 	}
 
 	@Test
 	public void shouldNotUpdateProductsIfProductChangeIsGreaterThanMaxProductChange() throws Exception {
-		setProductMaxChangePercentage(LOW_PRODUCT_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
+		coloursChangeValidator.setMaxProductChangePercentage(LOW_PRODUCT_MAX_CHANGE_PERCENTAGE);
 
 		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
 
@@ -312,13 +307,12 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
 		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
 
-		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
+		coloursChangeValidator.setMaxProductChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE);
 
 	}
 
 	@Test
 	public void shouldUpdateProductsIfProductChangeIsLessThanMaxProductChange() throws Exception {
-		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
 
 		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
 

@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.mq.I0022Message;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
+import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 import com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
@@ -62,7 +63,12 @@ public abstract class AbstractReferenceDataProcessor<R extends ReferenceDataDelt
 
 		DeltaWithStats<R> deltaWithStats = deltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
 
-		changeValidator.validate(deltaWithStats);
+		try {
+			changeValidator.validate(deltaWithStats);
+		} catch (ReferenceDataValidationException exception) {
+			logger.error("ReferenceData Validation Exception : " + exception.getMessage(), exception);
+			return;
+		}
 
 		//We should persist the new data only if the changes are passed validation
 		updater.update(newReferenceData);

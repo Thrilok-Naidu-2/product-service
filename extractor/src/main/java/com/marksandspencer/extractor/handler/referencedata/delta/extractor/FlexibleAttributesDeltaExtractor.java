@@ -16,9 +16,7 @@ public class FlexibleAttributesDeltaExtractor implements DeltaExtractor<Flexible
 
 	@Override
 	public DeltaWithStats<FlexibleAttributesDelta> getDeltaWithStats(final List<? extends FlexibleAttribute> currentReferenceData, final List<? extends FlexibleAttribute> newReferenceData) {
-		logger.info("NOP. Flexible attribute Delta Extractor is not supported yet.");
-
-		return null;
+		return new DeltaWithStats<>(currentReferenceData.size(), newReferenceData.size(), null);
 	}
 
 }

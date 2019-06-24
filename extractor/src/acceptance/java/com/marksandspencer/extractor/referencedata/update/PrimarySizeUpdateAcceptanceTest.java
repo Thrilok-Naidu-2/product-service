@@ -99,7 +99,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 	private static final  String PRIMARY_SIZE_REFERENCE_DATA_DELTA_CONSUMER_GROUP = "primary_size_reference_data_delta_consumer_group_";
 
-	private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 20;
+	private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 15;
 
 	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 
@@ -109,6 +109,9 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 	@Autowired
 	private PrimarySizeRepository primarySizeRepository;
+
+	@Autowired
+	private PrimarySizesChangeValidator primarySizesChangeValidator;
 
 	@Autowired
 	private PrimarySizeCache primarySizeCache;
@@ -126,14 +129,6 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	@Override
 	protected ReferenceDataCache getCache() {
 		return primarySizeCache;
-	}
-
-	@BeforeEach
-	@Override
-	public void setup() throws NoSuchFieldException {
-		super.setup();
-		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
-		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
 	}
 
 	@Test
@@ -287,7 +282,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 	@Test
 	public void shouldNotSendProductPrimarySizesDeltaEventsForAddedRefDataDeltaExceedingThreshold() throws Exception {
-		setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+		primarySizesChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
 
 		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
 		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
@@ -298,12 +293,12 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
 
 		//Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
-		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+		primarySizesChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
 	}
 
 	@Test
 	public void shouldNotSendProductPrimarySizesDeltaEventsForRemovedRefDataDeltaExceedingThreshold() throws Exception {
-		setDeltaMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+		primarySizesChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
 
 		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
 		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
@@ -314,7 +309,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
 
 		//Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
-		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+		primarySizesChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
 	}
 
 	@Test
@@ -395,7 +390,6 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 	@Test
 	public void shouldUpdateProductPrimarySizesForChangedReferenceDataFromEvent() throws Exception {
-
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
 
 		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
@@ -422,8 +416,6 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	@Test
 	public void shouldUpdateProductIfProductChangeCountIsLessThanMaxProductChange() throws Exception {
 
-		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
-
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
 
 		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
@@ -446,13 +438,11 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, CHANGED_SIZE_4_POSITION, CHANGED_SIZE_4_DESCRIPTION);
 
-		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
 	}
 
 	@Test
 	public void shouldNotUpdateIfProductChangeCountIsGreaterThanMaxProductChange() throws Exception {
-		setProductMaxChangePercentage(LOW_PRODUCT_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
-
+		primarySizesChangeValidator.setMaxProductChangePercentage(LOW_PRODUCT_MAX_CHANGE_PERCENTAGE);
 		sendAndAssertReferenceDataMessage(I0022_PRIMARY_SIZE_DEFAULT, RESULT_PRIMARY_SIZE_DEFAULT);
 
 		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
@@ -475,7 +465,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
 
-		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+		primarySizesChangeValidator.setMaxProductChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE);
 
 	}
 

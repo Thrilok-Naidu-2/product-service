@@ -11,13 +11,21 @@ import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.data.util.Pair;
 
 import java.util.List;
+import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 
 public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta> {
 
-	/*Keeping maxChangePercentage as a public member because we need to set it using ReflectionUtils in the acceptance tests*/
-	public int maxChangePercentage;
+	private int maxChangePercentage;
 
 	public int maxProductChangePercentage;
+
+	public void setMaxChangePercentage(final int maxChangePercentage) {
+		this.maxChangePercentage = maxChangePercentage;
+	}
+
+	public void setMaxProductChangePercentage(final int maxProductChangePercentage) {
+		this.maxProductChangePercentage = maxProductChangePercentage;
+	}
 
 	private MongoTemplate mongoTemplate;
 
@@ -39,13 +47,13 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 
 	public void validate(DeltaWithStats<T> deltaWithStats) {
 		if (deltaWithStats == null || deltaWithStats.getDelta() == null || deltaWithStats.getNewCount() == 0) {
-			throw new ReferenceDataProcessingException("No change in reference data to process");
+			throw new ReferenceDataValidationException("No change in reference data to process");
 		}
 		if (deltaWithStats.getOrigCount() == 0) {
 			return;
 		}
 		if (exceededMaxChangePercentage(deltaWithStats)) {
-			throw new ReferenceDataProcessingException("Reference data delta has exceeded the threshold percentage");
+			throw new ReferenceDataValidationException("Reference data delta has exceeded the threshold percentage");
 		}
 		if (exceedMaxProductChangePercentage(deltaWithStats)) {
 			throw new ReferenceDataProcessingException("Reference data bulk update of product has exceeded the threshold percentage");
@@ -65,7 +73,7 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 	}
 
 	private boolean exceededMaxChangePercentage(DeltaWithStats<T> deltaWithStats) {
-		return ((getChangeCount(deltaWithStats) * 100) / deltaWithStats.getOrigCount()) >= maxChangePercentage;
+		return ((getChangeCount(deltaWithStats) * 100) / deltaWithStats.getOrigCount()) > maxChangePercentage;
 	}
 
 	protected abstract int getChangeCount(DeltaWithStats<T> deltaWithStats);

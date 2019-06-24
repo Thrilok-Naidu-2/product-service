@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.handler.referencedata.validate;
 
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.FlexibleAttributesDelta;
+import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -13,7 +14,9 @@ public class FlexibleAttributesChangeValidator extends ReferenceDataChangeValida
 
 	@Override
 	public void validate(DeltaWithStats<FlexibleAttributesDelta> deltaWithStats) {
-		//NOP. We do not validate flexible attributes atm, because we do not update them either.
+		if (deltaWithStats == null  || deltaWithStats.getNewCount() == 0) {
+			throw new ReferenceDataValidationException("No reference data to process");
+		}
 	}
 
 	@Override

@@ -52,7 +52,6 @@ public class I0022MessageProcessor {
 				logger.info("Message not most recent Ignoring");
 			}
 		}
-
 	}
 
 	private void setSapMessageMdc(I0022Message i0022Message) {

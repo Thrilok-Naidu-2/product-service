@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.referencedata;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
-import com.marksandspencer.extractor.handler.referencedata.validate.ReferenceDataChangeValidator;
 import com.marksandspencer.extractor.mq.MqListener;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.domain.M030;
@@ -26,7 +25,6 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.util.ReflectionUtils;
 
 import java.io.File;
 import java.io.IOException;
@@ -197,13 +195,5 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     protected void stopResendingErroredMqMessages() throws Exception {
         embeddedActiveMQ.stop();
         embeddedActiveMQ.start();
-    }
-
-    protected void setDeltaMaxChangePercentage(int thresholdPercentage, Class referenceDataChangeValidator) throws NoSuchFieldException {
-        ReflectionUtils.setField(ReferenceDataChangeValidator.class.getField("maxChangePercentage"), applicationContext.getBean(referenceDataChangeValidator), thresholdPercentage);
-    }
-
-    protected void setProductMaxChangePercentage(int thresholdPercentage, Class referenceDataChangeValidator) throws NoSuchFieldException {
-        ReflectionUtils.setField(ReferenceDataChangeValidator.class.getField("maxProductChangePercentage"), applicationContext.getBean(referenceDataChangeValidator), thresholdPercentage);
     }
 }
