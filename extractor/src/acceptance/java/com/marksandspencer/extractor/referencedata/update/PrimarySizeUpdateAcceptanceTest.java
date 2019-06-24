@@ -445,6 +445,8 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, CHANGED_SIZE_2_POSITION, CHANGED_SIZE_2_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, CHANGED_SIZE_4_POSITION, CHANGED_SIZE_4_DESCRIPTION);
+
+		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
 	}
 
 	@Test
@@ -472,6 +474,9 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		assertPrimarySizeValuesForProduct(PRODUCT_3_ID, DEFAULT_SIZE_2_POSITION, DEFAULT_SIZE_2_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
 		assertPrimarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
+
+		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, PrimarySizesChangeValidator.class);
+
 	}
 
 	private void assertPrimarySizeValuesForProduct(String productId, int position, String descriptionText) {

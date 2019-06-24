@@ -270,6 +270,8 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_REMOVED_COLOURS);
 
 		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+
+		setDeltaMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
 	}
 
 	@Test
@@ -309,6 +311,8 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
 		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
 		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, ColoursChangeValidator.class);
 
 	}
 

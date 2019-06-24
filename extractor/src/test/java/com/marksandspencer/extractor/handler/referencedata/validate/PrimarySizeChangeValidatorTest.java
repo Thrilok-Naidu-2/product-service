@@ -1,11 +1,11 @@
 package com.marksandspencer.extractor.handler.referencedata.validate;
 
-import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
-import org.junit.jupiter.api.Test;
+import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductBulkUpdateCount;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductPrimarySizesBulkUpdater;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -33,14 +33,6 @@ import static org.mockito.Mockito.lenient;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class PrimarySizeChangeValidatorTest {
 
-	private static final String SIZE_RANGE_PATH = "legacySize.primarySizeRange";
-
-	private static final String SIZE_INDEX_PATH = "legacySize.primarySizeIndex";
-
-	private static final String SIZE_DESCRIPTION_PATH = "size.primarySizeDesc";
-
-	private static final String SIZE_POSITION_PATH = "size.primarySizePosition";
-
 	private int productMaxChangePercentage = 10;
 
 	@Mock
@@ -49,11 +41,14 @@ public class PrimarySizeChangeValidatorTest {
 	@Mock
 	private ProductPrimarySizesBulkUpdater productPrimarySizesBulkUpdater;
 
+	@Mock
+	private ProductBulkUpdateCount productBulkUpdateCount;
+
 	private int maxChangePercentage = 20;
 
 	@BeforeAll
 	public void init() {
-		primarySizeChangeValidator = new PrimarySizesChangeValidator(maxChangePercentage, productMaxChangePercentage, mongoTemplate, productPrimarySizesBulkUpdater);
+		primarySizeChangeValidator = new PrimarySizesChangeValidator(maxChangePercentage, productMaxChangePercentage, mongoTemplate, productPrimarySizesBulkUpdater, productBulkUpdateCount);
 		MockitoAnnotations.initMocks(this);
 	}
 
@@ -103,8 +98,8 @@ public class PrimarySizeChangeValidatorTest {
 	public void shouldThrowExceptionWhenProductChangeExceedsMaxProductChange() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(5, 10, getDefaultSizeDelta());
 		lenient().doReturn(createQuery()).when(productPrimarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
-		lenient().doReturn(10L).when(mongoTemplate).count(createQuery().get(0).getFirst(), Product.class);
-		lenient().doReturn(5L).when(mongoTemplate).count(new Query(), Product.class);
+		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(5L);
+		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(10L);
 		assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
 	}
 
@@ -112,8 +107,8 @@ public class PrimarySizeChangeValidatorTest {
 	public void shouldNotThrowExceptionWhenProductChangeIsLessThanMaxProductChange() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(50, 2, getDefaultSizeDelta());
 		doReturn(createQuery()).when(productPrimarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
-		doReturn(2L).when(mongoTemplate).count(createQuery().get(0).getFirst(), Product.class);
-		doReturn(50L).when(mongoTemplate).count(new Query(), Product.class);
+		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(50L);
+		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(2L);
 		assertDoesNotThrow(() -> primarySizeChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
 	}
 
@@ -121,8 +116,8 @@ public class PrimarySizeChangeValidatorTest {
 	public void shouldNotTrowExceptionWhenProductCollectionIsEmpty() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 2, getDefaultSizeDelta());
 		lenient().doReturn(createQuery()).when(productPrimarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
-		lenient().doReturn(2L).when(mongoTemplate).count(createQuery().get(0).getFirst(), Product.class);
-		lenient().doReturn(0L).when(mongoTemplate).count(new Query(), Product.class);
+		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(0L);
+		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(2L);
 		assertDoesNotThrow(() -> primarySizeChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
 	}
 
@@ -130,8 +125,8 @@ public class PrimarySizeChangeValidatorTest {
 	public void shouldThrowExceptionWhenProductChangeIsEqualToMaxProductChange() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, getDefaultSizeDelta());
 		lenient().doReturn(createQuery()).when(productPrimarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
-		lenient().doReturn(10L).when(mongoTemplate).count(createQuery().get(0).getFirst(), Product.class);
-		lenient().doReturn(10L).when(mongoTemplate).count(new Query(), Product.class);
+		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(10L);
+		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(10L);
 		assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
 
 	}

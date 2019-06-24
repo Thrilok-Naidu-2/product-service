@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.handler.referencedata.validate;
 
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
+import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductBulkUpdateCount;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductSecondarySizesBulkUpdater;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -16,8 +17,9 @@ public class SecondarySizesChangeValidator extends ReferenceDataChangeValidator<
 			@Value("${referenceDataDelta.maxChangePercentage.secondarySize}") Integer maxChangePercentage,
 			@Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
 			final MongoTemplate mongoTemplate,
-			final ProductSecondarySizesBulkUpdater productSecondarySizesBulkUpdater) {
-		super(maxChangePercentage, maxProductChangePercentage, mongoTemplate, productSecondarySizesBulkUpdater);
+			final ProductSecondarySizesBulkUpdater productSecondarySizesBulkUpdater,
+			final ProductBulkUpdateCount productBulkUpdateCount) {
+		super(maxChangePercentage, maxProductChangePercentage, mongoTemplate, productSecondarySizesBulkUpdater, productBulkUpdateCount);
 	}
 
 	@Override

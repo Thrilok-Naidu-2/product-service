@@ -1,10 +1,10 @@
 package com.marksandspencer.extractor.handler.referencedata.validate;
 
-import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.AbstractProductAttributeBulkUpdater;
+import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductBulkUpdateCount;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
@@ -23,11 +23,18 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 
 	private AbstractProductAttributeBulkUpdater productAttributeBulkUpdater;
 
-	public ReferenceDataChangeValidator(final int maxChangePercentage, final int maxProductChangePercentage, final MongoTemplate mongoTemplate, final AbstractProductAttributeBulkUpdater productAttributeBulkUpdater) {
+	private ProductBulkUpdateCount productBulkUpdateCount;
+
+	public ReferenceDataChangeValidator(final int maxChangePercentage,
+										final int maxProductChangePercentage,
+										final MongoTemplate mongoTemplate,
+										final AbstractProductAttributeBulkUpdater productAttributeBulkUpdater,
+										final ProductBulkUpdateCount productBulkUpdateCount) {
 		this.maxChangePercentage = maxChangePercentage;
 		this.maxProductChangePercentage = maxProductChangePercentage;
 		this.mongoTemplate = mongoTemplate;
 		this.productAttributeBulkUpdater = productAttributeBulkUpdater;
+		this.productBulkUpdateCount = productBulkUpdateCount;
 	}
 
 	public void validate(DeltaWithStats<T> deltaWithStats) {
@@ -45,16 +52,14 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 		}
 	}
 
-	public boolean exceedMaxProductChangePercentage(final DeltaWithStats<T> deltaWithStats) {
-		Long productUpdateCount = 0L;
-		Long totalProductsCount = mongoTemplate.count(new Query(), Product.class);
+	private boolean exceedMaxProductChangePercentage(final DeltaWithStats<T> deltaWithStats) {
+		Long productUpdateCount;
+		Long totalProductsCount = productBulkUpdateCount.getTheCountInDB();
 		if (totalProductsCount == 0) {
 			return false;
 		}
 		List<Pair<Query, Update>> updateOperations = productAttributeBulkUpdater.createUpdateOperations(deltaWithStats.getDelta());
-		for (Pair<Query, Update> updateOperation : updateOperations) {
-			productUpdateCount += (int) (mongoTemplate.count(updateOperation.getFirst(), Product.class));
-		}
+		productUpdateCount = productBulkUpdateCount.calculateBulkUpdateCount(updateOperations);
 		Long percentageToUpdate = (productUpdateCount * 100) / totalProductsCount;
 		return percentageToUpdate >= maxProductChangePercentage;
 	}

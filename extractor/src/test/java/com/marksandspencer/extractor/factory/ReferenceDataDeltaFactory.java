@@ -45,6 +45,11 @@ public class ReferenceDataDeltaFactory {
 		return new SizesDelta(sizesAdded, sizesRemoved, sizesChanged);
 	}
 
+	public static SizesDelta getDefaultSizesAdded() {
+		Map<SizeLookupKey, Size> sizesAdded = getDefaultSizes();
+		return new SizesDelta(sizesAdded, null, null);
+	}
+
 	public static Map<SizeLookupKey, Size> getDefaultSizes() {
 		Map<SizeLookupKey, Size> sizes = new HashMap<>();
 		sizes.put(new SizeLookupKey(RANGE_CODE_1_1, SIZE_INDEX_1_1_1), size(SIZE_INDEX_1_1_1, SIZE_POSITION_1_1_1, sizeDescription(LANG_EN, SIZE_DESCRIPTION_1_1_1_1, SIZE_DESCRIPTION_ID_1_1_1_1)));

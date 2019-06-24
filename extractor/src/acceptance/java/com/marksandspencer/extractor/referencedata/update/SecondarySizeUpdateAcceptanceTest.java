@@ -438,6 +438,7 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, DEFAULT_SIZE_4_POSITION, DEFAULT_SIZE_4_DESCRIPTION);
 
+		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
 	}
 
 	@Test
@@ -465,6 +466,8 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		assertSecondarySizeValuesForProduct(PRODUCT_3_ID, CHANGED_SIZE_2_POSITION, CHANGED_SIZE_2_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_4_ID, DEFAULT_SIZE_3_POSITION, DEFAULT_SIZE_3_DESCRIPTION);
 		assertSecondarySizeValuesForProduct(PRODUCT_5_ID, CHANGED_SIZE_4_POSITION, CHANGED_SIZE_4_DESCRIPTION);
+
+		setProductMaxChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE, SecondarySizesChangeValidator.class);
 	}
 
 	private void assertSecondarySizeValuesForProduct(String productId, Integer position, String descriptionText) {
