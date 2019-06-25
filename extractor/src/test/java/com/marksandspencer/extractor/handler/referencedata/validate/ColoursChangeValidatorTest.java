@@ -8,13 +8,10 @@ import com.marksandspencer.extractor.repository.referencedata.bulkupdate.Product
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBObject;
-import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -30,12 +27,10 @@ import static org.codehaus.groovy.runtime.InvokerHelper.asList;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.when;
 
 
 @ExtendWith(MockitoExtension.class)
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class ColoursChangeValidatorTest {
 
 	private static final String COLOURS_FIELD = "colours";
@@ -52,10 +47,11 @@ public class ColoursChangeValidatorTest {
 
 	private static final String LANGUAGE_FIELD = "language";
 
+	private static final String MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE = "Reference data bulk update of product has exceeded the threshold percentage";
+
 	private int maxChangePercentage = 20;
 
 	private int productMaxChangePercentage = 10;
-
 
 	@Mock
 	private ProductColoursBulkUpdater productColoursBulkUpdater;
@@ -63,13 +59,11 @@ public class ColoursChangeValidatorTest {
 	@Mock
 	private ProductBulkUpdateCount productBulkUpdateCount;
 
-	@InjectMocks
-	private static ReferenceDataChangeValidator coloursChangeValidator;
+	private ReferenceDataChangeValidator coloursChangeValidator;
 
-	@BeforeAll
-	public void init() {
+	@BeforeEach
+	public void setup() {
 		coloursChangeValidator = new ColoursChangeValidator(maxChangePercentage, productMaxChangePercentage, productColoursBulkUpdater, productBulkUpdateCount);
-		MockitoAnnotations.initMocks(this);
 	}
 
 	@Test
@@ -113,44 +107,40 @@ public class ColoursChangeValidatorTest {
 
 	@Test
 	public void shouldThrowExceptionWhenProductChangeExceedsMaxProductChange() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(5, 10, getDefaultColourDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultColourDelta());
 		List<Pair<Query, Update>> updateOperations = createBulkUpdateQuery("BL");
-		lenient().doReturn(updateOperations).when(productColoursBulkUpdater).createUpdateOperations(getDefaultColourDelta());
-		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(50L);
-		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(5L);
-		assertThrows(ReferenceDataValidationException.class, () -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
+		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateOperations);
+		when( productBulkUpdateCount.getTheCountInDB()).thenReturn(40L);
+		when( productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(5L);
+		ReferenceDataValidationException exception = assertThrows(ReferenceDataValidationException.class, () -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
+		assertEquals(MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE, exception.getMessage());
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenProductChangeIsLessThanMaxProductChange() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(50, 2, getDefaultColourDelta());
 		List<Pair<Query, Update>> updateOperations = createBulkUpdateQuery("BL");
-		lenient().doReturn(updateOperations).when(productColoursBulkUpdater).createUpdateOperations(getDefaultColourDelta());
 		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(50L);
+		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateOperations);
 		when(productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(2L);
-		assertDoesNotThrow(() -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
+		assertDoesNotThrow(() -> coloursChangeValidator.validate(deltaWithStats), MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE);
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenProductCollectionIsEmpty() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 2, getDefaultColourDelta());
-		List<Pair<Query, Update>> updateOperations = createBulkUpdateQuery("BL");
-		lenient().doReturn(updateOperations).when(productColoursBulkUpdater).createUpdateOperations(getDefaultColourDelta());
-		lenient().when(productBulkUpdateCount.getTheCountInDB()).thenReturn(0L);
-		lenient().when(productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(2L);
-		assertDoesNotThrow(() -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
-
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultColourDelta());
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(0L);
+		assertDoesNotThrow(() -> coloursChangeValidator.validate(deltaWithStats),  MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE);
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenProductChangeIsEqualToMaxProductChange() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultColourDelta());
 		List<Pair<Query, Update>> updateOperations = createBulkUpdateQuery("BL");
-		lenient().doReturn(updateOperations).when(productColoursBulkUpdater).createUpdateOperations(getDefaultColourDelta());
-		lenient().when(productBulkUpdateCount.getTheCountInDB()).thenReturn(10L);
-		lenient().when(productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(1L);
-		assertDoesNotThrow(() -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
-
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(10L);
+		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateOperations);
+		when(productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(1L);
+		assertDoesNotThrow(() -> coloursChangeValidator.validate(deltaWithStats), MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE);
 	}
 
 	public List<Pair<Query, Update>> createBulkUpdateQuery(String colourCode) {

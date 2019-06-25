@@ -4,13 +4,10 @@ import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductBulkUpdateCount;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductSecondarySizesBulkUpdater;
-import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -25,16 +22,16 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class SecondarySizeChangeValidatorTest {
 
 	private int productMaxChangePercentage = 10;
 
 	private int maxChangePercentage = 20;
+
+	private static final String MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE = "Reference data bulk update of product has exceeded the threshold percentage";
 
 	@Mock
 	private ProductSecondarySizesBulkUpdater productSecondarySizesBulkUpdater;
@@ -42,13 +39,11 @@ public class SecondarySizeChangeValidatorTest {
 	@Mock
 	private ProductBulkUpdateCount productBulkUpdateCount;
 
-	@InjectMocks
 	private ReferenceDataChangeValidator secondarySizeChangeValidator;
 
-	@BeforeAll
-	public void init() {
+	@BeforeEach
+	public void setUp() {
 		secondarySizeChangeValidator = new SecondarySizesChangeValidator(maxChangePercentage, productMaxChangePercentage, productSecondarySizesBulkUpdater, productBulkUpdateCount);
-		MockitoAnnotations.initMocks(this);
 	}
 
 	@Test
@@ -92,40 +87,37 @@ public class SecondarySizeChangeValidatorTest {
 
 	@Test
 	public void shouldThrowExceptionWhenProductChangeExceedsMaxProductChange() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(5, 10, getDefaultSizeDelta());
-		lenient().doReturn(createQuery()).when(productSecondarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
-		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(5L);
-		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(10L);
-		assertThrows(ReferenceDataValidationException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
-
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultSizeDelta());
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(5L);
+		when(productSecondarySizesBulkUpdater.createUpdateOperations(getDefaultSizeDelta())).thenReturn(createQuery());
+		when(productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(10L);
+		ReferenceDataValidationException exception = assertThrows(ReferenceDataValidationException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
+		assertEquals(MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE, exception.getMessage());
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenProductChangeIsLessThanMaxProductChange() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(50, 2, getDefaultSizeDelta());
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(50L);
 		doReturn(createQuery()).when(productSecondarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
-		when( productBulkUpdateCount.getTheCountInDB()).thenReturn(50L);
-		when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(2L);
-		assertDoesNotThrow(() -> secondarySizeChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
+		when(productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(2L);
+		assertDoesNotThrow(() -> secondarySizeChangeValidator.validate(deltaWithStats), MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE);
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenProductCollectionIsEmpty() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, getDefaultSizeDelta());
-		lenient().doReturn(createQuery()).when(productSecondarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
-		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(0L);
-		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(10L);
-		assertDoesNotThrow(() -> secondarySizeChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
-
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultSizeDelta());
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(0L);
+		assertDoesNotThrow(() -> secondarySizeChangeValidator.validate(deltaWithStats), MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE);
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenProductChangeIsEqualToMaxProductChange() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultSizeDelta());
-		lenient().doReturn(createQuery()).when(productSecondarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
-		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(10L);
-		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(1L);
-		assertDoesNotThrow(() -> secondarySizeChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(10L);
+		when(productSecondarySizesBulkUpdater.createUpdateOperations(getDefaultSizeDelta())).thenReturn(createQuery());
+		when(productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(1L);
+		assertDoesNotThrow(() -> secondarySizeChangeValidator.validate(deltaWithStats), MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE);
 	}
 
 
