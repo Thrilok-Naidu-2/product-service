@@ -15,7 +15,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.ApplicationContext;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.jms.annotation.EnableJms;
 import org.springframework.jms.core.JmsTemplate;
@@ -51,9 +50,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductReferenceData> {
 
     protected static final int MAX_WAIT_FOR_MQ_MESSAGE_PROCESSING = 30000;
-
-    @Autowired
-    ApplicationContext applicationContext;
 
     @Autowired
     protected MqListener mqListener;
@@ -92,7 +88,7 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     }
 
     @BeforeEach
-    public void setup() throws NoSuchFieldException {
+    public void setup() {
         setUpM30Records();
         mqListener.addFinishedCallback(mqMessageFinishedCallback);
         referenceDataRepository = getReferenceDataRepository();
