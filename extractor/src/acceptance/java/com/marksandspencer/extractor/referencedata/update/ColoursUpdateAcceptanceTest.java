@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
+import com.marksandspencer.extractor.handler.referencedata.validate.ColoursChangeValidator;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -82,10 +83,17 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	private static final String CHANGED_COLOUR_2_DESCRIPTION = "DARK AQUA 2";
 
-	private static final  String COLOUR_REFERENCE_DATA_DELTA_CONSUMER_GROUP = "colour_reference_data_delta_consumer_group_";
+	private static final String COLOUR_REFERENCE_DATA_DELTA_CONSUMER_GROUP = "colour_reference_data_delta_consumer_group_";
+
+	private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 15;
+
+	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 
 	@Autowired
 	private ColourRepository colourRepository;
+
+	@Autowired
+	private ColoursChangeValidator coloursChangeValidator;
 
 	@Autowired
 	private ColourCache colourCache;
@@ -239,6 +247,36 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
 		assertColoursReferenceDataDeltaEvent(getRemovedColourReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldNotSendColoursDeltaEventForAddedRefDataDeltaExceedingThreshold() throws Exception {
+		coloursChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertColourMessage(I0022_COLOUR_REMOVED_COLOURS, RESULT_COLOUR_REMOVED_COLOURS);
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_REMOVED_COLOURS);
+
+		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+
+		coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
+	}
+
+	@Test
+	public void shouldNotSendColoursDeltaEventForRemovedRefDataDeltaExceedingThreshold() throws Exception {
+		coloursChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+		sendAndAssertColourMessage(I0022_COLOUR_REMOVED_COLOURS, RESULT_COLOUR_DEFAULT);
+
+		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+
+		coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
 	}
 
 	@Test

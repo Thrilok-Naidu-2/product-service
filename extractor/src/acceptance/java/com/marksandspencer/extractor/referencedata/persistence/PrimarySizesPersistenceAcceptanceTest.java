@@ -4,6 +4,7 @@ package com.marksandspencer.extractor.referencedata.persistence;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
+import com.marksandspencer.extractor.handler.referencedata.validate.PrimarySizesChangeValidator;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.junit.jupiter.api.Test;
@@ -66,10 +67,17 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
     private static final String RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED = "referencedata/persistence/size/primary/results/result-primary-size-description-added.json";
 
+    private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 15;
+
+    private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
+
     private final String primarySizeOutOfSequence = ProductReferenceDataFactory.getPrimarySizeOutOfSequenceMessage();
 
     @Autowired
     private PrimarySizeRepository primarySizeRepository;
+
+    @Autowired
+    private PrimarySizesChangeValidator primarySizesChangeValidator;
 
     @Override
     protected MongoRepository<PrimarySizeCategory, String> getReferenceDataRepository() {
@@ -139,6 +147,34 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
         sendAndProcessMqMessage(I0022_PRIMARY_SIZE_CATEGORY_REMOVED);
         assertReferenceDataIsAs(RESULT_PRIMARY_SIZE_CATEGORY_REMOVED);
+    }
+
+    @Test
+    public void shouldNotAddSizeCategoryIfDeltaExceedingThreshold() throws Exception {
+        primarySizesChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
+
+        sendAndAssertDefaultMessage();
+
+        prepareForNextMqMessage();
+
+        sendAndProcessMqMessage(I0022_PRIMARY_SIZE_CATEGORY_ADDED);
+        assertReferenceDataIsAs(RESULT_PRIMARY_SIZE_DEFAULT);
+
+        primarySizesChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
+    }
+
+    @Test
+    public void shouldNotRemoveSizeCategoryIfDeltaExceedingThreshold() throws Exception {
+        primarySizesChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
+
+        sendAndAssertDefaultMessage();
+
+        prepareForNextMqMessage();
+
+        sendAndProcessMqMessage(I0022_PRIMARY_SIZE_CATEGORY_REMOVED);
+        assertReferenceDataIsAs(RESULT_PRIMARY_SIZE_DEFAULT);
+
+        primarySizesChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
     }
 
     @Test

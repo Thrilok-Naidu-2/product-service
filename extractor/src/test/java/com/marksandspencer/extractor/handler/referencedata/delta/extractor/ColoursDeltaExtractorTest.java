@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler.referencedata.delta.extractor;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
+import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.ColoursLookupDataExtractor;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -41,14 +42,20 @@ public class ColoursDeltaExtractorTest {
 	@Test
 	public void shouldGetNoDeltaForSameColours() {
 
-		doReturn(getDefaultColours()).when(lookupDataExtractor).extractLookupData(currentReferenceData);
-		doReturn(getDefaultColours()).when(lookupDataExtractor).extractLookupData(newReferenceData);
+		Map<String, Colour> defaultColours = getDefaultColours();
 
-		ColoursDelta delta = coloursDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
+		doReturn(defaultColours).when(lookupDataExtractor).extractLookupData(currentReferenceData);
+		doReturn(defaultColours).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
+		DeltaWithStats<ColoursDelta> deltaWithStats = coloursDeltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
+
+		ColoursDelta delta = deltaWithStats.getDelta();
 		assertEquals(0, delta.getColoursAdded().size());
 		assertEquals(0, delta.getColoursRemoved().size());
 		assertEquals(0, delta.getColoursChanged().size());
+
+		assertEquals(defaultColours.size(), deltaWithStats.getOrigCount());
+		assertEquals(defaultColours.size(), deltaWithStats.getNewCount());
 	}
 
 	@Test
@@ -68,11 +75,15 @@ public class ColoursDeltaExtractorTest {
 
 		doReturn(newColours).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
-		ColoursDelta delta = coloursDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
+		DeltaWithStats<ColoursDelta> deltaWithStats = coloursDeltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
 
+		ColoursDelta delta = deltaWithStats.getDelta();
 		assertEquals(addedColours, delta.getColoursAdded());
 		assertEquals(0, delta.getColoursRemoved().size());
 		assertEquals(0, delta.getColoursChanged().size());
+
+		assertEquals(getDefaultColours().size(), deltaWithStats.getOrigCount());
+		assertEquals(newColours.size(), deltaWithStats.getNewCount());
 	}
 
 	@Test
@@ -86,15 +97,19 @@ public class ColoursDeltaExtractorTest {
 
 		doReturn(newColours).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
-		ColoursDelta delta = coloursDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
+		DeltaWithStats<ColoursDelta> deltaWithStats = coloursDeltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
 
 		Map<String, Colour> removedColours = new HashMap<>();
 		removedColours.put(colour_1_1().getCode(), colour_1_1());
 		removedColours.put(colour_1_2().getCode(), colour_1_2());
 
+		ColoursDelta delta = deltaWithStats.getDelta();
 		assertEquals(0, delta.getColoursAdded().size());
 		assertEquals(removedColours, delta.getColoursRemoved());
 		assertEquals(0, delta.getColoursChanged().size());
+
+		assertEquals(getDefaultColours().size(), deltaWithStats.getOrigCount());
+		assertEquals(newColours.size(), deltaWithStats.getNewCount());
 	}
 
 	@Test
@@ -108,15 +123,46 @@ public class ColoursDeltaExtractorTest {
 
 		doReturn(newColours).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
-		ColoursDelta delta = coloursDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
+		DeltaWithStats<ColoursDelta> deltaWithStats = coloursDeltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
 
 		Map<String, Colour> changedColours = new HashMap<>();
 		changedColours.put(colour_1_1().getCode(), newColours.get(colour_1_1().getCode()));
 		changedColours.put(colour_2_1().getCode(), newColours.get(colour_2_1().getCode()));
 
+		ColoursDelta delta = deltaWithStats.getDelta();
 		assertEquals(0, delta.getColoursAdded().size());
 		assertEquals(0, delta.getColoursRemoved().size());
 		assertEquals(changedColours, delta.getColoursChanged());
+
+		assertEquals(getDefaultColours().size(), deltaWithStats.getOrigCount());
+		assertEquals(newColours.size(), deltaWithStats.getNewCount());
+	}
+
+	@Test
+	public void shouldAddUpChanges() {
+		when(lookupDataExtractor.extractLookupData(currentReferenceData)).thenReturn(getDefaultColours());
+
+		Colour newColour1 = createNewColour(1);
+
+		Map<String, Colour> newColours = getDefaultColours();
+		//add
+		newColours.put(newColour1.getCode(), newColour1);
+		//remove
+		newColours.remove(colour_1_2().getCode());
+		//change
+		newColours.get(colour_2_1().getCode()).getDescriptions().get(0).setDescription(CHANGED_DESCRIPTION);
+
+		doReturn(newColours).when(lookupDataExtractor).extractLookupData(newReferenceData);
+
+		DeltaWithStats<ColoursDelta> deltaWithStats = coloursDeltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
+
+		ColoursDelta delta = deltaWithStats.getDelta();
+		assertEquals(1, delta.getColoursAdded().size());
+		assertEquals(1, delta.getColoursRemoved().size());
+		assertEquals(1, delta.getColoursChanged().size());
+
+		assertEquals(getDefaultColours().size(), deltaWithStats.getOrigCount());
+		assertEquals(newColours.size(), deltaWithStats.getNewCount());
 	}
 
 	private Map<String, Colour> getDefaultColours() {

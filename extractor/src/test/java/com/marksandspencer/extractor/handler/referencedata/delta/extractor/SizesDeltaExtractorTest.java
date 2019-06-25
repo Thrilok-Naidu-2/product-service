@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler.referencedata.delta.extractor;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
+import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor;
 import org.junit.jupiter.api.Test;
@@ -53,15 +54,21 @@ public class SizesDeltaExtractorTest {
 	@Test
 	public void shouldGetNoDeltaForSameSizes() {
 
-		doReturn(getDefaultSizes()).when(lookupDataExtractor).extractLookupData(currentReferenceData);
+		Map<SizeLookupKey, Size> defaultSizes = getDefaultSizes();
 
-		doReturn(getDefaultSizes()).when(lookupDataExtractor).extractLookupData(newReferenceData);
+		doReturn(defaultSizes).when(lookupDataExtractor).extractLookupData(currentReferenceData);
 
-		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
+		doReturn(defaultSizes).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
+		DeltaWithStats<SizesDelta> deltaWithStats = sizesDeltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
+
+		SizesDelta delta = deltaWithStats.getDelta();
 		assertEquals(0, delta.getSizesAdded().size());
 		assertEquals(0, delta.getSizesRemoved().size());
 		assertEquals(0, delta.getSizesChanged().size());
+
+		assertEquals(defaultSizes.size(), deltaWithStats.getOrigCount());
+		assertEquals(defaultSizes.size(), deltaWithStats.getNewCount());
 	}
 
 	@Test
@@ -78,11 +85,15 @@ public class SizesDeltaExtractorTest {
 
 		doReturn(newSizes).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
-		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
+		DeltaWithStats<SizesDelta> deltaWithStats = sizesDeltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
 
+		SizesDelta delta = deltaWithStats.getDelta();
 		assertEquals(addedSizes, delta.getSizesAdded());
 		assertEquals(0, delta.getSizesRemoved().size());
 		assertEquals(0, delta.getSizesChanged().size());
+
+		assertEquals(getDefaultSizes().size(), deltaWithStats.getOrigCount());
+		assertEquals(newSizes.size(), deltaWithStats.getNewCount());
 	}
 
 	@Test
@@ -96,15 +107,19 @@ public class SizesDeltaExtractorTest {
 
 		doReturn(newSizes).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
-		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
+		DeltaWithStats<SizesDelta> deltaWithStats = sizesDeltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
 
 		Map<SizeLookupKey, Size> removedSizes = new HashMap<>();
 		removedSizes.put(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2), size_1_1_2(sizeDescription_1_1_2_1()));
 		removedSizes.put(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1), size_2_1_1(sizeDescription_2_1_1_1()));
 
+		SizesDelta delta = deltaWithStats.getDelta();
 		assertEquals(0, delta.getSizesAdded().size());
 		assertEquals(removedSizes, delta.getSizesRemoved());
 		assertEquals(0, delta.getSizesChanged().size());
+
+		assertEquals(getDefaultSizes().size(), deltaWithStats.getOrigCount());
+		assertEquals(newSizes.size(), deltaWithStats.getNewCount());
 	}
 
 	@Test
@@ -118,15 +133,19 @@ public class SizesDeltaExtractorTest {
 
 		doReturn(newSizes).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
-		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
+		DeltaWithStats<SizesDelta> deltaWithStats = sizesDeltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
 
 		Map<SizeLookupKey, Size> changedSizes = new HashMap<>();
 		changedSizes.put(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2), newSizes.get(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2)));
 		changedSizes.put(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1), newSizes.get(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1)));
 
+		SizesDelta delta = deltaWithStats.getDelta();
 		assertEquals(0, delta.getSizesAdded().size());
 		assertEquals(0, delta.getSizesRemoved().size());
 		assertEquals(changedSizes, delta.getSizesChanged());
+
+		assertEquals(getDefaultSizes().size(), deltaWithStats.getOrigCount());
+		assertEquals(newSizes.size(), deltaWithStats.getNewCount());
 	}
 
 	@Test
@@ -140,15 +159,45 @@ public class SizesDeltaExtractorTest {
 
 		doReturn(newSizes).when(lookupDataExtractor).extractLookupData(newReferenceData);
 
-		SizesDelta delta = sizesDeltaExtractor.getDelta(currentReferenceData, newReferenceData);
+		DeltaWithStats<SizesDelta> deltaWithStats = sizesDeltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
 
 		Map<SizeLookupKey, Size> changedSizes = new HashMap<>();
 		changedSizes.put(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2), newSizes.get(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2)));
 		changedSizes.put(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1), newSizes.get(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1)));
 
+		SizesDelta delta = deltaWithStats.getDelta();
 		assertEquals(0, delta.getSizesAdded().size());
 		assertEquals(0, delta.getSizesRemoved().size());
 		assertEquals(changedSizes, delta.getSizesChanged());
+
+		assertEquals(getDefaultSizes().size(), deltaWithStats.getOrigCount());
+		assertEquals(newSizes.size(), deltaWithStats.getNewCount());
+	}
+
+	@Test
+	public void shouldAddUpChanges() {
+
+		doReturn(getDefaultSizes()).when(lookupDataExtractor).extractLookupData(currentReferenceData);
+
+		Map<SizeLookupKey, Size> newSizes = getDefaultSizes();
+		//add
+		newSizes.put(key(RANGE_CODE_1_2, SIZE_INDEX_PADDED_1_1_1), size_1_1_1(sizeDescription_1_1_1_1()));
+		//remove
+		newSizes.remove(key(RANGE_CODE_1_1, SIZE_INDEX_PADDED_1_1_2));
+		//change
+		newSizes.get(key(RANGE_CODE_2_1, SIZE_INDEX_PADDED_2_1_1)).getDescriptions().get(0).setDescription(CHANGED_VALUE);
+
+		doReturn(newSizes).when(lookupDataExtractor).extractLookupData(newReferenceData);
+
+		DeltaWithStats<SizesDelta> deltaWithStats = sizesDeltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
+
+		SizesDelta delta = deltaWithStats.getDelta();
+		assertEquals(1, delta.getSizesAdded().size());
+		assertEquals(1, delta.getSizesRemoved().size());
+		assertEquals(1, delta.getSizesChanged().size());
+
+		assertEquals(getDefaultSizes().size(), deltaWithStats.getOrigCount());
+		assertEquals(newSizes.size(), deltaWithStats.getNewCount());
 	}
 
 	private Map<SizeLookupKey, Size> getDefaultSizes() {

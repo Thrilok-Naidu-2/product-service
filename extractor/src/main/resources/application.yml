@@ -80,6 +80,11 @@ parser:
 server:
   port: 8080
 
+referenceDataDelta:
+  maxChangePercentage:
+    colour: 20
+    primarySize: 20
+    secondarySize: 20
 
 management:
   endpoint:
@@ -147,6 +152,12 @@ mq:
   channel: CONNECT.SVRCONN
   username: admin
   receive-timeout: 10000
+
+referenceDataDelta:
+  maxChangePercentage:
+    colour: 2147483647 #Integer.MAX_VALUE
+    primarySize: 2147483647 #Integer.MAX_VALUE
+    secondarySize: 2147483647 #Integer.MAX_VALUE
 
 ---
 spring:

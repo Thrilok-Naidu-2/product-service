@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler.referencedata.delta.extractor;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
+import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.ColoursLookupDataExtractor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,7 +16,7 @@ import static com.marksandspencer.extractor.handler.referencedata.delta.extracto
 import static com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractorUtils.itemsNotInOther;
 
 @Component
-public class ColoursDeltaExtractor {
+public class ColoursDeltaExtractor implements DeltaExtractor<ColoursDelta, ColourGroup> {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -25,11 +26,18 @@ public class ColoursDeltaExtractor {
 		this.lookupDataExtractor = lookupDataExtractor;
 	}
 
-	public ColoursDelta getDelta(final List<ColourGroup> currentReferenceData, final List<ColourGroup> newReferenceData) {
-
+	@Override
+	public DeltaWithStats<ColoursDelta> getDeltaWithStats(final List<? extends ColourGroup> currentReferenceData, final List<? extends ColourGroup> newReferenceData) {
 		Map<String, Colour> currentColours = lookupDataExtractor.extractLookupData(currentReferenceData);
 
 		Map<String, Colour> newColours = lookupDataExtractor.extractLookupData(newReferenceData);
+
+		ColoursDelta delta = extractDelta(currentColours, newColours);
+
+		return new DeltaWithStats<>(currentColours.size(), newColours.size(), delta);
+	}
+
+	private ColoursDelta extractDelta(Map<String, Colour> currentColours, Map<String, Colour> newColours) {
 
 		Map<String, Colour> added = extractAddedColours(currentColours, newColours);
 
