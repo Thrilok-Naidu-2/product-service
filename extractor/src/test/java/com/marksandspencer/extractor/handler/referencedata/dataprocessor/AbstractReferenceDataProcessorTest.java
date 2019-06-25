@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
 import com.marksandspencer.extractor.exception.ReferenceDataParseException;
 import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
+import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 import com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractor;
 import com.marksandspencer.extractor.handler.referencedata.delta.processor.ReferenceDataDeltaProcessor;
 import com.marksandspencer.extractor.handler.referencedata.update.ReferenceDataUpdater;
@@ -133,25 +134,21 @@ public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceData
 
 	@Test
 	public void shouldStopProcessingIfChangeVerificationFailed() {
-		try {
-			when(repository().findAll()).thenReturn(currentReferenceData);
-			when(parser().parse(i0022Message)).thenReturn(newReferenceData);
-			when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
+		when(repository().findAll()).thenReturn(currentReferenceData);
+		when(parser().parse(i0022Message)).thenReturn(newReferenceData);
+		when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
 
-			doThrow(new ReferenceDataProcessingException("Test")).when(changeValidator()).validate(deltaWithStats);
+		doThrow(new ReferenceDataValidationException("Test")).when(changeValidator()).validate(deltaWithStats);
 
-			processor().processData(i0022Message);
+		processor().processData(i0022Message);
 
-			fail();
-		} catch (Exception exception) {
-			verify(repository(), times(1)).findAll();
-			verify(parser(), times(1)).parse(i0022Message);
-			verify(deltaExtractor(), times(1)).getDeltaWithStats(currentReferenceData, newReferenceData);
-			verify(changeValidator(), times(1)).validate(deltaWithStats);
-			verify(updater(), never()).update(any());
-			verify(cache(), never()).refresh();
-			verify(deltaProcessor(), never()).processDelta(any());
-		}
+		verify(repository(), times(1)).findAll();
+		verify(parser(), times(1)).parse(i0022Message);
+		verify(deltaExtractor(), times(1)).getDeltaWithStats(currentReferenceData, newReferenceData);
+		verify(changeValidator(), times(1)).validate(deltaWithStats);
+		verify(updater(), never()).update(any());
+		verify(cache(), never()).refresh();
+		verify(deltaProcessor(), never()).processDelta(any());
 	}
 
 	@Test
