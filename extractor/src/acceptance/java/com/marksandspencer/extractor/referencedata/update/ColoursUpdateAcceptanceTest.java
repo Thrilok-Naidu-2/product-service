@@ -255,7 +255,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	@Test
 	public void shouldNotSendColoursDeltaEventForAddedRefDataDeltaExceedingThreshold() throws Exception {
-		coloursChangeValidator.setMaxProductChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
+		coloursChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
 
 		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
 		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
@@ -265,7 +265,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
 
-		coloursChangeValidator.setMaxProductChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
+		coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
 	}
 
 	@Test

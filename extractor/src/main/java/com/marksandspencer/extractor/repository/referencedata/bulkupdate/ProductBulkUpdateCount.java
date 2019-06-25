@@ -18,17 +18,11 @@ public class ProductBulkUpdateCount {
 		this.mongoTemplate = mongoTemplate;
 	}
 
-	public Long calculateBulkUpdateCount(List<Pair<Query, Update>> updateOperations) {
-		Long productUpdateCount = 0L;
-		for (Pair<Query, Update> updateOperation : updateOperations) {
-			productUpdateCount += (mongoTemplate.count(updateOperation.getFirst(), Product.class));
-		}
-		return productUpdateCount;
+	public long calculateBulkUpdateCount(List<Pair<Query, Update>> updateOperations) {
+		return updateOperations.stream().mapToLong(updateOperation -> mongoTemplate.count(updateOperation.getFirst(), Product.class)).sum();
 	}
 
-	public Long getTheCountInDB() {
-		Long totalProductsCount;
-		totalProductsCount = mongoTemplate.count(new Query(), Product.class);
-		return totalProductsCount;
+	public long getTheCountInDB() {
+		return mongoTemplate.count(new Query(), Product.class);
 	}
 }
