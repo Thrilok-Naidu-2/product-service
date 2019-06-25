@@ -15,7 +15,7 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 
 	private int maxChangePercentage;
 
-	public int maxProductChangePercentage;
+	private int maxProductChangePercentage;
 
 	public void setMaxChangePercentage(final int maxChangePercentage) {
 		this.maxChangePercentage = maxChangePercentage;
