@@ -101,7 +101,7 @@ public class SecondarySizeChangeValidatorTest {
 		lenient().doReturn(createQuery()).when(productSecondarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
 		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(5L);
 		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(10L);
-		assertThrows(ReferenceDataProcessingException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
+		assertThrows(ReferenceDataValidationException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
 
 	}
 
@@ -130,7 +130,7 @@ public class SecondarySizeChangeValidatorTest {
 		lenient().doReturn(createQuery()).when(productSecondarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
 		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(10L);
 		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(10L);
-		assertThrows(ReferenceDataProcessingException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
+		assertThrows(ReferenceDataValidationException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
 
 	}
 

@@ -123,7 +123,7 @@ public class ColoursChangeValidatorTest {
 		lenient().doReturn(updateOperations).when(productColoursBulkUpdater).createUpdateOperations(getDefaultColourDelta());
 		lenient().doReturn(10L).when(mongoTemplate).count(updateOperations.get(0).getFirst(), Product.class);
 		lenient().doReturn(5L).when(mongoTemplate).count(new Query(), Product.class);
-		assertThrows(ReferenceDataProcessingException.class, () -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
+		assertThrows(ReferenceDataValidationException.class, () -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
 	}
 
 	@Test
@@ -154,7 +154,7 @@ public class ColoursChangeValidatorTest {
 		lenient().doReturn(updateOperations).when(productColoursBulkUpdater).createUpdateOperations(getDefaultColourDelta());
 		lenient().when(productBulkUpdateCount.getTheCountInDB()).thenReturn(10L);
 		lenient().when(productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(10L);
-		assertThrows(ReferenceDataProcessingException.class, () -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
+		assertThrows(ReferenceDataValidationException.class, () -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
 
 	}
 

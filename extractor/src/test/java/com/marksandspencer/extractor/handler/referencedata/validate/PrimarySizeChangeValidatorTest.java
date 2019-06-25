@@ -101,7 +101,7 @@ public class PrimarySizeChangeValidatorTest {
 		lenient().doReturn(createQuery()).when(productPrimarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
 		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(5L);
 		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(10L);
-		assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
+		assertThrows(ReferenceDataValidationException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
 	}
 
 	@Test
@@ -128,7 +128,7 @@ public class PrimarySizeChangeValidatorTest {
 		lenient().doReturn(createQuery()).when(productPrimarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
 		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(10L);
 		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(10L);
-		assertThrows(ReferenceDataProcessingException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
+		assertThrows(ReferenceDataValidationException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
 
 	}
 

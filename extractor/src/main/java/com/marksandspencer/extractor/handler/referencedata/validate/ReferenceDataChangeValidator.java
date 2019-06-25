@@ -56,7 +56,7 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 			throw new ReferenceDataValidationException("Reference data delta has exceeded the threshold percentage");
 		}
 		if (exceedMaxProductChangePercentage(deltaWithStats)) {
-			throw new ReferenceDataProcessingException("Reference data bulk update of product has exceeded the threshold percentage");
+			throw new ReferenceDataValidationException("Reference data bulk update of product has exceeded the threshold percentage");
 		}
 	}
 
