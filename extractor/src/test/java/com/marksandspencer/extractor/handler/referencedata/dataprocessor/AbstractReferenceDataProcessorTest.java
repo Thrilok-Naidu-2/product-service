@@ -152,6 +152,30 @@ public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceData
 	}
 
 	@Test
+	public void shouldStopProcessingForUnexpectedExceptionDuringChangeVerification() {
+		try {
+			when(repository().findAll()).thenReturn(currentReferenceData);
+			when(parser().parse(i0022Message)).thenReturn(newReferenceData);
+			when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
+
+			doThrow(new NullPointerException("Test")).when(changeValidator()).validate(deltaWithStats);
+
+			processor().processData(i0022Message);
+
+			fail();
+		} catch (Exception exception) {
+			verify(repository(), times(1)).findAll();
+			verify(parser(), times(1)).parse(i0022Message);
+			verify(deltaExtractor(), times(1)).getDeltaWithStats(currentReferenceData, newReferenceData);
+			verify(changeValidator(), times(1)).validate(deltaWithStats);
+			verify(updater(), never()).update(any());
+			verify(cache(), never()).refresh();
+			verify(deltaProcessor(), never()).processDelta(any());
+		}
+	}
+
+
+	@Test
 	public void shouldStopProcessingIfUpdateFailed() {
 		try {
 			when(repository().findAll()).thenReturn(currentReferenceData);
