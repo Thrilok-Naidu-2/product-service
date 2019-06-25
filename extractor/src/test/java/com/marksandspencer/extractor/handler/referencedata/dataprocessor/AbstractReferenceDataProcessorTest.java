@@ -158,7 +158,7 @@ public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceData
 			when(parser().parse(i0022Message)).thenReturn(newReferenceData);
 			when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
 
-			doThrow(new NullPointerException("Test")).when(changeValidator()).validate(deltaWithStats);
+			doThrow(new NullPointerException("Unexpected test exception")).when(changeValidator()).validate(deltaWithStats);
 
 			processor().processData(i0022Message);
 
