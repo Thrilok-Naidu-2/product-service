@@ -10,7 +10,6 @@ import com.marksandspencer.extractor.handler.referencedata.validate.PrimarySizes
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
