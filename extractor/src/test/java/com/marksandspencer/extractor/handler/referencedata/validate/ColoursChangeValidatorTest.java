@@ -1,8 +1,7 @@
 package com.marksandspencer.extractor.handler.referencedata.validate;
 
-import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
-import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
+import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 import com.marksandspencer.extractor.handler.referencedata.ReferenceDataConstants;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductBulkUpdateCount;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductColoursBulkUpdater;
@@ -10,7 +9,6 @@ import com.marksandspencer.utils.logging.LoggingConstants;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBObject;
 import org.junit.jupiter.api.BeforeAll;
-import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -18,7 +16,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
@@ -59,8 +56,6 @@ public class ColoursChangeValidatorTest {
 
 	private int productMaxChangePercentage = 10;
 
-	@Mock
-	private MongoTemplate mongoTemplate;
 
 	@Mock
 	private ProductColoursBulkUpdater productColoursBulkUpdater;
@@ -68,14 +63,14 @@ public class ColoursChangeValidatorTest {
 	@Mock
 	private ProductBulkUpdateCount productBulkUpdateCount;
 
+	@InjectMocks
+	private static ReferenceDataChangeValidator coloursChangeValidator;
+
 	@BeforeAll
 	public void init() {
-		coloursChangeValidator = new ColoursChangeValidator(maxChangePercentage, productMaxChangePercentage, mongoTemplate, productColoursBulkUpdater, productBulkUpdateCount);
+		coloursChangeValidator = new ColoursChangeValidator(maxChangePercentage, productMaxChangePercentage, productColoursBulkUpdater, productBulkUpdateCount);
 		MockitoAnnotations.initMocks(this);
 	}
-
-	@InjectMocks
-	private ReferenceDataChangeValidator coloursChangeValidator;
 
 	@Test
 	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
@@ -121,8 +116,8 @@ public class ColoursChangeValidatorTest {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(5, 10, getDefaultColourDelta());
 		List<Pair<Query, Update>> updateOperations = createBulkUpdateQuery("BL");
 		lenient().doReturn(updateOperations).when(productColoursBulkUpdater).createUpdateOperations(getDefaultColourDelta());
-		lenient().doReturn(10L).when(mongoTemplate).count(updateOperations.get(0).getFirst(), Product.class);
-		lenient().doReturn(5L).when(mongoTemplate).count(new Query(), Product.class);
+		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(50L);
+		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(5L);
 		assertThrows(ReferenceDataValidationException.class, () -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
 	}
 
@@ -148,13 +143,13 @@ public class ColoursChangeValidatorTest {
 	}
 
 	@Test
-	public void shouldThrowExceptionWhenProductChangeIsEqualToMaxProductChange() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, getDefaultColourDelta());
+	public void shouldNotThrowExceptionWhenProductChangeIsEqualToMaxProductChange() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultColourDelta());
 		List<Pair<Query, Update>> updateOperations = createBulkUpdateQuery("BL");
 		lenient().doReturn(updateOperations).when(productColoursBulkUpdater).createUpdateOperations(getDefaultColourDelta());
 		lenient().when(productBulkUpdateCount.getTheCountInDB()).thenReturn(10L);
-		lenient().when(productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(10L);
-		assertThrows(ReferenceDataValidationException.class, () -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
+		lenient().when(productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(1L);
+		assertDoesNotThrow(() -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
 
 	}
 

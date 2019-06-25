@@ -85,7 +85,7 @@ referenceDataDelta:
     colour: 20
     primarySize: 20
     secondarySize: 20
-  maxProductChangePercentage: 20
+  maxProductChangePercentage: 5
 
 management:
   endpoint:

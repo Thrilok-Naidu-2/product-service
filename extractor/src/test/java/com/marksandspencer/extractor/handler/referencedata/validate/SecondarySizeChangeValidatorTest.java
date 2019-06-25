@@ -1,11 +1,10 @@
 package com.marksandspencer.extractor.handler.referencedata.validate;
 
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
-import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
+import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductBulkUpdateCount;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductSecondarySizesBulkUpdater;
 import org.junit.jupiter.api.BeforeAll;
-import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -13,7 +12,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
@@ -39,9 +37,6 @@ public class SecondarySizeChangeValidatorTest {
 	private int maxChangePercentage = 20;
 
 	@Mock
-	private MongoTemplate mongoTemplate;
-
-	@Mock
 	private ProductSecondarySizesBulkUpdater productSecondarySizesBulkUpdater;
 
 	@Mock
@@ -52,7 +47,7 @@ public class SecondarySizeChangeValidatorTest {
 
 	@BeforeAll
 	public void init() {
-		secondarySizeChangeValidator = new SecondarySizesChangeValidator(maxChangePercentage, productMaxChangePercentage, mongoTemplate, productSecondarySizesBulkUpdater, productBulkUpdateCount);
+		secondarySizeChangeValidator = new SecondarySizesChangeValidator(maxChangePercentage, productMaxChangePercentage, productSecondarySizesBulkUpdater, productBulkUpdateCount);
 		MockitoAnnotations.initMocks(this);
 	}
 
@@ -96,7 +91,7 @@ public class SecondarySizeChangeValidatorTest {
 	}
 
 	@Test
-	public void shouldThrowExceptionWhenProductChangeExceedsMAxProductChange() {
+	public void shouldThrowExceptionWhenProductChangeExceedsMaxProductChange() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(5, 10, getDefaultSizeDelta());
 		lenient().doReturn(createQuery()).when(productSecondarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
 		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(5L);
@@ -125,13 +120,12 @@ public class SecondarySizeChangeValidatorTest {
 	}
 
 	@Test
-	public void shouldThrowExceptionWhenProductChangeIsEqualToMaxProductChange() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 10, getDefaultSizeDelta());
+	public void shouldNotThrowExceptionWhenProductChangeIsEqualToMaxProductChange() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultSizeDelta());
 		lenient().doReturn(createQuery()).when(productSecondarySizesBulkUpdater).createUpdateOperations(getDefaultSizeDelta());
 		lenient().when( productBulkUpdateCount.getTheCountInDB()).thenReturn(10L);
-		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(10L);
-		assertThrows(ReferenceDataValidationException.class, () -> secondarySizeChangeValidator.validate(deltaWithStats));
-
+		lenient().when( productBulkUpdateCount.calculateBulkUpdateCount(createQuery())).thenReturn(1L);
+		assertDoesNotThrow(() -> secondarySizeChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
 	}
 
 

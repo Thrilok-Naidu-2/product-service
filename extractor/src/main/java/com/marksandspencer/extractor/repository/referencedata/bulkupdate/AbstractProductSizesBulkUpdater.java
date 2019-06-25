@@ -61,12 +61,7 @@ public abstract class AbstractProductSizesBulkUpdater extends AbstractProductAtt
 	}
 
 	private List<Pair<Query, Update>> createSizeSettingOperations(Map<SizeLookupKey, Size> sizes) {
-		List<Pair<Query, Update>> list = new ArrayList<>();
-		for (Map.Entry<SizeLookupKey, Size> entry : sizes.entrySet()) {
-			Pair<Query, Update> sizeSettingOperation = createSizeSettingOperation(entry.getKey(), entry.getValue());
-			list.add(sizeSettingOperation);
-		}
-		return list;
+		return sizes.entrySet().stream().map(entry -> createSizeSettingOperation(entry.getKey(), entry.getValue())).collect(toList());
 	}
 
 	private Pair<Query, Update> createSizeSettingOperation(SizeLookupKey sizeKey, Size size) {

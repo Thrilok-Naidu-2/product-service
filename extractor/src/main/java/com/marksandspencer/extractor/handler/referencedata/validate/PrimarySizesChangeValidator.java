@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.repository.referencedata.bulkupdate.Product
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductPrimarySizesBulkUpdater;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -16,10 +15,9 @@ public class PrimarySizesChangeValidator extends ReferenceDataChangeValidator<Si
 	public PrimarySizesChangeValidator(
 			@Value("${referenceDataDelta.maxChangePercentage.primarySize}") int maxChangePercentage,
 			@Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
-			final MongoTemplate mongoTemplate,
 			final ProductPrimarySizesBulkUpdater productPrimarySizesBulkUpdater,
 			final ProductBulkUpdateCount productBulkUpdateCount) {
-		super(maxChangePercentage, maxProductChangePercentage, mongoTemplate, productPrimarySizesBulkUpdater, productBulkUpdateCount);
+		super(maxChangePercentage, maxProductChangePercentage, productPrimarySizesBulkUpdater, productBulkUpdateCount);
 	}
 
 	@Override

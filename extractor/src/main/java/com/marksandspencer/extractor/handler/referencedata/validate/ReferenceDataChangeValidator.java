@@ -2,16 +2,14 @@ package com.marksandspencer.extractor.handler.referencedata.validate;
 
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
-import com.marksandspencer.extractor.exception.ReferenceDataProcessingException;
+import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.AbstractProductAttributeBulkUpdater;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductBulkUpdateCount;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.data.util.Pair;
 
 import java.util.List;
-import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 
 public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta> {
 
@@ -27,20 +25,16 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 		this.maxProductChangePercentage = maxProductChangePercentage;
 	}
 
-	private MongoTemplate mongoTemplate;
-
 	private AbstractProductAttributeBulkUpdater productAttributeBulkUpdater;
 
 	private ProductBulkUpdateCount productBulkUpdateCount;
 
 	public ReferenceDataChangeValidator(final int maxChangePercentage,
 										final int maxProductChangePercentage,
-										final MongoTemplate mongoTemplate,
 										final AbstractProductAttributeBulkUpdater productAttributeBulkUpdater,
 										final ProductBulkUpdateCount productBulkUpdateCount) {
 		this.maxChangePercentage = maxChangePercentage;
 		this.maxProductChangePercentage = maxProductChangePercentage;
-		this.mongoTemplate = mongoTemplate;
 		this.productAttributeBulkUpdater = productAttributeBulkUpdater;
 		this.productBulkUpdateCount = productBulkUpdateCount;
 	}
@@ -69,7 +63,7 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 		List<Pair<Query, Update>> updateOperations = productAttributeBulkUpdater.createUpdateOperations(deltaWithStats.getDelta());
 		productUpdateCount = productBulkUpdateCount.calculateBulkUpdateCount(updateOperations);
 		Long percentageToUpdate = (productUpdateCount * 100) / totalProductsCount;
-		return percentageToUpdate >= maxProductChangePercentage;
+		return percentageToUpdate > maxProductChangePercentage;
 	}
 
 	private boolean exceededMaxChangePercentage(DeltaWithStats<T> deltaWithStats) {
