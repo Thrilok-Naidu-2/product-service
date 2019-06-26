@@ -25,11 +25,11 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class ColoursChangeValidatorTest {
 
+	private static final int MAX_CHANGE_PERCENTAGE = 20;
+
 	private static final int PRODUCT_MAX_CHANGE_PERCENTAGE = 5;
 
 	private static final String MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE = "Reference data bulk update of product has exceeded the threshold percentage";
-
-	private int maxChangePercentage = 20;
 
 	private static final ColoursDelta DEFAULT_COLOURS_DELTA = getDefaultColourDelta();
 
@@ -46,7 +46,7 @@ public class ColoursChangeValidatorTest {
 
 	@BeforeEach
 	public void setup() {
-		coloursChangeValidator = new ColoursChangeValidator(maxChangePercentage, PRODUCT_MAX_CHANGE_PERCENTAGE, productColoursBulkUpdater, productBulkUpdateCount);
+		coloursChangeValidator = new ColoursChangeValidator(MAX_CHANGE_PERCENTAGE, PRODUCT_MAX_CHANGE_PERCENTAGE, productColoursBulkUpdater, productBulkUpdateCount);
 	}
 
 	@Test

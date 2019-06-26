@@ -26,6 +26,8 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class PrimarySizeChangeValidatorTest {
 
+	private static final int MAX_CHANGE_PERCENTAGE = 20;
+
 	private static final int PRODUCT_MAX_CHANGE_PERCENTAGE = 5;
 
 	private static final String MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE = "Reference data bulk update of product has exceeded the threshold percentage";
@@ -43,11 +45,9 @@ public class PrimarySizeChangeValidatorTest {
 
 	private ReferenceDataChangeValidator primarySizeChangeValidator;
 
-	private int maxChangePercentage = 20;
-
 	@BeforeEach
 	public void setUp() {
-		primarySizeChangeValidator = new PrimarySizesChangeValidator(maxChangePercentage, PRODUCT_MAX_CHANGE_PERCENTAGE, productPrimarySizesBulkUpdater, productBulkUpdateCount);
+		primarySizeChangeValidator = new PrimarySizesChangeValidator(MAX_CHANGE_PERCENTAGE, PRODUCT_MAX_CHANGE_PERCENTAGE, productPrimarySizesBulkUpdater, productBulkUpdateCount);
 	}
 
 	@Test
