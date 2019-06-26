@@ -72,7 +72,7 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 
 	@BeforeEach
 	@Override
-	public void setup() throws NoSuchFieldException {
+	public void setup() {
 		super.setup();
 		cache = getCache();
 		setupkafka();
