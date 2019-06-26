@@ -1,30 +1,22 @@
 package com.marksandspencer.extractor.handler.referencedata.validate;
 
+import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
-import com.marksandspencer.extractor.handler.referencedata.ReferenceDataConstants;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductBulkUpdateCount;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductColoursBulkUpdater;
-import com.marksandspencer.utils.logging.LoggingConstants;
-import com.mongodb.BasicDBObject;
-import com.mongodb.DBObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.data.util.Pair;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import static com.marksandspencer.extractor.domain.persistence.ProductEnums.ColourChart.MANDS;
 import static com.marksandspencer.extractor.factory.ReferenceDataDeltaFactory.getDefaultColourDelta;
-import static org.codehaus.groovy.runtime.InvokerHelper.asList;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
@@ -33,25 +25,13 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class ColoursChangeValidatorTest {
 
-	private static final String COLOURS_FIELD = "colours";
-
-	private static final String COLOUR_CODE_FIELD = "code";
-
-	private static final String COLOUR_CHART_FIELD = "chart";
-
-	private static final String COLOUR_DESCRIPTIONS_FIELD = "descriptions";
-
-	private static final String COLOUR_DESCRIPTIONS_UPDATE_PATH = COLOURS_FIELD + ".$." + COLOUR_DESCRIPTIONS_FIELD;
-
-	private static final String DESCRIPTION_FIELD = "description";
-
-	private static final String LANGUAGE_FIELD = "language";
+	private static final int PRODUCT_MAX_CHANGE_PERCENTAGE = 5;
 
 	private static final String MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE = "Reference data bulk update of product has exceeded the threshold percentage";
 
 	private int maxChangePercentage = 20;
 
-	private int productMaxChangePercentage = 10;
+	private static final ColoursDelta DEFAULT_COLOURS_DELTA = getDefaultColourDelta();
 
 	@Mock
 	private ProductColoursBulkUpdater productColoursBulkUpdater;
@@ -59,28 +39,31 @@ public class ColoursChangeValidatorTest {
 	@Mock
 	private ProductBulkUpdateCount productBulkUpdateCount;
 
+	@Mock
+	private List<Pair<Query, Update>> updateQuery;
+
 	private ReferenceDataChangeValidator coloursChangeValidator;
 
 	@BeforeEach
 	public void setup() {
-		coloursChangeValidator = new ColoursChangeValidator(maxChangePercentage, productMaxChangePercentage, productColoursBulkUpdater, productBulkUpdateCount);
+		coloursChangeValidator = new ColoursChangeValidator(maxChangePercentage, PRODUCT_MAX_CHANGE_PERCENTAGE, productColoursBulkUpdater, productBulkUpdateCount);
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(20, 20, getDefaultColourDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(20, 20, DEFAULT_COLOURS_DELTA);
 		coloursChangeValidator.validate(deltaWithStats);
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenNoCurrentRefData() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, getDefaultColourDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, DEFAULT_COLOURS_DELTA);
 		coloursChangeValidator.validate(deltaWithStats);
 	}
 
 	@Test
 	public void shouldThrowExceptionWhenDeltaExceedMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(3, 4, getDefaultColourDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(3, 4, DEFAULT_COLOURS_DELTA);
 		ReferenceDataValidationException exception = assertThrows(ReferenceDataValidationException.class, () -> coloursChangeValidator.validate(deltaWithStats));
 		assertEquals("Reference data delta has exceeded the threshold percentage", exception.getMessage());
 	}
@@ -107,62 +90,39 @@ public class ColoursChangeValidatorTest {
 
 	@Test
 	public void shouldThrowExceptionWhenProductChangeExceedsMaxProductChange() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultColourDelta());
-		List<Pair<Query, Update>> updateOperations = createBulkUpdateQuery("BL");
-		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateOperations);
-		when( productBulkUpdateCount.getTheCountInDB()).thenReturn(40L);
-		when( productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(5L);
+		coloursChangeValidator.setMaxProductChangePercentage(PRODUCT_MAX_CHANGE_PERCENTAGE - 1);
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, DEFAULT_COLOURS_DELTA);
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(100L);
+		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateQuery);
+		when(productBulkUpdateCount.calculateBulkUpdateCount(updateQuery)).thenReturn(5L);
 		ReferenceDataValidationException exception = assertThrows(ReferenceDataValidationException.class, () -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
 		assertEquals(MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE, exception.getMessage());
 	}
 
 	@Test
+	public void shouldNotThrowExceptionWhenProductChangeIsEqualToMaxProductChange() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, DEFAULT_COLOURS_DELTA);
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(100L);
+		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateQuery);
+		when(productBulkUpdateCount.calculateBulkUpdateCount(updateQuery)).thenReturn(5L);
+		coloursChangeValidator.validate(deltaWithStats);
+	}
+
+	@Test
 	public void shouldNotThrowExceptionWhenProductChangeIsLessThanMaxProductChange() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(50, 2, getDefaultColourDelta());
-		List<Pair<Query, Update>> updateOperations = createBulkUpdateQuery("BL");
-		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(50L);
-		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateOperations);
-		when(productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(2L);
-		assertDoesNotThrow(() -> coloursChangeValidator.validate(deltaWithStats), MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE);
+		coloursChangeValidator.setMaxProductChangePercentage(PRODUCT_MAX_CHANGE_PERCENTAGE + 1);
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(50, 2, DEFAULT_COLOURS_DELTA);
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(100L);
+		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateQuery);
+		when(productBulkUpdateCount.calculateBulkUpdateCount(updateQuery)).thenReturn(5L);
+		coloursChangeValidator.validate(deltaWithStats);
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenProductCollectionIsEmpty() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultColourDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, DEFAULT_COLOURS_DELTA);
 		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(0L);
-		assertDoesNotThrow(() -> coloursChangeValidator.validate(deltaWithStats),  MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE);
+		coloursChangeValidator.validate(deltaWithStats);
 	}
 
-	@Test
-	public void shouldNotThrowExceptionWhenProductChangeIsEqualToMaxProductChange() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultColourDelta());
-		List<Pair<Query, Update>> updateOperations = createBulkUpdateQuery("BL");
-		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(10L);
-		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateOperations);
-		when(productBulkUpdateCount.calculateBulkUpdateCount(updateOperations)).thenReturn(1L);
-		assertDoesNotThrow(() -> coloursChangeValidator.validate(deltaWithStats), MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE);
-	}
-
-	public List<Pair<Query, Update>> createBulkUpdateQuery(String colourCode) {
-		List<Pair<Query, Update>> list = new ArrayList<>();
-		Criteria criteria = new Criteria(COLOURS_FIELD).elemMatch(new Criteria(COLOUR_CODE_FIELD).is(colourCode).and(COLOUR_CHART_FIELD).is(MANDS.value()));
-		Query query = new Query().addCriteria(criteria);
-		Update update = createDescriptionsUpdateOperation(createUndefinedDescriptionDocument());
-		list.add(Pair.of(query, update));
-		return list;
-	}
-
-	private Update createDescriptionsUpdateOperation(List<DBObject> descriptions) {
-		return new Update().set(COLOUR_DESCRIPTIONS_UPDATE_PATH, descriptions);
-	}
-
-	private DBObject createDescriptionDocument(String descriptionText, String language) {
-		return new BasicDBObject()
-				.append(DESCRIPTION_FIELD, descriptionText)
-				.append(LANGUAGE_FIELD, language);
-	}
-
-	private List<DBObject> createUndefinedDescriptionDocument() {
-		return asList(createDescriptionDocument(LoggingConstants.STRING_NOT_DEFINED, ReferenceDataConstants.LANGUAGE_EN));
-	}
 }
