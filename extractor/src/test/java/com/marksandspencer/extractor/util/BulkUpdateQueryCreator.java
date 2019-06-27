@@ -15,8 +15,10 @@ import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.data.util.Pair;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static com.marksandspencer.extractor.domain.persistence.ProductEnums.ColourChart.MANDS;
 import static java.lang.Integer.parseInt;
@@ -108,13 +110,15 @@ public class BulkUpdateQueryCreator {
 		}
 	}
 
-	public static List<Pair<Query, Update>> createColoursBulkUpdateQuery(String colourCode) {
-		List<Pair<Query, Update>> list = new ArrayList<>();
+	public static List<Pair<Query, Update>> createColoursBulkUpdateQueryList(String... colourCodes) {
+		return Arrays.stream(colourCodes).map(BulkUpdateQueryCreator::createColoursBulkUpdateQuery).collect(Collectors.toList());
+	}
+
+	public static Pair<Query, Update> createColoursBulkUpdateQuery(String colourCode) {
 		Criteria criteria = new Criteria(COLOURS_FIELD).elemMatch(new Criteria(COLOUR_CODE_FIELD).is(colourCode).and(COLOUR_CHART_FIELD).is(MANDS.value()));
 		Query query = new Query().addCriteria(criteria);
 		Update update = createDescriptionsUpdateOperation(createUndefinedDescriptionDocument());
-		list.add(Pair.of(query, update));
-		return list;
+		return Pair.of(query, update);
 	}
 
 	private static Update createDescriptionsUpdateOperation(List<DBObject> descriptions) {

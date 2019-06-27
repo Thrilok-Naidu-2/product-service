@@ -43,6 +43,8 @@ public class ProductFactory {
 
     private static final String LANGUAGE = "EN";
 
+    private static final String RANGE_CODE = "rangeCode_1_1";
+
     public static Product getProduct_001() {
         final Product product = new Product();
         product.setProductId(DEFAULT_PRODUCT_ID);
@@ -55,7 +57,7 @@ public class ProductFactory {
         product.setStatus("04");
         product.setColours(Arrays.asList(colour("BU", colourDescription("SILVER GREY", LANGUAGE))));
         product.setSize(size("", 1, "", 2));
-        product.setLegacySize(legacySize("rangeCode_1_1", 1, "rangeCode_1_1", 02));
+        product.setLegacySize(legacySize(RANGE_CODE, 1, RANGE_CODE, 02));
         product.setOutletProduct("N");
         product.setOffset("50");
         product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
@@ -97,7 +99,7 @@ public class ProductFactory {
         Product product = getProduct_001();
         product.setProductId("000000021200085988");
         product.setSize(size("", 1, "", 2));
-        product.setLegacySize(legacySize("rangeCode_1_2", 02, "rangeCode_1_1", 03));
+        product.setLegacySize(legacySize(RANGE_CODE, 1, RANGE_CODE, 03));
         product.setColours(Arrays.asList(colour("BU", colourDescription("SILVER GREY", LANGUAGE))));
         return product;
     }
@@ -107,7 +109,7 @@ public class ProductFactory {
         product.setProductId("000000021200085977");
         product.setColours(Arrays.asList(colour("ZU", colourDescription("SILVER BLUE", LANGUAGE))));
         product.setSize(size("", 1, "", 2));
-        product.setLegacySize(legacySize("rangeCode_1_2", 1, "rangeCode_1_1", 02));
+        product.setLegacySize(legacySize("rangeCode_1_2", 1, RANGE_CODE, 02));
         return product;
     }
 

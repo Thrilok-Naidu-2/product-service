@@ -12,7 +12,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.ComponentScan;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.data.util.Pair;
@@ -23,6 +22,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @ExtendWith(SpringExtension.class)
@@ -57,9 +57,6 @@ public class ProductBulkUpdateCountTest {
 	private ProductRepository productRepository;
 
 	@Autowired
-	private MongoTemplate mongoTemplate;
-
-	@Autowired
 	public EmbeddedKafkaBroker embeddedKafka;
 
 	@BeforeAll
@@ -78,9 +75,9 @@ public class ProductBulkUpdateCountTest {
 		productRepository.save(ProductFactory.getProduct_001());
 		productRepository.save(ProductFactory.getProduct_002());
 		productRepository.save(ProductFactory.getProduct_003());
-		List<Pair<Query, Update>> updateOperations = BulkUpdateQueryCreator.createColoursBulkUpdateQuery("BU");
+		List<Pair<Query, Update>> updateOperations = BulkUpdateQueryCreator.createColoursBulkUpdateQueryList("BU", "ZU");
 		long productChangeCount = productBulkUpdateCount.calculateBulkUpdateCount(updateOperations);
-		Assertions.assertEquals(2L, productChangeCount);
+		Assertions.assertEquals(3L, productChangeCount);
 	}
 
 	@Test
@@ -99,7 +96,7 @@ public class ProductBulkUpdateCountTest {
 		productRepository.save(ProductFactory.getProduct_003());
 		List<Pair<Query, Update>> updateOperations = BulkUpdateQueryCreator.createPrimarySizesBulkUpdateQuery(ReferenceDataDeltaFactory.getDefaultSizesAdded(), PRIMARY_SIZE_RANGE_PATH, PRIMARY_SIZE_INDEX_PATH, PRIMARY_SIZE_DESCRIPTION_PATH, PRIMARY_SIZE_POSITION_PATH);
 		long productChangeCount = productBulkUpdateCount.calculateBulkUpdateCount(updateOperations);
-		Assertions.assertEquals(1L, productChangeCount);
+		Assertions.assertEquals(2L, productChangeCount);
 	}
 
 	@Test
@@ -115,6 +112,13 @@ public class ProductBulkUpdateCountTest {
 	@Test
 	public void shouldReturnZeroIfProductCollectionIsEmpty() {
 		List<Pair<Query, Update>> updateOperations = BulkUpdateQueryCreator.createPrimarySizesBulkUpdateQuery(ReferenceDataDeltaFactory.getDefaultSizesAdded(), SECONDARY_SIZE_RANGE_PATH, SECONDARY_SIZE_INDEX_PATH, SECONDARY_SIZE_DESCRIPTION_PATH, SECONDARY_SIZE_POSITION_PATH);
+		long productChangeCount = productBulkUpdateCount.calculateBulkUpdateCount(updateOperations);
+		Assertions.assertEquals(0L, productChangeCount);
+	}
+
+	@Test
+	public void shouldReturnZeroUpdateOperationsIfNoUpdates() {
+		List<Pair<Query, Update>> updateOperations = new ArrayList<>();
 		long productChangeCount = productBulkUpdateCount.calculateBulkUpdateCount(updateOperations);
 		Assertions.assertEquals(0L, productChangeCount);
 	}
