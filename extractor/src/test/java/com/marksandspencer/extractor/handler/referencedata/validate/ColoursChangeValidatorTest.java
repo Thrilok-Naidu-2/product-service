@@ -111,7 +111,7 @@ public class ColoursChangeValidatorTest {
 	@Test
 	public void shouldNotThrowExceptionWhenProductChangeIsLessThanMaxProductChange() {
 		coloursChangeValidator.setMaxProductChangePercentage(PRODUCT_MAX_CHANGE_PERCENTAGE + 1);
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(50, 2, DEFAULT_COLOURS_DELTA);
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, DEFAULT_COLOURS_DELTA);
 		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(100L);
 		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateQuery);
 		when(productBulkUpdateCount.calculateBulkUpdateCount(updateQuery)).thenReturn(5L);

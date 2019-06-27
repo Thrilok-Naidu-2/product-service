@@ -75,7 +75,8 @@ public class ProductBulkUpdateCountTest {
 		productRepository.save(ProductFactory.getProduct_001());
 		productRepository.save(ProductFactory.getProduct_002());
 		productRepository.save(ProductFactory.getProduct_003());
-		List<Pair<Query, Update>> updateOperations = BulkUpdateQueryCreator.createColoursBulkUpdateQueryList("BU", "ZU");
+		productRepository.save(ProductFactory.getProduct_004());
+		List<Pair<Query, Update>> updateOperations = BulkUpdateQueryCreator.createColoursBulkUpdateQueryList("BU", "ZU", "HU");
 		long productChangeCount = productBulkUpdateCount.calculateBulkUpdateCount(updateOperations);
 		Assertions.assertEquals(3L, productChangeCount);
 	}

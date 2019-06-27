@@ -113,6 +113,13 @@ public class ProductFactory {
         return product;
     }
 
+    public static Product getProduct_004() {
+        Product product = getProduct_001();
+        product.setProductId("000000021200085966");
+        product.setColours(Arrays.asList(colour("KU", colourDescription("SILVER WHITE", LANGUAGE))));
+        return product;
+    }
+
     public static Product getProduct_001_Changed() {
         final Product product = new Product();
         product.setProductId(DEFAULT_PRODUCT_ID);
