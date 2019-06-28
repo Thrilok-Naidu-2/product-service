@@ -52,7 +52,7 @@ public class ProductColoursBulkUpdater extends AbstractProductAttributeBulkUpdat
 	}
 
 	@Override
-	protected List<Pair<Query, Update>> createUpdateOperations(ReferenceDataDelta delta) {
+	public List<Pair<Query, Update>> createUpdateOperations(ReferenceDataDelta delta) {
 		ColoursDelta coloursDelta = (ColoursDelta) delta;
 
 		List<Pair<Query, Update>> updateOperations = new ArrayList<>();

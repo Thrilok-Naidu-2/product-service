@@ -89,6 +89,10 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
 
+	private static final int HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
+
+	private static final int LOW_PRODUCT_MAX_CHANGE_PERCENTAGE = 20;
+
 	@Autowired
 	private ColourRepository colourRepository;
 
@@ -277,6 +281,57 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
 
 		coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
+	}
+
+	@Test
+	public void shouldNotUpdateProductsIfProductChangeIsGreaterThanMaxProductChange() throws Exception {
+		coloursChangeValidator.setMaxProductChangePercentage(LOW_PRODUCT_MAX_CHANGE_PERCENTAGE);
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		sendAndAssertColourMessage(I0022_COLOUR_CHANGED_DESCRIPTION, RESULT_COLOUR_DEFAULT);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		coloursChangeValidator.setMaxProductChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE);
+
+	}
+
+	@Test
+	public void shouldUpdateProductsIfProductChangeIsLessThanMaxProductChange() throws Exception {
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		sendAndAssertColourMessage(I0022_COLOUR_CHANGED_DESCRIPTION, RESULT_COLOUR_CHANGED_DESCRIPTION);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, CHANGED_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, CHANGED_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, CHANGED_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
 	}
 
 	@Test

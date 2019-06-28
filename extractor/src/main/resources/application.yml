@@ -85,6 +85,7 @@ referenceDataDelta:
     colour: 20
     primarySize: 20
     secondarySize: 20
+  maxProductChangePercentage: 5
 
 management:
   endpoint:
@@ -158,7 +159,7 @@ referenceDataDelta:
     colour: 2147483647 #Integer.MAX_VALUE
     primarySize: 2147483647 #Integer.MAX_VALUE
     secondarySize: 2147483647 #Integer.MAX_VALUE
-
+  maxProductChangePercentage: 2147483647 #Integer.MAX_VALUE
 ---
 spring:
   profiles: stage

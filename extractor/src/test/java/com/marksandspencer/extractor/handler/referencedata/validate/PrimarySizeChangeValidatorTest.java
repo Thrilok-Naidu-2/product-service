@@ -1,37 +1,70 @@
 package com.marksandspencer.extractor.handler.referencedata.validate;
 
 import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
+import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
+import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductBulkUpdateCount;
+import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductPrimarySizesBulkUpdater;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
+import org.springframework.data.util.Pair;
+
+import java.util.List;
 
 import static com.marksandspencer.extractor.factory.ReferenceDataDeltaFactory.getDefaultSizeDelta;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.when;
+
 
 @ExtendWith(MockitoExtension.class)
 public class PrimarySizeChangeValidatorTest {
 
-	private int maxChangePercentage = 20;
+	private static final int MAX_CHANGE_PERCENTAGE = 20;
 
-	private ReferenceDataChangeValidator primarySizeChangeValidator = new PrimarySizesChangeValidator(maxChangePercentage);
+	private static final int PRODUCT_MAX_CHANGE_PERCENTAGE = 5;
+
+	private static final String MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE = "Reference data bulk update of product has exceeded the threshold percentage";
+
+	private static final SizesDelta DEFAULT_SIZES_DELTA = getDefaultSizeDelta();
+
+	@Mock
+	private ProductPrimarySizesBulkUpdater productPrimarySizesBulkUpdater;
+
+	@Mock
+	private ProductBulkUpdateCount productBulkUpdateCount;
+
+	@Mock
+	private List<Pair<Query, Update>> updateQuery;
+
+	private ReferenceDataChangeValidator primarySizeChangeValidator;
+
+	@BeforeEach
+	public void setUp() {
+		primarySizeChangeValidator = new PrimarySizesChangeValidator(MAX_CHANGE_PERCENTAGE, PRODUCT_MAX_CHANGE_PERCENTAGE, productPrimarySizesBulkUpdater, productBulkUpdateCount);
+	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenDeltaWithinMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, getDefaultSizeDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, DEFAULT_SIZES_DELTA);
 		primarySizeChangeValidator.validate(deltaWithStats);
 	}
 
 	@Test
 	public void shouldNotThrowExceptionWhenNoCurrentRefData() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, getDefaultSizeDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(0, 10, DEFAULT_SIZES_DELTA);
 		primarySizeChangeValidator.validate(deltaWithStats);
 	}
 
 	@Test
 	public void shouldThrowExceptionWhenDeltaExceedMaxChangePercentage() {
-		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 5, getDefaultSizeDelta());
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(10, 5, DEFAULT_SIZES_DELTA);
 		ReferenceDataValidationException exception = assertThrows(ReferenceDataValidationException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
 		assertEquals("Reference data delta has exceeded the threshold percentage", exception.getMessage());
 	}
@@ -55,4 +88,42 @@ public class PrimarySizeChangeValidatorTest {
 		ReferenceDataValidationException exception = assertThrows(ReferenceDataValidationException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
 		assertEquals("No change in reference data to process", exception.getMessage());
 	}
+
+	@Test
+	public void shouldThrowExceptionWhenProductChangeExceedsMaxProductChange() {
+		primarySizeChangeValidator.setMaxProductChangePercentage(PRODUCT_MAX_CHANGE_PERCENTAGE - 1);
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, DEFAULT_SIZES_DELTA);
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(100L);
+		when(productPrimarySizesBulkUpdater.createUpdateOperations(DEFAULT_SIZES_DELTA)).thenReturn(updateQuery);
+		when(productBulkUpdateCount.calculateBulkUpdateCount(updateQuery)).thenReturn(5L);
+		ReferenceDataValidationException exception = assertThrows(ReferenceDataValidationException.class, () -> primarySizeChangeValidator.validate(deltaWithStats));
+		assertEquals(MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE, exception.getMessage());
+	}
+
+	@Test
+	public void shouldNotThrowExceptionWhenProductChangeIsEqualToMaxProductChange() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, DEFAULT_SIZES_DELTA);
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(100L);
+		when(productPrimarySizesBulkUpdater.createUpdateOperations(DEFAULT_SIZES_DELTA)).thenReturn(updateQuery);
+		when(productBulkUpdateCount.calculateBulkUpdateCount(updateQuery)).thenReturn(5L);
+		primarySizeChangeValidator.validate(deltaWithStats);
+	}
+
+	@Test
+	public void shouldNotThrowExceptionWhenProductChangeIsLessThanMaxProductChange() {
+		primarySizeChangeValidator.setMaxProductChangePercentage(PRODUCT_MAX_CHANGE_PERCENTAGE + 1);
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, DEFAULT_SIZES_DELTA);
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(50L);
+		doReturn(updateQuery).when(productPrimarySizesBulkUpdater).createUpdateOperations(DEFAULT_SIZES_DELTA);
+		when(productBulkUpdateCount.calculateBulkUpdateCount(updateQuery)).thenReturn(2L);
+		primarySizeChangeValidator.validate(deltaWithStats);
+	}
+
+	@Test
+	public void shouldNotTrowExceptionWhenProductCollectionIsEmpty() {
+		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, DEFAULT_SIZES_DELTA);
+		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(0L);
+		primarySizeChangeValidator.validate(deltaWithStats);
+	}
+
 }
