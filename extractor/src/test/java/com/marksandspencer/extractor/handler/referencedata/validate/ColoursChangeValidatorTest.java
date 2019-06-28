@@ -93,7 +93,7 @@ public class ColoursChangeValidatorTest {
 		coloursChangeValidator.setMaxProductChangePercentage(PRODUCT_MAX_CHANGE_PERCENTAGE - 1);
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, DEFAULT_COLOURS_DELTA);
 		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(100L);
-		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateQuery);
+		when(productColoursBulkUpdater.createUpdateOperations(DEFAULT_COLOURS_DELTA)).thenReturn(updateQuery);
 		when(productBulkUpdateCount.calculateBulkUpdateCount(updateQuery)).thenReturn(5L);
 		ReferenceDataValidationException exception = assertThrows(ReferenceDataValidationException.class, () -> coloursChangeValidator.validate(deltaWithStats), "Reference data bulk update of product has exceeded the threshold percentage");
 		assertEquals(MAX_PRODUCT_THRESHOLD_EXCEED_EXCEPTION_MESSAGE, exception.getMessage());
@@ -103,7 +103,7 @@ public class ColoursChangeValidatorTest {
 	public void shouldNotThrowExceptionWhenProductChangeIsEqualToMaxProductChange() {
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, DEFAULT_COLOURS_DELTA);
 		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(100L);
-		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateQuery);
+		when(productColoursBulkUpdater.createUpdateOperations(DEFAULT_COLOURS_DELTA)).thenReturn(updateQuery);
 		when(productBulkUpdateCount.calculateBulkUpdateCount(updateQuery)).thenReturn(5L);
 		coloursChangeValidator.validate(deltaWithStats);
 	}
@@ -113,7 +113,7 @@ public class ColoursChangeValidatorTest {
 		coloursChangeValidator.setMaxProductChangePercentage(PRODUCT_MAX_CHANGE_PERCENTAGE + 1);
 		DeltaWithStats deltaWithStats = new DeltaWithStats<>(40, 40, DEFAULT_COLOURS_DELTA);
 		when(productBulkUpdateCount.getTheCountInDB()).thenReturn(100L);
-		when(productColoursBulkUpdater.createUpdateOperations(getDefaultColourDelta())).thenReturn(updateQuery);
+		when(productColoursBulkUpdater.createUpdateOperations(DEFAULT_COLOURS_DELTA)).thenReturn(updateQuery);
 		when(productBulkUpdateCount.calculateBulkUpdateCount(updateQuery)).thenReturn(5L);
 		coloursChangeValidator.validate(deltaWithStats);
 	}
