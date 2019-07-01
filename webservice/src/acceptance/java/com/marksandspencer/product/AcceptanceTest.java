@@ -1,5 +1,6 @@
 package com.marksandspencer.product;
 
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.factory.ProductFactory;
@@ -12,23 +13,25 @@ import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.http.HttpStatus;
 import org.json.JSONException;
 import org.junit.Assert;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
-import org.apache.commons.lang3.StringUtils;
 
 import java.util.Arrays;
 import java.util.List;
@@ -54,8 +57,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  */
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
 @DirtiesContext
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class AcceptanceTest {
 
 	@LocalServerPort
@@ -115,6 +118,16 @@ public class AcceptanceTest {
 
 	@Value("${product.uuid.key:x-transaction-id}")
 	private String appUuidKey;
+
+	@RegisterExtension
+	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+	@BeforeAll
+	public static void setUpEnvVars() throws Exception {
+		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+	}
+
+
 
 	/**
 	 * Pre-test method to prepare the database for the tests.
