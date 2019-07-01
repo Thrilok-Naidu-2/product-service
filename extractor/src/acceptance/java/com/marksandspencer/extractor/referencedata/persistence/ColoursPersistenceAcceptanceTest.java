@@ -1,10 +1,10 @@
 package com.marksandspencer.extractor.referencedata.persistence;
 
-
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
+import com.marksandspencer.extractor.handler.referencedata.validate.ColoursChangeValidator;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.junit.jupiter.api.Test;
@@ -69,11 +69,17 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
     private static final String RESULT_COLOUR_DESCRIPTION_REMOVED = "referencedata/persistence/colour/results/result-colour-description-removed.json";
 
-    private final String colourOutOfSequence = ProductReferenceDataFactory.getColourOutOfSequenceMessage();
+    private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 15;
 
+    private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
+
+    private final String colourOutOfSequence = ProductReferenceDataFactory.getColourOutOfSequenceMessage();
 
     @Autowired
     private ColourRepository colourRepository;
+
+    @Autowired
+    private ColoursChangeValidator coloursChangeValidator;
 
 	@Override
 	protected MongoRepository<ColourGroup, String> getReferenceDataRepository() {
@@ -225,6 +231,34 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
     }
 
     @Test
+    public void shouldNotAddColoursIfDeltaExceedingThreshold() throws Exception {
+        coloursChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
+
+        sendAndAssertDefaultMessage();
+
+        prepareForNextMqMessage();
+
+        sendAndProcessMqMessage(I0022_COLOUR_ADDED);
+        assertReferenceDataIsAs(RESULT_COLOUR_DEFAULT);
+
+        coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
+    }
+
+    @Test
+    public void shouldNotRemoveColoursIfDeltaExceedingThreshold() throws Exception {
+        coloursChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
+
+        sendAndAssertDefaultMessage();
+
+        prepareForNextMqMessage();
+
+        sendAndProcessMqMessage(I0022_COLOUR_REMOVED);
+        assertReferenceDataIsAs(RESULT_COLOUR_DEFAULT);
+
+        coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
+    }
+
+    @Test
     public void shouldChangeColourDescription() throws Exception {
         sendAndAssertDefaultMessage();
 
@@ -253,6 +287,4 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
         sendAndProcessMqMessage(I0022_COLOUR_DESCRIPTION_REMOVED);
         assertReferenceDataIsAs(RESULT_COLOUR_DESCRIPTION_REMOVED);
     }
-
 }
-

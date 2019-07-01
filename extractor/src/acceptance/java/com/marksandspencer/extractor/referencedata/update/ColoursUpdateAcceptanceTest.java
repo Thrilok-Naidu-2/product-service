@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
 import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
+import com.marksandspencer.extractor.handler.referencedata.validate.ColoursChangeValidator;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -82,10 +83,21 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	private static final String CHANGED_COLOUR_2_DESCRIPTION = "DARK AQUA 2";
 
-	private static final  String COLOUR_REFERENCE_DATA_DELTA_CONSUMER_GROUP = "colour_reference_data_delta_consumer_group_";
+	private static final String COLOUR_REFERENCE_DATA_DELTA_CONSUMER_GROUP = "colour_reference_data_delta_consumer_group_";
+
+	private static final int LOW_DELTA_MAX_CHANGE_PERCENTAGE = 15;
+
+	private static final int HIGH_DELTA_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
+
+	private static final int HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE = Integer.MAX_VALUE;
+
+	private static final int LOW_PRODUCT_MAX_CHANGE_PERCENTAGE = 20;
 
 	@Autowired
 	private ColourRepository colourRepository;
+
+	@Autowired
+	private ColoursChangeValidator coloursChangeValidator;
 
 	@Autowired
 	private ColourCache colourCache;
@@ -239,6 +251,87 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 		ReferenceDataDeltaEvent referenceDataDeltaEvent = pollKafkaTopicAndGetEventData(referenceDataDeltaEventRecords);
 		assertColoursReferenceDataDeltaEvent(getRemovedColourReferenceDataEvent(), referenceDataDeltaEvent);
+	}
+
+	@Test
+	public void shouldNotSendColoursDeltaEventForAddedRefDataDeltaExceedingThreshold() throws Exception {
+		coloursChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertColourMessage(I0022_COLOUR_REMOVED_COLOURS, RESULT_COLOUR_REMOVED_COLOURS);
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_REMOVED_COLOURS);
+
+		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+
+		coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
+	}
+
+	@Test
+	public void shouldNotSendColoursDeltaEventForRemovedRefDataDeltaExceedingThreshold() throws Exception {
+		coloursChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+		sendAndAssertColourMessage(I0022_COLOUR_REMOVED_COLOURS, RESULT_COLOUR_DEFAULT);
+
+		pollKafkaTopicAndAssertNoEventSent(referenceDataDeltaEventRecords);
+
+		coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
+	}
+
+	@Test
+	public void shouldNotUpdateProductsIfProductChangeIsGreaterThanMaxProductChange() throws Exception {
+		coloursChangeValidator.setMaxProductChangePercentage(LOW_PRODUCT_MAX_CHANGE_PERCENTAGE);
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		sendAndAssertColourMessage(I0022_COLOUR_CHANGED_DESCRIPTION, RESULT_COLOUR_DEFAULT);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		coloursChangeValidator.setMaxProductChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE);
+
+	}
+
+	@Test
+	public void shouldUpdateProductsIfProductChangeIsLessThanMaxProductChange() throws Exception {
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, DEFAULT_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, DEFAULT_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
+		sendAndAssertColourMessage(I0022_COLOUR_CHANGED_DESCRIPTION, RESULT_COLOUR_CHANGED_DESCRIPTION);
+
+		assertColourDescriptionForProduct(PRODUCT_1_ID, COLOUR_1_CODE, CHANGED_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_2_ID, COLOUR_1_CODE, CHANGED_COLOUR_1_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_3_ID, COLOUR_2_CODE, CHANGED_COLOUR_2_DESCRIPTION);
+		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
+
 	}
 
 	@Test

@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.referencedata.persistence;
 
-
 import com.marksandspencer.extractor.domain.persistence.referencedata.AttributeValue;
 import com.marksandspencer.extractor.domain.persistence.referencedata.AttributeValueDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.FlexibleAttribute;
@@ -135,6 +134,4 @@ public class FlexibleAttributesPersistenceAcceptanceTest extends AbstractReferen
         FlexibleAttribute flexibleAttribute = flexibleAttributeRepository.findById("CAA11446").get();
         assertTrue(flexibleAttribute.getAttribute().getDescriptions().get(0).getDescription().equals("WINDOW LINES"));
     }
-
 }
-

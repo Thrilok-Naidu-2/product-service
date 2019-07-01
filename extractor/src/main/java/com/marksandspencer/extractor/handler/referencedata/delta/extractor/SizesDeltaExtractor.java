@@ -3,11 +3,11 @@ package com.marksandspencer.extractor.handler.referencedata.delta.extractor;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
+import com.marksandspencer.extractor.domain.referencedata.delta.DeltaWithStats;
 import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 import com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Map;
@@ -15,22 +15,28 @@ import java.util.Map;
 import static com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractorUtils.changedItems;
 import static com.marksandspencer.extractor.handler.referencedata.delta.extractor.DeltaExtractorUtils.itemsNotInOther;
 
-@Component
-public class SizesDeltaExtractor {
+public class SizesDeltaExtractor<T extends SizeCategory> implements DeltaExtractor<SizesDelta, T> {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	private final SizesLookupDataExtractor lookupDataExtractor;
 
-	public SizesDeltaExtractor(final SizesLookupDataExtractor lookupDataExtractor) {
+	SizesDeltaExtractor(final SizesLookupDataExtractor lookupDataExtractor) {
 		this.lookupDataExtractor = lookupDataExtractor;
 	}
 
-	public <T extends SizeCategory> SizesDelta getDelta(final List<T> currentReferenceData, final List<T> newReferenceData) {
-
+	@Override
+	public DeltaWithStats<SizesDelta> getDeltaWithStats(final List<? extends T> currentReferenceData, final List<? extends T> newReferenceData) {
 		Map<SizeLookupKey, Size> currentSizes = lookupDataExtractor.extractLookupData(currentReferenceData);
 
 		Map<SizeLookupKey, Size> newSizes = lookupDataExtractor.extractLookupData(newReferenceData);
+
+		SizesDelta delta = extractDelta(currentSizes, newSizes);
+
+		return new DeltaWithStats<>(currentSizes.size(), newSizes.size(), delta);
+	}
+
+	private SizesDelta extractDelta(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
 
 		Map<SizeLookupKey, Size> added = extractAddedSizes(currentSizes, newSizes);
 

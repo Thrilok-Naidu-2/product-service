@@ -41,6 +41,10 @@ public class ProductFactory {
 
     private static final String DEFAULT_PRODUCT_ID = "000000021200085999";
 
+    private static final String LANGUAGE = "EN";
+
+    private static final String RANGE_CODE = "rangeCode_1_1";
+
     public static Product getProduct_001() {
         final Product product = new Product();
         product.setProductId(DEFAULT_PRODUCT_ID);
@@ -51,6 +55,9 @@ public class ProductFactory {
         product.setHierarchyLevel8("F8-1123");
         product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
         product.setStatus("04");
+        product.setColours(Arrays.asList(colour("BU", colourDescription("SILVER GREY", LANGUAGE))));
+        product.setSize(size("", 1, "", 2));
+        product.setLegacySize(legacySize(RANGE_CODE, 1, RANGE_CODE, 02));
         product.setOutletProduct("N");
         product.setOffset("50");
         product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
@@ -69,7 +76,7 @@ public class ProductFactory {
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Chocolate Cake");
-        description.setTextLanguage("EN");
+        description.setTextLanguage(LANGUAGE);
         description.setTextDescType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
@@ -85,6 +92,31 @@ public class ProductFactory {
         product.setStoreDisplaySales(storeDisplaySales);
         final Instant instant = Instant.parse("2016-03-14T13:23:03Z");
         product.setLastUpdatedSource(instant);
+        return product;
+    }
+
+    public static Product getProduct_002() {
+        Product product = getProduct_001();
+        product.setProductId("000000021200085988");
+        product.setSize(size("", 1, "", 2));
+        product.setLegacySize(legacySize(RANGE_CODE, 1, RANGE_CODE, 03));
+        product.setColours(Arrays.asList(colour("BU", colourDescription("SILVER GREY", LANGUAGE))));
+        return product;
+    }
+
+    public static Product getProduct_003() {
+        Product product = getProduct_001();
+        product.setProductId("000000021200085977");
+        product.setColours(Arrays.asList(colour("ZU", colourDescription("SILVER BLUE", LANGUAGE))));
+        product.setSize(size("", 1, "", 2));
+        product.setLegacySize(legacySize("rangeCode_1_2", 1, RANGE_CODE, 02));
+        return product;
+    }
+
+    public static Product getProduct_004() {
+        Product product = getProduct_001();
+        product.setProductId("000000021200085966");
+        product.setColours(Arrays.asList(colour("KU", colourDescription("SILVER WHITE", LANGUAGE))));
         return product;
     }
 
@@ -114,7 +146,7 @@ public class ProductFactory {
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");
-        description.setTextLanguage("EN");
+        description.setTextLanguage(LANGUAGE);
         description.setTextDescType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
@@ -137,7 +169,7 @@ public class ProductFactory {
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");
-        description.setTextLanguage("EN");
+        description.setTextLanguage(LANGUAGE);
         description.setTextDescType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
@@ -160,7 +192,7 @@ public class ProductFactory {
         final List<Product.Description> productDescriptions = new ArrayList<>();
         final Product.Description description = new Product.Description();
         description.setTextDesc("Very Chocolatey Cake");
-        description.setTextLanguage("EN");
+        description.setTextLanguage(LANGUAGE);
         description.setTextDescType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
