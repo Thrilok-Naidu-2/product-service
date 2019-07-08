@@ -30,6 +30,8 @@ public class DataExtractStatusHelper {
 
 	private final String parallelExtractName = "extract";
 
+	private final String separator = "-";
+
 	public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, DataExtractTimeUtils dataExtractTimeUtils, CommonProcessingConfig processingConfig) {
 		this.dataExtractStatusRepository = dataExtractStatusRepository;
 		this.dataExtractTimeUtils = dataExtractTimeUtils;
@@ -79,8 +81,8 @@ public class DataExtractStatusHelper {
 	}
 
 	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String extractName, final String transactionId) {
-		final String blobName = getBlobName(getCurrentTimestampAsString(), dataextractExtension);
-		final String zippedBlobName = getBlobName(getCurrentTimestampAsString(), zippedDataextractExtension);
+		final String blobName = getBlobName(getCurrentTimestampAsString(), extractName, transactionId, dataextractExtension);
+		final String zippedBlobName = getBlobName(getCurrentTimestampAsString(), extractName, transactionId, zippedDataextractExtension);
 		return setExtractionStatusByUrl(status, urlCheck, blobName, zippedBlobName, extractName, transactionId);
 	}
 
@@ -98,8 +100,8 @@ public class DataExtractStatusHelper {
 		return dataExtractStatus;
 	}
 
-	private String getBlobName(final String timestamp, final String extension) {
-		return parallelExtractName + timestamp + extension;
+	private String getBlobName(String timestamp, String extractName, final String transactionId , final String extension) {
+		return parallelExtractName + separator + timestamp + separator + extractName + separator + transactionId  + extension;
 
 	}
 
