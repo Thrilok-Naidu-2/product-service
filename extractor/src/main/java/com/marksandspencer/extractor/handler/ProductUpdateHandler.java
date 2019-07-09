@@ -117,21 +117,21 @@ public class ProductUpdateHandler {
 		}
 	}
 
-	private void saveReconciledData(final ProductReconciliation productReconciliation) {
-		try {
-			productReconciliationRepository.save(productReconciliation);
-			logger.info("Product Reconciliation saved successfully");
-		} catch (Exception e) {
-			logger.error("Product reconciliation could not be saved", e);
-		}
-	}
-
 	private void saveProduct(final Product product) {
 		try {
 			productRepository.save(product);
 			logger.info("Product saved successfully");
 		} catch (Exception e) {
 			logger.error("Product could not be saved", e);
+		}
+	}
+
+	private void saveReconciledData(final ProductReconciliation productReconciliation) {
+		try {
+			productReconciliationRepository.save(productReconciliation);
+			logger.info("Product Reconciliation saved successfully");
+		} catch (Exception e) {
+			logger.error("Product reconciliation could not be saved", e);
 		}
 	}
 
