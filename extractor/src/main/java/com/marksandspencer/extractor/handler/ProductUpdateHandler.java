@@ -3,10 +3,12 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
+import com.marksandspencer.extractor.domain.persistence.reconciliation.ProductReconciliation;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
+import com.marksandspencer.extractor.repository.ProductReconciliationRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -31,16 +33,24 @@ public class ProductUpdateHandler {
 	private ProductRepository productRepository;
 
 	@Autowired
-    private ProductUpdateEventHandler productUpdateEventHandler;
+	private ProductUpdateEventHandler productUpdateEventHandler;
 
 	@Autowired
 	private I0016UpdateParser i0016UpdateParser;
 
 	@Autowired
+	private ProductReconcilationHandler productReconcilationHandler;
+
+	@Autowired
 	private ProductDeletedRepository productDeletedRepository;
+
+	@Autowired
+	private ProductReconciliationRepository productReconciliationRepository;
 
 	public void processMessage(final I0016Message message) {
 		final List<Product> products = getProductsFromMessage(message);
+		final List<ProductReconciliation> productReconciliationList = productReconcilationHandler.parseProductForReconciliation(products);
+		productReconciliationList.forEach(this::saveReconciledData);
 		products.forEach(this::processProduct);
 	}
 
@@ -107,6 +117,15 @@ public class ProductUpdateHandler {
 		}
 	}
 
+	private void saveReconciledData(final ProductReconciliation productReconciliation) {
+		try {
+			productReconciliationRepository.save(productReconciliation);
+			logger.info("Product Reconciliation saved successfully");
+		} catch (Exception e) {
+			logger.error("Product reconciliation could not be saved", e);
+		}
+	}
+
 	private void saveProduct(final Product product) {
 		try {
 			productRepository.save(product);
@@ -118,7 +137,7 @@ public class ProductUpdateHandler {
 
 	private ProductDeleted findDeletedProduct(final String productId) {
 
-		return  productDeletedRepository.findByProductId(productId);
+		return productDeletedRepository.findByProductId(productId);
 	}
 
 	public ProductRepository getProductRepository() {
@@ -130,14 +149,14 @@ public class ProductUpdateHandler {
 		this.productRepository = productRepository;
 	}
 
-    public ProductUpdateEventHandler getProductUpdateEventHandler() {
-        return productUpdateEventHandler;
-    }
+	public ProductUpdateEventHandler getProductUpdateEventHandler() {
+		return productUpdateEventHandler;
+	}
 
-    //TODO - do injection through constructor
-    public void setProductUpdateEventHandler(final ProductUpdateEventHandler productUpdateEventHandler) {
-        this.productUpdateEventHandler = productUpdateEventHandler;
-    }
+	//TODO - do injection through constructor
+	public void setProductUpdateEventHandler(final ProductUpdateEventHandler productUpdateEventHandler) {
+		this.productUpdateEventHandler = productUpdateEventHandler;
+	}
 
 	public ProductDeletedRepository getProductDeletedRepository() {
 		return productDeletedRepository;
