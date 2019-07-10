@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
-import com.marksandspencer.extractor.domain.persistence.reconciliation.ProductReconciliation;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
@@ -49,8 +48,7 @@ public class ProductUpdateHandler {
 
 	public void processMessage(final I0016Message message) {
 		final List<Product> products = getProductsFromMessage(message);
-		final List<ProductReconciliation> productReconciliationList = productReconcilationHandler.parseProductForReconciliation(products);
-		productReconciliationList.forEach(this::saveReconciledData);
+		productReconcilationHandler.parseProductForReconciliation(products);
 		products.forEach(this::processProduct);
 	}
 
@@ -123,15 +121,6 @@ public class ProductUpdateHandler {
 			logger.info("Product saved successfully");
 		} catch (Exception e) {
 			logger.error("Product could not be saved", e);
-		}
-	}
-
-	private void saveReconciledData(final ProductReconciliation productReconciliation) {
-		try {
-			productReconciliationRepository.save(productReconciliation);
-			logger.info("Product Reconciliation saved successfully");
-		} catch (Exception e) {
-			logger.error("Product reconciliation could not be saved", e);
 		}
 	}
 

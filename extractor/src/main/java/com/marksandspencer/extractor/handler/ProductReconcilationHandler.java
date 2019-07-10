@@ -3,6 +3,8 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.reconciliation.ProductReconciliation;
 import com.marksandspencer.extractor.repository.ProductReconciliationRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -12,49 +14,40 @@ import java.util.List;
 @Component
 public class ProductReconcilationHandler {
 
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
 	@Autowired
 	private ProductReconciliationRepository productReconciliationRepository;
 
-	List<ProductReconciliation.Idoc> idocList = new ArrayList<>();
-
-	public List<ProductReconciliation> parseProductForReconciliation(List<Product> product) {
-		final List<ProductReconciliation> productReconciliationList = new ArrayList<>();
-		for (int i = 0; i < product.size(); i++) {
-			productReconciliationList.add(createReconciliationData(product.get(i)));
-		}
-		return productReconciliationList;
+	public void parseProductForReconciliation(List<Product> product) {
+		product.stream().forEach(this::createReconciliationData);
 	}
 
-	public ProductReconciliation createReconciliationData(Product product) {
-		ProductReconciliation productReconciliation = new ProductReconciliation();
+	public void createReconciliationData(Product product) {
 		ProductReconciliation existingReconciledProduct = productReconciliationRepository.findByProductId(product.getProductId());
-		productReconciliation.setProductId(product.getProductId());
 		if (existingReconciledProduct == null) {
+			ProductReconciliation productReconciliation = new ProductReconciliation();
+			productReconciliation.setProductId(product.getProductId());
 			productReconciliation.setIdocsProcessed(createIdocList(product));
+			productReconciliationRepository.save(productReconciliation);
+			logger.info("Reconciliation for the product " + product.getProductId() + " is done");
+		} else {
+			existingReconciledProduct.setIdocsProcessed(createIdocList(product, existingReconciledProduct));
+			productReconciliationRepository.save(existingReconciledProduct);
+			logger.info("Reconciliation for the product " + product.getProductId() + " is done");
 		}
-		if (existingReconciledProduct != null) {
-			productReconciliation.setIdocsProcessed(createIdocList(product, existingReconciledProduct));
-		}
-		return productReconciliation;
 	}
 
 	public List<ProductReconciliation.Idoc> createIdocList(Product currentProduct) {
+		List<ProductReconciliation.Idoc> idocList = new ArrayList<>();
 		idocList.add(new ProductReconciliation.Idoc(currentProduct.getSourceTransactionId(), currentProduct.getCreatedOn()));
 		return idocList;
 	}
 
 	public List<ProductReconciliation.Idoc> createIdocList(Product product, ProductReconciliation existingReconciledProduct) {
+		List<ProductReconciliation.Idoc> idocList;
 		idocList = existingReconciledProduct.getIdocsProcessed();
-		for (int i = 0; i < idocList.size(); i++) {
-			if (!isIdocSame(product.getSourceTransactionId(), idocList.get(i).getIdocNumber())) {
-				idocList.add(new ProductReconciliation.Idoc(product.getSourceTransactionId(), product.getCreatedOn()));
-			}
-		}
-
+		idocList.add(new ProductReconciliation.Idoc(product.getSourceTransactionId(), product.getCreatedOn()));
 		return idocList;
-	}
-
-	public boolean isIdocSame(String existingIdoc, String currentIdoc) {
-		return existingIdoc.equals(currentIdoc);
 	}
 }
