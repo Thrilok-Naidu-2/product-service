@@ -10,6 +10,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 
 @Document(collection = "#{@applicationConfig.getProductReconciliationCollectionName()}")
 public class ProductReconciliation {
@@ -33,6 +34,24 @@ public class ProductReconciliation {
 
 	public void setIdocsProcessed(final List<Idoc> idocsProcessed) {
 		this.idocsProcessed = idocsProcessed;
+	}
+
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (!(o instanceof ProductReconciliation)) {
+			return false;
+		}
+		final ProductReconciliation that = (ProductReconciliation) o;
+		return Objects.equals(getProductId(), that.getProductId())
+				&& Objects.equals(getIdocsProcessed(), that.getIdocsProcessed());
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(getProductId(), getIdocsProcessed());
 	}
 
 	public static class Idoc {
@@ -62,6 +81,24 @@ public class ProductReconciliation {
 
 		public void setCreatedOn(final LocalDate createdOn) {
 			this.createdOn = createdOn;
+		}
+
+		@Override
+		public boolean equals(final Object o) {
+			if (this == o) {
+				return true;
+			}
+			if (!(o instanceof Idoc)) {
+				return false;
+			}
+			final Idoc idoc = (Idoc) o;
+			return Objects.equals(getIdocNumber(), idoc.getIdocNumber())
+					&& Objects.equals(getCreatedOn(), idoc.getCreatedOn());
+		}
+
+		@Override
+		public int hashCode() {
+			return Objects.hash(getIdocNumber(), getCreatedOn());
 		}
 	}
 }
