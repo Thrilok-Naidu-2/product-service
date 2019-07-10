@@ -214,10 +214,10 @@ spring:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: dev-es-0001-test
+      database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_ReconciliationTest
-      productDeletedCollectionName: ProductDeleted_Reconciliation
+      collectionName: Product_v7
+      productDeletedCollectionName: ProductDeleted_v7
       productReconciliationCollectionName: ProductReconciliation
       replicaset: dev-es-azure-eun-0001-shard-0
 
