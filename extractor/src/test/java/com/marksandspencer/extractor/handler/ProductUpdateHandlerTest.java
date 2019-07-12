@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDelete
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.extractor.factory.events.EventHistoryFactory;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
+import com.marksandspencer.extractor.parser.I0016UpdateParser;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
@@ -15,9 +16,11 @@ import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -49,7 +52,11 @@ public class ProductUpdateHandlerTest {
 
 	private final KafkaEventIntegrityService eventIntegrityService = mock(KafkaEventIntegrityService.class);
 
+	private final I0016UpdateParser i0016UpdateParser = mock(I0016UpdateParser.class);
+
 	private final ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();
+
+	private final ProductReconcilationHandler productReconcilationHandler =  mock(ProductReconcilationHandler.class);
 
 	private static final String PRODUCT_CLOTHING_AND_HOME = "ProductClothingAndHome";
 
@@ -70,6 +77,8 @@ public class ProductUpdateHandlerTest {
 		productUpdateEventHandler.setKafkaEventHubService(kafkaEventHubService);
 		productUpdateEventHandler.setEventIntegrityService(eventIntegrityService);
 		productUpdateHandler.setProductUpdateEventHandler(productUpdateEventHandler);
+		productUpdateHandler.setProductReconcilationHandler(productReconcilationHandler);
+		productUpdateHandler.setI0016UpdateParser(i0016UpdateParser);
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_STATUS_CHANGE_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_ATTRIBUTE_CHANGE_EVENTS, true);
@@ -138,6 +147,19 @@ public class ProductUpdateHandlerTest {
 		productUpdateHandler.processProduct(PRODUCT_OUTDATED);
 
 		verify(productRepository , never()).save(PRODUCT);
+	}
+
+	@Test
+	public void testIfProductReconcilationHandlerIsInvoked() {
+		productUpdateHandler.processMessage(ProductFactory.getMessage());
+		verify(productReconcilationHandler, times(1)).parseProductForReconciliation(new ArrayList<>());
+	}
+
+	@Test
+	public void testIfProductReconciliationHandlerIsNotInvoked() {
+		when(i0016UpdateParser.parseMessage(ProductFactory.getMessage())).thenThrow(NullPointerException.class);
+		productUpdateHandler.processMessage(ProductFactory.getMessage());
+		verify(productReconcilationHandler, never()).parseProductForReconciliation(ProductFactory.getProducts());
 	}
 
 	private void eventsAreValid(final boolean areEventsValid) {

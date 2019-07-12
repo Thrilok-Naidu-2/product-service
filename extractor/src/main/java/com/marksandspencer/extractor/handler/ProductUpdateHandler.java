@@ -31,16 +31,20 @@ public class ProductUpdateHandler {
 	private ProductRepository productRepository;
 
 	@Autowired
-    private ProductUpdateEventHandler productUpdateEventHandler;
+	private ProductUpdateEventHandler productUpdateEventHandler;
 
 	@Autowired
 	private I0016UpdateParser i0016UpdateParser;
+
+	@Autowired
+	private ProductReconcilationHandler productReconcilationHandler;
 
 	@Autowired
 	private ProductDeletedRepository productDeletedRepository;
 
 	public void processMessage(final I0016Message message) {
 		final List<Product> products = getProductsFromMessage(message);
+		productReconcilationHandler.parseProductForReconciliation(products);
 		products.forEach(this::processProduct);
 	}
 
@@ -118,7 +122,7 @@ public class ProductUpdateHandler {
 
 	private ProductDeleted findDeletedProduct(final String productId) {
 
-		return  productDeletedRepository.findByProductId(productId);
+		return productDeletedRepository.findByProductId(productId);
 	}
 
 	public ProductRepository getProductRepository() {
@@ -130,14 +134,14 @@ public class ProductUpdateHandler {
 		this.productRepository = productRepository;
 	}
 
-    public ProductUpdateEventHandler getProductUpdateEventHandler() {
-        return productUpdateEventHandler;
-    }
+	public ProductUpdateEventHandler getProductUpdateEventHandler() {
+		return productUpdateEventHandler;
+	}
 
-    //TODO - do injection through constructor
-    public void setProductUpdateEventHandler(final ProductUpdateEventHandler productUpdateEventHandler) {
-        this.productUpdateEventHandler = productUpdateEventHandler;
-    }
+	//TODO - do injection through constructor
+	public void setProductUpdateEventHandler(final ProductUpdateEventHandler productUpdateEventHandler) {
+		this.productUpdateEventHandler = productUpdateEventHandler;
+	}
 
 	public ProductDeletedRepository getProductDeletedRepository() {
 		return productDeletedRepository;
@@ -145,6 +149,22 @@ public class ProductUpdateHandler {
 
 	public void setProductDeletedRepository(ProductDeletedRepository productDeletedRepository) {
 		this.productDeletedRepository = productDeletedRepository;
+	}
+
+	public ProductReconcilationHandler getProductReconcilationHandler() {
+		return productReconcilationHandler;
+	}
+
+	public void setProductReconcilationHandler(final ProductReconcilationHandler productReconcilationHandler) {
+		this.productReconcilationHandler = productReconcilationHandler;
+	}
+
+	public I0016UpdateParser getI0016UpdateParser() {
+		return i0016UpdateParser;
+	}
+
+	public void setI0016UpdateParser(final I0016UpdateParser i0016UpdateParser) {
+		this.i0016UpdateParser = i0016UpdateParser;
 	}
 }
 

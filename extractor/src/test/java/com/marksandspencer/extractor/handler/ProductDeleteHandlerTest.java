@@ -44,6 +44,8 @@ public class ProductDeleteHandlerTest {
 
 	private final ProductRepository productRepository = mock(ProductRepository.class);
 
+	private final ProductReconcilationHandler productReconcilationHandler = mock(ProductReconcilationHandler.class);
+
 	private final ProductDeletedRepository productDeletedRepository = mock(ProductDeletedRepository.class);
 
 	private final I0016DeletionParser i0016DeletionParser = mock(I0016DeletionParser.class);
@@ -68,6 +70,7 @@ public class ProductDeleteHandlerTest {
 		productDeletionHandler.setProductDeletedRepository(productDeletedRepository);
 		productDeletionHandler.setProductDeleteEventHandler(productDeleteEventHandler);
 		productDeletionHandler.setI0016DeletionParser(i0016DeletionParser);
+		productDeletionHandler.setProductReconcilationHandler(productReconcilationHandler);
 		productDeleteEventHandler.setKafkaEventHubService(kafkaEventHubService);
 		productDeleteEventHandler.setEventIntegrityService(eventIntegrityService);
 		setField(productDeletionHandler, SEND_EVENTS_FLAG, true);
