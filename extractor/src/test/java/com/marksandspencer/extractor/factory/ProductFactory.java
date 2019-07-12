@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
@@ -118,6 +119,17 @@ public class ProductFactory {
         product.setProductId("000000021200085966");
         product.setColours(Arrays.asList(colour("KU", colourDescription("SILVER WHITE", LANGUAGE))));
         return product;
+    }
+
+    public static List<Product> getProducts() {
+        List<Product> productList = new ArrayList<>();
+        productList.add(getProduct_001());
+        productList.add(getProduct_002());
+        return productList;
+    }
+
+    public static I0016Message getMessage() {
+        return new I0016Message();
     }
 
     public static Product getProduct_001_Changed() {

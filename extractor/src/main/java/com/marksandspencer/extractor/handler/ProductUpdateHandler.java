@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.parser.I0016UpdateParser;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
-import com.marksandspencer.extractor.repository.ProductReconciliationRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -158,6 +157,14 @@ public class ProductUpdateHandler {
 
 	public void setProductReconcilationHandler(final ProductReconcilationHandler productReconcilationHandler) {
 		this.productReconcilationHandler = productReconcilationHandler;
+	}
+
+	public I0016UpdateParser getI0016UpdateParser() {
+		return i0016UpdateParser;
+	}
+
+	public void setI0016UpdateParser(final I0016UpdateParser i0016UpdateParser) {
+		this.i0016UpdateParser = i0016UpdateParser;
 	}
 }
 
