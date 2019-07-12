@@ -41,4 +41,11 @@ public class ProductReconciliationHandlerTest {
 		productReconcilationHandler.createReconciliationData(ProductReconciliationFactory.getProduct_01_updated());
 		verify(productReconciliationRepository, times(1)).save(ProductReconciliationFactory.getReconciledProduct_01_updated());
 	}
+
+	@Test
+	public void testIfIdocIsSavedForProductWithStatus08() {
+		when(productReconciliationRepository.findByProductId(ProductReconciliationFactory.getDeletedProducts().get(0).getProductId())).thenReturn(null);
+		productReconcilationHandler.createReconciliationData(ProductReconciliationFactory.getDeletedProducts().get(0));
+		verify(productReconciliationRepository, times(1)).save(ProductReconciliationFactory.getReconciledDataForDeletedProduct().get(0));
+	}
 }

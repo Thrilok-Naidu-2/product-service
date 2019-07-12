@@ -40,14 +40,14 @@ public class ProductReconcilationHandler {
 
 	public List<ProductReconciliation.Idoc> createIdocList(Product currentProduct) {
 		List<ProductReconciliation.Idoc> idocList = new ArrayList<>();
-		idocList.add(new ProductReconciliation.Idoc(currentProduct.getSourceTransactionId(), currentProduct.getCreatedOn()));
+		idocList.add(new ProductReconciliation.Idoc(currentProduct.getSourceTransactionId(), currentProduct.getLastUpdatedSource()));
 		return idocList;
 	}
 
 	public List<ProductReconciliation.Idoc> createIdocList(Product product, ProductReconciliation existingReconciledProduct) {
 		List<ProductReconciliation.Idoc> idocList;
 		idocList = existingReconciledProduct.getIdocsProcessed();
-		idocList.add(new ProductReconciliation.Idoc(product.getSourceTransactionId(), product.getCreatedOn()));
+		idocList.add(new ProductReconciliation.Idoc(product.getSourceTransactionId(), product.getLastUpdatedSource()));
 		return idocList;
 	}
 }

@@ -1,14 +1,16 @@
 package com.marksandspencer.extractor.domain.persistence.reconciliation;
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import java.time.LocalDate;
+import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 
@@ -54,17 +56,27 @@ public class ProductReconciliation {
 		return Objects.hash(getProductId(), getIdocsProcessed());
 	}
 
+	@Override
+	public String toString() {
+		return "ProductReconciliation{"
+				+ "productId='" + productId
+				+ '\'' + ", idocsProcessed=" + idocsProcessed
+				+ '}';
+	}
+
 	public static class Idoc {
 
 		private String idocNumber;
 
-		@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-		@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-		private LocalDate createdOn;
+		@JsonProperty
+		@JsonSerialize(using = CustomInstantIsoSerializer.class)
+		@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+		@Indexed(name = "lastUpdatedSource_1", background = true)
+		private Instant lastUpdatedSource;
 
-		public Idoc(final String idocNumber, final LocalDate createdOn) {
+		public Idoc(final String idocNumber, final Instant lastUpdatedSource) {
 			this.idocNumber = idocNumber;
-			this.createdOn = createdOn;
+			this.lastUpdatedSource = lastUpdatedSource;
 		}
 
 		public String getIdocNumber() {
@@ -75,12 +87,12 @@ public class ProductReconciliation {
 			this.idocNumber = idocNumber;
 		}
 
-		public LocalDate getCreatedOn() {
-			return createdOn;
+		public Instant getLastUpdatedSource() {
+			return lastUpdatedSource;
 		}
 
-		public void setCreatedOn(final LocalDate createdOn) {
-			this.createdOn = createdOn;
+		public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+			this.lastUpdatedSource = lastUpdatedSource;
 		}
 
 		@Override
@@ -92,13 +104,22 @@ public class ProductReconciliation {
 				return false;
 			}
 			final Idoc idoc = (Idoc) o;
-			return Objects.equals(getIdocNumber(), idoc.getIdocNumber())
-					&& Objects.equals(getCreatedOn(), idoc.getCreatedOn());
+			return Objects.equals(idocNumber, idoc.idocNumber)
+					&& Objects.equals(lastUpdatedSource, idoc.lastUpdatedSource);
 		}
 
 		@Override
 		public int hashCode() {
-			return Objects.hash(getIdocNumber(), getCreatedOn());
+			return Objects.hash(idocNumber, lastUpdatedSource);
+		}
+
+		@Override
+		public String toString() {
+			return "Idoc{"
+					+ "idocNumber='" + idocNumber
+					+ '\'' + ", lastUpdatedSource=" + lastUpdatedSource
+					+ '}';
 		}
 	}
+
 }

@@ -47,6 +47,9 @@ public class ProductDeletionHandler {
     @Autowired
     private ProductDeleteEventHandler productDeleteEventHandler;
 
+    @Autowired
+    private ProductReconcilationHandler productReconcilationHandler;
+
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -59,10 +62,13 @@ public class ProductDeletionHandler {
 
             List<Product> upcDeletedProducts = i0016DeletionParser.parseMessageForUpcRemovedProducts(message);
 
+            if (deletedProducts.size() > 0) {
+                productReconcilationHandler.parseProductForReconciliation(deletedProducts);
+            }
+
             List<String> deletionIds = deletedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList());
 
             if (deletionIds.size() > 0) {
-
                 MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
                 logger.info("Successfully parsed records for deletion with Status 08, found {} to delete", deletionIds.size());
                 MDC.remove(LOGGING_FIELD_DELETIONIDS);
