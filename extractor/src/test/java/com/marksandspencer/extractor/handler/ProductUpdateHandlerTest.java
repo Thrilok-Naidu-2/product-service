@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.factory.ProductFactory;
@@ -14,7 +13,6 @@ import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
 import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
 import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
 import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -26,7 +24,6 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.validateMockitoUsage;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.util.ReflectionTestUtils.setField;
