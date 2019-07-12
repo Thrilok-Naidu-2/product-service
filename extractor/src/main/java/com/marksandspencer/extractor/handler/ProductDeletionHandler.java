@@ -278,5 +278,11 @@ public class ProductDeletionHandler {
         this.i0016DeletionParser = i0016DeletionParser;
     }
 
+    public ProductReconcilationHandler getProductReconcilationHandler() {
+        return productReconcilationHandler;
+    }
 
+    public void setProductReconcilationHandler(final ProductReconcilationHandler productReconcilationHandler) {
+        this.productReconcilationHandler = productReconcilationHandler;
+    }
 }

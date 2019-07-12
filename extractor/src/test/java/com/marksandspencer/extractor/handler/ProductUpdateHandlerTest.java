@@ -16,8 +16,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -51,6 +51,8 @@ public class ProductUpdateHandlerTest {
 
 	private final ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();
 
+	private final ProductReconcilationHandler productReconcilationHandler =  mock(ProductReconcilationHandler.class);
+
 	private static final String PRODUCT_CLOTHING_AND_HOME = "ProductClothingAndHome";
 
 	private static final String SEND_EVENTS_FLAG = "sendEvents";
@@ -70,6 +72,7 @@ public class ProductUpdateHandlerTest {
 		productUpdateEventHandler.setKafkaEventHubService(kafkaEventHubService);
 		productUpdateEventHandler.setEventIntegrityService(eventIntegrityService);
 		productUpdateHandler.setProductUpdateEventHandler(productUpdateEventHandler);
+		productUpdateHandler.setProductReconcilationHandler(productReconcilationHandler);
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_STATUS_CHANGE_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_ATTRIBUTE_CHANGE_EVENTS, true);

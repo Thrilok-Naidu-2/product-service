@@ -43,9 +43,6 @@ public class ProductUpdateHandler {
 	@Autowired
 	private ProductDeletedRepository productDeletedRepository;
 
-	@Autowired
-	private ProductReconciliationRepository productReconciliationRepository;
-
 	public void processMessage(final I0016Message message) {
 		final List<Product> products = getProductsFromMessage(message);
 		productReconcilationHandler.parseProductForReconciliation(products);
@@ -153,6 +150,14 @@ public class ProductUpdateHandler {
 
 	public void setProductDeletedRepository(ProductDeletedRepository productDeletedRepository) {
 		this.productDeletedRepository = productDeletedRepository;
+	}
+
+	public ProductReconcilationHandler getProductReconcilationHandler() {
+		return productReconcilationHandler;
+	}
+
+	public void setProductReconcilationHandler(final ProductReconcilationHandler productReconcilationHandler) {
+		this.productReconcilationHandler = productReconcilationHandler;
 	}
 }
 
