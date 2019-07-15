@@ -23,6 +23,23 @@ public class ProductReconciliationFactory {
 		return product;
 	}
 
+	public static Product getProduct_01_TimeStampUpdated(){
+		Product product = ProductFactory.getProduct_001();
+		product.setProductId("1001");
+		product.setSourceTransactionId("101");
+		product.setLastUpdatedSource(instant1);
+		return product;
+	}
+
+	public static Product getProduct_01_UpcRemoved(){
+		Product product = ProductFactory.getProduct_001();
+		product.setProductId("1001");
+		product.setSourceTransactionId("101");
+		product.setBarcodes(null);
+		product.setLastUpdatedSource(instant);
+		return product;
+	}
+
 	public static Product getProduct_01_updated() {
 		Product product = ProductFactory.getProduct_001();
 		product.setProductId("1001");
@@ -53,6 +70,15 @@ public class ProductReconciliationFactory {
 		productReconciliation.setIdocsProcessed(getIdoc());
 		return productReconciliation;
 	}
+
+	public static ProductReconciliation getReconciledProduct_01_TimeStampUpdated() {
+		ProductReconciliation productReconciliation = new ProductReconciliation();
+		productReconciliation.setProductId("1001");
+		productReconciliation.setIdocsProcessed(Arrays.asList(new ProductReconciliation.Idoc("101", instant1)));
+		return productReconciliation;
+	}
+
+
 
 	public static ProductReconciliation getReconciledProduct_01_updated() {
 		ProductReconciliation productReconciliation = new ProductReconciliation();
@@ -103,10 +129,5 @@ public class ProductReconciliationFactory {
 
 		return productReconciliations;
 	}
-
-	public static Product getDeletedProduct() {
-		return getDeletedProducts().get(0);
-	}
-
 
 }

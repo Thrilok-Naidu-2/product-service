@@ -22,9 +22,12 @@ import java.util.List;
 
 import static com.marksandspencer.extractor.factory.ProductReconciliationFactory.getDeletedProducts;
 import static com.marksandspencer.extractor.factory.ProductReconciliationFactory.getProduct_01;
+import static com.marksandspencer.extractor.factory.ProductReconciliationFactory.getProduct_01_TimeStampUpdated;
+import static com.marksandspencer.extractor.factory.ProductReconciliationFactory.getProduct_01_UpcRemoved;
 import static com.marksandspencer.extractor.factory.ProductReconciliationFactory.getProduct_01_updated;
 import static com.marksandspencer.extractor.factory.ProductReconciliationFactory.getReconciledDataForDeletedProduct;
 import static com.marksandspencer.extractor.factory.ProductReconciliationFactory.getReconciledProduct_01;
+import static com.marksandspencer.extractor.factory.ProductReconciliationFactory.getReconciledProduct_01_TimeStampUpdated;
 import static com.marksandspencer.extractor.factory.ProductReconciliationFactory.getReconciledProduct_01_updated;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -66,6 +69,8 @@ public class ProductReconciliationAcceptanceTest {
 		Assertions.assertEquals(reconciledProduct.getProductId(), getReconciledProduct_01().getProductId());
 		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().size(), getReconciledProduct_01().getIdocsProcessed().size());
 		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().get(0).getIdocNumber(), getReconciledProduct_01().getIdocsProcessed().get(0).getIdocNumber());
+		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().get(0).getLastUpdatedSource(), getReconciledProduct_01().getIdocsProcessed().get(0).getLastUpdatedSource());
+
 
 	}
 
@@ -80,7 +85,12 @@ public class ProductReconciliationAcceptanceTest {
 		Assertions.assertEquals(reconciledProduct.getProductId(), getReconciledProduct_01().getProductId());
 		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().size(), getReconciledProduct_01_updated().getIdocsProcessed().size());
 		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().get(0).getIdocNumber(), getReconciledProduct_01_updated().getIdocsProcessed().get(0).getIdocNumber());
+		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().get(0).getLastUpdatedSource(), getReconciledProduct_01_updated().getIdocsProcessed().get(0).getLastUpdatedSource());
+
+
 		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().get(1).getIdocNumber(), getReconciledProduct_01_updated().getIdocsProcessed().get(1).getIdocNumber());
+		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().get(1).getLastUpdatedSource(), getReconciledProduct_01_updated().getIdocsProcessed().get(1).getLastUpdatedSource());
+
 	}
 
 	@Test
@@ -90,13 +100,41 @@ public class ProductReconciliationAcceptanceTest {
 
 		List<ProductReconciliation> reconciledProducts = productReconciliationRepository.findAll();
 
+		Assertions.assertEquals(reconciledProducts.get(0).getIdocsProcessed().size(), getReconciledDataForDeletedProduct().get(0).getIdocsProcessed().size());
 		Assertions.assertEquals(reconciledProducts.get(0).getProductId(), getReconciledDataForDeletedProduct().get(0).getProductId());
 		Assertions.assertEquals(reconciledProducts.get(0).getIdocsProcessed().get(0).getIdocNumber(), getReconciledDataForDeletedProduct().get(0).getIdocsProcessed().get(0).getIdocNumber());
-		Assertions.assertEquals(reconciledProducts.get(0).getIdocsProcessed().size(), getReconciledDataForDeletedProduct().get(0).getIdocsProcessed().size());
+		Assertions.assertEquals(reconciledProducts.get(0).getIdocsProcessed().get(0).getLastUpdatedSource(), getReconciledDataForDeletedProduct().get(0).getIdocsProcessed().get(0).getLastUpdatedSource());
 
+		Assertions.assertEquals(reconciledProducts.get(1).getIdocsProcessed().size(), getReconciledDataForDeletedProduct().get(1).getIdocsProcessed().size());
 		Assertions.assertEquals(reconciledProducts.get(1).getProductId(), getReconciledDataForDeletedProduct().get(1).getProductId());
 		Assertions.assertEquals(reconciledProducts.get(1).getIdocsProcessed().get(0).getIdocNumber(), getReconciledDataForDeletedProduct().get(1).getIdocsProcessed().get(0).getIdocNumber());
-		Assertions.assertEquals(reconciledProducts.get(1).getIdocsProcessed().size(), getReconciledDataForDeletedProduct().get(1).getIdocsProcessed().size());
+		Assertions.assertEquals(reconciledProducts.get(1).getIdocsProcessed().get(0).getLastUpdatedSource(), getReconciledDataForDeletedProduct().get(1).getIdocsProcessed().get(0).getLastUpdatedSource());
+
+	}
+
+	@Test
+	public void testIfTimeStampIsUpdatedForSameIdocPresent() {
+		productReconciliationRepository.save(getReconciledProduct_01());
+
+		productReconcilationHandler.createReconciliationData(getProduct_01_TimeStampUpdated());
+		ProductReconciliation reconciledProduct = productReconciliationRepository.findByProductId(getProduct_01_updated().getProductId());
+
+		Assertions.assertEquals(reconciledProduct.getProductId(), getReconciledProduct_01_TimeStampUpdated().getProductId());
+		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().size(), getReconciledProduct_01_TimeStampUpdated().getIdocsProcessed().size());
+		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().get(0).getIdocNumber(), getReconciledProduct_01_TimeStampUpdated().getIdocsProcessed().get(0).getIdocNumber());
+		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().get(0).getLastUpdatedSource(), getReconciledProduct_01_TimeStampUpdated().getIdocsProcessed().get(0).getLastUpdatedSource());
+
+	}
+
+	@Test
+	public void testIfReconciliationDataIsStoredForProductsWithRemovedUpc() {
+		productReconcilationHandler.createReconciliationData(getProduct_01_UpcRemoved());
+		ProductReconciliation reconciledProduct = productReconciliationRepository.findByProductId(getProduct_01_UpcRemoved().getProductId());
+
+		Assertions.assertEquals(reconciledProduct.getProductId(), getReconciledProduct_01().getProductId());
+		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().size(), getReconciledProduct_01().getIdocsProcessed().size());
+		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().get(0).getIdocNumber(), getReconciledProduct_01().getIdocsProcessed().get(0).getIdocNumber());
+		Assertions.assertEquals(reconciledProduct.getIdocsProcessed().get(0).getLastUpdatedSource(), getReconciledProduct_01().getIdocsProcessed().get(0).getLastUpdatedSource());
 
 	}
 
