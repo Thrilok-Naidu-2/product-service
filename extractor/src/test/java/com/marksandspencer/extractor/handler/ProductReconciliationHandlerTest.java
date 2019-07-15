@@ -48,4 +48,19 @@ public class ProductReconciliationHandlerTest {
 		productReconcilationHandler.createReconciliationData(ProductReconciliationFactory.getDeletedProducts().get(0));
 		verify(productReconciliationRepository, times(1)).save(ProductReconciliationFactory.getReconciledDataForDeletedProduct().get(0));
 	}
+
+	@Test
+	public void testIfTimeStampIsUpdatedForSameIdoc() {
+		when(productReconciliationRepository.findByProductId(ProductReconciliationFactory.getProduct_01().getProductId())).thenReturn(ProductReconciliationFactory.getReconciledProduct_01());
+		productReconcilationHandler.createReconciliationData(ProductReconciliationFactory.getProduct_01_TimeStampUpdated());
+		verify(productReconciliationRepository, times(1)).save(ProductReconciliationFactory.getReconciledProduct_01_TimeStampUpdated());
+
+	}
+
+	@Test
+	public void testIfReconciliationDataAddedForProductsWithRemovedUpc() {
+		when(productReconciliationRepository.findByProductId(ProductReconciliationFactory.getProduct_01_UpcRemoved().getProductId())).thenReturn(null);
+		productReconcilationHandler.createReconciliationData(ProductReconciliationFactory.getProduct_01_UpcRemoved());
+		verify(productReconciliationRepository, times(1)).save(ProductReconciliationFactory.getReconciledProduct_01());
+	}
 }

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 
 @Component
 public class ProductReconcilationHandler {
@@ -47,7 +48,16 @@ public class ProductReconcilationHandler {
 	public List<ProductReconciliation.Idoc> createIdocList(Product product, ProductReconciliation existingReconciledProduct) {
 		List<ProductReconciliation.Idoc> idocList;
 		idocList = existingReconciledProduct.getIdocsProcessed();
-		idocList.add(new ProductReconciliation.Idoc(product.getSourceTransactionId(), product.getLastUpdatedSource()));
+		int index = getIndex(idocList, product.getSourceTransactionId());
+		if (index >= 0) {
+			idocList.get(index).setLastUpdatedSource(product.getLastUpdatedSource());
+		} else {
+			idocList.add(new ProductReconciliation.Idoc(product.getSourceTransactionId(), product.getLastUpdatedSource()));
+		}
 		return idocList;
+	}
+
+	public int getIndex(List<ProductReconciliation.Idoc> existingIdocList, String currentIdoc) {
+		return IntStream.range(0, existingIdocList.size()).filter(i -> existingIdocList.get(i).getIdocNumber().equals(currentIdoc)).findFirst().orElse(-1);
 	}
 }
