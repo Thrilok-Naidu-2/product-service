@@ -15,8 +15,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.ComponentScan;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.Optional;
@@ -26,6 +29,8 @@ import java.util.Optional;
 @ActiveProfiles("test")
 @DirtiesContext
 @ComponentScan(basePackages = "com.marksandspencer.extractor.handler.ProductReconcilationHandler")
+@EmbeddedKafka
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class ProductReconciliationHandlerTest {
 
 	@Autowired
@@ -36,6 +41,9 @@ public class ProductReconciliationHandlerTest {
 
 	@Autowired
 	private CommonUtils commonUtils;
+
+	@Autowired
+	public EmbeddedKafkaBroker embeddedKafka;
 
 	@BeforeAll
 	public static void setUpBeforeClass() {
