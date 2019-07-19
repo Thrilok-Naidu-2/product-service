@@ -24,7 +24,7 @@ dependencies {
     compile "commons-io:commons-io:2.5"
 
     compile "com.marksandspencer:blob-framework:0.9"
-    compile "com.marksandspencer:common-utils:1.0.61"
+    compile "com.marksandspencer:common-utils:1.0.72"
     
 
 }

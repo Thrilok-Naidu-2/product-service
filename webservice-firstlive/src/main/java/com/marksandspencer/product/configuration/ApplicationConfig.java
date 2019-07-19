@@ -1,7 +1,8 @@
 package com.marksandspencer.product.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
-import com.marksandspencer.product.logging.LoggingFilter;
+
+import com.marksandspencer.utils.logging.LoggingFilter;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
@@ -44,6 +45,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	public String getCollectionName() {
 		return collectionName;
 	}
+
+    @Value("${product.uuid.key:x-transaction-id}")
+    private String appUuidKey;
 
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
@@ -107,7 +111,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	public FilterRegistrationBean filterBean() {
 		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-		filterRegBean.setFilter(new LoggingFilter());
+		filterRegBean.setFilter(new LoggingFilter(appUuidKey));
 		filterRegBean.addUrlPatterns("/api/products/v1/*");
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");
