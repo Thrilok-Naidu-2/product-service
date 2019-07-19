@@ -20,6 +20,12 @@ public class ProductReconciliation {
 	@Id
 	private String productId;
 
+	@JsonProperty
+	@JsonSerialize(using = CustomInstantIsoSerializer.class)
+	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+	@Indexed(name = "lastUpdatedSource_1", background = true)
+	private Instant lastUpdatedSource;
+
 	private List<Idoc> idocsProcessed;
 
 	public String getProductId() {
@@ -28,6 +34,14 @@ public class ProductReconciliation {
 
 	public void setProductId(final String productId) {
 		this.productId = productId;
+	}
+
+	public Instant getLastUpdatedSource() {
+		return lastUpdatedSource;
+	}
+
+	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+		this.lastUpdatedSource = lastUpdatedSource;
 	}
 
 	public List<Idoc> getIdocsProcessed() {
@@ -48,19 +62,21 @@ public class ProductReconciliation {
 		}
 		final ProductReconciliation that = (ProductReconciliation) o;
 		return Objects.equals(getProductId(), that.getProductId())
+				&& Objects.equals(getLastUpdatedSource(), that.getLastUpdatedSource())
 				&& Objects.equals(getIdocsProcessed(), that.getIdocsProcessed());
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(getProductId(), getIdocsProcessed());
+		return Objects.hash(getProductId(), getLastUpdatedSource(), getIdocsProcessed());
 	}
 
 	@Override
 	public String toString() {
 		return "ProductReconciliation{"
-				+ "productId='" + productId
-				+ '\'' + ", idocsProcessed=" + idocsProcessed
+				+ "productId='" + productId + '\''
+				+ ", lastUpdatedSource=" + lastUpdatedSource
+				+ ", idocsProcessed=" + idocsProcessed
 				+ '}';
 	}
 
@@ -68,15 +84,17 @@ public class ProductReconciliation {
 
 		private String idocNumber;
 
-		@JsonProperty
-		@JsonSerialize(using = CustomInstantIsoSerializer.class)
-		@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-		@Indexed(name = "lastUpdatedSource_1", background = true)
-		private Instant lastUpdatedSource;
+		private String offSet;
 
-		public Idoc(final String idocNumber, final Instant lastUpdatedSource) {
+		private String messageId;
+
+		private Instant receivedOn;
+
+		public Idoc(final String idocNumber, final String offSet, final String messageId, final Instant receivedOn) {
 			this.idocNumber = idocNumber;
-			this.lastUpdatedSource = lastUpdatedSource;
+			this.offSet = offSet;
+			this.messageId = messageId;
+			this.receivedOn = receivedOn;
 		}
 
 		public String getIdocNumber() {
@@ -87,12 +105,28 @@ public class ProductReconciliation {
 			this.idocNumber = idocNumber;
 		}
 
-		public Instant getLastUpdatedSource() {
-			return lastUpdatedSource;
+		public String getOffSet() {
+			return offSet;
 		}
 
-		public void setLastUpdatedSource(final Instant lastUpdatedSource) {
-			this.lastUpdatedSource = lastUpdatedSource;
+		public void setOffSet(final String offSet) {
+			this.offSet = offSet;
+		}
+
+		public String getMessageId() {
+			return messageId;
+		}
+
+		public void setMessageId(final String messageId) {
+			this.messageId = messageId;
+		}
+
+		public Instant getReceivedOn() {
+			return receivedOn;
+		}
+
+		public void setReceivedOn(final Instant receivedOn) {
+			this.receivedOn = receivedOn;
 		}
 
 		@Override
@@ -104,20 +138,24 @@ public class ProductReconciliation {
 				return false;
 			}
 			final Idoc idoc = (Idoc) o;
-			return Objects.equals(idocNumber, idoc.idocNumber)
-					&& Objects.equals(lastUpdatedSource, idoc.lastUpdatedSource);
+			return Objects.equals(getIdocNumber(), idoc.getIdocNumber())
+					&& Objects.equals(getOffSet(), idoc.getOffSet())
+					&& Objects.equals(getMessageId(), idoc.getMessageId())
+					&& Objects.equals(getReceivedOn(), idoc.getReceivedOn());
 		}
 
 		@Override
 		public int hashCode() {
-			return Objects.hash(idocNumber, lastUpdatedSource);
+			return Objects.hash(getIdocNumber(), getOffSet(), getMessageId(), getReceivedOn());
 		}
 
 		@Override
 		public String toString() {
 			return "Idoc{"
-					+ "idocNumber='" + idocNumber
-					+ '\'' + ", lastUpdatedSource=" + lastUpdatedSource
+					+ "idocNumber='" + idocNumber + '\''
+					+ ", offSet='" + offSet + '\''
+					+ ", messageId='" + messageId + '\''
+					+ ", receivedOn=" + receivedOn
 					+ '}';
 		}
 	}

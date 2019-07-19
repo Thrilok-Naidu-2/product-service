@@ -1,66 +1,98 @@
 package com.marksandspencer.extractor.handler;
 
+import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.persistence.reconciliation.ProductReconciliation;
 import com.marksandspencer.extractor.factory.ProductReconciliationFactory;
 import com.marksandspencer.extractor.repository.ProductReconciliationRepository;
-import org.junit.jupiter.api.BeforeEach;
+import com.marksandspencer.extractor.util.I0016MessageCreator;
+import com.marksandspencer.utils.xstream.CommonUtils;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import java.util.Optional;
 
-@ExtendWith(MockitoExtension.class)
+@ExtendWith(SpringExtension.class)
+@SpringBootTest
+@ActiveProfiles("test")
+@DirtiesContext
+@ComponentScan(basePackages = "com.marksandspencer.extractor.handler.ProductReconcilationHandler")
 public class ProductReconciliationHandlerTest {
 
-	@InjectMocks
+	@Autowired
 	private ProductReconcilationHandler productReconcilationHandler;
 
-	@Mock
+	@Autowired
 	private ProductReconciliationRepository productReconciliationRepository;
 
-	@BeforeEach
-	public void init() {
-		MockitoAnnotations.initMocks(this);
+	@Autowired
+	private CommonUtils commonUtils;
+
+	@BeforeAll
+	public static void setUpBeforeClass() {
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
+	}
+
+	@AfterEach
+	public void tearUp() {
+		productReconciliationRepository.deleteAll();
 	}
 
 	@Test
-	public void testIfNewReconciliationDataIsAddedWhenExistingReconciledDataIsEmpty() {
-		when(productReconciliationRepository.findByProductId(ProductReconciliationFactory.getProduct_01().getProductId())).thenReturn(null);
-		productReconcilationHandler.createReconciliationData(ProductReconciliationFactory.getProduct_01());
-		verify(productReconciliationRepository, times(1)).save(ProductReconciliationFactory.getReconciledProduct_01());
+	@DisplayName("Check if new reconciliation data is created when there is no existing reconciliation data")
+	public void testIfNewReconciliationDataIsAdded() {
+		I0016Message message = I0016MessageCreator.createBareMinimumI0016MessageForReconciliation();
+		I0016Message.Article article = message.getPayload().getArticleHeader().getArticles().get(0);
+		productReconcilationHandler.createReconciliationData(article, message);
+		Optional<ProductReconciliation> actualReconciledProduct = productReconciliationRepository.findById(article.getArticleNo());
+
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01().getProductId(), actualReconciledProduct.get().getProductId());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01().getLastUpdatedSource(), actualReconciledProduct.get().getLastUpdatedSource());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01().getIdocsProcessed().get(0).getIdocNumber(), actualReconciledProduct.get().getIdocsProcessed().get(0).getIdocNumber());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01().getIdocsProcessed().get(0).getMessageId(), actualReconciledProduct.get().getIdocsProcessed().get(0).getMessageId());
 	}
 
 	@Test
-	public void testIfNewIdocIsAddedToExistingReconciledDataForAProduct() {
-		when(productReconciliationRepository.findByProductId(ProductReconciliationFactory.getProduct_01().getProductId())).thenReturn(ProductReconciliationFactory.getReconciledProduct_01());
-		productReconcilationHandler.createReconciliationData(ProductReconciliationFactory.getProduct_01_updated());
-		verify(productReconciliationRepository, times(1)).save(ProductReconciliationFactory.getReconciledProduct_01_updated());
+	@DisplayName("Check if new idoc is added to existing list of idocs for a product")
+	public void testIfNewIdocIsAdded() {
+		productReconciliationRepository.save(ProductReconciliationFactory.getReconciledProduct_01());
+		I0016Message message = I0016MessageCreator.createBareMinimumI0016MessageForReconciliationWithNewIdoc();
+		I0016Message.Article article = message.getPayload().getArticleHeader().getArticles().get(0);
+		productReconcilationHandler.createReconciliationData(article, message);
+		Optional<ProductReconciliation> actualReconciledProduct = productReconciliationRepository.findById(article.getArticleNo());
+
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01_updated().getProductId(), actualReconciledProduct.get().getProductId());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01_updated().getLastUpdatedSource(), actualReconciledProduct.get().getLastUpdatedSource());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01_updated().getIdocsProcessed().get(0).getIdocNumber(), actualReconciledProduct.get().getIdocsProcessed().get(0).getIdocNumber());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01_updated().getIdocsProcessed().get(0).getMessageId(), actualReconciledProduct.get().getIdocsProcessed().get(0).getMessageId());
+
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01_updated().getIdocsProcessed().get(1).getIdocNumber(), actualReconciledProduct.get().getIdocsProcessed().get(1).getIdocNumber());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01_updated().getIdocsProcessed().get(1).getMessageId(), actualReconciledProduct.get().getIdocsProcessed().get(1).getMessageId());
 	}
 
 	@Test
-	public void testIfIdocIsSavedForProductWithStatus08() {
-		when(productReconciliationRepository.findByProductId(ProductReconciliationFactory.getDeletedProducts().get(0).getProductId())).thenReturn(null);
-		productReconcilationHandler.createReconciliationData(ProductReconciliationFactory.getDeletedProducts().get(0));
-		verify(productReconciliationRepository, times(1)).save(ProductReconciliationFactory.getReconciledDataForDeletedProduct().get(0));
+	@DisplayName("check if same idoc is updated")
+	public void testIfSameIdocIsUpdated() {
+		productReconciliationRepository.save(ProductReconciliationFactory.getReconciledProduct_01());
+		I0016Message message = I0016MessageCreator.createBareMinimumMessageForReconciliationWithMessageIdUpdated();
+		I0016Message.Article article = message.getPayload().getArticleHeader().getArticles().get(0);
+		productReconcilationHandler.createReconciliationData(article, message);
+		Optional<ProductReconciliation> actualReconciledProduct = productReconciliationRepository.findById(article.getArticleNo());
+
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_newMessageId().getProductId(), actualReconciledProduct.get().getProductId());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_newMessageId().getLastUpdatedSource(), actualReconciledProduct.get().getLastUpdatedSource());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_newMessageId().getIdocsProcessed().get(0).getIdocNumber(), actualReconciledProduct.get().getIdocsProcessed().get(0).getIdocNumber());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_newMessageId().getIdocsProcessed().get(0).getMessageId(), actualReconciledProduct.get().getIdocsProcessed().get(0).getMessageId());
 	}
 
-	@Test
-	public void testIfTimeStampIsUpdatedForSameIdoc() {
-		when(productReconciliationRepository.findByProductId(ProductReconciliationFactory.getProduct_01().getProductId())).thenReturn(ProductReconciliationFactory.getReconciledProduct_01());
-		productReconcilationHandler.createReconciliationData(ProductReconciliationFactory.getProduct_01_TimeStampUpdated());
-		verify(productReconciliationRepository, times(1)).save(ProductReconciliationFactory.getReconciledProduct_01_TimeStampUpdated());
-
-	}
-
-	@Test
-	public void testIfReconciliationDataAddedForProductsWithRemovedUpc() {
-		when(productReconciliationRepository.findByProductId(ProductReconciliationFactory.getProduct_01_UpcRemoved().getProductId())).thenReturn(null);
-		productReconcilationHandler.createReconciliationData(ProductReconciliationFactory.getProduct_01_UpcRemoved());
-		verify(productReconciliationRepository, times(1)).save(ProductReconciliationFactory.getReconciledProduct_01());
-	}
 }

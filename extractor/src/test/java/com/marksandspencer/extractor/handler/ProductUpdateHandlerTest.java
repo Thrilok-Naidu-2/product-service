@@ -16,8 +16,6 @@ import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -147,19 +145,6 @@ public class ProductUpdateHandlerTest {
 		productUpdateHandler.processProduct(PRODUCT_OUTDATED);
 
 		verify(productRepository , never()).save(PRODUCT);
-	}
-
-	@Test
-	public void testIfProductReconcilationHandlerIsInvoked() {
-		productUpdateHandler.processMessage(ProductFactory.getMessage());
-		verify(productReconcilationHandler, times(1)).parseProductForReconciliation(new ArrayList<>());
-	}
-
-	@Test
-	public void testIfProductReconciliationHandlerIsNotInvoked() {
-		when(i0016UpdateParser.parseMessage(ProductFactory.getMessage())).thenThrow(NullPointerException.class);
-		productUpdateHandler.processMessage(ProductFactory.getMessage());
-		verify(productReconcilationHandler, never()).parseProductForReconciliation(ProductFactory.getProducts());
 	}
 
 	private void eventsAreValid(final boolean areEventsValid) {
