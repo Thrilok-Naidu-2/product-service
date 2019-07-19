@@ -14,7 +14,7 @@ public class ProductReconciliationFactory {
 
 	private static String PRODUCT_ID = "1001";
 
-	private static String RECONCILED_PRODUCT_ID = "000000021200085001";
+	private static String RECONCILED_PRODUCT_ID = "000000000021200085";
 
 	private static String SOURCE_TRANSACTION_ID = "101";
 
@@ -99,7 +99,7 @@ public class ProductReconciliationFactory {
 	public static List<ProductReconciliation.Idoc> getIdoc_updated() {
 		List<ProductReconciliation.Idoc> idocList = new ArrayList<>();
 		ProductReconciliation.Idoc idoc = new ProductReconciliation.Idoc(SOURCE_TRANSACTION_ID_2, "0", "58C5FE66B1B62510E10080000A9020E8", instant);
-		ProductReconciliation.Idoc idoc1 = new ProductReconciliation.Idoc(SOURCE_TRANSACTION_ID_3, "1", "58C5FE66B1B62510E10080000A9020E8", instant);
+		ProductReconciliation.Idoc idoc1 = new ProductReconciliation.Idoc(SOURCE_TRANSACTION_ID_3, "1", "58C5FE66B1B62510E10080000A9020UPDATED", instant);
 		idocList.add(0, idoc);
 		idocList.add(1, idoc1);
 		return idocList;

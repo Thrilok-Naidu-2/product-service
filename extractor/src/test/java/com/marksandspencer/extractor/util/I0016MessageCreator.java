@@ -58,7 +58,7 @@ public class I0016MessageCreator {
 
     private static final String HIERARCHY_ID = "MS";
 
-    private static final String ARTICLE_NO = "000000021200085001";
+    private static final String ARTICLE_NO = "000000000021200085";
 
     public static I0016Message createBareMinimumI0016Message() {
         return createBareMinimumI0016MessageWithGivenArticleNumber("000000898");
@@ -70,6 +70,7 @@ public class I0016MessageCreator {
 
     public static I0016Message createBareMinimumI0016MessageForReconciliationWithNewIdoc() {
         I0016Message i0016Message = createBareMinimumI0016MessageWithGivenArticleNumber(ARTICLE_NO);
+        i0016Message.getHeader().setMessageId("58C5FE66B1B62510E10080000A9020UPDATED");
         i0016Message.getHeader().getIntegrationExtension().setiDocNum("0000000011600596");
         return i0016Message;
     }
