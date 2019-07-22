@@ -10,7 +10,6 @@ import com.marksandspencer.extractor.handler.event.ProductDeleteEventHandler;
 import com.marksandspencer.extractor.parser.I0016DeletionParser;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -61,10 +60,6 @@ public class ProductDeletionHandler {
             List<Product> deletedProducts = i0016DeletionParser.parseMessageForDeletedProducts(message);
 
             List<Product> upcDeletedProducts = i0016DeletionParser.parseMessageForUpcRemovedProducts(message);
-
-            if (deletedProducts.size() > 0) {
-                productReconcilationHandler.parseProductForReconciliation(deletedProducts);
-            }
 
             List<String> deletionIds = deletedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList());
 

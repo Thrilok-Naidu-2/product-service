@@ -44,7 +44,6 @@ public class ProductUpdateHandler {
 
 	public void processMessage(final I0016Message message) {
 		final List<Product> products = getProductsFromMessage(message);
-		productReconcilationHandler.parseProductForReconciliation(products);
 		products.forEach(this::processProduct);
 	}
 
