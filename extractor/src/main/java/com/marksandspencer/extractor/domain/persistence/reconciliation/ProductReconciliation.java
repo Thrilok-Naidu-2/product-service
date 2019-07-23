@@ -82,6 +82,8 @@ public class ProductReconciliation {
 
 	public static class Idoc {
 
+		@JsonProperty
+		@Indexed(name = "idocNumber_1", background = true)
 		private String idocNumber;
 
 		private String offSet;
