@@ -108,17 +108,20 @@ public class ProductReconciliationAcceptanceTest {
 
 		processMessagesIntoProducts();
 
-		Optional<ProductReconciliation> reconciledProduct = productReconciliationRepository.findById("000000000021200085");
+		Optional<ProductReconciliation> reconciledProduct = productReconciliationRepository.findById("0000000011600593");
 
-		Assertions.assertEquals(ProductReconciliationFactory.productReconciliation().getProductId(), reconciledProduct.get().getProductId());
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01().getIdocsProcessed().size(), reconciledProduct.get().getIdocsProcessed().size());
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01().getIdocsProcessed().get(0).getIdocNumber(), reconciledProduct.get().getIdocsProcessed().get(0).getIdocNumber());
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01().getIdocsProcessed().get(0).getMessageId(), reconciledProduct.get().getIdocsProcessed().get(0).getMessageId());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct().getIdocNumber(), reconciledProduct.get().getIdocNumber());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct().getMessageId(), reconciledProduct.get().getMessageId());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct().getLastUpdatedSource(), reconciledProduct.get().getLastUpdatedSource());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct().getArticlesProcessed().get(0).getProductId(), reconciledProduct.get().getArticlesProcessed().get(0).getProductId());
+		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct().getArticlesProcessed().get(0).getProductCategory(), reconciledProduct.get().getArticlesProcessed().get(0).getProductCategory());
+
 	}
 
 	@Test
-	@DisplayName("test to check if new idoc is added to existing reconciled product")
-	public void addNewIdocToReconciledData() throws Exception {
+	@DisplayName("test to check if new idocs are added to the collection")
+	public void checkIfNewIdocIsAdded() throws Exception {
+
 		addMessageFromFile("sample-product-reconciliation.xml");
 
 		processMessagesIntoProducts();
@@ -127,46 +130,36 @@ public class ProductReconciliationAcceptanceTest {
 
 		processMessagesIntoProducts();
 
-		Optional<ProductReconciliation> reconciledProduct = productReconciliationRepository.findById("000000000021200085");
+		List<ProductReconciliation> actualReconciledProducts = productReconciliationRepository.findAll();
 
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01_updated().getProductId(), reconciledProduct.get().getProductId());
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01_updated().getIdocsProcessed().get(0).getIdocNumber(), reconciledProduct.get().getIdocsProcessed().get(0).getIdocNumber());
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01_updated().getIdocsProcessed().get(0).getMessageId(), reconciledProduct.get().getIdocsProcessed().get(0).getMessageId());
+		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(0).getIdocNumber(), actualReconciledProducts.get(0).getIdocNumber());
+		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(0).getMessageId(), actualReconciledProducts.get(0).getMessageId());
+		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(0).getLastUpdatedSource(), actualReconciledProducts.get(0).getLastUpdatedSource());
+		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(0).getArticlesProcessed().get(0).getProductId(), actualReconciledProducts.get(0).getArticlesProcessed().get(0).getProductId());
+		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(0).getArticlesProcessed().get(0).getProductCategory(), actualReconciledProducts.get(0).getArticlesProcessed().get(0).getProductCategory());
 
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01_updated().getIdocsProcessed().get(1).getIdocNumber(), reconciledProduct.get().getIdocsProcessed().get(1).getIdocNumber());
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_01_updated().getIdocsProcessed().get(1).getMessageId(), reconciledProduct.get().getIdocsProcessed().get(1).getMessageId());
+		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(1).getIdocNumber(), actualReconciledProducts.get(1).getIdocNumber());
+		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(1).getMessageId(), actualReconciledProducts.get(1).getMessageId());
+		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(1).getLastUpdatedSource(), actualReconciledProducts.get(1).getLastUpdatedSource());
+		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(1).getArticlesProcessed().get(0).getProductId(), actualReconciledProducts.get(1).getArticlesProcessed().get(0).getProductId());
+		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(1).getArticlesProcessed().get(0).getProductCategory(), actualReconciledProducts.get(1).getArticlesProcessed().get(0).getProductCategory());
+
 	}
-
-	@Test
-	@DisplayName("test to check if reconciled data is updated for same idoc")
-	public void checkIfExistingReconciledDataIsUpdated() throws Exception {
-
-		addMessageFromFile("sample-product-reconciliation.xml");
-
-		processMessagesIntoProducts();
-
-		addMessageFromFile("sample-product-reconciliation-new-messageId.xml");
-
-		processMessagesIntoProducts();
-
-		Optional<ProductReconciliation> reconciledProduct = productReconciliationRepository.findById("000000000021200085");
-
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_newMessageId().getProductId(), reconciledProduct.get().getProductId());
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_newMessageId().getIdocsProcessed().get(0).getIdocNumber(), reconciledProduct.get().getIdocsProcessed().get(0).getIdocNumber());
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct_newMessageId().getIdocsProcessed().get(0).getMessageId(), reconciledProduct.get().getIdocsProcessed().get(0).getMessageId());
-	}
-
 
 	private class ProductMessage {
 		private final List<String> productIds;
+
 		private final String message;
+
 		public ProductMessage(final List<String> productIds, final String message) {
 			this.productIds = productIds;
 			this.message = message;
 		}
+
 		public List<String> getProductIds() {
 			return productIds;
 		}
+
 		public String getMessage() {
 			return message;
 		}

@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Component
@@ -61,48 +62,32 @@ public class ProductReconciliationFactory {
 		return product;
 	}
 
-	public static ProductReconciliation productReconciliation() {
+	public static ProductReconciliation getReconciledProduct() {
 		ProductReconciliation productReconciliation = new ProductReconciliation();
-		productReconciliation.setProductId("000000000021200085");
-		productReconciliation.setIdocsProcessed(null);
-		return productReconciliation;
-	}
-
-	public static ProductReconciliation getReconciledProduct_01() {
-		ProductReconciliation productReconciliation = new ProductReconciliation();
-		productReconciliation.setProductId(RECONCILED_PRODUCT_ID);
+		productReconciliation.setIdocNumber("0000000011600593");
+		productReconciliation.setMessageId("58C5FE66B1B62510E10080000A9020E8");
 		productReconciliation.setLastUpdatedSource(instant);
-		productReconciliation.setIdocsProcessed(getIdoc());
+		productReconciliation.setReceivedOn(Instant.now());
+		productReconciliation.setArticlesProcessed(getArticleList());
 		return productReconciliation;
 	}
 
-	public static ProductReconciliation getReconciledProduct_newMessageId() {
-		ProductReconciliation productReconciliation = getReconciledProduct_01();
-		productReconciliation.getIdocsProcessed().get(0).setMessageId("58C5FE66B1B62510E1008000UPDATED");
-		return productReconciliation;
+	public static List<ProductReconciliation.Article> getArticleList() {
+		List<ProductReconciliation.Article> articleList = new ArrayList<>();
+		articleList.add(new ProductReconciliation.Article("000000000021200085", "01"));
+		return articleList;
 	}
 
-	public static ProductReconciliation getReconciledProduct_01_updated() {
-		ProductReconciliation productReconciliation = getReconciledProduct_01();
-		productReconciliation.setProductId(RECONCILED_PRODUCT_ID);
-		productReconciliation.setIdocsProcessed(getIdoc_updated());
-		return productReconciliation;
-	}
-
-	public static List<ProductReconciliation.Idoc> getIdoc() {
-		List<ProductReconciliation.Idoc> idocList = new ArrayList<>();
-		ProductReconciliation.Idoc idoc = new ProductReconciliation.Idoc(SOURCE_TRANSACTION_ID_2, "0", "58C5FE66B1B62510E10080000A9020E8", instant);
-		idocList.add(0, idoc);
-		return idocList;
-	}
-
-	public static List<ProductReconciliation.Idoc> getIdoc_updated() {
-		List<ProductReconciliation.Idoc> idocList = new ArrayList<>();
-		ProductReconciliation.Idoc idoc = new ProductReconciliation.Idoc(SOURCE_TRANSACTION_ID_2, "0", "58C5FE66B1B62510E10080000A9020E8", instant);
-		ProductReconciliation.Idoc idoc1 = new ProductReconciliation.Idoc(SOURCE_TRANSACTION_ID_3, "1", "58C5FE66B1B62510E10080000A9020UPDATED", instant);
-		idocList.add(0, idoc);
-		idocList.add(1, idoc1);
-		return idocList;
+	public static List<ProductReconciliation> getListOfReconciledProduct() {
+		List<ProductReconciliation> reconciledProducts = new ArrayList<>();
+		ProductReconciliation productReconciliation = getReconciledProduct();
+		productReconciliation.setIdocNumber("0000000011600596");
+		productReconciliation.setMessageId("58C5FE66B1B62510E10080000A9020UPDATED");
+		productReconciliation.setLastUpdatedSource(instant);
+		productReconciliation.setArticlesProcessed(Arrays.asList(new ProductReconciliation.Article("000000000021200086", "02")));
+		reconciledProducts.add(getReconciledProduct());
+		reconciledProducts.add(productReconciliation);
+		return reconciledProducts;
 	}
 
 	public static List<Product> getDeletedProducts() {

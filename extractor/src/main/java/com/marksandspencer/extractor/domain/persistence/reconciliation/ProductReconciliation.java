@@ -18,7 +18,11 @@ import java.util.Objects;
 public class ProductReconciliation {
 
 	@Id
-	private String productId;
+	private String idocNumber;
+
+	private String offSet;
+
+	private String messageId;
 
 	@JsonProperty
 	@JsonSerialize(using = CustomInstantIsoSerializer.class)
@@ -26,14 +30,32 @@ public class ProductReconciliation {
 	@Indexed(name = "lastUpdatedSource_1", background = true)
 	private Instant lastUpdatedSource;
 
-	private List<Idoc> idocsProcessed;
+	private Instant receivedOn;
 
-	public String getProductId() {
-		return productId;
+	private List<Article> articlesProcessed;
+
+	public String getIdocNumber() {
+		return idocNumber;
 	}
 
-	public void setProductId(final String productId) {
-		this.productId = productId;
+	public void setIdocNumber(final String idocNumber) {
+		this.idocNumber = idocNumber;
+	}
+
+	public String getOffSet() {
+		return offSet;
+	}
+
+	public void setOffSet(final String offSet) {
+		this.offSet = offSet;
+	}
+
+	public String getMessageId() {
+		return messageId;
+	}
+
+	public void setMessageId(final String messageId) {
+		this.messageId = messageId;
 	}
 
 	public Instant getLastUpdatedSource() {
@@ -44,12 +66,20 @@ public class ProductReconciliation {
 		this.lastUpdatedSource = lastUpdatedSource;
 	}
 
-	public List<Idoc> getIdocsProcessed() {
-		return idocsProcessed;
+	public Instant getReceivedOn() {
+		return receivedOn;
 	}
 
-	public void setIdocsProcessed(final List<Idoc> idocsProcessed) {
-		this.idocsProcessed = idocsProcessed;
+	public void setReceivedOn(final Instant receivedOn) {
+		this.receivedOn = receivedOn;
+	}
+
+	public List<Article> getArticlesProcessed() {
+		return articlesProcessed;
+	}
+
+	public void setArticlesProcessed(final List<Article> articlesProcessed) {
+		this.articlesProcessed = articlesProcessed;
 	}
 
 	@Override
@@ -61,74 +91,56 @@ public class ProductReconciliation {
 			return false;
 		}
 		final ProductReconciliation that = (ProductReconciliation) o;
-		return Objects.equals(getProductId(), that.getProductId())
+		return Objects.equals(getIdocNumber(), that.getIdocNumber())
+				&& Objects.equals(getOffSet(), that.getOffSet())
+				&& Objects.equals(getMessageId(), that.getMessageId())
 				&& Objects.equals(getLastUpdatedSource(), that.getLastUpdatedSource())
-				&& Objects.equals(getIdocsProcessed(), that.getIdocsProcessed());
+				&& Objects.equals(getReceivedOn(), that.getReceivedOn())
+				&& Objects.equals(getArticlesProcessed(), that.getArticlesProcessed());
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(getProductId(), getLastUpdatedSource(), getIdocsProcessed());
+		return Objects.hash(getIdocNumber(), getOffSet(), getMessageId(), getLastUpdatedSource(), getReceivedOn(), getArticlesProcessed());
 	}
 
 	@Override
 	public String toString() {
 		return "ProductReconciliation{"
-				+ "productId='" + productId + '\''
-				+ ", lastUpdatedSource=" + lastUpdatedSource
-				+ ", idocsProcessed=" + idocsProcessed
+				+ "idocNumber='" + idocNumber + '\''
+				+ ", offSet='" + offSet + '\''
+				+ ", messageId='" + messageId + '\''
+				+ ", createdTimeStamp=" + lastUpdatedSource
+				+ ", receivedOn=" + receivedOn
+				+ ", articlesProcessed=" + articlesProcessed
 				+ '}';
 	}
 
-	public static class Idoc {
+	public static class Article {
 
-		@JsonProperty
-		@Indexed(name = "idocNumber_1", background = true)
-		private String idocNumber;
+		private String productId;
 
-		private String offSet;
+		private String productCategory;
 
-		private String messageId;
-
-		private Instant receivedOn;
-
-		public Idoc(final String idocNumber, final String offSet, final String messageId, final Instant receivedOn) {
-			this.idocNumber = idocNumber;
-			this.offSet = offSet;
-			this.messageId = messageId;
-			this.receivedOn = receivedOn;
+		public Article(final String productId, final String productCategory) {
+			this.productId = productId;
+			this.productCategory = productCategory;
 		}
 
-		public String getIdocNumber() {
-			return idocNumber;
+		public String getProductId() {
+			return productId;
 		}
 
-		public void setIdocNumber(final String idocNumber) {
-			this.idocNumber = idocNumber;
+		public void setProductId(final String productId) {
+			this.productId = productId;
 		}
 
-		public String getOffSet() {
-			return offSet;
+		public String getProductCategory() {
+			return productCategory;
 		}
 
-		public void setOffSet(final String offSet) {
-			this.offSet = offSet;
-		}
-
-		public String getMessageId() {
-			return messageId;
-		}
-
-		public void setMessageId(final String messageId) {
-			this.messageId = messageId;
-		}
-
-		public Instant getReceivedOn() {
-			return receivedOn;
-		}
-
-		public void setReceivedOn(final Instant receivedOn) {
-			this.receivedOn = receivedOn;
+		public void setProductCategory(final String productCategory) {
+			this.productCategory = productCategory;
 		}
 
 		@Override
@@ -136,30 +148,25 @@ public class ProductReconciliation {
 			if (this == o) {
 				return true;
 			}
-			if (!(o instanceof Idoc)) {
+			if (!(o instanceof Article)) {
 				return false;
 			}
-			final Idoc idoc = (Idoc) o;
-			return Objects.equals(getIdocNumber(), idoc.getIdocNumber())
-					&& Objects.equals(getOffSet(), idoc.getOffSet())
-					&& Objects.equals(getMessageId(), idoc.getMessageId())
-					&& Objects.equals(getReceivedOn(), idoc.getReceivedOn());
+			final Article article = (Article) o;
+			return Objects.equals(getProductId(), article.getProductId())
+					&& Objects.equals(getProductCategory(), article.getProductCategory());
 		}
 
 		@Override
 		public int hashCode() {
-			return Objects.hash(getIdocNumber(), getOffSet(), getMessageId(), getReceivedOn());
+			return Objects.hash(getProductId(), getProductCategory());
 		}
 
 		@Override
 		public String toString() {
-			return "Idoc{"
-					+ "idocNumber='" + idocNumber + '\''
-					+ ", offSet='" + offSet + '\''
-					+ ", messageId='" + messageId + '\''
-					+ ", receivedOn=" + receivedOn
+			return "Article{"
+					+ "productId='" + productId + '\''
+					+ ", productCategory='" + productCategory + '\''
 					+ '}';
 		}
 	}
-
 }

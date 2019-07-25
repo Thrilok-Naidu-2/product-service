@@ -6,6 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ProductReconciliationRepository extends MongoRepository<ProductReconciliation, String> {
-	ProductReconciliation findByProductId(String productId);
 
 }
