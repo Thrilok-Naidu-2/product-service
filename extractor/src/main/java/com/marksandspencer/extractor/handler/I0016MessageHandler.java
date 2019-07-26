@@ -52,7 +52,7 @@ public class I0016MessageHandler {
         logWithIDocNum(message);
         logger.info("Processing message.");
         final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(message);
-        productReconcilationHandler.parseProductForReconciliation(articles, message);
+        productReconcilationHandler.createReconciliationData(articles, message);
         if (shouldProcessMessage(articles, message)) {
             if (shouldProcessDeletion(articles)) {
                 productDeletionHandler.processMessage(message);

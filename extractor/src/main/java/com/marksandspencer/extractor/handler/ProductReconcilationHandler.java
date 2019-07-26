@@ -11,8 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
-import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 public class ProductReconcilationHandler {
@@ -25,45 +25,28 @@ public class ProductReconcilationHandler {
 	@Autowired
 	private ProductReconciliationRepository productReconciliationRepository;
 
-	public void parseProductForReconciliation(List<I0016Message.Article> articles, final I0016Message message) {
-		articles.stream().forEach(article -> createReconciliationData(article, message));
-	}
-
-	public void createReconciliationData(I0016Message.Article article, I0016Message i0016Message) {
-		String productId = ((String) commonUtils.requiredFieldConversion(article.getArticleNo(), "ArticleNo"));
-		String idocNumber = getSourceTransactionId(i0016Message);
-		String messageId = getMessageId(i0016Message);
+	public void createReconciliationData(List<I0016Message.Article> articles, final I0016Message message) {
+		String idocNumber = getSourceTransactionId(message);
 		String offSet = MDC.get("offset");
-		Instant receivedOn = Instant.now();
+		String messageId = getMessageId(message);
+		Instant lastUpdatedSource = getLastUpdatedSource(message);
+		if (productReconciliationRepository.existsById(idocNumber)) {
+			return;
+		}
 
-		ProductReconciliation reconciliation = productReconciliationRepository.findById(productId)
-				.map(productReconciliation -> {
-					createOrUpdateIdocList(idocNumber, offSet, messageId, receivedOn, productReconciliation);
-					return productReconciliation;
-				}).orElseGet(() -> {
-					ProductReconciliation productReconciliation = new ProductReconciliation();
-					productReconciliation.setProductId(productId);
-					productReconciliation.setIdocsProcessed(Collections.singletonList(new ProductReconciliation.Idoc(idocNumber, offSet, messageId, receivedOn)));
-					return productReconciliation;
-				});
-		reconciliation.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
-		productReconciliationRepository.save(reconciliation);
+		ProductReconciliation productReconciliation = new ProductReconciliation();
+		productReconciliation.setIdocNumber(idocNumber);
+		productReconciliation.setOffSet(offSet);
+		productReconciliation.setMessageId(messageId);
+		productReconciliation.setLastUpdatedSource(lastUpdatedSource);
+		productReconciliation.setReceivedOn(Instant.now());
+		productReconciliation.setArticlesProcessed(createArticleList(articles));
+		productReconciliationRepository.save(productReconciliation);
+		logger.info("reconciliation done for idoc: " + idocNumber);
 	}
 
-
-	public void createOrUpdateIdocList(String idocNumber, String offSet, String messageId, Instant receivedOn, ProductReconciliation existingReconciledProduct) {
-		List<ProductReconciliation.Idoc> idocList = existingReconciledProduct.getIdocsProcessed();
-		idocList.stream().filter(idoc -> idoc.getIdocNumber().equals(idocNumber)).findFirst()
-				.map(idoc -> {
-					idoc.setOffSet(offSet);
-					idoc.setMessageId(messageId);
-					idoc.setReceivedOn(receivedOn);
-					return idoc;
-				}).orElseGet(() -> {
-			        ProductReconciliation.Idoc idoc = new ProductReconciliation.Idoc(idocNumber, offSet, messageId, receivedOn);
-			        idocList.add(idoc);
-			        return idoc;
-		        });
+	public List<ProductReconciliation.Article> createArticleList(List<I0016Message.Article> articles) {
+		return articles.stream().map(article -> new ProductReconciliation.Article(article.getArticleNo(), article.getArticleCategory())).collect(Collectors.toList());
 	}
 
 	private Instant getLastUpdatedSource(final I0016Message i0016Message) {
@@ -80,4 +63,5 @@ public class ProductReconcilationHandler {
 		String messageId = i0016Message.getHeader() != null ? i0016Message.getHeader().getMessageId() : null;
 		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
 	}
+
 }
