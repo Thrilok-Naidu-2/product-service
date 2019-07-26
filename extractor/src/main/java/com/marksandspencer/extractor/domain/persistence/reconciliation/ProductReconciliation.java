@@ -118,6 +118,8 @@ public class ProductReconciliation {
 
 	public static class Article {
 
+		@JsonProperty
+		@Indexed(name = "productId_1", background = true)
 		private String productId;
 
 		private String productCategory;
