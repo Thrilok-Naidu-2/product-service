@@ -64,13 +64,15 @@ public class ProductReconciliationHandlerTest {
 		List<I0016Message.Article> article = message.getPayload().getArticleHeader().getArticles();
 		productReconcilationHandler.createReconciliationData(article, message);
 
-		Optional<ProductReconciliation> actualReconciledProduct = productReconciliationRepository.findById("0000000011600593");
+		ProductReconciliation actualReconciledProduct = productReconciliationRepository.findById("0000000011600593").get();
 
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct().getIdocNumber(), actualReconciledProduct.get().getIdocNumber());
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct().getMessageId(), actualReconciledProduct.get().getMessageId());
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct().getLastUpdatedSource(), actualReconciledProduct.get().getLastUpdatedSource());
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct().getArticlesProcessed().get(0).getProductId(), actualReconciledProduct.get().getArticlesProcessed().get(0).getProductId());
-		Assertions.assertEquals(ProductReconciliationFactory.getReconciledProduct().getArticlesProcessed().get(0).getProductCategory(), actualReconciledProduct.get().getArticlesProcessed().get(0).getProductCategory());
+		ProductReconciliation expectedReconciledProduct = ProductReconciliationFactory.getReconciledProduct();
+
+		Assertions.assertEquals(expectedReconciledProduct.getIdocNumber(), actualReconciledProduct.getIdocNumber());
+		Assertions.assertEquals(expectedReconciledProduct.getMessageId(), actualReconciledProduct.getMessageId());
+		Assertions.assertEquals(expectedReconciledProduct.getLastUpdatedSource(), actualReconciledProduct.getLastUpdatedSource());
+		Assertions.assertEquals(expectedReconciledProduct.getArticlesProcessed().get(0).getProductId(), actualReconciledProduct.getArticlesProcessed().get(0).getProductId());
+		Assertions.assertEquals(expectedReconciledProduct.getArticlesProcessed().get(0).getProductCategory(), actualReconciledProduct.getArticlesProcessed().get(0).getProductCategory());
 	}
 
 	@Test
@@ -85,17 +87,19 @@ public class ProductReconciliationHandlerTest {
 
 		List<ProductReconciliation> actualReconciledProducts = productReconciliationRepository.findAll();
 
-		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(0).getIdocNumber(), actualReconciledProducts.get(0).getIdocNumber());
-		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(0).getMessageId(), actualReconciledProducts.get(0).getMessageId());
-		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(0).getLastUpdatedSource(), actualReconciledProducts.get(0).getLastUpdatedSource());
-		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(0).getArticlesProcessed().get(0).getProductId(), actualReconciledProducts.get(0).getArticlesProcessed().get(0).getProductId());
-		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(0).getArticlesProcessed().get(0).getProductCategory(), actualReconciledProducts.get(0).getArticlesProcessed().get(0).getProductCategory());
+		List<ProductReconciliation> expectedReconciledProducts = ProductReconciliationFactory.getListOfReconciledProduct();
 
-		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(1).getIdocNumber(), actualReconciledProducts.get(1).getIdocNumber());
-		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(1).getMessageId(), actualReconciledProducts.get(1).getMessageId());
-		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(1).getLastUpdatedSource(), actualReconciledProducts.get(1).getLastUpdatedSource());
-		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(1).getArticlesProcessed().get(0).getProductId(), actualReconciledProducts.get(1).getArticlesProcessed().get(0).getProductId());
-		Assertions.assertEquals(ProductReconciliationFactory.getListOfReconciledProduct().get(1).getArticlesProcessed().get(0).getProductCategory(), actualReconciledProducts.get(1).getArticlesProcessed().get(0).getProductCategory());
+		Assertions.assertEquals(expectedReconciledProducts.get(0).getIdocNumber(), actualReconciledProducts.get(0).getIdocNumber());
+		Assertions.assertEquals(expectedReconciledProducts.get(0).getMessageId(), actualReconciledProducts.get(0).getMessageId());
+		Assertions.assertEquals(expectedReconciledProducts.get(0).getLastUpdatedSource(), actualReconciledProducts.get(0).getLastUpdatedSource());
+		Assertions.assertEquals(expectedReconciledProducts.get(0).getArticlesProcessed().get(0).getProductId(), actualReconciledProducts.get(0).getArticlesProcessed().get(0).getProductId());
+		Assertions.assertEquals(expectedReconciledProducts.get(0).getArticlesProcessed().get(0).getProductCategory(), actualReconciledProducts.get(0).getArticlesProcessed().get(0).getProductCategory());
+
+		Assertions.assertEquals(expectedReconciledProducts.get(1).getIdocNumber(), actualReconciledProducts.get(1).getIdocNumber());
+		Assertions.assertEquals(expectedReconciledProducts.get(1).getMessageId(), actualReconciledProducts.get(1).getMessageId());
+		Assertions.assertEquals(expectedReconciledProducts.get(1).getLastUpdatedSource(), actualReconciledProducts.get(1).getLastUpdatedSource());
+		Assertions.assertEquals(expectedReconciledProducts.get(1).getArticlesProcessed().get(0).getProductId(), actualReconciledProducts.get(1).getArticlesProcessed().get(0).getProductId());
+		Assertions.assertEquals(expectedReconciledProducts.get(1).getArticlesProcessed().get(0).getProductCategory(), actualReconciledProducts.get(1).getArticlesProcessed().get(0).getProductCategory());
 
 	}
 }
