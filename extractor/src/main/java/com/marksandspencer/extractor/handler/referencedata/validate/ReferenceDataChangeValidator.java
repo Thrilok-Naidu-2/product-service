@@ -5,6 +5,8 @@ import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDel
 import com.marksandspencer.extractor.exception.ReferenceDataValidationException;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.AbstractProductAttributeBulkUpdater;
 import com.marksandspencer.extractor.repository.referencedata.bulkupdate.ProductBulkUpdateCount;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.data.util.Pair;
@@ -16,6 +18,8 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 	private int maxChangePercentage;
 
 	private int maxProductChangePercentage;
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public void setMaxChangePercentage(final int maxChangePercentage) {
 		this.maxChangePercentage = maxChangePercentage;
@@ -47,9 +51,11 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 			return;
 		}
 		if (exceededMaxChangePercentage(deltaWithStats)) {
+			logger.error("Reference data delta has exceeded the threshold percentage");
 			throw new ReferenceDataValidationException("Reference data delta has exceeded the threshold percentage");
 		}
 		if (exceedMaxProductChangePercentage(deltaWithStats)) {
+			logger.error("Reference data bulk update of product has exceeded the threshold percentage");
 			throw new ReferenceDataValidationException("Reference data bulk update of product has exceeded the threshold percentage");
 		}
 	}
