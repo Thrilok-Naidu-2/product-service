@@ -1,8 +1,7 @@
 package com.marksandspencer.helper.product;
 
-import com.marksandspencer.extractor.domain.enums.ProductCategory;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
-import com.marksandspencer.extractor.domain.projection.ProductIdWithCategory;
+import com.marksandspencer.extractor.domain.persistence.ProductReconciliation;
 
 import java.util.function.Predicate;
 
@@ -45,12 +44,13 @@ public class ParserUtils {
 		return item -> item.getArticleCategory() != null && (SALES_SET.equals(item.getArticleCategory()) || SINGLE_ARTICLE.equals(item.getArticleCategory()));
 	}
 
-	public static Predicate<ProductIdWithCategory> isProductCategorySingleOrSalesSet() {
-		return productIdWithCategory -> ProductCategory.SALES_SET.equals(productIdWithCategory.getProductCategory()) || ProductCategory.SINGLE_ART.equals(productIdWithCategory.getProductCategory());
+	public static Predicate<ProductReconciliation.Article> isProductCategorySingleOrSalesSet() {
+		return article -> article.getProductCategory().equals("00") || article.getProductCategory().equals("10");
+
 	}
 
-	public static Predicate<ProductIdWithCategory> isProductCategoryVariant() {
-		return productIdWithCategory -> ProductCategory.VARIANT_ART.equals(productIdWithCategory.getProductCategory());
+	public static Predicate<ProductReconciliation.Article> isProductCategoryVariant() {
+		return article -> article.getProductCategory().equals("02");
 	}
 
 	public static String getMessageIDocNumber(final I0882Message message) {

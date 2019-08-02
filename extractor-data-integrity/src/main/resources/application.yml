@@ -16,6 +16,7 @@ spring:
       host: localhost:27017
       database: regDB
       productCollectionName: Product
+      productReconciliationCollectionName: ProductReconciliation
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -84,6 +85,20 @@ spring:
 
 ---
 spring:
+  profiles: test
+  data:
+    mongodb:
+      host: localhost
+      port: 27027
+  artemis:
+    mode: embedded
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 4.0.2
+
+---
+spring:
   profiles: stage
   data:
     mongodb:
@@ -92,6 +107,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       productCollectionName: Product_v4
+      productReconciliationCollectionName: ProductReconciliation
       replicaset: dev-es-azure-eun-0002-shard-0
 security:
   azureConn: true
@@ -115,6 +131,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       productCollectionName: Product_v6
+      productReconciliationCollectionName: ProductReconciliation
       replicaset: dev-es-azure-eun-0001-shard-0
 
 security:
@@ -139,6 +156,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       productCollectionName: Product_06
+      productReconciliationCollectionName: ProductReconciliation
       replicaset: prod-es-azure-eun-0001-shard-0
 
 security:

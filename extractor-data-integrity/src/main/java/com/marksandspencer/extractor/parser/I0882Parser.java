@@ -93,7 +93,7 @@ public class I0882Parser {
 		try {
 			if (DataIntegrityConstants.INTERFACE_I0016.equals(mdInterface.getInterfaceName())) {
 				// below method will run db queries and compare mongo content and sap message content and share the differences
-				dataIntegrityResult = productDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
+				dataIntegrityResult = productDataIntegrityProcessor.getDataIntegrityResult(mdInterface);
 				MDC.put(LOGGING_FIELD_START_TIME, startTime.toString());
 				MDC.put(LOGGING_FIELD_END_TIME, endTime.toString());
 				MDC.put(INTERFACE_TYPE, mdInterface.getInterfaceName());
