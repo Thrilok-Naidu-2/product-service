@@ -41,21 +41,28 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		final List<String> iDocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
 		logger.info("Count of IDocs from Sap {}", iDocsListFromSap.size());
 
-		List<ProductReconciliation> productReconciliationList = productReconciliationRepository.findAllByIdocNumberIn(iDocsListFromSap);
+		List<ProductReconciliation> productReconciliationList = new ArrayList<>();
+
+		productReconciliationRepository.findAllById(iDocsListFromSap).forEach(productReconciliationList::add);
+
+		List<String> iDocsListFromMongo = productReconciliationList.stream()
+				.distinct()
+				.map(productReconciliation -> productReconciliation.getIdocNumber())
+				.collect(Collectors.toList());
 
 		final List<String> singleOrSSarticleListFromSap = mdInterface.getMdInterfaceItems()
 				.stream()
+				.distinct()
 				.filter(ParserUtils.isItemGenericArticle().negate())
 				.map(item -> item.getArticleNumber())
-				.distinct()
 				.collect(Collectors.toList());
 
 		final List<String> variantArticleListFromSap = mdInterface.getMdInterfaceItems()
 				.stream()
+				.distinct()
 				.map(I0882Message.MdInterfaceItem::getMdArtVariants)
 				.filter(Objects::nonNull)
 				.map(artVariantList -> getVariantArticles(artVariantList))
-				.distinct()
 				.flatMap(List::stream)
 				.collect(Collectors.toList());
 
@@ -66,7 +73,6 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.flatMap(List::stream)
 				.collect(Collectors.toList());
 
-
 		final List<String> fullVarArticleList = productReconciliationList
 				.stream()
 				.map(ProductReconciliation::getArticlesProcessed)
@@ -74,7 +80,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.flatMap(List::stream)
 				.collect(Collectors.toList());
 
-		reconcileIDocDetails(mdInterface, iDocsListFromSap, dataIntegrityResult);
+		reconcileIDocDetails(mdInterface, iDocsListFromMongo, iDocsListFromSap, dataIntegrityResult);
 		reconcileSingleOrSalesSetArticles(singleOrSSarticleListFromSap, fullSingleOrSSArticleList, dataIntegrityResult);
 		reconcileVariantArticles(variantArticleListFromSap, fullVarArticleList, dataIntegrityResult);
 		return dataIntegrityResult;
@@ -109,12 +115,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	/**
 	 * Below method compare Idoc numbers of SAP and DB and store the delta in Reconciliation DB.
 	 */
-	public void reconcileIDocDetails(final I0882Message.MdInterface mdInterface, List<String> iDocsListFromSap, final DataIntegrityResult dataIntegrityResult) {
-
-		final List<String> iDocsListFromMongo = productReconciliationRepository.findByIdocNumberIn(iDocsListFromSap)
-				.stream()
-				.map(ProductReconciliation::getIdocNumber)
-				.collect(Collectors.toList());
+	public void reconcileIDocDetails(final I0882Message.MdInterface mdInterface, List<String> iDocsListFromMongo, List<String> iDocsListFromSap, final DataIntegrityResult dataIntegrityResult) {
 
 		logger.info("Count of IDocs in Mongo {}", iDocsListFromMongo.size());
 		logger.info("count of IDOCs in sap {}", iDocsListFromSap.size());

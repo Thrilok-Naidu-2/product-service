@@ -45,12 +45,12 @@ public class ParserUtils {
 	}
 
 	public static Predicate<ProductReconciliation.Article> isProductCategorySingleOrSalesSet() {
-		return article -> article.getProductCategory().equals("00") || article.getProductCategory().equals("10");
+		return article -> ("00").equals(article.getProductCategory()) || ("10").equals(article.getProductCategory());
 
 	}
 
 	public static Predicate<ProductReconciliation.Article> isProductCategoryVariant() {
-		return article -> article.getProductCategory().equals("02");
+		return article -> ("02").equals(article.getProductCategory());
 	}
 
 	public static String getMessageIDocNumber(final I0882Message message) {
