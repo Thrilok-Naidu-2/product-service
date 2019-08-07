@@ -47,9 +47,6 @@ public class DataIntegrityResult {
 	private List<String> additionalIDocsInSap;
 
 	@JsonProperty
-	private List<String> additionalIDocsInMongo;
-
-	@JsonProperty
 	private long singleOrSSArticleCountInSap;
 
 	@JsonProperty
@@ -59,9 +56,6 @@ public class DataIntegrityResult {
 	private List<String> additionalSingleOrSSArticlesInSap;
 
 	@JsonProperty
-	private List<String> additionalSingleOrSSArticlesInMongo;
-
-	@JsonProperty
 	private long varArticleCountInMongo;
 
 	@JsonProperty
@@ -69,9 +63,6 @@ public class DataIntegrityResult {
 
 	@JsonProperty
 	private List<String> additionalVarArticlesInSap;
-
-	@JsonProperty
-	private List<String> additionalVarArticlesInMongo;
 
 	@JsonProperty
 	@Indexed(name = "lastUpdated_1", background = true)
@@ -119,28 +110,12 @@ public class DataIntegrityResult {
 		this.additionalIDocsInSap = additionalIDocsInSap;
 	}
 
-	public List<String> getAdditionalIDocsInMongo() {
-		return additionalIDocsInMongo;
-	}
-
-	public void setAdditionalIDocsInMongo(final List<String> additionalIDocsInMongo) {
-		this.additionalIDocsInMongo = additionalIDocsInMongo;
-	}
-
 	public List<String> getAdditionalVarArticlesInSap() {
 		return additionalVarArticlesInSap;
 	}
 
 	public void setAdditionalVarArticlesInSap(final List<String> additionalVarArticlesInSap) {
 		this.additionalVarArticlesInSap = additionalVarArticlesInSap;
-	}
-
-	public List<String> getAdditionalVarArticlesInMongo() {
-		return additionalVarArticlesInMongo;
-	}
-
-	public void setAdditionalVarArticlesInMongo(final List<String> additionalVarArticlesInMongo) {
-		this.additionalVarArticlesInMongo = additionalVarArticlesInMongo;
 	}
 
 	public Instant getLastUpdated() {
@@ -165,14 +140,6 @@ public class DataIntegrityResult {
 
 	public void setAdditionalSingleOrSSArticlesInSap(final List<String> additionalSingleOrSSArticlesInSap) {
 		this.additionalSingleOrSSArticlesInSap = additionalSingleOrSSArticlesInSap;
-	}
-
-	public List<String> getAdditionalSingleOrSSArticlesInMongo() {
-		return additionalSingleOrSSArticlesInMongo;
-	}
-
-	public void setAdditionalSingleOrSSArticlesInMongo(final List<String> additionalSingleOrSSArticlesInMongo) {
-		this.additionalSingleOrSSArticlesInMongo = additionalSingleOrSSArticlesInMongo;
 	}
 
 	public String getOffset() {
@@ -245,9 +212,7 @@ public class DataIntegrityResult {
 				+ ", iDocCountInMongo='" + iDocCountInMongo + '\''
 				+ ", iDocCountInSap='" + iDocCountInSap + '\''
 				+ ", additionalIDocsInSap=" + additionalIDocsInSap
-				+ ", additionalIDocsInMongo=" + additionalIDocsInMongo
 				+ ", additionalVarArticlesInSap=" + additionalVarArticlesInSap
-				+ ", additionalVarArticlesInMongo=" + additionalVarArticlesInMongo
 				+ ", lastUpdated=" + lastUpdated
 				+ ", lastUpdatedSource=" + lastUpdatedSource
 				+ '}';

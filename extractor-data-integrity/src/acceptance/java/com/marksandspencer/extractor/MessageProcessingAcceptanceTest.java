@@ -1,11 +1,14 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.factory.DataIntegrityResultFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
+import com.marksandspencer.extractor.repository.ProductReconciliationRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,7 +36,6 @@ import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -71,6 +73,9 @@ public class MessageProcessingAcceptanceTest {
 	@Autowired
 	private EmbeddedKafkaBroker embeddedKafka;
 
+	@Autowired
+	private ProductReconciliationRepository productReconciliationRepository;
+
 	private static KafkaTemplate<DataIntegrityResult, String> template;
 
 	private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
@@ -104,6 +109,9 @@ public class MessageProcessingAcceptanceTest {
 
 	@Test
 	public void shouldAddOneDataIntegrityResultsForProductFromKafkaMessage() throws InterruptedException {
+
+		productReconciliationRepository.saveAll(DataIntegrityResultFactory.createReconciliationData());
+
 		addMessageToKafkaFromFile(FILE_NAME_PRODUCT);
 
 		getDataIntegrityResultsList();
@@ -159,9 +167,19 @@ public class MessageProcessingAcceptanceTest {
 	}
 
 	private void assertProductData() {
-		assertEquals(0L, dataIntegrityResults.get(0).getiDocCountInMongo());
-		assertEquals(9371L, dataIntegrityResults.get(0).getiDocCountInSap());
-		assertNotNull(dataIntegrityResults.get(0).getLastUpdated());
+
+		Assertions.assertEquals(5, dataIntegrityResults.get(0).getiDocCountInMongo());
+		Assertions.assertEquals(9371, dataIntegrityResults.get(0).getiDocCountInSap());
+		Assertions.assertEquals(33, dataIntegrityResults.get(0).getAdditionalIDocsInSap().size());
+
+		Assertions.assertEquals(16, dataIntegrityResults.get(0).getVarArticleCountInSap());
+		Assertions.assertEquals(5, dataIntegrityResults.get(0).getVarArticleCountInMongo());
+		Assertions.assertEquals(11, dataIntegrityResults.get(0).getAdditionalVarArticlesInSap().size());
+
+		Assertions.assertEquals(35, dataIntegrityResults.get(0).getSingleOrSSArticleCountInSap());
+		Assertions.assertEquals(4, dataIntegrityResults.get(0).getSingleOrSSArticleCountInMongo());
+		Assertions.assertEquals(31, dataIntegrityResults.get(0).getAdditionalSingleOrSSArticlesInSap().size());
+
 	}
 
 	private void assertLocationData() {

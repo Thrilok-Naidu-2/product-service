@@ -2,72 +2,80 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.domain.projection.ProductIdWithCategory;
-import com.marksandspencer.extractor.domain.projection.SourceTransactionIdCount;
 import com.marksandspencer.extractor.factory.DataIntegrityResultFactory;
-import com.marksandspencer.extractor.factory.ProductFactory;
-import com.marksandspencer.extractor.repository.ProductRepository;
+import com.marksandspencer.extractor.repository.ProductReconciliationRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
-import com.marksandspencer.helper.product.DataReconciliationHelper;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.time.Instant;
-import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
-
+@ExtendWith(SpringExtension.class)
+@SpringBootTest
+@DirtiesContext
+@ActiveProfiles("acceptanceTest")
+@ComponentScan(basePackages = "com.marksandspencer.extractor.processor.ProductDataIntegrityProcessor")
+@EmbeddedKafka
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class ProductDataIntegrityProcessorTest {
 
-	private final ProductRepository productRepository = mock(ProductRepository.class);
+	@Autowired
+	private DataIntegrityProcessor dataIntegrityProcessor;
 
-	DataIntegrityProcessor productDataIntegrityProcessor = new ProductDataIntegrityProcessor(productRepository);
+	@Autowired
+	private ProductReconciliationRepository productReconciliationRepository;
 
-	final List<SourceTransactionIdCount> sourceTransactionIdCountList = DataIntegrityResultFactory.getSourceTransactionIdCounts();
-
-	final List<ProductIdWithCategory> fullProductList = ProductFactory.getProductIdWithCategoryList();
+	@Autowired
+	public EmbeddedKafkaBroker embeddedKafka;
 
 	public static I0882Message productMessage;
 
-	public static I0882Message locationMessage;
-
 	public static I0882Message.MdInterface mdInterface;
 
-	public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("04.07.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");
-
-	public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("04.07.2018 01:00:00", "dd.MM.yyyy HH:mm:ss");
-
 	@BeforeAll
-	public static void getMessage() {
-		productMessage = I0882MessageCreator.createBareMinimumI0882MessageForI0016();
-		locationMessage = I0882MessageCreator.createBareMinimumI0882MessageForI0006();
-		mdInterface = I0882MessageCreator.getMdInterface(productMessage, 0);
+	public static void setUpBeforeClass() {
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
 	}
 
+	@AfterEach
+	public void tearUp() {
+		productReconciliationRepository.deleteAll();
+	}
+
+
 	@Test
-	public void testGetDataIntegrityResult() {
+	public void testDataIntegrityResult() {
 
-		when(productRepository.findSourceTransactionIdsBetweenDates(any(Instant.class), any(Instant.class), any(List.class))).thenReturn(sourceTransactionIdCountList);
-		when(productRepository.findProductByLastUpdatedSourceBetweenAndSourceTransactionIdIn(any(Instant.class), any(Instant.class), any(List.class))).thenReturn(fullProductList);
+		productReconciliationRepository.saveAll(DataIntegrityResultFactory.createReconciliationData());
 
-		DataIntegrityResult dataIntegrityResult = productDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
+		productMessage = I0882MessageCreator.createBareMinimumI0882MessageForI0016();
+		mdInterface = I0882MessageCreator.getMdInterface(productMessage, 0);
 
-		assertEquals(4, dataIntegrityResult.getiDocCountInMongo());
-		assertEquals(9371, dataIntegrityResult.getiDocCountInSap());
-		assertEquals(1, dataIntegrityResult.getAdditionalIDocsInMongo().size());
-		assertEquals(35, dataIntegrityResult.getAdditionalIDocsInSap().size());
+		DataIntegrityResult dataIntegrityResult = dataIntegrityProcessor.getDataIntegrityResult(mdInterface);
 
-		assertEquals(16, dataIntegrityResult.getVarArticleCountInSap());
-		assertEquals(4, dataIntegrityResult.getVarArticleCountInMongo());
-		assertEquals(3, dataIntegrityResult.getAdditionalVarArticlesInMongo().size());
-		assertEquals(15, dataIntegrityResult.getAdditionalVarArticlesInSap().size());
+		Assertions.assertEquals(5, dataIntegrityResult.getiDocCountInMongo());
+		Assertions.assertEquals(9371, dataIntegrityResult.getiDocCountInSap());
+		Assertions.assertEquals(33, dataIntegrityResult.getAdditionalIDocsInSap().size());
 
-		assertEquals(35, dataIntegrityResult.getSingleOrSSArticleCountInSap());
-		assertEquals(4, dataIntegrityResult.getSingleOrSSArticleCountInMongo());
-		assertEquals(2, dataIntegrityResult.getAdditionalSingleOrSSArticlesInMongo().size());
-		assertEquals(33, dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().size());
+		Assertions.assertEquals(16, dataIntegrityResult.getVarArticleCountInSap());
+		Assertions.assertEquals(5, dataIntegrityResult.getVarArticleCountInMongo());
+		Assertions.assertEquals(11, dataIntegrityResult.getAdditionalVarArticlesInSap().size());
+
+		Assertions.assertEquals(35, dataIntegrityResult.getSingleOrSSArticleCountInSap());
+		Assertions.assertEquals(4, dataIntegrityResult.getSingleOrSSArticleCountInMongo());
+		Assertions.assertEquals(31, dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().size());
+
 	}
 }
