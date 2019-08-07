@@ -48,6 +48,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> iDocsListFromMongo = productReconciliationList.stream()
 				.distinct()
 				.map(productReconciliation -> productReconciliation.getIdocNumber())
+				.distinct()
 				.collect(Collectors.toList());
 
 		final List<String> singleOrSSarticleListFromSap = mdInterface.getMdInterfaceItems()
@@ -71,6 +72,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.map(ProductReconciliation::getArticlesProcessed)
 				.map(articleList -> getArticlesList(articleList, singleOrSSarticleListFromSap))
 				.flatMap(List::stream)
+				.distinct()
 				.collect(Collectors.toList());
 
 		final List<String> fullVarArticleList = productReconciliationList
@@ -78,6 +80,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.map(ProductReconciliation::getArticlesProcessed)
 				.map(articleList -> getArticlesList(articleList, variantArticleListFromSap))
 				.flatMap(List::stream)
+				.distinct()
 				.collect(Collectors.toList());
 
 		reconcileIDocDetails(mdInterface, iDocsListFromMongo, iDocsListFromSap, dataIntegrityResult);
