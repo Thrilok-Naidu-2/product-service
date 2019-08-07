@@ -46,9 +46,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		productReconciliationRepository.findAllById(iDocsListFromSap).forEach(productReconciliationList::add);
 
 		List<String> iDocsListFromMongo = productReconciliationList.stream()
-				.distinct()
 				.map(productReconciliation -> productReconciliation.getIdocNumber())
-				.distinct()
 				.collect(Collectors.toList());
 
 		final List<String> singleOrSSarticleListFromSap = mdInterface.getMdInterfaceItems()
