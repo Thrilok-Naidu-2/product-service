@@ -52,18 +52,18 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		final List<String> singleOrSSarticleListFromSap = mdInterface.getMdInterfaceItems()
 				.stream()
-				.distinct()
 				.filter(ParserUtils.isItemGenericArticle().negate())
 				.map(item -> item.getArticleNumber())
+				.distinct()
 				.collect(Collectors.toList());
 
 		final List<String> variantArticleListFromSap = mdInterface.getMdInterfaceItems()
 				.stream()
-				.distinct()
 				.map(I0882Message.MdInterfaceItem::getMdArtVariants)
 				.filter(Objects::nonNull)
 				.map(artVariantList -> getVariantArticles(artVariantList))
 				.flatMap(List::stream)
+				.distinct()
 				.collect(Collectors.toList());
 
 		final List<String> fullSingleOrSSArticleList = productReconciliationList
