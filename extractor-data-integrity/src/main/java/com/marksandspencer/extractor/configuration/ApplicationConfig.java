@@ -39,12 +39,6 @@ import java.util.Arrays;
 @ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
 public class ApplicationConfig implements WebMvcConfigurer {
 
-	/**
-	 * This is used in the Product persistence class when setting the name of the collection in the database.
-	 */
-	@Value("${spring.data.mongodb.productCollectionName}")
-	private String productCollectionName;
-
 	@Value("${spring.data.mongodb.productReconciliationCollectionName}")
 	private String productReconciliationCollectionName;
 
@@ -70,14 +64,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Profile("acceptanceTest")
 	public MongoClientOptions mongoClientOptions() {
 		return MongoClientOptions.builder().sslEnabled(azureConn).applicationName("product-service-extractor-data-integrity-test").maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-	}
-
-	public String getProductCollectionName() {
-		return productCollectionName;
-	}
-
-	public void setProductCollectionName(final String productCollectionName) {
-		this.productCollectionName = productCollectionName;
 	}
 
 	public String getProductReconciliationCollectionName() {
