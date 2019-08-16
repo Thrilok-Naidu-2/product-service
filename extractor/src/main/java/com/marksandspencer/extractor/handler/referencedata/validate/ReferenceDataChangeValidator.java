@@ -78,7 +78,15 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 	}
 
 	private boolean exceededMaxChangePercentage(DeltaWithStats<T> deltaWithStats) {
-		return ((getChangeCount(deltaWithStats) * 100) / deltaWithStats.getOrigCount()) > maxChangePercentage;
+		int origCount = deltaWithStats.getOrigCount();
+		logger.info("Original reference data count: " + origCount);
+
+		int changeCount = getChangeCount(deltaWithStats);
+		logger.info("Changed reference data count: " + changeCount);
+
+		logger.info("Reference data change threshold percentage: " + maxChangePercentage);
+
+		return ((changeCount * 100) / origCount) > maxChangePercentage;
 	}
 
 	protected abstract int getChangeCount(DeltaWithStats<T> deltaWithStats);
