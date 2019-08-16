@@ -62,12 +62,17 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 
 	private boolean exceedMaxProductChangePercentage(final DeltaWithStats<T> deltaWithStats) {
 		long totalProductsCount = productBulkUpdateCount.getTheCountInDB();
+		logger.info("Total products count: " + totalProductsCount);
 		if (totalProductsCount == 0) {
 			return false;
 		}
 		List<Pair<Query, Update>> updateOperations = productAttributeBulkUpdater.createUpdateOperations(deltaWithStats.getDelta());
 		long productUpdateCount = productBulkUpdateCount.calculateBulkUpdateCount(updateOperations);
+		logger.info("Product update count: " + productUpdateCount);
+
 		long percentageToUpdate = (productUpdateCount * 100) / totalProductsCount;
+		logger.info("Percentage to update: " + percentageToUpdate);
+
 		return percentageToUpdate > maxProductChangePercentage;
 	}
 
