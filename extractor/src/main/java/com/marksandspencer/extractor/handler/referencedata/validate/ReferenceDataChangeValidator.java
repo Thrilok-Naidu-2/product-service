@@ -73,6 +73,7 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 		long percentageToUpdate = (productUpdateCount * 100) / totalProductsCount;
 		logger.info("Percentage to update: " + percentageToUpdate);
 
+		logger.info("Product update percentage threshold: " + maxProductChangePercentage);
 		return percentageToUpdate > maxProductChangePercentage;
 	}
 
