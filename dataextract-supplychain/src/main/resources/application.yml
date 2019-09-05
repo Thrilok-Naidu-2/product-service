@@ -2,6 +2,8 @@ product:
   apiKey: DummyKey
   endpoint: http://localhost
   estimatedTimeToCreateInSec: 10
+  dataExtractStatusCheckInterval: 60
+  numberOfThreads: 50
 
 security:
   azureConn: false
@@ -221,3 +223,40 @@ dataextract:
     configFileName: prod-kubeconfig.yaml
 
 ---
+spring:
+  profiles: statusTest
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaset: dev-es-azure-eun-0001-shard-0
+      username: botman
+      database: dev-es-0001-mock
+      collectionName: Product_Test
+      authentication-database: admin
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      port: 27017
+
+storage:
+  blob:
+    resourceContext:
+      parallelDeliveryDataExtract:
+        containerName: integration-productsupplychainextracts
+      parallelSupplyChainExtract:
+        containerName: integration-productsupplychainextracts
+
+security:
+  azureConn: true
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    image:  test
+
+processing:
+  parallelExtract:
+    parallelSupplyChainExtract:
+      maxHeartbeatAgeInSec: 120
+
+product:
+  dataExtractStatusCheckInterval: 180
+  numberOfThreads: 100

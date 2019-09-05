@@ -4,6 +4,9 @@ product:
     key: 'x-transaction-id'
   apiKey: DummyKey
   endpoint: http://localhost
+  dataExtractStatusCheckInterval: 180
+  numberOfThreads: 50
+
 security:
   azureConn: false
 
@@ -340,3 +343,45 @@ processing:
         estimatedTimeToCreateInSec: 180
 
 ---
+
+spring:
+  profiles: statusTest
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaset: dev-es-azure-eun-0001-shard-0
+      username: botman
+      database: dev-es-0001-mock
+      authentication-database: admin
+      collectionName: Product_Test
+      productDeletedCollectionName: Product_Deleted_Test
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      port: 27017
+
+security:
+  azureConn: true
+
+storage:
+  blob:
+    account:
+      defaultEndPointProtocol: https
+      accountName: devdataextractblob
+      endPointSuffix: core.windows.net
+    resourcecontext:
+      blobAccountConfigMap:
+        foodproduct:
+          storageAccessPolicyName: foodProductExtractSasPolicy
+          containerName:  integrationtest-productextracts
+
+product:
+  dataExtractStatusCheckInterval: 180
+  numberOfThreads: 100
+
+processing:
+  productextract:
+    maxHeartbeatAgeInSec: 120
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    image:  test

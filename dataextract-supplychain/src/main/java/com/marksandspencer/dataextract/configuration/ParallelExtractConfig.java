@@ -18,13 +18,25 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
 @Configuration
 public class ParallelExtractConfig {
 
     public static final String EXTRACT_STATUS_RECORD_NAME = "parallelProductSupplyChainList";
 
+    @Value("${product.numberOfThreads}")
+    private int numberOfThreads;
+
     @Autowired
     ParallelExtractProcessingConfig parallelExtractProcessingConfig;
+
+    @Bean
+    public Executor executorService() {
+        Executor executor = Executors.newFixedThreadPool(numberOfThreads);
+        return executor;
+    }
 
     @Bean
     public ResponseBuilder parallelExtractResponseBuilder(
@@ -53,9 +65,9 @@ public class ParallelExtractConfig {
     public ParallelDataExtractService parallelDataExtractService(
             @Qualifier("parallelExtractDataExtractStatusHelper") final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
             final KubernetesPodService kubernetesPodService,
-            final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters) {
+            final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters, final Executor executorService) {
         return new ParallelDataExtractServiceImpl(parallelExtractDataExtractStatusHelper, kubernetesPodService, dataExtractHelper,
-                kubernetesParameters);
+                kubernetesParameters, executorService);
     }
 
     @Bean

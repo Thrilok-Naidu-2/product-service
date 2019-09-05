@@ -24,10 +24,22 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
 @Configuration
 public class ProductExtractConfig {
 
+	@Value("${product.numberOfThreads}")
+	private int numberOfThreads;
+
 	private static final String TEMP_FILE_PREFIX = "bom_products_";
+
+	@Bean
+	public Executor executorService() {
+		Executor executor = Executors.newFixedThreadPool(numberOfThreads);
+		return executor;
+	}
 
 	@Bean
 	public DataExtractTimeUtils productExtractDataExtractTimeUtils(CommonProcessingConfig processingConfig, BlobAccountConfig blobAccountConfig) {
@@ -81,9 +93,9 @@ public class ProductExtractConfig {
 
 			@Qualifier("productExtractDataExtractStatusHelper") final DataExtractStatusHelper productExtractDataExtractStatusHelper,
 			final KubernetesPodService kubernetesPodService,
-			final DataExtractHelper productdataExtractHelper, final KubernetesParameters kubernetesParameters) {
+			final DataExtractHelper productdataExtractHelper, final KubernetesParameters kubernetesParameters, final Executor executorService) {
 		return new DataExtractServiceImpl(productExtractDataExtractStatusHelper, kubernetesPodService, productdataExtractHelper,
-				kubernetesParameters);
+				kubernetesParameters, executorService);
 	}
 
 	@Bean
