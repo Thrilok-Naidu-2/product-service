@@ -34,8 +34,7 @@ public class ParallelExtractConfig {
 
     @Bean
     public Executor executorService() {
-        Executor executor = Executors.newFixedThreadPool(numberOfThreads);
-        return executor;
+        return Executors.newFixedThreadPool(numberOfThreads);
     }
 
     @Bean
@@ -67,7 +66,7 @@ public class ParallelExtractConfig {
             final KubernetesPodService kubernetesPodService,
             final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters, final Executor executorService) {
         return new ParallelDataExtractServiceImpl(parallelExtractDataExtractStatusHelper, kubernetesPodService, dataExtractHelper,
-                kubernetesParameters, executorService);
+                kubernetesParameters, executorService());
     }
 
     @Bean

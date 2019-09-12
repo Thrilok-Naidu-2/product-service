@@ -2,7 +2,7 @@ product:
   apiKey: DummyKey
   endpoint: http://localhost
   estimatedTimeToCreateInSec: 10
-  dataExtractStatusCheckInterval: 60
+  dataExtractStatusCheckInterval: 180
   numberOfThreads: 50
 
 security:

@@ -6,6 +6,7 @@ import ch.qos.logback.core.Appender;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.Product;
+import com.marksandspencer.dataextract.logging.SupplyChainConstants;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductSupplyChainRepository;
 import io.restassured.RestAssured;
@@ -105,7 +106,7 @@ public class ProductSupplyChainStatusTest {
 		}
 
 		verify(appender, atLeastOnce()).doAppend(captor.capture());
-		final String expectedWarning = "DataExtract pod is not responding Extract Url: " + DATA_EXTRACT_PATH;
+		final String expectedWarning = SupplyChainConstants.DATAEXTRACT_NOT_RESPONDING + DATA_EXTRACT_PATH;
 
 		boolean b = false;
 		for (ILoggingEvent event : captor.getAllValues()) {
