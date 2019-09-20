@@ -251,6 +251,7 @@ dataextract:
   kubernetes:
     namespace:  centralservices
     image:  test
+    configFileLocation:
 
 processing:
   parallelExtract:
