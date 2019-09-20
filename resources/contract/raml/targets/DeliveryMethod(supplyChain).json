@@ -96,6 +96,11 @@
 			"description": "Date at which the future Delivery Method becomes active. Mapped from I0016/ArticleHeader/Article/DeliveryMethodStartDate",
 			"type": "string",
 			"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+		},
+		"supplyChainType": {
+			"description": "mapped from I0016/ArticleHeader/Article/SupplyChainType",
+			"type": "string",
+			"maxLength": 10
 		}
 	},
 	"required": [
