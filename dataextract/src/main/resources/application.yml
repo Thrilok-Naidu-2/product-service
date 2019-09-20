@@ -5,7 +5,7 @@ product:
   apiKey: DummyKey
   endpoint: http://localhost
   dataExtractStatusCheckInterval: 180
-  numberOfThreads: 50
+  numberOfThreads: 100
 
 security:
   azureConn: false
