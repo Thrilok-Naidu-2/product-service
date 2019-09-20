@@ -1,5 +1,8 @@
 package com.marksandspencer.dataextract;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.Appender;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
@@ -27,8 +30,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
+import org.mockito.Mock;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -49,6 +57,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.SimpleTimeZone;
 import java.util.TimeZone;
+import java.util.concurrent.TimeUnit;
 import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
@@ -63,6 +72,8 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
+import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 import static org.springframework.test.util.AssertionErrors.assertTrue;
 
@@ -140,6 +151,12 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     @Autowired
     BlobAccountConfig blobAccountConfig;
 
+    @Mock
+    Appender<ILoggingEvent> appender;
+
+    @Captor
+    ArgumentCaptor<ILoggingEvent> captor;
+
     protected abstract String getExtractName();
 
     protected abstract String getRequestPath();
@@ -157,6 +174,8 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         setAuthentication();
         assertEmptyCollection();
         buildTestFixture();
+        ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
+        logger.addAppender(appender);
     }
 
     @AfterEach
@@ -258,6 +277,19 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         final JsonNode actualJson = getJsonNodeFromString(response.body().prettyPrint());
         String expectedJson = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
         JSONAssert.assertEquals(expectedJson.toString(), actualJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
+        try {
+            TimeUnit.SECONDS.sleep(200);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        final String expectedWarning = "DataExtract pods is Running";
+        Assertions.assertTrue(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.INFO.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(expectedWarning::equals)
+        );
     }
 
     //This test requires the system time to be in UTC timezone

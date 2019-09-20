@@ -1,5 +1,8 @@
 package com.marksandspencer.dataextract;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.Appender;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
@@ -10,10 +13,14 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
+import org.mockito.Mock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +40,7 @@ import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
@@ -45,6 +53,8 @@ import static java.time.temporal.ChronoUnit.HOURS;
 import static org.assertj.core.api.Assertions.fail;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
@@ -68,6 +78,12 @@ public abstract class BaseParallelDataExtractIntegrationTest {
 
     @Autowired
     protected DataExtractStatusRepository dataExtractStatusRepository;
+
+    @Mock
+    Appender<ILoggingEvent> appender;
+
+    @Captor
+    ArgumentCaptor<ILoggingEvent> captor;
 
     protected abstract String getExtractName();
 
@@ -117,6 +133,8 @@ public abstract class BaseParallelDataExtractIntegrationTest {
     public void setup() {
         setAuthentication();
         buildTestFixture();
+        ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
+        logger.addAppender(appender);
     }
 
     @AfterEach
@@ -168,6 +186,19 @@ public abstract class BaseParallelDataExtractIntegrationTest {
                         .statusCode(HTTP_CODE_OK)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getExtractContentSchemaJson()));
         assertJsonContentValues(blobContent);
+        try {
+            TimeUnit.SECONDS.sleep(200);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        final String expectedWarning = "DataExtract pods is Running";
+        Assertions.assertTrue(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.INFO.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(expectedWarning::equals)
+        );
     }
 
     @Test

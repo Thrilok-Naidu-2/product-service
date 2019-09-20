@@ -5,6 +5,8 @@ import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.utils.serverless.helper.DataExtractTimeUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -12,6 +14,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 import static com.marksandspencer.dataextract.domain.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.ExtractStatus.RESTARTED;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
 
 public class DataExtractStatusHelper {
@@ -27,6 +30,8 @@ public class DataExtractStatusHelper {
     private final String parallelExtractName = "extract";
 
     private final String extractName;
+
+    Logger logger = LoggerFactory.getLogger(DataExtractStatusHelper.class);
 
     public DataExtractStatusHelper(final DataExtractStatusRepository dataExtractStatusRepository,
                                    final String extractName,
@@ -143,6 +148,10 @@ public class DataExtractStatusHelper {
         final Instant currentTime = DataExtractTimeUtils.getCurrentTime();
         final long ageInSeconds = Duration.between(time, currentTime).getSeconds();
         return ageInSeconds > parallelDataExtractUtils.getMaxHeartbeatAgeInSec(extractType);
+    }
+
+    public boolean isDataExtractionRunningOrRestarted(final DataExtractStatus dataExtractStatus) {
+        return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus() || RESTARTED == dataExtractStatus.getExtractStatus());
     }
 
 }

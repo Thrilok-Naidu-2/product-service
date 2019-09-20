@@ -17,6 +17,7 @@ import org.mockito.quality.Strictness;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.concurrent.Executor;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
@@ -54,6 +55,9 @@ public class DataExtractServiceTest {
 
     @Mock
     private KubernetesPodService kubernetesPodService;
+
+    @Mock
+    private Executor executor;
 
     private static final String EXTRACT_NAME = "bomproducts";
 

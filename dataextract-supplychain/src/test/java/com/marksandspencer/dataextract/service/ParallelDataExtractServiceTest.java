@@ -17,6 +17,7 @@ import org.mockito.quality.Strictness;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.concurrent.Executor;
 
 import static com.marksandspencer.dataextract.domain.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.ExtractStatus.RESTARTED;
@@ -42,6 +43,9 @@ public class ParallelDataExtractServiceTest {
 
 	@Mock
 	private KubernetesParameters kubernetesParameters;
+
+	@Mock
+	private Executor executor;
 
 	@InjectMocks
 	private ParallelDataExtractServiceImpl parallelDataExtractService;

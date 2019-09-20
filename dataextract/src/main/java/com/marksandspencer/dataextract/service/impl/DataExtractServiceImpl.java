@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.service.impl;
 
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.logging.ProductLoggingConstants;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
@@ -10,8 +11,12 @@ import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.springframework.beans.factory.annotation.Value;
 
+import java.time.Instant;
 import java.util.UUID;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
@@ -29,12 +34,22 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     private final KubernetesParameters kubernetesParameters;
 
+    private final Executor executor;
+
+    @Value("${product.dataExtractStatusCheckInterval}")
+    private int dataExtractStatusCheckInterval;
+
+    public void setDataExtractStatusCheckInterval(int dataExtractStatusCheckInterval) {
+        this.dataExtractStatusCheckInterval = dataExtractStatusCheckInterval;
+    }
+
     public DataExtractServiceImpl(final DataExtractStatusHelper statusHelper, final KubernetesPodService kubernetesPodService,
-                                          final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters) {
+                                          final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters, final Executor executor) {
         this.statusHelper = statusHelper;
         this.kubernetesPodService = kubernetesPodService;
         this.dataExtractHelper = dataExtractHelper;
         this.kubernetesParameters = kubernetesParameters;
+        this.executor = executor;
 
     }
 
@@ -82,6 +97,23 @@ public class DataExtractServiceImpl implements DataExtractService {
     private void triggerDataExtract(final ProductRequest productAssemblyRequest, final DataExtractStatus dataExtractStatus) {
         DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(productAssemblyRequest, dataExtractStatus.getId());
         kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
+
+        executor.execute(() -> {
+            try {
+                logger.info("BeforeSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
+                TimeUnit.SECONDS.sleep(dataExtractStatusCheckInterval);
+                logger.info("AfterSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
+            } catch (InterruptedException exception) {
+                logger.error("Exception while waiting for " + exception.getMessage(), exception);
+                Thread.currentThread().interrupt();
+            }
+            DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productAssemblyRequest.getExtractName(), dataExtractStatus.getExtractUrl());
+            if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus)) {
+                logger.error(ProductLoggingConstants.DATAEXTRACT_NOT_RESPONDING + dataExtractStatus.getExtractUrl());
+            } else {
+                logger.info("DataExtract pods is Running");
+            }
+        });
     }
 
     private DataExtractStatus restartDataExtract(final ProductRequest productRequest, final DataExtractStatus previousDataExtractStatus) {
