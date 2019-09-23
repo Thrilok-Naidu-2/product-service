@@ -3,7 +3,7 @@ product:
   endpoint: http://localhost
   estimatedTimeToCreateInSec: 10
   dataExtractStatusCheckInterval: 180
-  numberOfThreads: 50
+  numberOfThreads: 100
 
 security:
   azureConn: false
