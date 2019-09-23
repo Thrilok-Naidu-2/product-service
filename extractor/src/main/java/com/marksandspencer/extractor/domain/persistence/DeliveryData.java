@@ -24,8 +24,10 @@ public class DeliveryData {
 	private DeliveryMethodEnums.FutureDeliveryType futDelMethDesc;
 
 	@JsonProperty
-
 	private LocalDate futDelMethDate;
+
+	@JsonProperty
+	private String supplyChainType;
 
 
 	public String getDeliveryMethod() {
@@ -68,6 +70,14 @@ public class DeliveryData {
 		this.futDelMethDesc = futDelMethDesc;
 	}
 
+	public String getSupplyChainType() {
+		return supplyChainType;
+	}
+
+	public void setSupplyChainType(String supplyChainType) {
+		this.supplyChainType = supplyChainType;
+	}
+
 	@Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -86,6 +96,7 @@ public class DeliveryData {
 				.append(futureDeliveryMethod, deliverydata.futureDeliveryMethod)
 				.append(futDelMethDesc, deliverydata.futDelMethDesc)
 				.append(futDelMethDate, deliverydata.futDelMethDate)
+				.append(supplyChainType, deliverydata.supplyChainType)
 				.isEquals();
 	}
 
@@ -97,6 +108,7 @@ public class DeliveryData {
 				.append(futureDeliveryMethod)
 				.append(futDelMethDesc)
 				.append(futDelMethDate)
+				.append(supplyChainType)
 				.toHashCode();
 	}
 
@@ -108,6 +120,7 @@ public class DeliveryData {
 				.append("futureDeliveryMethod", futureDeliveryMethod)
 				.append("futDelMethDesc", futDelMethDesc)
 				.append("futDelMethDate", futDelMethDate)
+				.append("supplyChainType", supplyChainType)
 				.toString();
 	}
 }
