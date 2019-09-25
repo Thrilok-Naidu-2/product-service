@@ -297,6 +297,8 @@ public class I0016Message {
         @XStreamAlias("CompPriceUnit")
         private String compPriceUnit;
 
+        @XStreamAlias("SupplyChainType")
+        private String supplyChainType;
 
         public String getDeliveryMethodStartDate() {
             return deliveryMethodStartDate;
@@ -680,6 +682,14 @@ public class I0016Message {
 
         public void setCompPriceUnit(String compPriceUnit) {
             this.compPriceUnit = compPriceUnit;
+        }
+
+        public String getSupplyChainType() {
+            return supplyChainType;
+        }
+
+        public void setSupplyChainType(String supplyChainType) {
+            this.supplyChainType = supplyChainType;
         }
     }
 
