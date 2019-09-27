@@ -147,7 +147,6 @@ public class I0016UpdateParser {
             deliveryDataObj = new DeliveryData();
             deliveryDataObj.setDeliveryMethod(article.getStorageConditions());
             deliveryDataObj.setDelMethDesc(parseDeliveryMethod(article.getStorageConditions()));
-            deliveryDataObj.setSupplyChainType(article.getSupplyChainType());
             if (isNotBlank(article.getDeliveryMethod())) {
                 deliveryDataObj.setFutureDeliveryMethod(article.getDeliveryMethod());
                 deliveryDataObj.setFutDelMethDesc(ProductConstants.futureDeliveryMethodDescMap.get(article.getDeliveryMethod()));
