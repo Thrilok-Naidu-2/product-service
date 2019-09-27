@@ -4,6 +4,7 @@ package com.marksandspencer.dataextract.configuration;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
+import com.mongodb.ReadPreference;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -21,9 +22,9 @@ public class MongoConfig {
     @Profile("!acceptancetest")
     public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
         if (securityConfig.getAzureConn()) {
-            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).applicationName(APPLICATION_NAME).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).readPreference(ReadPreference.secondaryPreferred()).applicationName(APPLICATION_NAME).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
         } else {
-            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).applicationName(APPLICATION_NAME).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).readPreference(ReadPreference.secondaryPreferred()).applicationName(APPLICATION_NAME).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
         }
     }
 
