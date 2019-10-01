@@ -3,12 +3,14 @@ package com.marksandspencer.dataextract.controller;
 import com.marksandspencer.dataextract.domain.ProductDataExtractConstants;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
+import com.marksandspencer.dataextract.helper.ProductRequestValidator;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
@@ -21,8 +23,9 @@ public class ProductExtractController extends AbstractExtractController {
     public ProductExtractController(
             @Qualifier("productDataExtractService") DataExtractService dataExtractService,
             @Qualifier("productExtractResponseBuilder") ResponseBuilder responseBuilder,
-            @Qualifier("productRequestBuilder") final ProductRequestBuilder productRequestBuilder) {
-        super(dataExtractService, responseBuilder, productRequestBuilder);
+            @Qualifier("productRequestBuilder") final ProductRequestBuilder productRequestBuilder,
+            @Qualifier("productRequestValidator") final ProductRequestValidator productRequestValidator) {
+        super(dataExtractService, responseBuilder, productRequestBuilder, productRequestValidator);
     }
 
     @RequestMapping(value = "/dataextract/bom", method = RequestMethod.GET)
@@ -39,6 +42,12 @@ public class ProductExtractController extends AbstractExtractController {
     @RequestMapping(value = "/dataextract/foods", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getFoodDataExtract(final HttpServletRequest request) {
         return super.getDataExtract(ProductDataExtractConstants.EXTRACT_STATUS_FOOD_RECORD_NAME, request);
+    }
+
+    @RequestMapping(value = "/dataextract/foods/delta", method = RequestMethod.GET)
+    public ResponseEntity<DataExtractResponse> getFoodDeltaDataExtract(final HttpServletRequest request, @RequestParam(value = "updatedSince") final String updatedSince) {
+        validateDate(updatedSince);
+        return super.getDataExtract(ProductDataExtractConstants.EXTRACT_STATUS_FOOD_DELTA_RECORD_NAME, request, updatedSince);
     }
 
     @RequestMapping(value = "/dataextract", method = RequestMethod.GET)

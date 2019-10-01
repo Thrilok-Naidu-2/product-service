@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 
+import com.marksandspencer.dataextract.helper.ProductRequestValidator;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 
 import com.marksandspencer.dataextract.service.DataExtractHelper;
@@ -105,7 +106,10 @@ public class ProductExtractConfig {
 		return new DataExtractHelper(productExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, productBlobManagerHelper);
 	}
 
-
+	@Bean
+	public ProductRequestValidator productRequestValidator() {
+		return new ProductRequestValidator();
+	}
 
 
 }
