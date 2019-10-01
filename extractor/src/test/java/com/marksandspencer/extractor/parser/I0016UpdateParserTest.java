@@ -204,6 +204,8 @@ public class I0016UpdateParserTest {
 
 	private static final String LITRE = "L";
 
+	private static final String SUPPLYCHAIN_TYPE = "F02";
+
 	@Mock
 	ReferenceDataService referenceDataService;
 
@@ -2386,9 +2388,11 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setTransportationGroup(transportationGroup);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCustomMadeInd(customMadeInd);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setSupplyChainType(SUPPLYCHAIN_TYPE);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(expectedBoxedHanging, resultProductList.get(0).getProperties().getBoxedHanging());
 		assertEquals(expectedCustomMade, resultProductList.get(0).getProperties().getCustomMade());
+		assertEquals(SUPPLYCHAIN_TYPE, resultProductList.get(0).getProperties().getSupplyChainType());
 	}
 
 	@Test
