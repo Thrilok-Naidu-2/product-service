@@ -174,13 +174,13 @@ public class I0016UpdateParserTest {
 
 	private static final String START_DATE1 = "20120927";
 
-	private static final String START_DATE2 = "20190928";
+	private static final String START_DATE2 = "20210928";
 
 	private static final String FUTURE_START_DATE = "20300927";
 
 	private static final String FUTURE_END_DATE = "20400927";
 
-	private static final String END_DATE = "20190927";
+	private static final String END_DATE = "20200927";
 
 	private static final String END_DATE1 = "20240927";
 
@@ -192,11 +192,11 @@ public class I0016UpdateParserTest {
 
 	private static final Date REPSTART_FUTURE_DATE = Date.from(Instant.now().plus(1, ChronoUnit.DAYS));
 
-	private static final LocalDate REPEND_DATE = LocalDate.of(2019, Month.SEPTEMBER, 27);
+	private static final LocalDate REPEND_DATE = LocalDate.of(2020, Month.SEPTEMBER, 27);
 
 	private static final LocalDate REPEND_DATE2 = LocalDate.of(2018, Month.SEPTEMBER, 27);
 
-	private static final LocalDate REPEND_DATE3 = LocalDate.of(2019, Month.SEPTEMBER, 28);
+	private static final LocalDate REPEND_DATE3 = LocalDate.of(2021, Month.SEPTEMBER, 28);
 
 	private static final String CONTENT_UNIT = "contentUnitISO";
 
