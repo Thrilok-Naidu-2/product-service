@@ -8,6 +8,7 @@ import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
+import com.marksandspencer.dataextract.helper.ProductRequestValidator;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -68,6 +69,9 @@ public abstract class AbstractExtractControllerTest {
 
 	@Mock
 	private ProductRequestBuilder productRequestBuilder;
+
+	@Mock
+	protected ProductRequestValidator productRequestValidator;
 
 	protected abstract AbstractExtractController getController();
 

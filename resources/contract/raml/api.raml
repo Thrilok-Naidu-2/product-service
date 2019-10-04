@@ -721,6 +721,31 @@ traits: !include common/common-traits.yaml
             application/json:
               type: !include responses/get-dataextract-inprogress-response.schema.json
               example: !include responses/get-dataextract-inprogress-response.example.json
+  /foods/delta:
+      description: Extracting all food products
+      type: general-types
+      get:
+          displayName: GET_food_products_extract
+          description: Getting food products extract based on updated since.  Expiry time of the data-extract blob is 1 hour.
+          securedBy: basic
+          is: [with-common-error-responses-json]
+          queryParameters:
+              updatedSince:
+                displayName: updatedSince
+                description: Time since last Updated.
+                required: true
+                example: "2018-09-02T00:00:00.000Z"
+          responses:
+            201:
+              body:
+                application/json:
+                  type: !include responses/get-dataextract-completed-response.schema.json
+                  example: !include responses/get-dataextract-completed-response.example.json
+            202:
+              body:
+                application/json:
+                  type: !include responses/get-dataextract-inprogress-response.schema.json
+                  example: !include responses/get-dataextract-inprogress-response.example.json
   /candh:
     description: Extracting all C&H products using assortmentListType. This is the primary partition of product.
     type: general-types
