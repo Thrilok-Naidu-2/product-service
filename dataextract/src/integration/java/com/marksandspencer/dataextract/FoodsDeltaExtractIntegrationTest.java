@@ -12,18 +12,17 @@ import java.time.temporal.ChronoUnit;
 import java.util.Collection;
 
 import static com.marksandspencer.utils.files.FileUtils.getJsonFromFile;
-import static io.restassured.RestAssured.when;
+import static io.restassured.RestAssured.given;
 
 public class FoodsDeltaExtractIntegrationTest extends AbstractProductExtractIntegrationTest {
 
-    private static final String EXTRACT_NAME = "foodproduct";
+    private static final String EXTRACT_NAME = "foodproductdelta";
 
     private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/foods/delta";
 
-    private static final String VALID_PARAM = "?updatedSince=2019-08-04T12:00:00.00Z";
+    private static final String VALID_PARAM = "?updatedSince=2019-08-04T12:00:00.000Z";
 
     private static final String INVALID_PARAM = "?updatedSince=2019-08-04";
-
 
     @Override
     protected String getExtractName() {
@@ -47,8 +46,9 @@ public class FoodsDeltaExtractIntegrationTest extends AbstractProductExtractInte
 
     @Test
     public void shouldGetBadRequestResponseForInvalidDateFormat() {
-        when()
-                .get(DATA_EXTRACT_PATH + INVALID_PARAM)
+        System.out.println(getBaseUrl() + DATA_EXTRACT_PATH + INVALID_PARAM);
+        given().urlEncodingEnabled(false).when()
+                .get(getBaseUrl() + DATA_EXTRACT_PATH + INVALID_PARAM + INVALID_PARAM)
                 .then()
                 .statusCode(HttpStatus.SC_BAD_REQUEST);
     }
@@ -56,8 +56,8 @@ public class FoodsDeltaExtractIntegrationTest extends AbstractProductExtractInte
     @Test
     public void shouldGetBadRequestResponseForFutureDateSearch() {
         String futureDate = DateTimeFormatter.ISO_INSTANT.format(Instant.now().plus(1, ChronoUnit.DAYS).truncatedTo(ChronoUnit.MILLIS));
-        when()
-                .get(DATA_EXTRACT_PATH + "?updatedSince=" + futureDate)
+        given().urlEncodingEnabled(false).when()
+                .get(getBaseUrl() + DATA_EXTRACT_PATH + "?updatedSince=" + futureDate)
                 .then()
                 .statusCode(HttpStatus.SC_BAD_REQUEST);
     }
