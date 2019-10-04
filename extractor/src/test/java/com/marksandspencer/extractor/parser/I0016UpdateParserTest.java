@@ -174,13 +174,13 @@ public class I0016UpdateParserTest {
 
 	private static final String START_DATE1 = "20120927";
 
-	private static final String START_DATE2 = "20190928";
+	private static final String START_DATE2 = "20210928";
 
 	private static final String FUTURE_START_DATE = "20300927";
 
 	private static final String FUTURE_END_DATE = "20400927";
 
-	private static final String END_DATE = "20190927";
+	private static final String END_DATE = "20200927";
 
 	private static final String END_DATE1 = "20240927";
 
@@ -192,17 +192,19 @@ public class I0016UpdateParserTest {
 
 	private static final Date REPSTART_FUTURE_DATE = Date.from(Instant.now().plus(1, ChronoUnit.DAYS));
 
-	private static final LocalDate REPEND_DATE = LocalDate.of(2019, Month.SEPTEMBER, 27);
+	private static final LocalDate REPEND_DATE = LocalDate.of(2020, Month.SEPTEMBER, 27);
 
 	private static final LocalDate REPEND_DATE2 = LocalDate.of(2018, Month.SEPTEMBER, 27);
 
-	private static final LocalDate REPEND_DATE3 = LocalDate.of(2019, Month.SEPTEMBER, 28);
+	private static final LocalDate REPEND_DATE3 = LocalDate.of(2021, Month.SEPTEMBER, 28);
 
 	private static final String CONTENT_UNIT = "contentUnitISO";
 
 	private static final String BASE_UOM = "KG";
 
 	private static final String LITRE = "L";
+
+	private static final String SUPPLYCHAIN_TYPE = "F02";
 
 	@Mock
 	ReferenceDataService referenceDataService;
@@ -2386,9 +2388,11 @@ public class I0016UpdateParserTest {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setTransportationGroup(transportationGroup);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCustomMadeInd(customMadeInd);
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setSupplyChainType(SUPPLYCHAIN_TYPE);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(expectedBoxedHanging, resultProductList.get(0).getProperties().getBoxedHanging());
 		assertEquals(expectedCustomMade, resultProductList.get(0).getProperties().getCustomMade());
+		assertEquals(SUPPLYCHAIN_TYPE, resultProductList.get(0).getProperties().getSupplyChainType());
 	}
 
 	@Test
