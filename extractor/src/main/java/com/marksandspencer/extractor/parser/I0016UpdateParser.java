@@ -1335,6 +1335,7 @@ public class I0016UpdateParser {
         ProductProperties productProperties = new ProductProperties();
         productProperties.setBoxedHanging(parseTransportationGroup(article.getTransportationGroup()));
         productProperties.setCustomMade(article.getCustomMadeInd() != null && StringUtils.equalsIgnoreCase(article.getCustomMadeInd().trim(), VALUE_X));
+        productProperties.setSupplyChainType(article.getSupplyChainType());
         return productProperties;
     }
 

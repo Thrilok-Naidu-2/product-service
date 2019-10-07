@@ -10,15 +10,21 @@ import java.time.format.DateTimeFormatter;
 
 import java.util.Locale;
 
+import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.FOODS;
+
 
 public class ProductQueryHelper  {
 
 	@Value("${processing.productextract.queryTimeInDays}")
 	private int daysToMinus;
 
-	private final String dateToStringQuery = 	"{ '$cond': { if:  { '$not':['%s']} , then: '$$REMOVE', else: { $dateToString: { format: '%%Y-%%m-%%d', date: '%s' } } }}";
+    private final String dateToStringQuery = 	"{ '$cond': { if:  { '$not':['%1$s']} , then: '$$REMOVE', else: { $dateToString: { format: '%2$s', date: '%1$s' } } }}";
 
-	private static final String COMMA_STRING = ",";
+    private static final String COMMA_STRING = ",";
+
+    private static final String DATE_TIME = "%Y-%m-%dT%H:%M:%SZ";
+
+    private static final String DATE = "%Y-%m-%d";
 
 
     public String getQueryForBomExtract() {
@@ -27,24 +33,30 @@ public class ProductQueryHelper  {
         return dbQuery;
     }
 
-    private String getDateToStringQuery(String field) {
 
-    	return String.format(dateToStringQuery, field, field);
+    public String getQueryForFoodExtractDelta(final String updatedSince) {
+
+        return matchAssortmentListTypeAndUpdatedSince(FOODS, updatedSince)
+                + getFoodsProjection();
     }
 
     public String getQueryForFoodExtract() {
 
-        String dbQuery = matchForAssortmentListType(ProductDataExtractConstants.FOODS)
-                    + 	"{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
-					+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
-        			+ 	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
-				    + 	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
-					+ 	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,'productRestrictions':1,"
-					+ 	"'suspendedDate' :" + getDateToStringQuery("$suspendedDate") + COMMA_STRING
-					+ 	"'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,'ecomExclusive':'$isEcomExclusive'"
-					+ 	commonQueryValues()
-					+ 	"'properties':1,'hierarchies':1,'pack':1,'boms':1,'productHierarchies':1}}";
-        return dbQuery;
+        return matchForAssortmentListType(FOODS)
+                + getFoodsProjection();
+    }
+
+    private String getFoodsProjection() {
+        return
+                "{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
+                        + " 'lastUpdatedSource' : " + getDateTimeQuery("$lastUpdatedSource") + ","
+                        + "'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
+                        + "'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
+                        + "'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,'productRestrictions':1,"
+                        + "'suspendedDate' :" + getDateQuery("$suspendedDate") + COMMA_STRING
+                        + "'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,'ecomExclusive':'$isEcomExclusive'"
+                        + commonQueryValues()
+                        + "'properties':1,'hierarchies':1,'pack':1,'boms':1,'productHierarchies':1}}";
     }
 
     public String getQueryForCandhExtract() {
@@ -57,7 +69,7 @@ public class ProductQueryHelper  {
 				+   "'consumerInformation':1, 'productLife':1, 'productRestrictions':1,'ecomExclusive':'$isEcomExclusive',"
 				+ 	commonQueryValues()
 				+ 	"'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,"
-				+ 	"'suspendedDate' :" + getDateToStringQuery("$suspendedDate") + COMMA_STRING
+				+ 	"'suspendedDate' :" + getDateQuery("$suspendedDate") + COMMA_STRING
 				+ 	"'properties':1,'hierarchies':1,'pack':1,'boms':1,'productHierarchies':1}}";
         return dbQuery;
     }
@@ -69,7 +81,7 @@ public class ProductQueryHelper  {
 				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
 				+	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,'productRestrictions':1,"
 				+	"'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,"
-				+ 	"'suspendedDate' :" + getDateToStringQuery("$suspendedDate") + COMMA_STRING
+				+ 	"'suspendedDate' :" + getDateQuery("$suspendedDate") + COMMA_STRING
 				+ 	commonQueryValues()
 				+	"'properties':1,'hierarchies':1,'pack':1,'productHierarchies':1,'boms':1,'ecomExclusive':'$isEcomExclusive'"
 				+  	"}}";
@@ -96,6 +108,12 @@ public class ProductQueryHelper  {
 
     private String matchForAssortmentListType(String assortmentListType) {
         return "{'$match':{'assortmentListType':'" +  assortmentListType + "'}}#";
+    }
+
+    private String matchAssortmentListTypeAndUpdatedSince(String assortmentListType, String updatedSince) {
+
+        return "{'$match':{'$and':[{'assortmentListType':'" + assortmentListType
+                + "'},{'lastUpdated':{'$gte':new ISODate('" + updatedSince + "')}}]}}#";
     }
 
     private String matchForBoms() {
@@ -129,9 +147,9 @@ public class ProductQueryHelper  {
 				+  	"'country':'$$$demand.country',"
 				+  	"'salesProfile':'$$$demand.salesProfile','salesProfileDesc':'$$$demand.salesProfileDesc',	"
 				+	"'status':'$$$demand.demandPlanningStatus',"
-				+ 	"'activationDate' :" + getDateToStringQuery("$$$demand.activationDate") + COMMA_STRING
-				+ 	"'activeForOrderingStart' :" + getDateToStringQuery("$$$demand.activeForOrderingStart") + COMMA_STRING
-				+	"'activeForOrderingEnd' :" + getDateToStringQuery("$$$demand.activeForOrderingEnd") + ""
+				+ 	"'activationDate' :" + getDateQuery("$$$demand.activationDate") + COMMA_STRING
+				+ 	"'activeForOrderingStart' :" + getDateQuery("$$$demand.activeForOrderingStart") + COMMA_STRING
+				+	"'activeForOrderingEnd' :" + getDateQuery("$$$demand.activeForOrderingEnd") + ""
 				+  	"}}}}},"
 				+ 	"'version':{ '$cond': { if:  { '$not':['$version']} , then: '$$REMOVE', else: { "
 				+ 	" $map: { "
@@ -151,9 +169,19 @@ public class ProductQueryHelper  {
 				+ 	"'comparativePricing':'$$$ver.comparativePricing',"
 				+	"'unitNetWeight':{ '$cond': { if:  { '$not':['$$$ver.unitNetWeight']} , then: '$$REMOVE', else: '$$$ver.unitNetWeight'}}, "
 				+	"'drainedWeight':{ '$cond': { if:  { '$not':['$$$ver.drainedWeight']} , then: '$$REMOVE', else: '$$$ver.drainedWeight'}}, "
-				+  	"'repStartDate' :" + getDateToStringQuery("$$$ver.repStartDate") + COMMA_STRING
-				+  	"'repEndDate' :" + getDateToStringQuery("$$$ver.repEndDate") + ""
+				+  	"'repStartDate' :" + getDateQuery("$$$ver.repStartDate") + COMMA_STRING
+				+  	"'repEndDate' :" + getDateQuery("$$$ver.repEndDate") + ""
 				+  	"}}}}}," ;
 	}
+
+    private String getDateQuery(String field) {
+
+        return String.format(dateToStringQuery, field, DATE);
+    }
+
+    private String getDateTimeQuery(String field) {
+
+        return String.format(dateToStringQuery, field, DATE_TIME);
+    }
 
 }

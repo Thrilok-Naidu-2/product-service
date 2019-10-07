@@ -3,11 +3,11 @@ package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.service.ProductQueryHelper;
-import org.apache.commons.lang3.StringUtils;
 
 import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_BOM_RECORD_NAME;
 import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_CANDH_RECORD_NAME;
 import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_DELETED_RECORD_NAME;
+import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_FOOD_DELTA_RECORD_NAME;
 import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_FOOD_RECORD_NAME;
 import static com.marksandspencer.dataextract.domain.ProductDataExtractConstants.EXTRACT_STATUS_FULL_RECORD_NAME;
 
@@ -23,12 +23,12 @@ public class ProductRequestBuilder {
 
     private String extractQueryName;
 
+    private String updatedSince;
+
     public ProductRequestBuilder(ProductQueryHelper productQueryHelper) {
         this.productQueryHelper = productQueryHelper;
 
     }
-
-
 
     public ProductRequestBuilder assortmentListType(final  String assortmentListType) {
         this.assortmentListType = assortmentListType;
@@ -42,6 +42,11 @@ public class ProductRequestBuilder {
 
     public ProductRequestBuilder extractQueryName(final String extractQueryName) {
         this.extractQueryName = extractQueryName;
+        return this;
+    }
+
+    public ProductRequestBuilder updatedSince(final String updatedSince) {
+        this.updatedSince = updatedSince;
         return this;
     }
 
@@ -62,19 +67,22 @@ public class ProductRequestBuilder {
     }
 
     private String buildQuery(final String extractQueryName) {
-        String dbQuery = null;
-        if (StringUtils.equalsIgnoreCase(extractQueryName, EXTRACT_STATUS_BOM_RECORD_NAME)) {
-            dbQuery =  productQueryHelper.getQueryForBomExtract();
-        } else if (StringUtils.equalsIgnoreCase(extractQueryName, EXTRACT_STATUS_FOOD_RECORD_NAME)) {
-            dbQuery = productQueryHelper.getQueryForFoodExtract();
-        } else if (StringUtils.equalsIgnoreCase(extractQueryName, EXTRACT_STATUS_CANDH_RECORD_NAME)) {
-            dbQuery = productQueryHelper.getQueryForCandhExtract();
-        } else if (StringUtils.equalsIgnoreCase(extractQueryName, EXTRACT_STATUS_FULL_RECORD_NAME)) {
-            dbQuery = productQueryHelper.getQueryForFullExtract();
-        } else  if (StringUtils.equalsIgnoreCase(extractQueryName, EXTRACT_STATUS_DELETED_RECORD_NAME)) {
-            dbQuery = productQueryHelper.getQueryForProductDeleteExtract();
+        switch (extractQueryName) {
+            case EXTRACT_STATUS_BOM_RECORD_NAME:
+                return productQueryHelper.getQueryForBomExtract();
+            case EXTRACT_STATUS_FOOD_RECORD_NAME:
+                return productQueryHelper.getQueryForFoodExtract();
+            case EXTRACT_STATUS_CANDH_RECORD_NAME:
+                return productQueryHelper.getQueryForCandhExtract();
+            case EXTRACT_STATUS_FULL_RECORD_NAME:
+                return productQueryHelper.getQueryForFullExtract();
+            case EXTRACT_STATUS_DELETED_RECORD_NAME:
+                return productQueryHelper.getQueryForProductDeleteExtract();
+            case EXTRACT_STATUS_FOOD_DELTA_RECORD_NAME:
+                return productQueryHelper.getQueryForFoodExtractDelta(updatedSince);
+            default:
+                return null;
         }
-        return dbQuery;
     }
 
 

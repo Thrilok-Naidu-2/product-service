@@ -3,7 +3,9 @@ package com.marksandspencer.dataextract.controller;
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.exception.ValidationException;
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
+import com.marksandspencer.dataextract.helper.ProductRequestValidator;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,13 +29,17 @@ public abstract class AbstractExtractController {
 
     private ProductRequestBuilder productRequestBuilder;
 
+    private ProductRequestValidator productRequestValidator;
+
     protected AbstractExtractController(
             DataExtractService dataExtractService,
             ResponseBuilder responseBuilder,
-            ProductRequestBuilder productRequestBuilder ) {
+            ProductRequestBuilder productRequestBuilder,
+            ProductRequestValidator productRequestValidator) {
         this.dataExtractService = dataExtractService;
         this.responseBuilder = responseBuilder;
         this.productRequestBuilder = productRequestBuilder;
+        this.productRequestValidator = productRequestValidator;
     }
 
     protected ResponseEntity<DataExtractResponse> getDataExtract(String queryType, HttpServletRequest request)  {
@@ -56,6 +62,11 @@ public abstract class AbstractExtractController {
         return new ResponseEntity<>(response, statusCode);
     }
 
+    protected ResponseEntity<DataExtractResponse> getDataExtract(String queryType, HttpServletRequest request, String updatedSince) {
+        productRequestBuilder.updatedSince(updatedSince);
+        return getDataExtract(queryType, request);
+    }
+
     @ExceptionHandler(Throwable.class)
     public ResponseEntity<DataExtractResponse> genericExceptionHandler(Throwable throwable) {
         UUID uuid = UUID.randomUUID();
@@ -67,7 +78,22 @@ public abstract class AbstractExtractController {
         return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
+    @ExceptionHandler(ValidationException.class)
+    public ResponseEntity<DataExtractResponse> validationExceptionHandler(final ValidationException ex) {
+        UUID uuid = UUID.randomUUID();
+
+        logger.error("Caught by validation exception handler. Reference: " + uuid, ex);
+
+        DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ex.getMessage()  + ":" + uuid);
+
+        return new ResponseEntity<>(dataExtractResponse, HttpStatus.BAD_REQUEST);
+    }
+
     private String getRequestUrl(final HttpServletRequest request) {
         return request.getQueryString() != null ? request.getRequestURI() + "?" + request.getQueryString() : request.getRequestURI();
+    }
+
+    public void validateDate(final String dateText) {
+        productRequestValidator.validateDate(dateText);
     }
 }

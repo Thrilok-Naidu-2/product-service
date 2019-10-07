@@ -62,6 +62,7 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromString;
 import static io.restassured.RestAssured.basic;
+import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.asList;
@@ -213,7 +214,7 @@ public abstract class AbstractProductExtractIntegrationTest {
 
     private void sendExtractRequestAndAssertStartedResponse() {
         ValidatableResponse body =
-                when()
+                given().urlEncodingEnabled(false).when()
                         .get(getPath())
                 .then()
                         .statusCode(HTTP_CODE_ACCEPTED)
@@ -233,7 +234,7 @@ public abstract class AbstractProductExtractIntegrationTest {
 
     private void sendExtractRequestAndAssertInProgressResponse() {
         ValidatableResponse body =
-                when()
+                given().urlEncodingEnabled(false).when()
                         .get(getPath())
                 .then()
                         .statusCode(HTTP_CODE_ACCEPTED)
@@ -319,6 +320,10 @@ public abstract class AbstractProductExtractIntegrationTest {
         assertTrue("Expected products missing from results", asList(products).containsAll(expectedProducts));
     }
 
+    public String getBaseUrl() {
+        return productConfig.getEndpoint() + ":" + port ;
+    }
+
     private void assertResponseFileIsAsExpected(Response response) throws JSONException {
         final JsonNode json = getJsonNodeFromString(response.body().prettyPrint());
         final JsonNode expectedJson = getExpectedExtractContent();
@@ -355,7 +360,7 @@ public abstract class AbstractProductExtractIntegrationTest {
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
         ValidatableResponse completedMessage =
-                when()
+                given().urlEncodingEnabled(false).when()
                         .get(getPath())
                 .then()
                         .statusCode(HTTP_CODE_CREATED)
@@ -408,6 +413,7 @@ public abstract class AbstractProductExtractIntegrationTest {
         Product testProduct = ProductFactory.getDefaultProduct();
         testProduct.setProductId(id);
         testProduct.setAssortmentListType(type);
+        testProduct.setLastUpdated(Instant.now());
         productRepository.save(testProduct);
         return testProduct;
     }
@@ -554,7 +560,7 @@ public abstract class AbstractProductExtractIntegrationTest {
     }
 
     private String getPath() {
-        return productConfig.getEndpoint() + ":" + port + getRequestPath();
+        return getBaseUrl() + getRequestPath();
     }
 
     private String getSasUri(ValidatableResponse body) throws UnsupportedEncodingException {

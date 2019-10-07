@@ -42,6 +42,8 @@ processing:
         estimatedTimeToCreateInSec: 7200
       foodproduct:
         estimatedTimeToCreateInSec: 1200
+      foodproductdelta:
+        estimatedTimeToCreateInSec: 1200
       bomproduct:
         estimatedTimeToCreateInSec: 1200
       deletedproducts:
@@ -65,6 +67,10 @@ storage:
           extractInterval: 16
         foodproduct:
           storageAccessPolicyName: foodProductExtractSasPolicy
+          containerName:  productextracts
+          extractInterval: 1
+        foodproductdelta:
+          storageAccessPolicyName: foodProductDeltaExtractSasPolicy
           containerName:  productextracts
           extractInterval: 1
         bomproduct:
@@ -148,6 +154,9 @@ storage:
         foodproduct:
           storageAccessPolicyName: foodProductExtractSasPolicy
           containerName:  integrationtest-productextracts
+        foodproductdelta:
+          storageAccessPolicyName: foodProductDeltaExtractSasPolicy
+          containerName:  integrationtest-productextracts
         bomproduct:
           storageAccessPolicyName: productBomExtractSasPolicy
           containerName:  integrationtest-productbomextracts
@@ -186,6 +195,10 @@ storage:
           storageAccessPolicyName: foodProductExtractSasPolicy
           containerName:  stage-productextracts
           extractInterval: 1
+        foodproductdelta:
+          storageAccessPolicyName: foodProductDeltaExtractSasPolicy
+          containerName:  stage-productextracts
+          extractInterval: 1
         bomproduct:
           storageAccessPolicyName: productBomExtractSasPolicy
           containerName:  stage-productbomextracts
@@ -211,6 +224,8 @@ processing:
       product:
         estimatedTimeToCreateInSec: 7200
       foodproduct:
+        estimatedTimeToCreateInSec: 1200
+      foodproductdelta:
         estimatedTimeToCreateInSec: 1200
       bomproduct:
         estimatedTimeToCreateInSec: 1200
@@ -248,6 +263,10 @@ storage:
           storageAccessPolicyName: foodProductExtractSasPolicy
           containerName:  dev-productextracts
           extractInterval: 1
+        foodproductdelta:
+          storageAccessPolicyName: foodProductDeltaExtractSasPolicy
+          containerName:  dev-productextracts
+          extractInterval: 1
         bomproduct:
           storageAccessPolicyName: productBomExtractSasPolicy
           containerName:  dev-productbomextracts
@@ -273,6 +292,8 @@ processing:
       product:
         estimatedTimeToCreateInSec: 7200
       foodproduct:
+        estimatedTimeToCreateInSec: 1200
+      foodproductdelta:
         estimatedTimeToCreateInSec: 1200
       bomproduct:
         estimatedTimeToCreateInSec: 1200
@@ -311,6 +332,10 @@ storage:
           storageAccessPolicyName: foodProductExtractSasPolicy
           containerName:  prod-productextracts
           extractInterval: 1
+        foodproductdelta:
+          storageAccessPolicyName: foodProductDeltaExtractSasPolicy
+          containerName:  prod-productextracts
+          extractInterval: 1
         bomproduct:
           storageAccessPolicyName: productBomExtractSasPolicy
           containerName:  prod-productbomextracts
@@ -336,6 +361,8 @@ processing:
       product:
         estimatedTimeToCreateInSec: 1860
       foodproduct:
+        estimatedTimeToCreateInSec: 180
+      foodproductdelta:
         estimatedTimeToCreateInSec: 180
       bomproduct:
         estimatedTimeToCreateInSec: 600
