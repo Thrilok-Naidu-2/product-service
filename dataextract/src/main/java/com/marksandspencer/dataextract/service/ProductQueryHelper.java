@@ -54,7 +54,7 @@ public class ProductQueryHelper  {
                         + "'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
                         + "'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,'productRestrictions':1,"
                         + "'suspendedDate' :" + getDateQuery("$suspendedDate") + COMMA_STRING
-                        + "'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,'ecomExclusive':'$isEcomExclusive'"
+                        + "'groups':1,'tax':1,'strokeDesc':1,'storeDisplaySales':1,'freshChilled':1,'suppliers':1,'ecomExclusive':'$isEcomExclusive',"
                         + commonQueryValues()
                         + "'properties':1,'hierarchies':1,'pack':1,'boms':1,'productHierarchies':1}}";
     }
