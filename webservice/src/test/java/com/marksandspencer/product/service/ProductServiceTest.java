@@ -499,6 +499,13 @@ public class ProductServiceTest {
 	}
 
 	@Test
+	public void shouldGetProductByProductIdWithSupplyChainType() {
+		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
+		final Product product = productService.getProductByProductId(PRODUCT_ID);
+		assertEquals("supplyChain", product.getSupplyChainType());
+	}
+
+	@Test
 	public void shouldThrowNoProductFoundException() {
 		final String id = ProductFactory.getProduct().getProductId();
 		when(productRepository.findByProductId(id)).thenReturn(null);
