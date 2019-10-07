@@ -222,6 +222,9 @@ public class Product {
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
 
+    @JsonProperty
+    private String supplyChainType;
+
 
 
     public Hierarchies getHierarchies() {
@@ -528,6 +531,14 @@ public class Product {
         this.boms = boms;
     }
 
+    public String getSupplyChainType() {
+        return supplyChainType;
+    }
+
+    public void setSupplyChainType(String supplyChainType) {
+        this.supplyChainType = supplyChainType;
+    }
+
     @JsonIgnore
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private DeliveryData deliveryData;
@@ -588,6 +599,7 @@ public class Product {
                 .append(properties, product.properties)
                 .append(hierarchies, product.hierarchies)
                 .append(boms, product.boms)
+                .append(supplyChainType, product.supplyChainType)
                 .isEquals();
     }
 
@@ -633,6 +645,7 @@ public class Product {
                 .append(properties)
                 .append(hierarchies)
                 .append(boms)
+                .append(supplyChainType)
                 .toHashCode();
     }
 
@@ -678,6 +691,7 @@ public class Product {
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
                 .append("boms", boms)
+                .append("supplyChainType", supplyChainType)
                 .toString();
     }
 
