@@ -345,7 +345,7 @@ public class ProductFactory {
 		final Customs customs = new Customs();
 		customs.setCommodityCode("1904101000");
 		product.setCustoms(customs);
-		product.setSupplyChainType("supplyChain");
+		product.setSupplyChainType("F02");
 		setLegacySize(product);
 		setColourDetails(product);
 		setHierarchies(product);
