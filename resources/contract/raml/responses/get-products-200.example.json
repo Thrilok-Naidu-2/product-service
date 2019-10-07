@@ -576,7 +576,8 @@
       ],
       "properties": {
         "boxedHanging": "Boxed",
-        "customMade": false
+        "customMade": false,
+        "supplyChainType": "F02"
       },
       "hierarchies": {
         "product": "G8-T0114V",
