@@ -1,31 +1,32 @@
 package com.marksandspencer.product.factory;
 
 import com.marksandspencer.product.domain.BillOfMaterial;
+import com.marksandspencer.product.domain.Colour;
+import com.marksandspencer.product.domain.ColourDescription;
+import com.marksandspencer.product.domain.Customs;
+import com.marksandspencer.product.domain.DeliveryData;
+import com.marksandspencer.product.domain.DeliveryMethodEnums;
+import com.marksandspencer.product.domain.FreshChilled;
+import com.marksandspencer.product.domain.Group;
+import com.marksandspencer.product.domain.Hierarchies;
+import com.marksandspencer.product.domain.LegacySize;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductEnums;
-import com.marksandspencer.product.domain.ProductListing;
-import com.marksandspencer.product.domain.Group;
-import com.marksandspencer.product.domain.Season;
-import com.marksandspencer.product.domain.Version;
-import com.marksandspencer.product.domain.StrokeDescription;
 import com.marksandspencer.product.domain.ProductGroups;
-import com.marksandspencer.product.domain.StoreDisplaySales;
-import com.marksandspencer.product.domain.FreshChilled;
-import com.marksandspencer.product.domain.Customs;
+import com.marksandspencer.product.domain.ProductListing;
+import com.marksandspencer.product.domain.ProductProperties;
 import com.marksandspencer.product.domain.ProductRestrictions;
-import com.marksandspencer.product.domain.LegacySize;
-import com.marksandspencer.product.domain.Colour;
-import com.marksandspencer.product.domain.ColourDescription;
-import com.marksandspencer.product.domain.Hierarchies;
+import com.marksandspencer.product.domain.Season;
+import com.marksandspencer.product.domain.StoreDisplaySales;
+import com.marksandspencer.product.domain.StrokeDescription;
 import com.marksandspencer.product.domain.Tax;
+import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.domain.wrappers.response.ProductWithDeliveryDataList;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
-import com.marksandspencer.product.domain.DeliveryData;
 import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
-import com.marksandspencer.product.domain.DeliveryMethodEnums;
 
 import org.springframework.data.domain.PageImpl;
 
@@ -345,7 +346,9 @@ public class ProductFactory {
 		final Customs customs = new Customs();
 		customs.setCommodityCode("1904101000");
 		product.setCustoms(customs);
-		product.setSupplyChainType("F02");
+		final ProductProperties productProperties = new ProductProperties();
+		productProperties.setSupplyChainType("F02");
+		product.setProperties(productProperties);
 		setLegacySize(product);
 		setColourDetails(product);
 		setHierarchies(product);
