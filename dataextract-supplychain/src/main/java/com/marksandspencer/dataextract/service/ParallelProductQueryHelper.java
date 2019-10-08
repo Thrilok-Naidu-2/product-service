@@ -10,7 +10,9 @@ public class ParallelProductQueryHelper {
     }
 
     public String getQueryForSupplyChainMethod() {
-        String dbQuery = "{$match : {'outletProduct' : 'Y'}}#{$project : {'_id' : 0,  productId : '$_id', supplyChainmethod : '$outletProduct'}}";
+
+        String activeProduce = "05";
+        String dbQuery = "{$match : { $and : [{'outletProduct' : 'Y'}, {'status' : '" + active + "'}]}}#{$project : {'_id' : 0,  productId : '$_id', supplyChainmethod : '$outletProduct'}}";
         return dbQuery;
     }
 }
