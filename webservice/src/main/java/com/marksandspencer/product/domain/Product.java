@@ -528,7 +528,6 @@ public class Product {
         this.boms = boms;
     }
 
-
     @JsonIgnore
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private DeliveryData deliveryData;

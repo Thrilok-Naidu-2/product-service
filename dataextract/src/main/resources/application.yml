@@ -70,7 +70,7 @@ storage:
           containerName:  productextracts
           extractInterval: 1
         foodproductdelta:
-          storageAccessPolicyName: foodProductDeltaExtractSasPolicy
+          storageAccessPolicyName: foodProductExtractSasPolicy
           containerName:  productextracts
           extractInterval: 1
         bomproduct:
@@ -155,7 +155,7 @@ storage:
           storageAccessPolicyName: foodProductExtractSasPolicy
           containerName:  integrationtest-productextracts
         foodproductdelta:
-          storageAccessPolicyName: foodProductDeltaExtractSasPolicy
+          storageAccessPolicyName: foodProductExtractSasPolicy
           containerName:  integrationtest-productextracts
         bomproduct:
           storageAccessPolicyName: productBomExtractSasPolicy
@@ -196,7 +196,7 @@ storage:
           containerName:  stage-productextracts
           extractInterval: 1
         foodproductdelta:
-          storageAccessPolicyName: foodProductDeltaExtractSasPolicy
+          storageAccessPolicyName: foodProductExtractSasPolicy
           containerName:  stage-productextracts
           extractInterval: 1
         bomproduct:
@@ -264,7 +264,7 @@ storage:
           containerName:  dev-productextracts
           extractInterval: 1
         foodproductdelta:
-          storageAccessPolicyName: foodProductDeltaExtractSasPolicy
+          storageAccessPolicyName: foodProductExtractSasPolicy
           containerName:  dev-productextracts
           extractInterval: 1
         bomproduct:
@@ -333,7 +333,7 @@ storage:
           containerName:  prod-productextracts
           extractInterval: 1
         foodproductdelta:
-          storageAccessPolicyName: foodProductDeltaExtractSasPolicy
+          storageAccessPolicyName: foodProductExtractSasPolicy
           containerName:  prod-productextracts
           extractInterval: 1
         bomproduct:
