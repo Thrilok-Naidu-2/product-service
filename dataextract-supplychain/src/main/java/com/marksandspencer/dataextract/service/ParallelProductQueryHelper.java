@@ -2,6 +2,8 @@ package com.marksandspencer.dataextract.service;
 
 public class ParallelProductQueryHelper {
 
+    private final String activeProduct = "05";
+
     public String getQueryForDeliveryData() {
         String dbQuery = "{ $match : {'deliveryData' : { $ne : null }}}#{'$project': {'_id' : 0, productId : '$_id', deliveryMethod : '$deliveryData.deliveryMethod',"
                 + " delMethDesc : '$deliveryData.delMethDesc', futureDeliveryMethod : '$deliveryData.futureDeliveryMethod', futDelMethDesc : '$deliveryData.futDelMethDesc',"
@@ -11,7 +13,6 @@ public class ParallelProductQueryHelper {
 
     public String getQueryForSupplyChainMethod() {
 
-        String activeProduct = "05";
         String dbQuery = "{$match : { $and : [{'outletProduct' : 'Y'}, {'status' : '" + activeProduct + "'}]}}#{$project : {'_id' : 0,  productId : '$_id', supplyChainmethod : '$outletProduct'}}";
         return dbQuery;
     }
