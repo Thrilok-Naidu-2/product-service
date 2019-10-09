@@ -958,6 +958,11 @@
             "customMade": {
               "description": "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Article/CustomMadeInd",
               "type": "boolean"
+            },
+            "supplyChainType": {
+              "description": "Supply chain type is a field  used to determine the type of supply chain network to which an article is associated with and the network through it is routed across the M&S supply chain. This needs to me mapped to I0016/ArticleHeader/Article/SupplyChainType ",
+              "type": "string",
+              "maxLength": 10
             }
           }
         },

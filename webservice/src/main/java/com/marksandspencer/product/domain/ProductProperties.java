@@ -15,6 +15,9 @@ public class ProductProperties {
     @JsonProperty
     private Boolean customMade;
 
+    @JsonProperty
+    private String supplyChainType;
+
     public ProductEnums.BoxedHanging getBoxedHanging() {
         return boxedHanging;
     }
@@ -31,11 +34,21 @@ public class ProductProperties {
         this.customMade = customMade;
     }
 
+
+    public String getSupplyChainType() {
+        return supplyChainType;
+    }
+
+    public void setSupplyChainType(String supplyChainType) {
+        this.supplyChainType = supplyChainType;
+    }
+
     @Override
     public String toString() {
         return "ProductProperties{"
                 + "boxedHanging='" + boxedHanging + '\''
                 + ", customMade='" + customMade + '\''
+                + ", supplyChainType='" + supplyChainType + '\''
                 + '}';
     }
 
@@ -54,6 +67,7 @@ public class ProductProperties {
         return new EqualsBuilder()
                 .append(boxedHanging, productProperties.boxedHanging)
                 .append(customMade, productProperties.customMade)
+                .append(supplyChainType, productProperties.supplyChainType)
                 .isEquals();
     }
 
@@ -62,6 +76,7 @@ public class ProductProperties {
         return new HashCodeBuilder(17, 37)
                 .append(boxedHanging)
                 .append(customMade)
+                .append(supplyChainType)
                 .toHashCode();
     }
 }
