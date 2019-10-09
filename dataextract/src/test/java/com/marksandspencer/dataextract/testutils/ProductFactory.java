@@ -249,6 +249,7 @@ public class ProductFactory {
 		ProductProperties productProperties = new ProductProperties();
 		productProperties.setBoxedHanging(ProductEnums.BoxedHanging.HANGING);
 		productProperties.setCustomMade(false);
+		productProperties.setSupplyChainType("F02");
 		product.setProperties(productProperties);
 
 		final ProductGroups groups = new ProductGroups();
