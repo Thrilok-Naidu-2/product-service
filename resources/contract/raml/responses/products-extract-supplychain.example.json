@@ -1,10 +1,12 @@
 [
   {
     "productId": "000000000010008565",
-    "supplyChainmethod": "Y"
+    "supplyChainmethod": "Y",
+    "status": "05"
   },
   {
     "productId": "000000000010009125",
-    "supplyChainmethod": "N"
+    "supplyChainmethod": "N",
+    "status": "05"
   }
 ]
