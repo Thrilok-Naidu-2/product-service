@@ -77,7 +77,6 @@ public class ProductSupplyChainIntegrationTest extends BaseParallelDataExtractIn
 
         assertThat(products.length, greaterThanOrEqualTo(1));
         assertTrue(Arrays.stream(products).allMatch(product -> product.getSupplyChainmethod().equals("Y")));
-        assertTrue(Arrays.stream(products).allMatch(product -> product.getStatus().equals("05")));
     }
 
     @Override
@@ -86,7 +85,6 @@ public class ProductSupplyChainIntegrationTest extends BaseParallelDataExtractIn
         final Product[] products = mapper.readValue(content, Product[].class);
         assertThat(products.length, greaterThanOrEqualTo(1));
         assertTrue(Arrays.stream(products).allMatch(product -> product.getSupplyChainmethod().equals("Y")));
-        assertTrue(Arrays.stream(products).allMatch(product -> product.getStatus().equals("05")));
     }
 
     private void deleteTestProduct() {
