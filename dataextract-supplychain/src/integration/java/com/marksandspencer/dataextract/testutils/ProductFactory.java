@@ -14,6 +14,7 @@ public class ProductFactory {
 		final Product product = new Product();
 		product.setProductId(productId);
 		product.setSupplyChainmethod("Y");
+		product.setStatus("05");
 		return product;
 	}
 }

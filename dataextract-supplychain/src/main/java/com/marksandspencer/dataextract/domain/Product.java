@@ -12,7 +12,8 @@ import org.springframework.data.mongodb.core.mapping.Field;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "productId",
-        "supplyChainmethod"
+        "supplyChainmethod",
+        "status"
 		})
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class Product {
@@ -24,6 +25,10 @@ public class Product {
     @JsonProperty
     @Field("outletProduct")
 	private String supplyChainmethod;
+
+    @JsonProperty
+    @Field("status")
+    private String status;
 
     public String getProductId() {
         return productId;
@@ -41,6 +46,14 @@ public class Product {
         this.supplyChainmethod = supplyChainmethod;
     }
 
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -52,6 +65,7 @@ public class Product {
         return new EqualsBuilder()
                 .append(productId, product.productId)
                 .append(supplyChainmethod, product.supplyChainmethod)
+                .append(status, product.status)
                 .isEquals();
     }
 
@@ -60,6 +74,7 @@ public class Product {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
                 .append(supplyChainmethod)
+                .append(status)
                 .toHashCode();
     }
 
@@ -68,6 +83,7 @@ public class Product {
         return "Product{"
                 + "productId='" + productId + '\''
                 + ", supplyChainmethod='" + supplyChainmethod + '\''
+                + ", status='" + status + '\''
                 + '}';
     }
 }
