@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.configuration;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
+import com.mongodb.ReadPreference;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -51,6 +52,7 @@ public class ApplicationConfig {
                 MongoClientOptions
                         .builder()
                         .sslEnabled(azureConn)
+                        .readPreference(ReadPreference.secondaryPreferred())
                         .applicationName("product-service-dataextract-supplychain")
                         .maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
     }
