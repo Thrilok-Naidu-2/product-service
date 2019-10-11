@@ -161,7 +161,7 @@
                 <ARMethodOutletsDesc />
                 <POApproval />
                 <POApprovalDesc />
-                <SupplyChainType />
+                <SupplyChainType>F02</SupplyChainType>
                 <ExtMerchandiseCatDesc>Home Product</ExtMerchandiseCatDesc>
                 <MasterDisplayGrpCode />
                 <MasterDisplayGrpDesc />
