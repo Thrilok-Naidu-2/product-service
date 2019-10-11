@@ -21,11 +21,7 @@ public class MongoConfig {
     @Bean
     @Profile("!acceptancetest")
     public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-        if (securityConfig.getAzureConn()) {
-            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).readPreference(ReadPreference.secondaryPreferred()).applicationName(APPLICATION_NAME).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
-        } else {
-            return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).readPreference(ReadPreference.secondaryPreferred()).applicationName(APPLICATION_NAME).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
-        }
+        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).readPreference(ReadPreference.secondaryPreferred()).applicationName(APPLICATION_NAME).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
     }
 
     @Bean
@@ -37,11 +33,7 @@ public class MongoConfig {
     @Bean
     @Profile("acceptancetest")
     public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-        if (securityConfig.getAzureConn()) {
-            return MongoClientOptions.builder().sslEnabled(true).applicationName(APPLICATION_NAME).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-        } else {
-            return MongoClientOptions.builder().sslEnabled(false).applicationName(APPLICATION_NAME).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-        }
+        return MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).applicationName(APPLICATION_NAME).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
 
     }
 
