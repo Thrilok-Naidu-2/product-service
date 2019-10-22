@@ -6,7 +6,6 @@ import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
-import com.mongodb.ReadPreference;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -42,7 +41,6 @@ public class MongoConfig {
         return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions
                 .builder()
                 .sslEnabled(azureConn)
-                .readPreference(ReadPreference.secondaryPreferred())
                 .applicationName(APPLICATION_NAME)
                 .maxConnectionIdleTime(maxConnectionIdleTimeInMs));
     }
