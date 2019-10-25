@@ -52,7 +52,6 @@ public class ApplicationConfig {
                 MongoClientOptions
                         .builder()
                         .sslEnabled(azureConn)
-                        .readPreference(ReadPreference.secondaryPreferred())
                         .applicationName("product-service-dataextract-supplychain")
                         .maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
     }
