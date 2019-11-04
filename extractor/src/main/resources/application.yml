@@ -168,7 +168,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       port: 27017
-      username: botman
+      username: esuser
       database: stage-es-0001
       authentication-database: admin
       collectionName: Product_v4
@@ -213,7 +213,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       port: 27017
-      username: botman
+      username: esuser
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_v7

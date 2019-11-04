@@ -5,6 +5,8 @@ package com.marksandspencer.dataextract.testutils;
  */
 public class QueryFactory {
 
+	private static final String activeProduct = "05";
+
 	public static String getQueryForDeliveryData() {
 		String dbQuery = "{ $match : {'deliveryData' : { $ne : null }}}#{'$project': {'_id' : 0, productId : '$_id', deliveryMethod : '$deliveryData.deliveryMethod',"
 				+ " delMethDesc : '$deliveryData.delMethDesc', futureDeliveryMethod : '$deliveryData.futureDeliveryMethod', futDelMethDesc : '$deliveryData.futDelMethDesc',"
@@ -13,7 +15,8 @@ public class QueryFactory {
 	}
 
 	public static String getQueryForSupplyChainMethod() {
-		String dbQuery = "{$match : {'outletProduct' : 'Y'}}#{$project : {'_id' : 0,  productId : '$_id', supplyChainmethod : '$outletProduct'}}";
+
+		String dbQuery = "{$match : { $and : [{'outletProduct' : 'Y'}, {'status' : '" + activeProduct + "'}]}}#{$project : {'_id' : 0,  productId : '$_id', supplyChainmethod : '$outletProduct', status : '$status'}}";
 		return dbQuery;
 	}
 

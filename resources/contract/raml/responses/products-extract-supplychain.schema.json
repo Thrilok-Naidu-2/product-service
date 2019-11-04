@@ -9,11 +9,15 @@
       },
       "supplyChainmethod": {
         "type": "string"
+      },
+      "status": {
+        "type": "string"
       }
     },
     "required": [
       "productId",
-      "supplyChainmethod"
+      "supplyChainmethod",
+      "status"
     ]
   }
 }
