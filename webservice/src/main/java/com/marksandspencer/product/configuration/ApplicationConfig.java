@@ -8,7 +8,6 @@ import com.marksandspencer.utils.logging.LoggingFilter;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
-import com.mongodb.ReadPreference;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.server.WebServerFactory;
@@ -91,13 +90,11 @@ public class ApplicationConfig implements WebMvcConfigurer {
 			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder()
 					.applicationName(APPLICATION_NAME)
 					.sslEnabled(true)
-					.readPreference(ReadPreference.secondaryPreferred())
 					.maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
 		} else {
 			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder()
 					.applicationName(APPLICATION_NAME)
 					.sslEnabled(false)
-					.readPreference(ReadPreference.secondaryPreferred())
 					.maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
 		}
 	}
