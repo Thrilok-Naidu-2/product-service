@@ -53,7 +53,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: devdataextractblob
+      accountName: esdevdataextractblob
       endPointSuffix: core.windows.net
     resourcecontext:
       blobAccountConfigMap:
@@ -141,7 +141,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: devdataextractblob
+      accountName: esdevdataextractblob
       endPointSuffix: core.windows.net
     resourcecontext:
       blobAccountConfigMap:
@@ -181,6 +181,8 @@ spring:
 
 storage:
   blob:
+    account:
+      accountName: esstagedataextractblob
     resourcecontext:
       blobAccountConfigMap:
         candhproduct:
@@ -318,6 +320,8 @@ spring:
 
 storage:
   blob:
+    account:
+      accountName: esproddataextractblob
     resourcecontext:
       blobAccountConfigMap:
         candhproduct:
