@@ -473,7 +473,7 @@
                 "maxLength": 17
              },
             "unitsOfDimension": {
-              "description": "ISO 3 digit dimension code for height, width, depth (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/UoDISO, where UOM.UoM = Article.BaseUoM",
+              "description": "ISO 3 digit dimension code for height, width, depth ISO A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm Unit Of Measure 2 Code. Mapped from I0016/ArticleHeader/Article/UoM/UoDISO, where UOM.UoM = Article.BaseUoM",
               "type": "string",
               "maxLength": 3
             },
@@ -483,7 +483,7 @@
               "maxLength": 15
             },
             "unitsOfVolume": {
-              "description": "ISO 3 digit dimension code for volume (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/VolumeUoMISO, where UOM.UoM = Article.BaseUoM",
+              "description": "ISO 3 digit dimension code for volume (ISO A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/VolumeUoMISO, where UOM.UoM = Article.BaseUoM",
               "type": "string",
               "maxLength": 3
             },
@@ -505,7 +505,7 @@
               "maximum": 99999
             },
             "unitsOfWeight": {
-              "description": "ISO 3 digit dimension code for weight (ISO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM",
+              "description": "ISO 3 digit dimension code for weight (ISO Unit Of Measure 2 Code A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm). Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM",
               "type": "string",
               "maxLength": 3
             },
@@ -584,7 +584,7 @@
                   "type": "number"
                 },
                 "unitsOfComparison": {
-                  "description": "3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (IO 20022 Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
+                  "description": "3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (ISO Unit Of Measure 2 Code A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
                   "type": "string"
                 }
               }
