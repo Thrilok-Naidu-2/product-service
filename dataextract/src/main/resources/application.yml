@@ -396,7 +396,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: devdataextractblob
+      accountName: esdevdataextractblob
       endPointSuffix: core.windows.net
     resourcecontext:
       blobAccountConfigMap:
