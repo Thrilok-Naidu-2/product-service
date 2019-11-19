@@ -6,6 +6,7 @@ package com.marksandspencer.dataextract.testutils;
 public class QueryFactory {
 
 	private static final String status05Product = "05";
+
 	private static final String status06Product = "06";
 
 	public static String getQueryForDeliveryData() {

@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.service;
 public class ParallelProductQueryHelper {
 
     private final String status05Product = "05";
+
     private final String status06Product = "06";
 
     public String getQueryForDeliveryData() {
