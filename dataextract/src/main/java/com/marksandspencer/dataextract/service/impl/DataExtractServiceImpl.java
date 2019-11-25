@@ -18,6 +18,7 @@ import java.util.UUID;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
@@ -99,20 +100,23 @@ public class DataExtractServiceImpl implements DataExtractService {
         kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
 
         executor.execute(() -> {
-            try {
-                logger.info("BeforeSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
-                TimeUnit.SECONDS.sleep(dataExtractStatusCheckInterval);
-                logger.info("AfterSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
-            } catch (InterruptedException exception) {
-                logger.error("Exception while waiting for " + exception.getMessage(), exception);
-                Thread.currentThread().interrupt();
+            do {
+                try {
+                    logger.info("BeforeSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
+                    TimeUnit.SECONDS.sleep(dataExtractStatusCheckInterval);
+                    logger.info("AfterSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
+                } catch (InterruptedException exception) {
+                    logger.error("Exception while waiting for " + exception.getMessage(), exception);
+                    Thread.currentThread().interrupt();
+                }
+                DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productAssemblyRequest.getExtractName(), dataExtractStatus.getExtractUrl());
+                if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus)) {
+                    logger.error(ProductLoggingConstants.DATAEXTRACT_NOT_RESPONDING + dataExtractStatus.getExtractUrl());
+                } else {
+                    logger.info("DataExtract pod is Running");
+                }
             }
-            DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productAssemblyRequest.getExtractName(), dataExtractStatus.getExtractUrl());
-            if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus)) {
-                logger.error(ProductLoggingConstants.DATAEXTRACT_NOT_RESPONDING + dataExtractStatus.getExtractUrl());
-            } else {
-                logger.info("DataExtract pods is Running");
-            }
+            while (statusHelper.getDataExtractStatusByRequestUrl(productAssemblyRequest.getExtractName(), dataExtractStatus.getExtractUrl()).getExtractStatus() != COMPLETED);
         });
     }
 

@@ -283,7 +283,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
             e.printStackTrace();
         }
         verify(appender, atLeastOnce()).doAppend(captor.capture());
-        final String expectedWarning = "DataExtract pods is Running";
+        final String expectedWarning = "DataExtract pod is Running";
         Assertions.assertTrue(
                 captor.getAllValues().stream()
                         .filter(event -> Level.INFO.equals(event.getLevel()))
