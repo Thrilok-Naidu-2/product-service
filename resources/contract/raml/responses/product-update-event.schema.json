@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "type": "object",
+  "definitions": {
+    "event": {
+      "definitions": {
+        "eventId": {
+          "type": "string",
+          "description": "universally unique id"
+        },
+        "eventType": {
+          "type": "string",
+          "description": "type to describe what triggered the event"
+        },
+        "eventTime": {
+          "type": "string",
+          "description": "time of event in milliseconds"
+        },
+        "eventName": {
+          "type": "string",
+          "description": "event name"
+        },
+        "eventUrl": {
+          "type": "string",
+          "description": "url relating to event, eg. for product update url is that of the updated product in product-service"
+        },
+        "eventMessages": {
+          "type": "array",
+          "description": "event specific object, the format will contain different data for different events that it represents",
+          "items": {
+            "$ref": "#/definitions/product"
+          }
+        }
+      }
+    },
+    "product": {
+      "definitions": {
+        "productId": {
+          "$ref": "product.schema.json#/definitions/product/definitions/productId"
+        },
+        "assortmentListType": {
+          "$ref": "product.schema.json#/definitions/product/definitions/assortmentListType"
+        },
+        "status": {
+          "$ref": "product.schema.json#/definitions/product/definitions/status"
+        },
+        "version": {
+          "description": "defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM. Multiple versions are only used for food based on the element FoodsUnitWeight, where country is blank. Only the drainedWeight and unitNetWeight differs between versions",
+          "type": "array",
+          "items": {
+            "version": {
+              "$ref": "product.schema.json#/definitions/product/definitions/verObj/properties/version"
+            },
+            "barcodes": {
+              "$ref": "product.schema.json#/definitions/product/definitions/verObj/properties/barcodes"
+            }
+          }
+        },
+        "lastUpdatedSource": {
+          "$ref": "product.schema.json#/definitions/product/definitions/lastUpdatedSource"
+        }
+      }
+    }
+  },
+  "properties": {
+    "event": {
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "$ref": "#/definitions/event/definitions/eventId"
+        },
+        "eventType": {
+          "$ref": "#/definitions/event/definitions/eventType"
+        },
+        "eventTime": {
+          "$ref": "#/definitions/event/definitions/eventTime"
+        },
+        "eventName": {
+          "$ref": "#/definitions/event/definitions/eventName"
+        },
+        "eventUrl": {
+          "$ref": "#/definitions/event/definitions/eventUrl"
+        },
+        "eventMessages": {
+          "$ref": "#/definitions/event/definitions/eventMessages"
+        }
+      },
+      "required": [
+        "eventId",
+        "eventName",
+        "eventType",
+        "eventTime",
+        "eventUrl",
+        "eventMessages"
+      ]
+    }
+  }
+}

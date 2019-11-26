@@ -7,7 +7,7 @@ baseUriParameters:
   host:
    displayName: URI for the service
    type: string
-   enum: [ "product-service.dev.platform.mnscorp.net", "product-service-stage.dev.platform.mnscorp.net", "product-service.prod.services.mnscorp.net" ]
+   enum: [ "product-service.dev.platform.mnscorp.net", "product-service-stage.dev.platform.mnscorp.net", "product-service.prod.services.mnscorp.net","api-dev.marksandspencer.com","api.marksandspencer.com"]
   apiversion:
    displayName: ApiVersion
    type: string
@@ -21,7 +21,17 @@ securitySchemes:
     description: |
       This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern](https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
-securedBy: [basic]
+  mns-apigee:
+    type: Pass Through
+    displayName: Apigee Tokens
+    description: When hitting the Apigee URLs this security scheme of Apigee Tokens must be used.  To get your application tokens you must have registered your app in Apigee.
+    describedBy:
+      headers:
+        Authorization:
+          required: true
+          pattern: "MSAuth apikey=.*, ?secretkey=.*"
+          example: "MSAuth apikey=RnCbl7, secretkey=4lqv2il"
+securedBy: [mns-apigee, basic]
 protocols: [HTTPS]
 types:
   common-error-response-json: !include common/common-error-response.schema.json
@@ -34,9 +44,9 @@ types:
     example: !include responses/get-products-listings-200.example.json
     description: A product object with a subset of the product attributes.  This resource is mostly used for gettings lists of products.
   ProductFirstLive:
-      type: !include responses/get-product-status-200.schema.json
-      example: !include responses/get-product-status-200.example.json
-      description: This object is the product id and few of its attributes for that product. This resource is mostly used for gettings product status events.
+    type: !include responses/get-product-status-200.schema.json
+    example: !include responses/get-product-status-200.example.json
+    description: This object is the product id and few of its attributes for that product. This resource is mostly used for gettings product status events.
   ProductBom:
     type: !include responses/get-product-bom-200.schema.json
     example: !include responses/get-product-bom-200.example.json
@@ -69,6 +79,10 @@ types:
     type: !include responses/product-status-event-extract.schema.json
     example: !include responses/product-status-event-extract.example.json
     description: This is the format of product id with it's earliest status change and delivery data for a batch driven data extract.
+  Event-ProductStatus:
+    type: !include responses/product-update-event.schema.json
+    example: !include responses/product-update-event.example.json
+    description: Events output from product extractor.  Data can be found in Kafka.
 
 documentation:
   - title: Overview
@@ -96,6 +110,12 @@ documentation:
       Products are deleted from the database when they reach status 08 or have the barcode removed.
 
       The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
+
+      Topics:
+      - I0016 the main source of truth from SAP
+      - I022 the reference data from SAP
+      - ProductStatusEvent these events are created when a product is processed in ES
+      - ProductRefDataDeltaEvent these events are the Deltas between the New and Previous I022 interface.
 
   - title: Internal URLs
     content: |
