@@ -1,20 +1,28 @@
 {
-  "event": {
-    "eventId": "4a123c88-2b65-11e8-b467-0ed5f89f718b",
-    "version": "1.0",
-    "senderId": "product-service",
-    "senderType": "ES",
-    "securityClassification" : "public",
-    "eventType": "Product update",
-    "eventTime": "1513895320236",
-    "eventHash": "cacdc9f7",
-    "eventMetaData": {
-      "productId": "000000022422433003",
-      "changedAttributes": {
-        "status": "05"
-      },
-      "eventMessage": "changed attributes"
-    },
-    "url": "product-service-stage.dev.platform.mnscorp.net\/api\/products\/v1\/id\/000000022422433003"
-  }
+  "eventId": "db42f905-e0d9-481b-b72b-30523dc95286",
+  "eventName": "ProductStatus",
+  "eventType": "UPDATE",
+  "eventUrl": "product-service.dev.services.mnscorp.net/api/products/v1/details/id/000000060194186008",
+  "eventTime": "2019-01-12T01:24:45.968Z",
+  "eventMessages": [
+    {
+      "productId": "000000060194186008",
+      "assortmentListType": "ClothingAndHome",
+      "status": "03",
+      "version": [
+        {
+          "version": 0,
+          "barcodes": {
+            "shortCode": [],
+            "ean13": [],
+            "ean8": [],
+            "upc": [
+              "06819897"
+            ]
+          }
+        }
+      ],
+      "lastUpdatedSource": "2018-04-20T18:59:35Z"
+    }
+  ]
 }
