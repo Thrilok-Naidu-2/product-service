@@ -27,18 +27,18 @@ public class ProductRequestBuilder {
         return this;
     }
 
-    public ProductRequest build() {
-        String query = buildQuery(url);
+    public ProductRequest build(String status) throws Exception {
+        String query = buildQuery(url, status);
         String allowDiskUse = "true";
         return buildProductRequest(query, allowDiskUse);
     }
 
-    private String buildQuery(String url) {
+    private String buildQuery(String url, String status) throws Exception {
         String dbQuery = null;
         if (StringUtils.equalsIgnoreCase(extractType, ProductConstant.DELIVERY_DATA)) {
             dbQuery = parallelProductQueryHelper.getQueryForDeliveryData();
         } else if (StringUtils.equalsIgnoreCase(extractType, ProductConstant.SUPPLY_CHAIN)) {
-            dbQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod();
+            dbQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(status);
         }
         return dbQuery;
     }

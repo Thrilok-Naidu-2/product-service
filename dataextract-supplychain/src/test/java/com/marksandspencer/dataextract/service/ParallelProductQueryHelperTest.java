@@ -19,6 +19,8 @@ public class ParallelProductQueryHelperTest {
 
 	private ProductRequest productRequest;
 
+	private String status = "05";
+
 	@BeforeEach
 	public void setUp() {
 		productRequest = new ProductRequest();
@@ -33,8 +35,13 @@ public class ParallelProductQueryHelperTest {
 
 	@Test
 	public void testQueryForSupplyChainMethod() {
-		String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod();
-		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod();
+		String actualQuery = null;
+		try {
+			actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(status);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(status);
 		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
 	}
 

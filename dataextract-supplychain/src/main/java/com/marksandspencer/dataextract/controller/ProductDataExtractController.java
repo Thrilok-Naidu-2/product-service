@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
@@ -37,9 +38,9 @@ public class ProductDataExtractController {
     }
 
     @RequestMapping(value = "/context/dataextract/supplyChainMethod", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getDataExtract(final HttpServletRequest request)  {
+    public ResponseEntity<DataExtractResponse> getDataExtract(@RequestParam(value = "status", required = false) final String status, final HttpServletRequest request) throws Exception {
         final ProductRequest productRequest =  productRequestBuilder.url(getRequestUrl(request))
-                .extractType(ProductConstant.SUPPLY_CHAIN).build();
+                .extractType(ProductConstant.SUPPLY_CHAIN).build(status);
         final DataExtractStatus dataExtractStatus = parallelDataExtractService.extractData(productRequest);
         final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus, ProductConstant.SUPPLY_CHAIN);
         final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);

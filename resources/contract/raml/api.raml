@@ -858,6 +858,13 @@ traits: !include common/common-traits.yaml
         description: Getting the all products supplyChain method extract. Expiry time of the data-extract blob is 16 hours.
         securedBy: basic
         is: [with-common-error-responses-json]
+        queryParameters:
+            status:
+              displayName: Status
+              description: Status of the product
+              type: string
+              required: false
+              example: '05'
         responses:
           201:
             body:

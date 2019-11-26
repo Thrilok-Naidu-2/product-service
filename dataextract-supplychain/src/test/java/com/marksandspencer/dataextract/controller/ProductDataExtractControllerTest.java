@@ -22,6 +22,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import java.time.Instant;
 
 import static com.marksandspencer.dataextract.domain.ExtractStatus.STARTED;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -80,7 +81,11 @@ public class ProductDataExtractControllerTest {
 
     @Test
     public void shouldReturnResponseBasedOnStatus() throws Exception {
+
+
+
         buildProductRequest();
+
         when(parallelDataExtractService.extractData(productRequest)).thenReturn(dataExtractStatus);
         when(responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE)).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
@@ -105,9 +110,14 @@ public class ProductDataExtractControllerTest {
     }
 
     private void buildProductRequest() {
+
         when(productRequestBuilder.url(anyString())).thenReturn(productRequestBuilder);
         when(productRequestBuilder.extractType(anyString())).thenReturn(productRequestBuilder);
-        when(productRequestBuilder.build()).thenReturn(productRequest);
+        try {
+            when(productRequestBuilder.build(any())).thenReturn(productRequest);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private String asJson(final DataExtractResponse response) throws JsonProcessingException {
