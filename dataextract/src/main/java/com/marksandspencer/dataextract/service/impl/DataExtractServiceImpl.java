@@ -14,7 +14,6 @@ import org.apache.commons.logging.LogFactory;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
@@ -99,7 +98,6 @@ public class DataExtractServiceImpl implements DataExtractService {
     private void triggerDataExtract(final ProductRequest productAssemblyRequest, final DataExtractStatus dataExtractStatus) {
         DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(productAssemblyRequest, dataExtractStatus.getId());
         kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
-        Instant extractExpiryTime = dataExtractStatus.getExtractTime().plus(1, ChronoUnit.HOURS);
         executor.execute(() -> {
             do {
                 try {
@@ -113,13 +111,12 @@ public class DataExtractServiceImpl implements DataExtractService {
                 DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productAssemblyRequest.getExtractName(), dataExtractStatus.getExtractUrl());
                 if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus)) {
                     logger.error(ProductLoggingConstants.DATAEXTRACT_NOT_RESPONDING + dataExtractStatus.getExtractUrl());
+                    break;
                 } else {
                     logger.info("DataExtract pod is Running");
                 }
-                logger.info("DataExtract Expirty Time" +  extractExpiryTime.toString());
-                logger.info("DataExtract Instant now time " +  Instant.now().toString());
             }
-            while (statusHelper.getDataExtractStatusByRequestUrl(productAssemblyRequest.getExtractName(), dataExtractStatus.getExtractUrl()).getExtractStatus() != COMPLETED && Instant.now().isBefore(extractExpiryTime));
+            while (statusHelper.getDataExtractStatusByRequestUrl(productAssemblyRequest.getExtractName(), dataExtractStatus.getExtractUrl()).getExtractStatus() != COMPLETED);
         });
     }
 
