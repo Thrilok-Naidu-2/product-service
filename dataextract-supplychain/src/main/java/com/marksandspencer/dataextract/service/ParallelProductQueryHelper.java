@@ -1,12 +1,16 @@
 package com.marksandspencer.dataextract.service;
 
-import com.marksandspencer.dataextract.exception.InvalidStatusCodeException;
+
+import org.apache.commons.lang3.StringUtils;
+
+
+import java.util.Arrays;
+import java.util.stream.Collectors;
+
 
 public class ParallelProductQueryHelper {
 
-    private final String status05 = "05";
 
-    private final String status06 = "06";
 
     public String getQueryForDeliveryData() {
         String dbQuery = "{ $match : {'deliveryData' : { $ne : null }}}#{'$project': {'_id' : 0, productId : '$_id', deliveryMethod : '$deliveryData.deliveryMethod',"
@@ -15,20 +19,28 @@ public class ParallelProductQueryHelper {
         return dbQuery;
     }
 
-    public String getQueryForSupplyChainMethod(String status) throws Exception {
+    public String getQueryForSupplyChainMethod(String status)  {
 
-        String dbQuery;
-
-        if (status != null && !status.isEmpty()) {
-
-            if (!status.matches("01|02|03|04|05|06|07|08")) {
-                throw new InvalidStatusCodeException("The status code entered is invalid");
-            }
-            dbQuery = "{$match : { $and : [{'outletProduct' : 'Y'}, {'status' : '" + status + "'}]}}#{$project : {'_id' : 0,  productId : '$_id', supplyChainmethod : '$outletProduct', status : '$status'}}";
-
+        if (!isStatusCodePresent(status)) {
+            return "{$match : {'outletProduct' : 'Y'}}#{$project : {'_id' : 0,  productId : '$_id', supplyChainmethod : '$outletProduct', status : '$status'}}";
         } else {
-            dbQuery = "{$match : {'outletProduct' : 'Y'}}#{$project : {'_id' : 0,  productId : '$_id', supplyChainmethod : '$outletProduct', status : '$status'}}";
+            return "{$match : { $and : [{'outletProduct' : 'Y'}, {'status' : {$in:[" + getFormattedStatusCode(status) + "]}}]}}#{$project : {'_id' : 0,  productId : '$_id', supplyChainmethod : '$outletProduct', status : '$status'}}";
         }
-        return dbQuery;
+    }
+
+    private String getFormattedStatusCode(String status) {
+        return Arrays.stream(status.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.joining("','", "'", "'"));
+    }
+
+    private boolean isStatusCodePresent(String status) {
+        if (StringUtils.isBlank(status)) {
+            return false;
+        }
+        return  Arrays.stream(status.split(","))
+                .map(String::trim)
+                .anyMatch(s -> !s.isEmpty());
     }
 }

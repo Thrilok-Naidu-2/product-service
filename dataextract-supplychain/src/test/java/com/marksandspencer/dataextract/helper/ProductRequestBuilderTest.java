@@ -39,7 +39,7 @@ public class ProductRequestBuilderTest {
 		when(parallelProductQueryHelper.getQueryForDeliveryData()).thenReturn("test");
 		ProductRequest actualProductRequest = null;
 		try {
-			actualProductRequest = productRequestBuilder.url(url).extractType(queryType).build("");
+			actualProductRequest = productRequestBuilder.url(url).extractType(queryType).build();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

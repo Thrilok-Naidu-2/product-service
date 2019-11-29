@@ -8,6 +8,7 @@ import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
+import com.marksandspencer.dataextract.helper.ProductStatusValidator;
 import com.marksandspencer.dataextract.service.ParallelDataExtractService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -71,6 +72,9 @@ public class ProductDataExtractControllerTest {
     @Mock
     private DataExtractStatus dataExtractStatus;
 
+    @Mock
+    private ProductStatusValidator productStatusValidator;
+
     @InjectMocks
     private ProductDataExtractController dataExtractController;
 
@@ -113,11 +117,9 @@ public class ProductDataExtractControllerTest {
 
         when(productRequestBuilder.url(anyString())).thenReturn(productRequestBuilder);
         when(productRequestBuilder.extractType(anyString())).thenReturn(productRequestBuilder);
-        try {
-            when(productRequestBuilder.build(any())).thenReturn(productRequest);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        when(productRequestBuilder.status(any())).thenReturn(productRequestBuilder);
+        when(productRequestBuilder.build()).thenReturn(productRequest);
+
     }
 
     private String asJson(final DataExtractResponse response) throws JsonProcessingException {

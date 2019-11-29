@@ -11,6 +11,8 @@ public class ProductRequestBuilder {
 
     private String extractType;
 
+    private String status;
+
     private ParallelProductQueryHelper parallelProductQueryHelper;
 
     public ProductRequestBuilder(ParallelProductQueryHelper parallelProductQueryHelper) {
@@ -27,13 +29,19 @@ public class ProductRequestBuilder {
         return this;
     }
 
-    public ProductRequest build(String status) throws Exception {
-        String query = buildQuery(url, status);
+    public ProductRequestBuilder status(final String status) {
+        this.status = status;
+        return this;
+    }
+
+    public ProductRequest build()  {
+
+        String query = buildQuery(url);
         String allowDiskUse = "true";
         return buildProductRequest(query, allowDiskUse);
     }
 
-    private String buildQuery(String url, String status) throws Exception {
+    private String buildQuery(String url)  {
         String dbQuery = null;
         if (StringUtils.equalsIgnoreCase(extractType, ProductConstant.DELIVERY_DATA)) {
             dbQuery = parallelProductQueryHelper.getQueryForDeliveryData();

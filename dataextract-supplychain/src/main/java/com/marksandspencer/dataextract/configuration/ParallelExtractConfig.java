@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.configuration;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
+import com.marksandspencer.dataextract.helper.ProductStatusValidator;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
@@ -57,6 +58,11 @@ public class ParallelExtractConfig {
     @Bean
     public ProductRequestBuilder productRequestBuilder(ParallelProductQueryHelper parallelProductQueryHelper) {
         return new ProductRequestBuilder(parallelProductQueryHelper);
+    }
+
+    @Bean
+    public ProductStatusValidator productStatusValidator() {
+        return new ProductStatusValidator();
     }
 
 

@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
+
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.testutils.QueryFactory;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,6 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
+
 @ExtendWith(MockitoExtension.class)
 public class ParallelProductQueryHelperTest {
 
@@ -19,7 +21,12 @@ public class ParallelProductQueryHelperTest {
 
 	private ProductRequest productRequest;
 
-	private String status = "05";
+	private String statusCodes = "05,06";
+
+	private String emptyStatus = "";
+
+	private String nullStatus = null;
+
 
 	@BeforeEach
 	public void setUp() {
@@ -34,14 +41,29 @@ public class ParallelProductQueryHelperTest {
 	}
 
 	@Test
-	public void testQueryForSupplyChainMethod() {
+	public void testQueryForSupplyChainMethodWithParameters() {
+
 		String actualQuery = null;
-		try {
-			actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(status);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(status);
+		actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(statusCodes);
+		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(statusCodes);
+		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
+	}
+
+	@Test
+	public void testQueryForSupplyChainMethodWithEmptyParameters() {
+
+		String actualQuery = null;
+		actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(emptyStatus);
+		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(emptyStatus);
+		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
+	}
+
+	@Test
+	public void testQueryForSupplyChainMethodWithoutParameters() {
+
+		String actualQuery = null;
+		actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(nullStatus);
+		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(nullStatus);
 		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
 	}
 
