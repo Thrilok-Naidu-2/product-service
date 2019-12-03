@@ -861,10 +861,10 @@ traits: !include common/common-traits.yaml
         queryParameters:
             status:
               displayName: Status
-              description: Status of the product. User can input single/multiple status codes separated by comma. If no status specified, complete data is extracted.
+              description: SAP lifecycle status of the product. User can input single/multiple SAP status codes separated by comma. If no status specified, full data is extracted.
               type: string
               required: false
-              example: '05,06'
+              example: "05,06"
         responses:
           201:
             body:
