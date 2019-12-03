@@ -23,6 +23,8 @@ public class ParallelProductQueryHelperTest {
 
 	private String statusCodes = "05,06";
 
+	private String singleStatusCode = "06";
+
 	private String emptyStatus = "";
 
 	private String nullStatus = null;
@@ -41,28 +43,33 @@ public class ParallelProductQueryHelperTest {
 	}
 
 	@Test
-	public void testQueryForSupplyChainMethodWithParameters() {
+	public void testQueryForSupplyChainMethodWithMultipleStatus() {
 
-		String actualQuery = null;
-		actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(statusCodes);
+		String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(statusCodes);
 		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(statusCodes);
 		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
 	}
 
 	@Test
-	public void testQueryForSupplyChainMethodWithEmptyParameters() {
+	public void testQueryForSupplyChainMethodWithSingleStatus() {
 
-		String actualQuery = null;
-		actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(emptyStatus);
+		String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(singleStatusCode);
+		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(singleStatusCode);
+		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
+	}
+
+	@Test
+	public void testQueryForSupplyChainMethodWithEmptyStatus() {
+
+		String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(emptyStatus);
 		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(emptyStatus);
 		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
 	}
 
 	@Test
-	public void testQueryForSupplyChainMethodWithoutParameters() {
+	public void testQueryForSupplyChainMethodWithNullStatus() {
 
-		String actualQuery = null;
-		actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(nullStatus);
+		String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(nullStatus);
 		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(nullStatus);
 		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
 	}
