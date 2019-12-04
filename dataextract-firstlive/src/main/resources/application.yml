@@ -173,7 +173,7 @@ processing:
 storage:
   blob:
     account:
-      accountName: esprodedataextractblob
+      accountName: esproddataextractblob
     resourceContext:
       statusEventExtract:
         containerName: prod-productextracts
