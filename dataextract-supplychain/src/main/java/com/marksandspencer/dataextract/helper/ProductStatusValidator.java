@@ -7,7 +7,7 @@ import java.util.Arrays;
 
 public class ProductStatusValidator {
 
-    private final String regex = "01|02|03|04|05|06|07|08";
+    private final String regex = "03|04|05|06|07";
 
     public void validateStatusCode(String status) {
         if (StringUtils.isBlank(status)) {
