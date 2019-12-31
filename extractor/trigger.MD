@@ -37,3 +37,4 @@
 * to redeploy on dev as PR failed
 * trigger new build
 * triggering new build
+* triggering new build
