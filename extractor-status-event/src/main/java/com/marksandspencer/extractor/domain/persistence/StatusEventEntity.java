@@ -31,6 +31,7 @@ public class StatusEventEntity {
     private String productId;
 
     @JsonProperty
+    @Indexed(name = "assortmentListType_1", background = true)
     private String assortmentListType;
 
     @JsonProperty
