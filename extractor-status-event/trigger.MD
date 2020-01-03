@@ -4,4 +4,3 @@
 * trigger for MFS-2301
 * trigger new build
 * trigger boot upgrade build
-* trigger boot upgrade build
