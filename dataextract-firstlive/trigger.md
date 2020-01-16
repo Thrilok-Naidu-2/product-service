@@ -2,3 +2,4 @@
 
 * Trigger pullrequest
 * Trigger springbootupgrade
+* Triggering new build after modifying example.json
