@@ -100,34 +100,6 @@ storage:
     resourceContext:
       statusEventExtract:
         containerName: acceptancetest-productextracts
-
----
-spring:
-  profiles: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      username: esuser
-      database: stage-es-0001
-      authentication-database: admin
-      collectionName: StatusEventEntity_v4
-      replicaset: dev-es-azure-eun-0002-shard-0
-      port: 27017
-
-processing:
-  statusEventExtract:
-    estimatedTimeToCreateInSec: 7200
-
-storage:
-  blob:
-    account:
-      accountName: esstagedataextractblob
-    resourceContext:
-      statusEventExtract:
-        containerName: stage-productextracts
-security:
-  azureConn: true
-
 ---
 spring:
   profiles: dev
@@ -152,33 +124,4 @@ storage:
         containerName: dev-productextracts
 security:
   azureConn: true
-
----
-spring:
-  profiles: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
-      collectionName: StatusEventEntity_v4
-      replicaset: prod-es-azure-eun-0001-shard-0
-      port: 27017
-
-processing:
-  statusEventExtract:
-    estimatedTimeToCreateInSec: 1860
-
-storage:
-  blob:
-    account:
-      accountName: esproddataextractblob
-    resourceContext:
-      statusEventExtract:
-        containerName: prod-productextracts
-
-security:
-  azureConn: true
-
 ---

@@ -79,32 +79,7 @@ spring:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
       version: 4.0.2
 ---
-spring:
-  profiles: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      username: esuser
-      database: stage-es-0001
-      authentication-database: admin
-      replicaset: dev-es-azure-eun-0002-shard-0
-      collectionName: StatusEventEntity_v4
-      deletedProductCollectionName: StatusEventEntityDeletedProduct_v1
-      port: 27017
-security:
-  azureConn: true
 
-
-kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
-  timeout: 10000
-  topic: ProductStatusEvent_1
-  group: stage_product_extractor_status_event_4
-  concurrency: 2
-  handler:
-    baseProductUrl: product-service-stage.dev.platform.mnscorp.net
-
----
 spring:
   profiles: dev
   data:
@@ -130,30 +105,3 @@ kafka:
   handler:
      baseProductUrl: product-service.dev.platform.mnscorp.net
 
----
-spring:
-  profiles: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
-      collectionName: StatusEventEntity_v4
-      deletedProductCollectionName: StatusEventEntityDeletedProduct_v1
-      replicaset: prod-es-azure-eun-0001-shard-0
-      port: 27017
-
-security:
-  azureConn: true
-
-kafka:
-  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
-  timeout: 10000
-  topic: ProductStatusEvent_1
-  group: prod_product_extractor_status_event_4
-  concurrency: 2
-  handler:
-    baseProductUrl: product-service.prod.services.mnscorp.net
-
----
