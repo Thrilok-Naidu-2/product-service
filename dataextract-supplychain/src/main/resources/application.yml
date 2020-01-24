@@ -131,39 +131,6 @@ dataextract:
   kubernetes:
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
-
----
-spring:
-  profiles: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      username: esuser
-      database: stage-es-0001
-      authentication-database: admin
-      collectionName: Product_v4
-      replicaset: dev-es-azure-eun-0002-shard-0
-      customClusterUrl: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      port: 27017
-
-storage:
-  blob:
-    account:
-      accountName: esstagedataextractblob
-    resourceContext:
-      parallelSupplyChainExtract:
-        containerName: stage-productsupplychainextracts
-      parallelDeliveryDataExtract:
-        containerName: stage-productsupplychainextracts
-
-security:
-  azureConn: true
-
-dataextract:
-  kubernetes:
-    namespace:  centralservices-staging
-    configFileName: stage-kubeconfig.yaml
-
 ---
 spring:
   profiles: dev
@@ -193,38 +160,6 @@ dataextract:
   kubernetes:
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
-
----
-spring:
-  profiles: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
-      collectionName: Product_v3_03
-      replicaset: prod-es-azure-eun-0001-shard-0
-      customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      port: 27017
-
-storage:
-  blob:
-    account:
-      accountName: esproddataextractblob
-    resourceContext:
-      parallelSupplyChainExtract:
-        containerName: prod-productsupplychainextracts
-      parallelDeliveryDataExtract:
-        containerName: prod-productsupplychainextracts
-
-security:
-  azureConn: true
-
-dataextract:
-  kubernetes:
-    namespace:  centralservices
-    configFileName: prod-kubeconfig.yaml
 
 ---
 spring:

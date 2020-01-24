@@ -60,23 +60,6 @@ spring:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
       version: 4.0.2
-
----
-spring:
-  profiles: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      username: esuser
-      database: prod-es-0001
-      authentication-database: admin
-      collectionName: Product_v3_06
-      replicaset: dev-es-azure-eun-0002-shard-0
-      port: 27017
-
-security:
-  azureConn: true
-
 ---
 spring:
   profiles: dev
@@ -88,22 +71,6 @@ spring:
       authentication-database: admin
       collectionName: Product_v3_03
       replicaset: dev-es-azure-eun-0001-shard-0
-      port: 27017
-
-security:
-  azureConn: true
-
----
-spring:
-  profiles: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
-      collectionName: Product_06
-      replicaset:  prod-es-azure-eun-0001-shard-0
       port: 27017
 
 security:

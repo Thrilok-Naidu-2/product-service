@@ -163,51 +163,6 @@ referenceDataDelta:
   maxProductChangePercentage: 2147483647 #Integer.MAX_VALUE
 ---
 spring:
-  profiles: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      port: 27017
-      username: esuser
-      database: stage-es-0001
-      authentication-database: admin
-      collectionName: Product_v4
-      productDeletedCollectionName: ProductDeleted_04
-      productReconciliationCollectionName: ProductReconciliation
-      replicaset: dev-es-azure-eun-0002-shard-0
-security:
-  azureConn: true
-
-
-kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
-  timeout: 10000
-  i0016:
-    topic: I0016
-    group: stage_productextractor_18
-  concurrency: 2
-  handler:
-    baseProductUrl: product-service-stage.dev.platform.mnscorp.net
-  referenceDataDeltaEvent:
-    topic: ProductRefDataDeltaEvent
-    enabled: true
-    group: stage_refdata_delta_event_product_group_1
-
-mq:
-  host1: 10.105.61.41
-  host2: 10.105.61.42
-  queue-manager1: AZMQES01
-  queue-manager2: AZMQES02
-  port: 9414
-  queue: MS_AZ.SAP_REF_DATA_I022.STAGE.ERQ
-
-kafkaeventhub:
-  kafka:
-    topic: eventhub
-  scheduler:
-    delay: 3600000
----
-spring:
   profiles: dev
   data:
     mongodb:
@@ -249,53 +204,6 @@ mq:
 kafkaeventhub:
   kafka:
     topic: eventhub_dev
-  scheduler:
-    delay: 3600000
----
-spring:
-  profiles: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      port: 27017
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
-      #collectionName to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
-      collectionName: Product_06
-      productDeletedCollectionName: ProductDeleted_02
-      productReconciliationCollectionName: ProductReconciliation
-      replicaset: prod-es-azure-eun-0001-shard-0
-
-security:
-  azureConn: true
-
-kafka:
-  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
-  timeout: 10000
-  #Topic & Group to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
-  i0016:
-    topic: I0016
-    group: prod_product_08
-  concurrency: 2
-  handler:
-    baseProductUrl: product-service.prod.services.mnscorp.net
-  referenceDataDeltaEvent:
-    topic: ProductRefDataDeltaEvent
-    enabled: true
-    group: prod_refdata_delta_event_product_group_1
-
-mq:
-  host1: 10.105.132.25
-  host2: 10.119.225.25
-  queue-manager1: AZMQES01
-  queue-manager2: AZMQES02
-  port: 9414
-  queue: MS_AZ.SAP_REF_DATA_I022.ERQ
-
-kafkaeventhub:
-  kafka:
-    topic: eventhub
   scheduler:
     delay: 3600000
 ---
