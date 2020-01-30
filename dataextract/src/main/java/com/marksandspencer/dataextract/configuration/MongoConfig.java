@@ -56,7 +56,7 @@ public class MongoConfig {
     public MongoClientOptions mongoClientOptions() {
         return MongoClientOptions
                 .builder()
-                .sslEnabled(azureConn)
+                .sslEnabled(azureConn).sslInvalidHostNameAllowed(true)
                 .applicationName(APPLICATION_NAME_TEST)
                 .maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
     }
