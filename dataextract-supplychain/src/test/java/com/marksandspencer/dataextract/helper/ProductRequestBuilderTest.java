@@ -37,7 +37,12 @@ public class ProductRequestBuilderTest {
 	@Test
 	public void testProductRequest() {
 		when(parallelProductQueryHelper.getQueryForDeliveryData()).thenReturn("test");
-		ProductRequest actualProductRequest = productRequestBuilder.url(url).extractType(queryType).build();
+		ProductRequest actualProductRequest = null;
+		try {
+			actualProductRequest = productRequestBuilder.url(url).extractType(queryType).build();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 		ProductRequest expectedProductRequest = buildProductRequest("true", url, queryType);
 		assertProductRequestIsAsExpected(expectedProductRequest, actualProductRequest);
 	}

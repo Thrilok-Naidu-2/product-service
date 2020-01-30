@@ -94,7 +94,11 @@ public class DeliveryDataExtractControllerTest {
     private void buildProductRequest() {
         when(productRequestBuilder.url(anyString())).thenReturn(productRequestBuilder);
         when(productRequestBuilder.extractType(anyString())).thenReturn(productRequestBuilder);
-        when(productRequestBuilder.build()).thenReturn(productRequest);
+        try {
+            when(productRequestBuilder.build()).thenReturn(productRequest);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @Test
