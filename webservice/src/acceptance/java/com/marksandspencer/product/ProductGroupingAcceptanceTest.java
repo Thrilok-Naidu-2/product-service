@@ -46,7 +46,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
-@ActiveProfiles("test")
 public class ProductGroupingAcceptanceTest {
 
     private static final String ID_1 = "000000021200085001";
