@@ -688,12 +688,12 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
         Product product = products.get(0);
 
-        assertThat(300).isEqualTo(product.getVersion().get(0).getDrainedWeight());
-        assertThat(300).isEqualTo(product.getVersion().get(0).getUnitNetWeight());
+        assertThat(270).isEqualTo(product.getVersion().get(0).getDrainedWeight());
+        assertThat(270).isEqualTo(product.getVersion().get(0).getUnitNetWeight());
         assertThat(300).isEqualTo(product.getVersion().get(1).getDrainedWeight());
         assertThat(300).isEqualTo(product.getVersion().get(1).getUnitNetWeight());
-        assertThat(START_DATE1).isEqualTo(product.getVersion().get(0).getRepStartDate());
-        assertThat(END_DATE1).isEqualTo(product.getVersion().get(0).getRepEndDate());
+        assertThat(START_DATE2).isEqualTo(product.getVersion().get(0).getRepStartDate());
+        assertThat(END_DATE).isEqualTo(product.getVersion().get(0).getRepEndDate());
         assertThat(0).isEqualTo(product.getVersion().get(0).getVersion());
         assertThat(270).isEqualTo(product.getVersion().get(2).getDrainedWeight());
         assertThat(270).isEqualTo(product.getVersion().get(2).getUnitNetWeight());
