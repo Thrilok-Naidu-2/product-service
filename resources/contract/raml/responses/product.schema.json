@@ -87,10 +87,10 @@
         },
         "barcodes": {
           "type": "object",
-          "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN where UoM is the baseUoM.",
+          "description": "Defines the legacy barcode(to be removed). Please refer to version/barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
           "properties": {
             "upc": {
-              "description": "mapped from I0016/ArticleHeader/Article/UoM/MainIntlArticleNo, where I0016/ArticleHeader/Article/UOM/UOM = baseUOM",
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z1, Z2, Z9, ZA, ZF are UPC",
               "type": [
                 "string",
                 "null"
@@ -98,6 +98,7 @@
               "pattern": "^([0-9]{8}|null)$"
             },
             "ean8": {
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZB, ZC are EAN 8",
               "type": [
                 "string",
                 "null"
@@ -105,6 +106,7 @@
               "pattern": "^([0-9]{8}|null)$"
             },
             "ean13": {
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13",
               "type": [
                 "string",
                 "null"
@@ -112,12 +114,14 @@
               "pattern": "^([0-9]{13}|null)$"
             },
             "shortCode": {
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
               "type": [
                 "string",
                 "null"
               ]
             },
             "upcA": {
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A",
               "type": [
                 "string",
                 "null"
@@ -517,12 +521,12 @@
               "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
             },
             "barcodes": {
-              "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
+              "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
               "type": "object",
               "properties": {
 
                 "shortCode": {
-                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
                   "type": "array",
                   "minItems": 1,
                   "items": {
@@ -531,7 +535,7 @@
                   }
                 },
                 "ean13": {
-                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13",
                   "type": "array",
                   "minItems": 1,
                   "items": {
@@ -541,7 +545,7 @@
                   }
                 },
                 "ean8": {
-                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZB, ZC are EAN 8",
                   "type": "array",
                   "minItems": 1,
                   "items": {
@@ -552,7 +556,7 @@
                 },
 
                 "upc": {
-                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z1, Z2, Z9, ZA, ZF are UPC",
                   "type": "array",
                   "minItems": 1,
                   "items": {
@@ -562,7 +566,7 @@
                   }
                 },
                 "upcA": {
-                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM.",
+                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A",
                   "type": "array",
                   "minItems": 1,
                   "items": {
