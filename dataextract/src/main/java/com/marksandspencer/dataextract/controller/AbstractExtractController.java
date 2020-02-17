@@ -2,11 +2,13 @@ package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
+import com.marksandspencer.dataextract.domain.response.MessageResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.exception.ValidationException;
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 import com.marksandspencer.dataextract.helper.ProductRequestValidator;
 import com.marksandspencer.dataextract.service.DataExtractService;
+import com.marksandspencer.utils.exception.ApplicationNameMissing;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -30,6 +32,8 @@ public abstract class AbstractExtractController {
     private ProductRequestBuilder productRequestBuilder;
 
     private ProductRequestValidator productRequestValidator;
+
+    private static final String SEMICOLON = "  ;  ";
 
     protected AbstractExtractController(
             DataExtractService dataExtractService,
@@ -89,11 +93,23 @@ public abstract class AbstractExtractController {
         return new ResponseEntity<>(dataExtractResponse, HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler (ApplicationNameMissing.class)
+    public ResponseEntity<MessageResponse> applicationNameMissingExceptionHandler(final ApplicationNameMissing ex) {
+        String errorRef = logError(ex);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + SEMICOLON + errorRef), HttpStatus.BAD_REQUEST);
+    }
+
     private String getRequestUrl(final HttpServletRequest request) {
         return request.getQueryString() != null ? request.getRequestURI() + "?" + request.getQueryString() : request.getRequestURI();
     }
 
     public void validateDate(final String dateText) {
         productRequestValidator.validateDate(dateText);
+    }
+
+    private String logError(Exception ex) {
+        String errorRef = "Error Reference: " + UUID.randomUUID();
+        logger.error(errorRef, ex);
+        return errorRef;
     }
 }
