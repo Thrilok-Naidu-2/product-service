@@ -10,7 +10,6 @@
                 <levelValue>[ignore]</levelValue>
                 <thread>[ignore]</thread>
             </fieldNames>
-            <customFields>{"app": "product-service"}</customFields>
             <customFields>{"app": "product-service-webservice-aop"}</customFields>
         </encoder>
     </appender>
