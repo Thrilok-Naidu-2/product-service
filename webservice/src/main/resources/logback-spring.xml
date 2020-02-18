@@ -11,7 +11,7 @@
                 <thread>[ignore]</thread>
             </fieldNames>
             <customFields>{"app": "product-service"}</customFields>
-            <customFields>{"app": "product-service-webservice-app"}</customFields>
+            <customFields>{"app": "product-service-webservice-aop"}</customFields>
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
