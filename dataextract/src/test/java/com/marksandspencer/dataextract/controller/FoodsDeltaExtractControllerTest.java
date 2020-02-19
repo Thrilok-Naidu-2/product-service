@@ -9,6 +9,7 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import org.springframework.http.HttpStatus;
 
+
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -20,7 +21,7 @@ public class FoodsDeltaExtractControllerTest extends AbstractExtractControllerTe
 
     private static final String FOOD_DELTA_PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract/foods/delta";
 
-    private static final String VALID_PARAM = "?updatedSince=2019-08-04T12:00:00.00Z";
+    private static final String VALID_PARAM = "?updatedSince=2019-08-04T12:00:00.00Z&applicationName=test";
 
     @InjectMocks
     private ProductExtractController foodsDeltaExtractController;
@@ -37,10 +38,26 @@ public class FoodsDeltaExtractControllerTest extends AbstractExtractControllerTe
 
     @Test
     public void shouldReturnBadRequestForInvalidDateTime() throws Exception {
+
+
         doThrow(ValidationException.class).when(productRequestValidator).validateDate(anyString());
         mockMvc
-                .perform(get(FOOD_DELTA_PRODUCTS_DATAEXTRACT_PATH).param("updatedSince", "2019-08-04"))
+                .perform(get(FOOD_DELTA_PRODUCTS_DATAEXTRACT_PATH).param("updatedSince", "2019-08-04").param("applicationName", "test"))
                 .andExpect(status().is(HttpStatus.BAD_REQUEST.value()));
 
     }
+
+    @Test
+    public void shouldReturnBadRequestForApplicationNameMissing() throws Exception {
+
+        doThrow(ValidationException.class).when(productRequestValidator).validateDate(anyString());
+        mockMvc
+                .perform(get(FOOD_DELTA_PRODUCTS_DATAEXTRACT_PATH).param("updatedSince", "2019-08-04T12:00:00.00Z"))
+                .andExpect(status().is(HttpStatus.BAD_REQUEST.value()));
+
+    }
+
+
+
+
 }
