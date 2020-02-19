@@ -29,7 +29,7 @@ logging:
     ROOT: ERROR
     com.marksandspencer: INFO
     com.mongodb: INFO
-logging.level.product-service-webservice-aop: off
+logging.level.product-service-webservice-aop: TRACE
 eventhub:
   sasKeyName: mfs
   storageAccountName: centralservices

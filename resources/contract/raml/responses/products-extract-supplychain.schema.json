@@ -5,13 +5,24 @@
     "type": "object",
     "properties": {
       "productId": {
-        "$ref": "../responses/product.schema.json#/definitions/product/definitions/productId"
+        "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG, L) Mapping I0016/ArticleHeader/Article/ArticleNo",
+        "type": "string"
       },
       "supplyChainmethod": {
+        "description": "Supply chain type is a field  used to determine the type of supply chain network to which an article is associated with and the network through it is routed across the M&S supply chain. This needs to me mapped to I0016/ArticleHeader/Article/SupplyChainType ",
         "type": "string"
       },
       "status": {
-        "type": "string"
+        "description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus",
+        "type": "string",
+        "enum": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "ND"
+        ]
       }
     },
     "required": [
