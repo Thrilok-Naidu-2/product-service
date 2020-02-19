@@ -1,7 +1,175 @@
 {
-  "$schema": "http://json-schema.org/draft-06/schema#",
+  "definitions": {},
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "http://example.com/root.json",
   "type": "array",
+  "title": "The Root Schema",
   "items": {
-    "$ref": "../responses/product.deleted.schema.json#/properties/product"
+    "$id": "#/items",
+    "type": "object",
+    "title": "The Items Schema",
+    "required": [
+      "productId",
+      "lastUpdatedSource",
+      "status",
+      "assortmentListType",
+      "version"
+    ],
+    "properties": {
+      "productId": {
+        "$id": "#/items/properties/productId",
+        "type": "string",
+        "title": "The Productid Schema",
+        "default": "",
+        "examples": [
+          "111111111100011157"
+        ],
+        "pattern": "^(.*)$"
+      },
+      "lastUpdatedSource": {
+        "$id": "#/items/properties/lastUpdatedSource",
+        "type": "string",
+        "title": "The Lastupdatedsource Schema",
+        "default": "",
+        "examples": [
+          "2018-07-14T14:27:03Z"
+        ],
+        "pattern": "^(.*)$"
+      },
+      "status": {
+        "$id": "#/items/properties/status",
+        "type": "string",
+        "title": "The Status Schema",
+        "default": "",
+        "examples": [
+          "08"
+        ],
+        "pattern": "^(.*)$"
+      },
+      "assortmentListType": {
+        "$id": "#/items/properties/assortmentListType",
+        "type": "string",
+        "title": "The Assortmentlisttype Schema",
+        "default": "",
+        "examples": [
+          "ClothingAndHome"
+        ],
+        "pattern": "^(.*)$"
+      },
+      "version": {
+        "$id": "#/items/properties/version",
+        "type": "array",
+        "title": "The Version Schema",
+        "items": {
+          "$id": "#/items/properties/version/items",
+          "type": "object",
+          "title": "The Items Schema",
+          "required": [
+            "version",
+            "barcodes"
+          ],
+          "properties": {
+            "version": {
+              "$id": "#/items/properties/version/items/properties/version",
+              "type": "integer",
+              "title": "The Version Schema",
+              "default": 0,
+              "examples": [
+                0
+              ]
+            },
+            "barcodes": {
+              "$id": "#/items/properties/version/items/properties/barcodes",
+              "type": "object",
+              "title": "The Barcodes Schema",
+              "required": [
+                "shortCode",
+                "ean13",
+                "ean8",
+                "upc",
+                "upcA"
+              ],
+              "properties": {
+                "shortCode": {
+                  "$id": "#/items/properties/version/items/properties/barcodes/properties/shortCode",
+                  "type": "array",
+                  "title": "The Shortcode Schema",
+                  "items": {
+                    "$id": "#/items/properties/version/items/properties/barcodes/properties/shortCode/items",
+                    "type": "string",
+                    "title": "The Items Schema",
+                    "default": "",
+                    "examples": [
+                      "1234"
+                    ],
+                    "pattern": "^(.*)$"
+                  }
+                },
+                "ean13": {
+                  "$id": "#/items/properties/version/items/properties/barcodes/properties/ean13",
+                  "type": "array",
+                  "title": "The Ean13 Schema",
+                  "items": {
+                    "$id": "#/items/properties/version/items/properties/barcodes/properties/ean13/items",
+                    "type": "string",
+                    "title": "The Items Schema",
+                    "default": "",
+                    "examples": [
+                      "0314675102564"
+                    ],
+                    "pattern": "^(.*)$"
+                  }
+                },
+                "ean8": {
+                  "$id": "#/items/properties/version/items/properties/barcodes/properties/ean8",
+                  "type": "array",
+                  "title": "The Ean8 Schema",
+                  "items": {
+                    "$id": "#/items/properties/version/items/properties/barcodes/properties/ean8/items",
+                    "type": "string",
+                    "title": "The Items Schema",
+                    "default": "",
+                    "examples": [
+                      "02928326"
+                    ],
+                    "pattern": "^(.*)$"
+                  }
+                },
+                "upc": {
+                  "$id": "#/items/properties/version/items/properties/barcodes/properties/upc",
+                  "type": "array",
+                  "title": "The Upc Schema",
+                  "items": {
+                    "$id": "#/items/properties/version/items/properties/barcodes/properties/upc/items",
+                    "type": "string",
+                    "title": "The Items Schema",
+                    "default": "",
+                    "examples": [
+                      "02928326"
+                    ],
+                    "pattern": "^(.*)$"
+                  }
+                },
+                "upcA": {
+                  "$id": "#/items/properties/version/items/properties/barcodes/properties/upcA",
+                  "type": "array",
+                  "title": "The Upca Schema",
+                  "items": {
+                    "$id": "#/items/properties/version/items/properties/barcodes/properties/upcA/items",
+                    "type": "string",
+                    "title": "The Items Schema",
+                    "default": "",
+                    "examples": [
+                      "182289010021"
+                    ],
+                    "pattern": "^(.*)$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }
