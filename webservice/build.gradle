@@ -42,7 +42,7 @@ dependencies {
 }
 
 bootRun {
-    // This line loads all command line arguments into grad
+    // This line loads all command line arguments into gradle
     systemProperties = System.properties
 }
 
