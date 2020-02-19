@@ -31,7 +31,7 @@ dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.9"
     compile "org.javers:javers-core:3.1.0"
     compile "org.apache.httpcomponents:httpclient:4.5.2"
-    compile "com.marksandspencer:common-utils:1.0.68"
+    compile "com.marksandspencer:common-utils:1.0.72"
     compile "org.codehaus.janino:janino:3.0.7"
 
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
@@ -42,7 +42,7 @@ dependencies {
 }
 
 bootRun {
-    // This line loads all command line arguments into gradle
+    // This line loads all command line arguments into grad
     systemProperties = System.properties
 }
 
