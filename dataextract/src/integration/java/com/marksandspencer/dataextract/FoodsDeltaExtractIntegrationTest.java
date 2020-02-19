@@ -73,14 +73,6 @@ public class FoodsDeltaExtractIntegrationTest extends AbstractProductExtractInte
                 .statusCode(HttpStatus.SC_BAD_REQUEST);
     }
 
-    @Test
-    public void shouldReturnStatusOkForApplicationNamePresent() {
-        System.out.println(getBaseUrl() + DATA_EXTRACT_PATH + VALID_PARAM);
-        given().urlEncodingEnabled(false).when()
-                .get(getBaseUrl() + DATA_EXTRACT_PATH + VALID_PARAM)
-                .then()
-                .statusCode(HttpStatus.SC_OK);
-    }
-
+    
 }
 
