@@ -20,14 +20,10 @@
           ]
         },
         "status": {
-          "description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus",
+          "description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Deleted product status is 08. Mapping I0016/ArticleHeader/Article/CreationStatus",
           "type": "string",
           "enum": [
-            "03",
-            "04",
-            "05",
-            "06",
-            "07",
+            "08",
             "NotDefined"
           ]
         },

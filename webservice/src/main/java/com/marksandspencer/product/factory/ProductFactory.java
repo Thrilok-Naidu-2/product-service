@@ -266,7 +266,7 @@ public class ProductFactory {
 		barcodes_2.setEan8("12345678");
 		barcodes_2.setShortCode("123");
 		product.setBarcodes(barcodes_2);
-		product.setStatus("01");
+		product.setStatus("05");
 		product.setProductType(ProductEnums.ProductType.FASHION);
 		product.setStrokeNumber("100");
 		product.setHierarchyLevel8("G10-1000T");
