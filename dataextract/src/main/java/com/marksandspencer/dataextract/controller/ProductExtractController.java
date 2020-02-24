@@ -44,7 +44,7 @@ public class ProductExtractController extends AbstractExtractController {
         return super.getDataExtract(ProductDataExtractConstants.EXTRACT_STATUS_FOOD_RECORD_NAME, request);
     }
 
-    @RequestMapping(value = "/dataextract/foods/delta", method = RequestMethod.GET)
+    @RequestMapping(value = "/dataextract/foods/deltas", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getFoodDeltaDataExtract(final HttpServletRequest request, @RequestParam(value = "updatedSince") final String updatedSince) {
         validateDate(updatedSince);
         return super.getDataExtract(ProductDataExtractConstants.EXTRACT_STATUS_FOOD_DELTA_RECORD_NAME, request, updatedSince);

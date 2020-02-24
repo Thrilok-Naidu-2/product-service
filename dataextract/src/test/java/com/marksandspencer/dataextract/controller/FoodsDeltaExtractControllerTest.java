@@ -19,7 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @MockitoSettings(strictness = Strictness.LENIENT)
 public class FoodsDeltaExtractControllerTest extends AbstractExtractControllerTest {
 
-    private static final String FOOD_DELTA_PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract/foods/delta";
+    private static final String FOOD_DELTA_PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract/foods/deltas";
 
     private static final String VALID_PARAM = "?updatedSince=2019-08-04T12:00:00.00Z&applicationName=test";
 
