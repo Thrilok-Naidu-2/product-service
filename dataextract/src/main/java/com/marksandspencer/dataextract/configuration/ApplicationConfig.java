@@ -58,6 +58,6 @@ public class ApplicationConfig {
 
     @Bean
     public MappedInterceptor getMappedInterceptor(AppNameLoggerInterceptor appNameLoggerInterceptor) {
-        return new MappedInterceptor(new String[] { "/api/products/v1/dataextract/foods/delta"}, appNameLoggerInterceptor);
+        return new MappedInterceptor(new String[] { "/api/products/v1/dataextract/foods/deltas"}, appNameLoggerInterceptor);
     }
 }
