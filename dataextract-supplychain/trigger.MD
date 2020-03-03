@@ -22,3 +22,4 @@
 * triggering build
 * triggering build
 * triggering build
+* triggering build for non-privileged-user test
