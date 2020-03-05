@@ -32,5 +32,5 @@
 * Triggering api-console to fix 'tag_name' of undefined
 * Triggerig build for api console internal url documentation
 * triggering build for schema error
-
+* Triggering api-console for new version roll out
 
