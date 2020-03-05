@@ -17,7 +17,6 @@ spring:
       database: regDB
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
-      productReconciliationCollectionName: ProductReconciliation
       kafkaEventHistoryCollectionName: KafkaEventHistory
       maxConnectionIdleTimeInMs: 1740000
   aop:
@@ -173,7 +172,6 @@ spring:
       authentication-database: admin
       collectionName: Product_v4
       productDeletedCollectionName: ProductDeleted_04
-      productReconciliationCollectionName: ProductReconciliation
       replicaset: dev-es-azure-eun-0002-shard-0
 security:
   azureConn: true
@@ -218,7 +216,6 @@ spring:
       authentication-database: admin
       collectionName: Product_v7
       productDeletedCollectionName: ProductDeleted_v7
-      productReconciliationCollectionName: ProductReconciliation
       replicaset: dev-es-azure-eun-0001-shard-0
 
 security:
@@ -264,7 +261,6 @@ spring:
       #collectionName to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
       collectionName: Product_06
       productDeletedCollectionName: ProductDeleted_02
-      productReconciliationCollectionName: ProductReconciliation
       replicaset: prod-es-azure-eun-0001-shard-0
 
 security:
