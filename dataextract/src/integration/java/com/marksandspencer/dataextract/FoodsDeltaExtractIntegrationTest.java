@@ -18,11 +18,13 @@ public class FoodsDeltaExtractIntegrationTest extends AbstractProductExtractInte
 
     private static final String EXTRACT_NAME = "foodproductdelta";
 
-    private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/foods/delta";
+    private static final String DATA_EXTRACT_PATH = "/api/products/v1/dataextract/foods/deltas";
 
-    private static final String VALID_PARAM = "?updatedSince=2019-08-04T12:00:00.000Z";
+    private static final String VALID_PARAM = "?updatedSince=2019-08-04T12:00:00.000Z&applicationName=test";
 
-    private static final String INVALID_PARAM = "?updatedSince=2019-08-04";
+    private static final String INVALID_PARAM = "?updatedSince=2019-08-04&applicationName=test";
+
+    private static final String APPLICATION_NAME_MISSING_PARAM = "?updatedSince=2019-08-04T12:00:00.000Z";
 
     @Override
     protected String getExtractName() {
@@ -62,4 +64,15 @@ public class FoodsDeltaExtractIntegrationTest extends AbstractProductExtractInte
                 .statusCode(HttpStatus.SC_BAD_REQUEST);
     }
 
+    @Test
+    public void shouldReturnBadRequestForApplicationNameMissing() {
+        System.out.println(getBaseUrl() + DATA_EXTRACT_PATH + APPLICATION_NAME_MISSING_PARAM);
+        given().urlEncodingEnabled(false).when()
+                .get(getBaseUrl() + DATA_EXTRACT_PATH + APPLICATION_NAME_MISSING_PARAM)
+                .then()
+                .statusCode(HttpStatus.SC_BAD_REQUEST);
+    }
+
+
 }
+

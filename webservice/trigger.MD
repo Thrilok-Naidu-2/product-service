@@ -37,4 +37,5 @@
 * trigger build to test updated kubectl version in helm-bash 2
 * triggering new build
 * Trigger new build for soaptest
-* Concourse-load-test (30 /Dec/2019)
+* Concourse-load-test (30 /Dec/2019
+* triggering new build for non-privileged-user test

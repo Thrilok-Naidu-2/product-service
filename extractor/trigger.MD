@@ -39,3 +39,4 @@
 * triggering new build
 * triggering new build
 * triggering new build
+* trigger new build for non-privileged-user test

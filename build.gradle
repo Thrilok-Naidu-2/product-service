@@ -129,6 +129,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
         testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
         testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
+        
 
         testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
         testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
@@ -150,7 +151,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         }
 
         javaApplication {
-            baseImage = "openjdk:11.0.1-jdk-slim"
+            baseImage = "registry-mainframeservices.platform.mnscorp.net/build-infra/openjdk-11.0.3:latest"
             maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
             ports = [8080]
             tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"

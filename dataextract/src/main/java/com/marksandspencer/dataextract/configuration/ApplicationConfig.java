@@ -1,11 +1,13 @@
 package com.marksandspencer.dataextract.configuration;
 
 import com.marksandspencer.dataextract.helper.BlobManagerHelper;
+import com.marksandspencer.utils.interceptor.AppNameLoggerInterceptor;
 import com.marksandspencer.utils.logging.LoggingFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.handler.MappedInterceptor;
 
 @Configuration
 public class ApplicationConfig {
@@ -47,5 +49,15 @@ public class ApplicationConfig {
         filterRegBean.setEnabled(Boolean.TRUE);
         filterRegBean.setName("Requestloggingfilter");
         return filterRegBean;
+    }
+
+    @Bean
+    public AppNameLoggerInterceptor appNameLoggerInterceptor() {
+        return new AppNameLoggerInterceptor();
+    }
+
+    @Bean
+    public MappedInterceptor getMappedInterceptor(AppNameLoggerInterceptor appNameLoggerInterceptor) {
+        return new MappedInterceptor(new String[] { "/api/products/v1/dataextract/foods/deltas"}, appNameLoggerInterceptor);
     }
 }

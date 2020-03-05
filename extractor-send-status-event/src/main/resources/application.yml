@@ -96,32 +96,6 @@ spring:
 
 ---
 spring:
-  profiles: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      username: esuser
-      database: stage-es-0001
-      authentication-database: admin
-      replicaset: dev-es-azure-eun-0002-shard-0
-      port: 27017
-security:
-  azureConn: true
-
-kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
-  timeout: 10000
-  topic: I0016
-  group: stage_productstatusextractor_2
-  concurrency: 2
-  statusEvent:
-    topic: ProductStatusEvent_1
-    enabled: true
-
-baseProductUrl: product-service-stage.dev.platform.mnscorp.net
-
----
-spring:
   profiles: dev
   data:
     mongodb:
@@ -147,31 +121,4 @@ kafka:
 
 baseProductUrl: product-service.dev.platform.mnscorp.net
 
----
-spring:
-  profiles: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
-      replicaset: prod-es-azure-eun-0001-shard-0
-      port: 27017
-
-security:
-  azureConn: true
-
-kafka:
-  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
-  timeout: 10000
-  #Topic & Group to be removed from application.yml. It's passed as javaopts in helm vales and will override this. Please change in Helm.
-  topic: I0016
-  group: prod_productstatusextractor_1
-  concurrency: 2
-  statusEvent:
-    topic: ProductStatusEvent_1
-    enabled: true
-
-baseProductUrl: product-service.prod.services.mnscorp.net
 ---

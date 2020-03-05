@@ -2,3 +2,4 @@
 trigering new build
 triggering new build
 triggering
+* triggering new build for non-privileged-user test

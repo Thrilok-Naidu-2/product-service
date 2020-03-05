@@ -29,7 +29,7 @@ logging:
     ROOT: ERROR
     com.marksandspencer: INFO
     com.mongodb: INFO
-logging.level.product-service-webservice-aop: off
+logging.level.product-service-webservice-aop: TRACE
 eventhub:
   sasKeyName: mfs
   storageAccountName: centralservices
@@ -74,22 +74,6 @@ spring:
 
 ---
 spring:
-  profiles: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      username: esuser
-      database: stage-es-0001
-      authentication-database: admin
-      collectionName: Product_v4
-      replicaset: dev-es-azure-eun-0002-shard-0
-      port: 27017
-
-security:
-  azureConn: true
-
----
-spring:
   profiles: dev
   data:
     mongodb:
@@ -121,19 +105,4 @@ security:
   azureConn: true
 
 ---
-spring:
-  profiles: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
-      collectionName: Product_06
-      replicaset: prod-es-azure-eun-0001-shard-0
-      port: 27017
 
-security:
-  azureConn: true
-
----
