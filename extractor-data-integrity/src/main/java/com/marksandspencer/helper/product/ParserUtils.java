@@ -3,9 +3,6 @@ package com.marksandspencer.helper.product;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.function.Predicate;
 
 /*
@@ -49,7 +46,6 @@ public class ParserUtils {
 
 	public static Predicate<Product> isProductCategorySingleOrSalesSet() {
 		return article -> ("00").equals(article.getProductCategory()) || ("10").equals(article.getProductCategory());
-
 	}
 
 	public static Predicate<Product> isProductCategoryVariant() {
