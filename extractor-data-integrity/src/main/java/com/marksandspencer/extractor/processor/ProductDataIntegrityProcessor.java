@@ -29,7 +29,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("01", "02", "03", "04", "05", "06", "07"));
+	public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
 	public ProductDataIntegrityProcessor(final ProductRepository productRepository) {
 		this.productRepository = productRepository;
@@ -49,13 +49,12 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		List<Product> productList = productRepository.findProductByLastUpdatedSourceBetween(startTime, endTime);
 
-		List<String> iDocsListFromMongo = productList.stream()
-				.map(product -> product.getSourceTransactionId()).distinct()
-				.collect(Collectors.toList());
+		List<String> iDocsListFromMongo = productList.stream().map(product -> product.getSourceTransactionId()).distinct().collect(Collectors.toList());
 
 		final List<String> singleOrSSarticleListFromSap = mdInterface.getMdInterfaceItems()
 				.stream()
 				.filter(ParserUtils.isItemGenericArticle().negate())
+				.filter(mdInterfaceItem -> STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()))
 				.map(item -> item.getArticleNumber())
 				.distinct()
 				.collect(Collectors.toList());
@@ -83,7 +82,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getArticles).collect(Collectors.toList());
 
-		reconcileIDocDetails(mdInterface, iDocsListFromMongo, iDocsListFromSap, fullArticleListFromSap, productList, dataIntegrityResult);
+		reconcileIDocDetails(mdInterface, iDocsListFromMongo, iDocsListFromSap, fullArticleListFromSap, dataIntegrityResult);
 		reconcileSingleOrSalesSetArticles(singleOrSSarticleListFromSap, singleOrSalesSetArticleListFromMongo, dataIntegrityResult);
 		reconcileVariantArticles(variantArticleListFromSap, varArticleListFromMongo, dataIntegrityResult);
 		return dataIntegrityResult;
@@ -92,12 +91,15 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	private void reconcileSingleOrSalesSetArticles(final List<String> articleListFromSap, final List<String> fullSingleOrSSArticleList, final DataIntegrityResult dataIntegrityResult) {
 		logger.info("Count of variant articles in Mongo {}", fullSingleOrSSArticleList.size());
 		logger.info("count of variant articles in sap {}", articleListFromSap.size());
+		List<String> validArticlesFromMongo = new ArrayList<>();
 
 		List<String> difference = new ArrayList<>(articleListFromSap);
 		difference.removeAll(fullSingleOrSSArticleList);
 
+		articleListFromSap.forEach(s -> fullSingleOrSSArticleList.stream().filter(s1 -> s.equals(s1)).forEach(validArticlesFromMongo::add));
+
 		dataIntegrityResult.setSingleOrSSArticleCountInSap(articleListFromSap.size());
-		dataIntegrityResult.setSingleOrSSArticleCountInMongo(fullSingleOrSSArticleList.size());
+		dataIntegrityResult.setSingleOrSSArticleCountInMongo(validArticlesFromMongo.size());
 		dataIntegrityResult.setAdditionalSingleOrSSArticlesInSap(difference);
 	}
 
@@ -105,12 +107,15 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		logger.info("Count of variant articles in Mongo {}", fullVariantArticleList.size());
 		logger.info("count of variant articles in sap {}", articleListFromSap.size());
+		List<String> validArticlesFromMongo = new ArrayList<>();
 
 		List<String> difference = new ArrayList<>(articleListFromSap);
-
 		difference.removeAll(fullVariantArticleList);
+
+		articleListFromSap.forEach(s -> fullVariantArticleList.stream().filter(s1 -> s.equals(s1)).forEach(validArticlesFromMongo::add));
+
 		dataIntegrityResult.setVarArticleCountInSap(articleListFromSap.size());
-		dataIntegrityResult.setVarArticleCountInMongo(fullVariantArticleList.size());
+		dataIntegrityResult.setVarArticleCountInMongo(validArticlesFromMongo.size());
 
 		dataIntegrityResult.setAdditionalVarArticlesInSap(difference);
 	}
@@ -118,23 +123,30 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	/**
 	 * Below method compare Idoc numbers of SAP and DB and store the delta in Reconciliation DB.
 	 */
-	private void reconcileIDocDetails(final I0882Message.MdInterface mdInterface, List<String> iDocsListFromMongo, List<String> iDocsListFromSap, List<ArticleFromSap> fullArticleListFromSap, List<Product> fullProductList, final DataIntegrityResult dataIntegrityResult) {
+	private void reconcileIDocDetails(final I0882Message.MdInterface mdInterface, List<String> iDocsListFromMongo, List<String> iDocsListFromSap, List<ArticleFromSap> fullArticleListFromSap, final DataIntegrityResult dataIntegrityResult) {
 
 		logger.info("Count of IDocs in Mongo {}", iDocsListFromMongo.size());
 		logger.info("count of IDOCs in sap {}", iDocsListFromSap.size());
 
+		List<ArticleFromSap> missingIdocs = new ArrayList<>();
+		List<String> articles = new ArrayList<>();
+
 		List<String> difference = new ArrayList<>(iDocsListFromSap);
 		difference.removeAll(iDocsListFromMongo);
 
-		dataIntegrityResult.setiDocCountInMongo(iDocsListFromMongo.size());
+		int count = iDocsListFromSap.stream().mapToInt(s -> (int) iDocsListFromMongo.stream().filter(s::equals).count()).sum();
+
+		dataIntegrityResult.setiDocCountInMongo(count);
 		dataIntegrityResult.setiDocCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getIdocCount()));
 
-		List<ArticleFromSap> missingIdocs = new ArrayList<>();
+		difference.forEach(s -> fullArticleListFromSap.stream().filter(article -> article.getIdocNumber().equals(s))
+				.forEach(article -> article.getArticles().stream().filter(s1 -> !articles.contains(s1)).forEach(articles::add)));
+
+		List<Product> productList = productRepository.findAllByProductIdIn(articles);
 
 		difference.forEach(s1 -> fullArticleListFromSap.stream().filter(articleFromSap -> articleFromSap.getIdocNumber().equals(s1)).forEach(missingIdocs::add));
 
-		missingIdocs.forEach(articleFromSap -> articleFromSap.getArticles()
-						.forEach(s -> fullProductList.stream()
+		missingIdocs.forEach(articleFromSap -> articleFromSap.getArticles().forEach(s -> productList.stream()
 						.filter(product -> product.getProductId().equals(s) && product.getLastUpdatedSource().isAfter(articleFromSap.getCreatedTimeStamp()))
 						.map(product -> articleFromSap.getIdocNumber()).forEach(difference::remove)));
 
@@ -153,7 +165,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	}
 
 	private List<String> getVariantArticles(List<I0882Message.MdArtVariant> artVariantList) {
-		return artVariantList.stream().map(mdArtVariant -> mdArtVariant.getVariantArticle()).collect(Collectors.toList());
+		return artVariantList.stream().filter(mdArtVariant -> STATUS_CODES_AVAILABLE.contains(mdArtVariant.getCreationStatus())).map(mdArtVariant -> mdArtVariant.getVariantArticle()).collect(Collectors.toList());
 	}
 
 	public static boolean isProductCategorySingleOrSalesSetAndValidToProcess(Product product) {

@@ -70,16 +70,16 @@ public class ProductDataIntegrityProcessorTest {
 
 		DataIntegrityResult dataIntegrityResult = dataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 
-		Assertions.assertEquals(6, dataIntegrityResult.getiDocCountInMongo());
+		Assertions.assertEquals(5, dataIntegrityResult.getiDocCountInMongo());
 		Assertions.assertEquals(9371, dataIntegrityResult.getiDocCountInSap());
 		Assertions.assertEquals(33, dataIntegrityResult.getAdditionalIDocsInSap().size());
 
 		Assertions.assertEquals(16, dataIntegrityResult.getVarArticleCountInSap());
-		Assertions.assertEquals(6, dataIntegrityResult.getVarArticleCountInMongo());
+		Assertions.assertEquals(5, dataIntegrityResult.getVarArticleCountInMongo());
 		Assertions.assertEquals(11, dataIntegrityResult.getAdditionalVarArticlesInSap().size());
 
 		Assertions.assertEquals(35, dataIntegrityResult.getSingleOrSSArticleCountInSap());
-		Assertions.assertEquals(5, dataIntegrityResult.getSingleOrSSArticleCountInMongo());
+		Assertions.assertEquals(4, dataIntegrityResult.getSingleOrSSArticleCountInMongo());
 		Assertions.assertEquals(31, dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().size());
 	}
 }

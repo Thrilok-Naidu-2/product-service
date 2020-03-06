@@ -74,25 +74,21 @@ public class DataIntegrityResultFactory {
 		Product product2 = createVariantProduct(SOURCE_TRANSACTION_ID, "000000020031060003");
 		Product product3 = createVariantProduct(SOURCE_TRANSACTION_ID, "000000020031060004");
 		Product product4 = createVariantProduct(SOURCE_TRANSACTION_ID, "000000020031060005");
-		Product product5 = createVariantProduct(SOURCE_TRANSACTION_ID, "000000020031060006");
 
 		Product product6 = createSingleOrSSArticle("0000001260934289", "000000000060029668");
 		Product product7 = createSingleOrSSArticle("0000001260934288", "000000000020085678");
 		Product product8 = createSingleOrSSArticle("0000001260934278", "000000000060000171");
 		Product product9 = createSingleOrSSArticle("0000001260934277", "000000000060019392");
-		Product product10 = createSingleOrSSArticle("0000001260934200", "000000000060019300");
 
 		productList.add(product);
 		productList.add(product1);
 		productList.add(product2);
 		productList.add(product3);
 		productList.add(product4);
-		productList.add(product5);
 		productList.add(product6);
 		productList.add(product7);
 		productList.add(product8);
 		productList.add(product9);
-		productList.add(product10);
 
 		return productList;
 	}

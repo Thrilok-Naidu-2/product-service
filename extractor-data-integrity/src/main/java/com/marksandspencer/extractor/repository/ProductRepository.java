@@ -12,4 +12,6 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 
 	List<Product> findProductByLastUpdatedSourceBetween(Instant startTime, Instant endTime);
 
+	List<Product> findAllByProductIdIn(List<String> articles);
 }
+
