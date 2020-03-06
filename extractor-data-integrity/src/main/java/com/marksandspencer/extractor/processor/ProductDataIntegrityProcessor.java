@@ -47,9 +47,6 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		final List<String> iDocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
 		logger.info("Count of IDocs from Sap {}", iDocsListFromSap.size());
 
-		List<Product> productList = productRepository.findProductByLastUpdatedSourceBetween(startTime, endTime);
-
-		List<String> iDocsListFromMongo = productList.stream().map(product -> product.getSourceTransactionId()).distinct().collect(Collectors.toList());
 
 		final List<String> singleOrSSarticleListFromSap = mdInterface.getMdInterfaceItems()
 				.stream()
@@ -67,6 +64,13 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.flatMap(List::stream)
 				.distinct()
 				.collect(Collectors.toList());
+
+		List<String> fullArticleList = new ArrayList<>(singleOrSSarticleListFromSap);
+		fullArticleList.addAll(variantArticleListFromSap);
+
+		List<Product> productList = productRepository.findProductByLastUpdatedSourceBetweenAndProductIdIn(startTime, endTime, fullArticleList);
+
+		List<String> iDocsListFromMongo = productList.stream().map(product -> product.getSourceTransactionId()).distinct().collect(Collectors.toList());
 
 		final List<String> singleOrSalesSetArticleListFromMongo = productList.stream()
 				.filter(product -> isProductCategorySingleOrSalesSetAndValidToProcess(product))
@@ -96,10 +100,8 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> difference = new ArrayList<>(articleListFromSap);
 		difference.removeAll(fullSingleOrSSArticleList);
 
-		articleListFromSap.forEach(s -> fullSingleOrSSArticleList.stream().filter(s1 -> s.equals(s1)).forEach(validArticlesFromMongo::add));
-
 		dataIntegrityResult.setSingleOrSSArticleCountInSap(articleListFromSap.size());
-		dataIntegrityResult.setSingleOrSSArticleCountInMongo(validArticlesFromMongo.size());
+		dataIntegrityResult.setSingleOrSSArticleCountInMongo(fullSingleOrSSArticleList.size());
 		dataIntegrityResult.setAdditionalSingleOrSSArticlesInSap(difference);
 	}
 
@@ -107,15 +109,12 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		logger.info("Count of variant articles in Mongo {}", fullVariantArticleList.size());
 		logger.info("count of variant articles in sap {}", articleListFromSap.size());
-		List<String> validArticlesFromMongo = new ArrayList<>();
 
 		List<String> difference = new ArrayList<>(articleListFromSap);
 		difference.removeAll(fullVariantArticleList);
 
-		articleListFromSap.forEach(s -> fullVariantArticleList.stream().filter(s1 -> s.equals(s1)).forEach(validArticlesFromMongo::add));
-
 		dataIntegrityResult.setVarArticleCountInSap(articleListFromSap.size());
-		dataIntegrityResult.setVarArticleCountInMongo(validArticlesFromMongo.size());
+		dataIntegrityResult.setVarArticleCountInMongo(fullVariantArticleList.size());
 
 		dataIntegrityResult.setAdditionalVarArticlesInSap(difference);
 	}
@@ -147,8 +146,8 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		difference.forEach(s1 -> fullArticleListFromSap.stream().filter(articleFromSap -> articleFromSap.getIdocNumber().equals(s1)).forEach(missingIdocs::add));
 
 		missingIdocs.forEach(articleFromSap -> articleFromSap.getArticles().forEach(s -> productList.stream()
-						.filter(product -> product.getProductId().equals(s) && product.getLastUpdatedSource().isAfter(articleFromSap.getCreatedTimeStamp()))
-						.map(product -> articleFromSap.getIdocNumber()).forEach(difference::remove)));
+				.filter(product -> product.getProductId().equals(s) && product.getLastUpdatedSource().isAfter(articleFromSap.getCreatedTimeStamp()))
+				.map(product -> articleFromSap.getIdocNumber()).forEach(difference::remove)));
 
 		dataIntegrityResult.setAdditionalIDocsInSap(difference);
 	}

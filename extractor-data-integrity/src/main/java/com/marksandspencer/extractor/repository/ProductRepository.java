@@ -10,7 +10,7 @@ import java.util.List;
 @Repository
 public interface ProductRepository extends MongoRepository<Product, String> {
 
-	List<Product> findProductByLastUpdatedSourceBetween(Instant startTime, Instant endTime);
+	List<Product> findProductByLastUpdatedSourceBetweenAndProductIdIn(Instant startTime, Instant endTime, List<String> articles);
 
 	List<Product> findAllByProductIdIn(List<String> articles);
 }
