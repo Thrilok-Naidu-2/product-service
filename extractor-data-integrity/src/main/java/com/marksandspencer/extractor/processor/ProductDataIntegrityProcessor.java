@@ -100,7 +100,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> difference = new ArrayList<>(articleListFromSap);
 		difference.removeAll(fullSingleOrSSArticleList);
 
-		if (!difference.isEmpty()) {
+		if (difference.size() > 0) {
 			validArticlesFromMongo = productRepository.findAllByProductIdIn(difference);
 			validArticlesFromMongo.forEach(product -> fullSingleOrSSListFromSap.stream().filter(product1 -> product.getProductId().equals(product1.getProductId()) && product.getLastUpdatedSource().compareTo(product1.getLastUpdatedSource()) < 0)
 					.map(product1 -> product).forEach(validArticlesFromMongo::remove));
@@ -122,7 +122,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> difference = new ArrayList<>(articleListFromSap);
 		difference.removeAll(fullVariantArticleList);
 
-		if (!difference.isEmpty()) {
+		if (difference.size() > 0) {
 			validArticlesFromMongo = productRepository.findAllByProductIdIn(difference);
 			validArticlesFromMongo.forEach(product -> fullVariantListFromSap.stream().filter(product1 -> product.getProductId().equals(product1.getProductId()) && product.getLastUpdatedSource().compareTo(product1.getLastUpdatedSource()) < 0)
 					.map(product1 -> product).forEach(validArticlesFromMongo::remove));
