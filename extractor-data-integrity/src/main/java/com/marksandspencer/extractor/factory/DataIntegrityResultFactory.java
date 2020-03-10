@@ -79,6 +79,8 @@ public class DataIntegrityResultFactory {
 		Product product7 = createSingleOrSSArticle("0000001260934288", "000000000020085678");
 		Product product8 = createSingleOrSSArticle("0000001260934278", "000000000060000171");
 		Product product9 = createSingleOrSSArticle("0000001260934277", "000000000060019392");
+		Product product10 = createSingleOrSSArticle("0000001260934282", "000000000021126754");
+		product10.setLastUpdatedSource(retrieveTimeStamp("20200615000000"));
 
 		productList.add(product);
 		productList.add(product1);
@@ -89,6 +91,7 @@ public class DataIntegrityResultFactory {
 		productList.add(product7);
 		productList.add(product8);
 		productList.add(product9);
+		productList.add(product10);
 
 		return productList;
 	}

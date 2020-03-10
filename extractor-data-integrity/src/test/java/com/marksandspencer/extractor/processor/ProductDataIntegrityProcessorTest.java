@@ -72,14 +72,14 @@ public class ProductDataIntegrityProcessorTest {
 
 		Assertions.assertEquals(5, dataIntegrityResult.getiDocCountInMongo());
 		Assertions.assertEquals(9371, dataIntegrityResult.getiDocCountInSap());
-		Assertions.assertEquals(33, dataIntegrityResult.getAdditionalIDocsInSap().size());
+		Assertions.assertEquals(32, dataIntegrityResult.getAdditionalIDocsInSap().size());
 
 		Assertions.assertEquals(16, dataIntegrityResult.getVarArticleCountInSap());
 		Assertions.assertEquals(5, dataIntegrityResult.getVarArticleCountInMongo());
 		Assertions.assertEquals(11, dataIntegrityResult.getAdditionalVarArticlesInSap().size());
 
 		Assertions.assertEquals(35, dataIntegrityResult.getSingleOrSSArticleCountInSap());
-		Assertions.assertEquals(4, dataIntegrityResult.getSingleOrSSArticleCountInMongo());
-		Assertions.assertEquals(31, dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().size());
+		Assertions.assertEquals(5, dataIntegrityResult.getSingleOrSSArticleCountInMongo());
+		Assertions.assertEquals(30, dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().size());
 	}
 }
