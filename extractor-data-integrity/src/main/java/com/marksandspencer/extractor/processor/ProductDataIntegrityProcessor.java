@@ -79,7 +79,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		if (!difference.isEmpty()) {
 			List<Product> updatedProducts = retrieveUpdatedProducts(difference, fullSingleOrSSListFromSap);
 			difference.removeAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
-			articleListFromMongo.addAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
+			articleListFromMongo.addAll(updatedProducts.stream().filter(product -> !articleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
 		}
 
 		dataIntegrityResult.setSingleOrSSArticleCountInSap(articleListFromSap.size());
@@ -98,7 +98,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		if (!difference.isEmpty()) {
 			List<Product> updatedProducts = retrieveUpdatedProducts(difference, fullVariantListFromSap);
 			difference.removeAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
-			variantArticleListFromMongo.addAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
+			variantArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !variantArticleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
 		}
 
 		dataIntegrityResult.setVarArticleCountInSap(articleListFromSap.size());
