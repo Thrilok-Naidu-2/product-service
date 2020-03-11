@@ -72,7 +72,6 @@ public class DataIntegrityResult {
 	private Instant lastUpdated;
 
 	@JsonProperty
-	@LastModifiedDate
 	@Indexed(name = "lastUpdatedSource_1", background = true)
 	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 	@JsonSerialize(using = CustomInstantIsoSerializer.class)

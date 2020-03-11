@@ -41,29 +41,14 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	@Override
 	public DataIntegrityResult getDataIntegrityResult(final I0882Message.MdInterface mdInterface, Instant startTime, Instant endTime) {
 
-
 		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
 
 		final List<String> iDocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
 		logger.info("Count of IDocs from Sap {}", iDocsListFromSap.size());
 
+		final List<String> singleOrSSarticleListFromSap = retrieveSingleOrSSarticleIdsFromSap(mdInterface);
 
-		final List<String> singleOrSSarticleListFromSap = mdInterface.getMdInterfaceItems()
-				.stream()
-				.filter(ParserUtils.isItemGenericArticle().negate())
-				.filter(mdInterfaceItem -> STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()))
-				.map(item -> item.getArticleNumber())
-				.distinct()
-				.collect(Collectors.toList());
-
-		final List<String> variantArticleListFromSap = mdInterface.getMdInterfaceItems()
-				.stream()
-				.map(I0882Message.MdInterfaceItem::getMdArtVariants)
-				.filter(Objects::nonNull)
-				.map(artVariantList -> getVariantArticles(artVariantList))
-				.flatMap(List::stream)
-				.distinct()
-				.collect(Collectors.toList());
+		final List<String> variantArticleListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
 
 		List<String> fullArticleList = new ArrayList<>(singleOrSSarticleListFromSap);
 		fullArticleList.addAll(variantArticleListFromSap);
@@ -72,17 +57,9 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		List<String> iDocsListFromMongo = productList.stream().map(product -> product.getSourceTransactionId()).distinct().collect(Collectors.toList());
 
-		final List<String> singleOrSalesSetArticleListFromMongo = productList.stream()
-				.filter(product -> isProductCategorySingleOrSalesSetAndValidToProcess(product))
-				.map(item -> item.getProductId())
-				.distinct()
-				.collect(Collectors.toList());
+		final List<String> singleOrSalesSetArticleListFromMongo = retrieveSingleOrSSarticleIdsFromMongo(productList);
 
-		final List<String> varArticleListFromMongo = productList.stream()
-				.filter(product -> isProductCategoryVariantAndValidToProcess(product))
-				.map(item -> item.getProductId())
-				.distinct()
-				.collect(Collectors.toList());
+		final List<String> varArticleListFromMongo = retrieveVariantArticleIdsFromMongo(productList);
 
 		List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getArticles).collect(Collectors.toList());
 
@@ -92,46 +69,40 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		return dataIntegrityResult;
 	}
 
-	private void reconcileSingleOrSalesSetArticles(final List<String> articleListFromSap, final List<String> fullSingleOrSSArticleList, final DataIntegrityResult dataIntegrityResult, final List<Product> fullSingleOrSSListFromSap) {
-		logger.info("Count of variant articles in Mongo {}", fullSingleOrSSArticleList.size());
+	private void reconcileSingleOrSalesSetArticles(final List<String> articleListFromSap, final List<String> articleListFromMongo, final DataIntegrityResult dataIntegrityResult, final List<Product> fullSingleOrSSListFromSap) {
+		logger.info("Count of variant articles in Mongo {}", articleListFromMongo.size());
 		logger.info("count of variant articles in sap {}", articleListFromSap.size());
-		List<Product> validArticlesFromMongo;
 
 		List<String> difference = new ArrayList<>(articleListFromSap);
-		difference.removeAll(fullSingleOrSSArticleList);
+		difference.removeAll(articleListFromMongo);
 
-		if (difference.size() > 0) {
-			validArticlesFromMongo = productRepository.findAllByProductIdIn(difference);
-			validArticlesFromMongo.forEach(product -> fullSingleOrSSListFromSap.stream().filter(product1 -> product.getProductId().equals(product1.getProductId()) && product.getLastUpdatedSource().compareTo(product1.getLastUpdatedSource()) < 0)
-					.map(product1 -> product).forEach(validArticlesFromMongo::remove));
-			difference.removeAll(validArticlesFromMongo.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
-			fullSingleOrSSArticleList.addAll(validArticlesFromMongo.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
+		if (!difference.isEmpty()) {
+			List<Product> updatedProducts = retrieveUpdatedProducts(difference, fullSingleOrSSListFromSap);
+			difference.removeAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
+			articleListFromMongo.addAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
 		}
 
 		dataIntegrityResult.setSingleOrSSArticleCountInSap(articleListFromSap.size());
-		dataIntegrityResult.setSingleOrSSArticleCountInMongo(fullSingleOrSSArticleList.size());
+		dataIntegrityResult.setSingleOrSSArticleCountInMongo(articleListFromMongo.size());
 		dataIntegrityResult.setAdditionalSingleOrSSArticlesInSap(difference);
 	}
 
-	private void reconcileVariantArticles(final List<String> articleListFromSap, final List<String> fullVariantArticleList, final DataIntegrityResult dataIntegrityResult, final List<Product> fullVariantListFromSap) {
+	private void reconcileVariantArticles(final List<String> articleListFromSap, final List<String> variantArticleListFromMongo, final DataIntegrityResult dataIntegrityResult, final List<Product> fullVariantListFromSap) {
 
-		logger.info("Count of variant articles in Mongo {}", fullVariantArticleList.size());
+		logger.info("Count of variant articles in Mongo {}", variantArticleListFromMongo.size());
 		logger.info("count of variant articles in sap {}", articleListFromSap.size());
-		List<Product> validArticlesFromMongo;
 
 		List<String> difference = new ArrayList<>(articleListFromSap);
-		difference.removeAll(fullVariantArticleList);
+		difference.removeAll(variantArticleListFromMongo);
 
-		if (difference.size() > 0) {
-			validArticlesFromMongo = productRepository.findAllByProductIdIn(difference);
-			validArticlesFromMongo.forEach(product -> fullVariantListFromSap.stream().filter(product1 -> product.getProductId().equals(product1.getProductId()) && product.getLastUpdatedSource().compareTo(product1.getLastUpdatedSource()) < 0)
-					.map(product1 -> product).forEach(validArticlesFromMongo::remove));
-			difference.removeAll(validArticlesFromMongo.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
-			fullVariantArticleList.addAll(validArticlesFromMongo.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
+		if (!difference.isEmpty()) {
+			List<Product> updatedProducts = retrieveUpdatedProducts(difference, fullVariantListFromSap);
+			difference.removeAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
+			variantArticleListFromMongo.addAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
 		}
 
 		dataIntegrityResult.setVarArticleCountInSap(articleListFromSap.size());
-		dataIntegrityResult.setVarArticleCountInMongo(fullVariantArticleList.size());
+		dataIntegrityResult.setVarArticleCountInMongo(variantArticleListFromMongo.size());
 
 		dataIntegrityResult.setAdditionalVarArticlesInSap(difference);
 	}
@@ -193,7 +164,6 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	}
 
 	private List<Product> getFullSingleOrSSArticleFromSap(final I0882Message.MdInterface mdInterface) {
-
 		return mdInterface.getMdInterfaceItems().stream().filter(ParserUtils.isItemGenericArticle().negate())
 				.filter(mdInterfaceItem -> STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()))
 				.map(item -> {
@@ -213,6 +183,44 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 			variantArticleListFromSap.add(product);
 		}));
 		return variantArticleListFromSap;
+	}
+
+	private List<String> retrieveSingleOrSSarticleIdsFromSap(final I0882Message.MdInterface mdInterface) {
+		return mdInterface.getMdInterfaceItems().stream().filter(ParserUtils.isItemGenericArticle().negate())
+				.filter(mdInterfaceItem -> STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()))
+				.map(item -> item.getArticleNumber())
+				.distinct()
+				.collect(Collectors.toList());
+	}
+
+	private List<String> retrieveVariantArticleIdsFromSap(final I0882Message.MdInterface mdInterface) {
+		return mdInterface.getMdInterfaceItems().stream().map(I0882Message.MdInterfaceItem::getMdArtVariants).filter(Objects::nonNull)
+				.map(artVariantList -> getVariantArticles(artVariantList))
+				.flatMap(List::stream)
+				.distinct()
+				.collect(Collectors.toList());
+	}
+
+	private List<String> retrieveSingleOrSSarticleIdsFromMongo(List<Product> productList) {
+		return productList.stream().filter(product -> isProductCategorySingleOrSalesSetAndValidToProcess(product))
+				.map(item -> item.getProductId())
+				.distinct()
+				.collect(Collectors.toList());
+	}
+
+	private List<String> retrieveVariantArticleIdsFromMongo(List<Product> productList) {
+		return productList.stream().filter(product -> isProductCategoryVariantAndValidToProcess(product))
+				.map(item -> item.getProductId())
+				.distinct()
+				.collect(Collectors.toList());
+	}
+
+	private List<Product> retrieveUpdatedProducts(List<String> difference, List<Product> articleListFromSap) {
+		List<Product> updatedProducts = new ArrayList<>();
+		List<Product> articlesFromMongo = productRepository.findAllByProductIdIn(difference);
+		articlesFromMongo.forEach(articleFromMongo -> articleListFromSap.stream().filter(articleFromSap -> articleFromMongo.getProductId().equals(articleFromSap.getProductId()) && articleFromMongo.getLastUpdatedSource().compareTo(articleFromSap.getLastUpdatedSource()) >= 0)
+				.map(product1 -> articleFromMongo).forEach(updatedProducts::add));
+		return updatedProducts;
 	}
 }
 
