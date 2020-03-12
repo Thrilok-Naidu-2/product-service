@@ -76,14 +76,16 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> difference = new ArrayList<>(articleListFromSap);
 		difference.removeAll(articleListFromMongo);
 
+		List<String> validArticleListFromMongo = articleListFromSap.stream().filter(articleListFromMongo::contains).collect(Collectors.toList());
+
 		if (!difference.isEmpty()) {
 			List<Product> updatedProducts = retrieveUpdatedProducts(difference, fullSingleOrSSListFromSap);
 			difference.removeAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
-			articleListFromMongo.addAll(updatedProducts.stream().filter(product -> !articleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
+			validArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !articleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
 		}
 
 		dataIntegrityResult.setSingleOrSSArticleCountInSap(articleListFromSap.size());
-		dataIntegrityResult.setSingleOrSSArticleCountInMongo(articleListFromMongo.size());
+		dataIntegrityResult.setSingleOrSSArticleCountInMongo(validArticleListFromMongo.size());
 		dataIntegrityResult.setAdditionalSingleOrSSArticlesInSap(difference);
 	}
 
@@ -95,14 +97,16 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> difference = new ArrayList<>(articleListFromSap);
 		difference.removeAll(variantArticleListFromMongo);
 
+		List<String> validArticleListFromMongo = articleListFromSap.stream().filter(variantArticleListFromMongo::contains).collect(Collectors.toList());
+
 		if (!difference.isEmpty()) {
 			List<Product> updatedProducts = retrieveUpdatedProducts(difference, fullVariantListFromSap);
 			difference.removeAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
-			variantArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !variantArticleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
+			validArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !variantArticleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
 		}
 
 		dataIntegrityResult.setVarArticleCountInSap(articleListFromSap.size());
-		dataIntegrityResult.setVarArticleCountInMongo(variantArticleListFromMongo.size());
+		dataIntegrityResult.setVarArticleCountInMongo(validArticleListFromMongo.size());
 
 		dataIntegrityResult.setAdditionalVarArticlesInSap(difference);
 	}
