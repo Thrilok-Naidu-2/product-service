@@ -16,8 +16,10 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Component
@@ -81,7 +83,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		if (!difference.isEmpty()) {
 			List<Product> updatedProducts = retrieveUpdatedProducts(difference, fullSingleOrSSListFromSap);
 			difference.removeAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
-			validArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !articleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
+			validArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !validArticleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
 		}
 
 		dataIntegrityResult.setSingleOrSSArticleCountInSap(articleListFromSap.size());
@@ -102,7 +104,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		if (!difference.isEmpty()) {
 			List<Product> updatedProducts = retrieveUpdatedProducts(difference, fullVariantListFromSap);
 			difference.removeAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
-			validArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !variantArticleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
+			validArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !validArticleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
 		}
 
 		dataIntegrityResult.setVarArticleCountInSap(articleListFromSap.size());
@@ -220,9 +222,13 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	}
 
 	private List<Product> retrieveUpdatedProducts(List<String> difference, List<Product> articleListFromSap) {
+		final Collection<Product> distinctProductListFromSap = articleListFromSap.stream().collect(Collectors.toMap(Product::getProductId,
+				Function.identity(),
+				(first, second) -> first.getLastUpdatedSource().isAfter(second.getLastUpdatedSource()) ? first : second
+		)).values();
 		List<Product> updatedProducts = new ArrayList<>();
 		List<Product> articlesFromMongo = productRepository.findAllByProductIdIn(difference);
-		articlesFromMongo.forEach(articleFromMongo -> articleListFromSap.stream().filter(articleFromSap -> articleFromMongo.getProductId().equals(articleFromSap.getProductId()) && articleFromMongo.getLastUpdatedSource().compareTo(articleFromSap.getLastUpdatedSource()) >= 0)
+		articlesFromMongo.forEach(articleFromMongo -> distinctProductListFromSap.stream().filter(articleFromSap -> articleFromMongo.getProductId().equals(articleFromSap.getProductId()) && articleFromMongo.getLastUpdatedSource().compareTo(articleFromSap.getLastUpdatedSource()) >= 0)
 				.map(product1 -> articleFromMongo).forEach(updatedProducts::add));
 		return updatedProducts;
 	}
