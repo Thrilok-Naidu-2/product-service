@@ -205,6 +205,48 @@
       "product": "G8-T0114V",
       "merchandising": "A11020210"
     },
+    "productHierarchies" : [
+      {
+        "nodeId" : "G8-T8681M",
+        "nodeDescription" : "TG 3PP SHORTIE",
+        "level" : "08"
+      },
+      {
+        "nodeId" : "G7-T8681",
+        "nodeDescription" : "TG ND/SHORTIES",
+        "level" : "07"
+      },
+      {
+        "nodeId" : "G6-T8615",
+        "nodeDescription" : "TODDLER GIRLS",
+        "level" : "06"
+      },
+      {
+        "nodeId" : "G5-T86",
+        "nodeDescription" : "KIDS NIGHTWEAR",
+        "level" : "05"
+      },
+      {
+        "nodeId" : "G4-25",
+        "nodeDescription" : "Kids Essentials",
+        "level" : "04"
+      },
+      {
+        "nodeId" : "G3-04",
+        "nodeDescription" : "KIDSWEAR",
+        "level" : "03"
+      },
+      {
+        "nodeId" : "G2-GM",
+        "nodeDescription" : "GM",
+        "level" : "02"
+      },
+      {
+        "nodeId" : "MS",
+        "nodeDescription" : "Marks and Spencer",
+        "level" : "01"
+      }
+    ],
     "pack": [
       {
         "packID": "000000022422218004DIS"
@@ -411,6 +453,48 @@
       "product": "G8-T0114V",
       "merchandising": "A11020210"
     },
+    "productHierarchies" : [
+      {
+        "nodeId" : "G8-T4363E",
+        "nodeDescription" : "PLAIN WOVEN",
+        "level" : "08"
+      },
+      {
+        "nodeId" : "G7-T43613",
+        "nodeDescription" : "SMART WOVEN",
+        "level" : "07"
+      },
+      {
+        "nodeId" : "G6-T4360",
+        "nodeDescription" : "M&S COLLECTION WOVEN",
+        "level" : "06"
+      },
+      {
+        "nodeId" : "G5-T43",
+        "nodeDescription" : "WOVEN TOPS",
+        "level" : "05"
+      },
+      {
+        "nodeId" : "G4-11",
+        "nodeDescription" : "Women#s Clothing",
+        "level" : "04"
+      },
+      {
+        "nodeId" : "G3-01",
+        "nodeDescription" : "WOMENSWEAR",
+        "level" : "03"
+      },
+      {
+        "nodeId" : "G2-GM",
+        "nodeDescription" : "GM",
+        "level" : "02"
+      },
+      {
+        "nodeId" : "MS",
+        "nodeDescription" : "Marks and Spencer",
+        "level" : "01"
+      }
+    ],
     "pack": [
       {
         "packID": "000000022422218004DIS"
