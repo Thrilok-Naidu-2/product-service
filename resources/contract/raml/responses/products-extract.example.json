@@ -207,7 +207,7 @@
     },
     "productHierarchies" : [
       {
-        "nodeId" : "G8-T8681M",
+        "nodeId" : "G8-T0114V",
         "nodeDescription" : "TG 3PP SHORTIE",
         "level" : "08"
       },
@@ -455,33 +455,33 @@
     },
     "productHierarchies" : [
       {
-        "nodeId" : "G8-T4363E",
-        "nodeDescription" : "PLAIN WOVEN",
+        "nodeId" : "G8-T0114V",
+        "nodeDescription" : "TG 3PP SHORTIE",
         "level" : "08"
       },
       {
-        "nodeId" : "G7-T43613",
-        "nodeDescription" : "SMART WOVEN",
+        "nodeId" : "G7-T8681",
+        "nodeDescription" : "TG ND/SHORTIES",
         "level" : "07"
       },
       {
-        "nodeId" : "G6-T4360",
-        "nodeDescription" : "M&S COLLECTION WOVEN",
+        "nodeId" : "G6-T8615",
+        "nodeDescription" : "TODDLER GIRLS",
         "level" : "06"
       },
       {
-        "nodeId" : "G5-T43",
-        "nodeDescription" : "WOVEN TOPS",
+        "nodeId" : "G5-T86",
+        "nodeDescription" : "KIDS NIGHTWEAR",
         "level" : "05"
       },
       {
-        "nodeId" : "G4-11",
-        "nodeDescription" : "Women#s Clothing",
+        "nodeId" : "G4-25",
+        "nodeDescription" : "Kids Essentials",
         "level" : "04"
       },
       {
-        "nodeId" : "G3-01",
-        "nodeDescription" : "WOMENSWEAR",
+        "nodeId" : "G3-04",
+        "nodeDescription" : "KIDSWEAR",
         "level" : "03"
       },
       {
