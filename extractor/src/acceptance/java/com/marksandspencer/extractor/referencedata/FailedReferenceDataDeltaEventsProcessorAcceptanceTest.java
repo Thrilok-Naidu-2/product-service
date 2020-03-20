@@ -8,17 +8,13 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
-import org.springframework.kafka.listener.ContainerProperties;
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import org.springframework.kafka.listener.KafkaMessageListenerContainer;
-import org.springframework.kafka.listener.MessageListener;
-import org.springframework.kafka.test.EmbeddedKafkaBroker;
-import org.springframework.kafka.test.context.EmbeddedKafka;
-import org.springframework.kafka.test.utils.ContainerTestUtils;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -26,7 +22,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
 import java.util.Collections;
-import java.util.Map;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
@@ -42,14 +37,11 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
-@EmbeddedKafka(topics = {"sample-topic"})
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class FailedReferenceDataDeltaEventsProcessorAcceptanceTest {
 
     private static KafkaMessageListenerContainer<String, String> referenceDataDeltaEventListenerContainer;
 
-    @Autowired
-    public EmbeddedKafkaBroker embeddedKafka;
 
     @Autowired
     FailedEventReprocessor failedEventReprocessor;
@@ -63,10 +55,18 @@ public class FailedReferenceDataDeltaEventsProcessorAcceptanceTest {
     @Autowired
     private FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository;
 
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
+
     @BeforeAll
     public static void setUpBeforeClass() {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     @BeforeEach
@@ -88,13 +88,8 @@ public class FailedReferenceDataDeltaEventsProcessorAcceptanceTest {
     }
 
     private void createKafkaConsumer(final String consumerGroup, final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords) throws Exception {
-        final Map<String, Object> consumerProps = KafkaTestUtils.consumerProps(consumerGroup, "false", embeddedKafka);
-        final DefaultKafkaConsumerFactory<String, String> consumerFactory = new DefaultKafkaConsumerFactory<>(consumerProps);
-        ContainerProperties containerProperties = new ContainerProperties(referenceDataDeltaEventTopic);
-        referenceDataDeltaEventListenerContainer = new KafkaMessageListenerContainer<>(consumerFactory, containerProperties);
-        referenceDataDeltaEventListenerContainer.setupMessageListener((MessageListener<String, String>) record -> referenceDataDeltaEventRecords.add(record));
-        referenceDataDeltaEventListenerContainer.start();
-        ContainerTestUtils.waitForAssignment(referenceDataDeltaEventListenerContainer, 1);
+
+        KAFKA_CONTAINER_EXTENSION.createConsumer();
     }
 
     private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> ReferenceDataDeltaEventRecords) throws InterruptedException, IOException {

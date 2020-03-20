@@ -4,6 +4,13 @@ plugins {
 
 mainClassName = "com.marksandspencer.dataextract.Application"
 
+repositories {
+
+    flatDir {
+        dirs "$rootDir/gradle/dependencies/mq"
+    }
+}
+
 jar {
     enabled = true
     baseName = 'product-dataextract-firstlive-service'
@@ -25,6 +32,8 @@ dependencies {
 
     compile "com.marksandspencer:blob-framework:0.9"
     compile "com.marksandspencer:common-utils:1.0.72"
+
+    testCompile "com.marksandspencer:junit-container-extension:1.0.5"
 
     acceptanceTestCompile group: 'de.flapdoodle.embed', name: 'de.flapdoodle.embed.mongo', version: '2.1.1'
 }

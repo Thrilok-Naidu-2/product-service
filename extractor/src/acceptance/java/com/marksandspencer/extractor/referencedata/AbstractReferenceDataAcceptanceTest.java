@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor.referencedata;
 
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ProductReferenceData;
@@ -12,14 +14,13 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.jms.annotation.EnableJms;
 import org.springframework.jms.core.JmsTemplate;
-import org.springframework.kafka.test.EmbeddedKafkaBroker;
-import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -45,8 +46,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("acceptanceTest")
 @EnableJms
 @DirtiesContext
-@EmbeddedKafka
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductReferenceData> {
 
     protected static final int MAX_WAIT_FOR_MQ_MESSAGE_PROCESSING = 30000;
@@ -63,14 +63,18 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     @Autowired
     private EmbeddedActiveMQ embeddedActiveMQ;
 
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
+
     protected MongoRepository<T, String> referenceDataRepository;
 
     protected abstract MongoRepository<T, String> getReferenceDataRepository();
 
     protected abstract Class<T[]> getReferenceDataArrayClass();
 
-    @Autowired
-    public EmbeddedKafkaBroker embeddedKafka;
 
     @Value("${mq.queue}")
     protected String queue;
@@ -85,6 +89,8 @@ public abstract class AbstractReferenceDataAcceptanceTest<T extends ProductRefer
     public static void setUpBeforeClass() {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     @BeforeEach

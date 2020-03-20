@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.Product;
 import com.marksandspencer.extractor.domain.enums.ChangeTypeEnums;
@@ -16,22 +18,13 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
-import org.springframework.kafka.core.DefaultKafkaProducerFactory;
-import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.core.ProducerFactory;
-import org.springframework.kafka.listener.ContainerProperties;
 import org.springframework.kafka.listener.KafkaMessageListenerContainer;
-import org.springframework.kafka.listener.MessageListener;
-import org.springframework.kafka.test.EmbeddedKafkaBroker;
-import org.springframework.kafka.test.context.EmbeddedKafka;
 
-import org.springframework.kafka.test.utils.ContainerTestUtils;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -42,7 +35,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
@@ -57,8 +49,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
 @ExtendWith(SpringExtension.class)
-@EmbeddedKafka(topics = {"sample-topic"})
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "appender=logstashConsoleAppender", "elasticSearchUrl="})
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "appender=logstashConsoleAppender", "elasticSearchUrl="})
 public class MessageProcessingAcceptanceTest  {
 
     private static final String FILE_NAME_STATUS_04 = "sample-product-status-04.xml";
@@ -85,10 +76,12 @@ public class MessageProcessingAcceptanceTest  {
     @Autowired
     private I0016Parser i0016Parser;
 
-    @Autowired
-    private EmbeddedKafkaBroker embeddedKafka;
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
-    private static KafkaTemplate<Product, String> template;
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
+
 
     private final List<ProductMessage> messages = new ArrayList<>();
 
@@ -96,22 +89,17 @@ public class MessageProcessingAcceptanceTest  {
 
     private String pathToProduct = "product-service-local.dev.platform.mnscorp.net/api/products/v1/details/id/";
 
-    private KafkaTemplate<Product, String> buildKafkaTemplate() {
-        Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
-        ProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        return new KafkaTemplate<>(pf);
-    }
-
     @BeforeAll
     public static void doFirst() {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     @BeforeEach
     public void setUp() {
-        this.template = buildKafkaTemplate();
-        this.template.setDefaultTopic(topic);
+        KAFKA_CONTAINER_EXTENSION.createProducer();
     }
 
     @Test
@@ -155,7 +143,9 @@ public class MessageProcessingAcceptanceTest  {
 
     private void processMessagesIntoProducts() throws InterruptedException {
         for (final ProductMessage message : messages) {
-            putMessageOnKafka(message.getMessage());
+            KAFKA_CONTAINER_EXTENSION.runProducer(topic, message.getMessage());
+            productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            productExtractor.resetLatch();
         }
     }
 
@@ -163,11 +153,6 @@ public class MessageProcessingAcceptanceTest  {
         return i0016Parser.parseMessage(message);
     }
 
-    private void putMessageOnKafka(final String message) throws InterruptedException {
-        template.send(topic, message);
-        productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        productExtractor.resetLatch();
-    }
 
     private class ProductMessage {
 
@@ -191,13 +176,7 @@ public class MessageProcessingAcceptanceTest  {
     }
 
     private void createKafkaConsumer(final String consumerGroup, final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws Exception {
-        final Map<String, Object> consumerProps = KafkaTestUtils.consumerProps(consumerGroup, "false", embeddedKafka);
-        final DefaultKafkaConsumerFactory<String, String> consumerFactory = new DefaultKafkaConsumerFactory<>(consumerProps);
-        ContainerProperties containerProperties = new ContainerProperties(productStatusEventTopic);
-        productStatusEventListenerContainer = new KafkaMessageListenerContainer<>(consumerFactory, containerProperties);
-        productStatusEventListenerContainer.setupMessageListener((MessageListener<String, String>) record -> productStatusEventRecords.add(record));
-        productStatusEventListenerContainer.start();
-        ContainerTestUtils.waitForAssignment(productStatusEventListenerContainer, 1);
+        KAFKA_CONTAINER_EXTENSION.createConsumer();
     }
 
     private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {

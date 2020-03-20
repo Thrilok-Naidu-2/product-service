@@ -1,5 +1,8 @@
 package com.marksandspencer.extractor;
 
+
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.factory.DataIntegrityResultFactory;
 import com.marksandspencer.extractor.kafka.Listener;
@@ -13,15 +16,11 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.core.ProducerFactory;
-import org.springframework.kafka.test.EmbeddedKafkaBroker;
-import org.springframework.kafka.test.context.EmbeddedKafka;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -29,7 +28,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -41,8 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @SpringBootTest
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
-@EmbeddedKafka(topics = {"I0882"})
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class MessageProcessingAcceptanceTest {
 
 	private static final String FILE_NAME_PRODUCT = "sample-I0016.xml";
@@ -54,6 +51,12 @@ public class MessageProcessingAcceptanceTest {
 	public static final String FILE_NAME_PRODUCT_DATE_RANGE_EXCEEDS_MAXIMUM = "sample-I0016-daterange-exceeds-maximum.xml";
 
 	public static final String FILE_NAME_PRODUCT_INVALID_FRANCHISE_NAME = "sample-I0020-invalid-franchise.xml";
+
+	@RegisterExtension
+	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+	@RegisterExtension
+	public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
 	@Value("${kafka.topic}")
 	private String topic;
@@ -71,31 +74,23 @@ public class MessageProcessingAcceptanceTest {
 	private DataIntegrityRepository dataIntegrityRepository;
 
 	@Autowired
-	private EmbeddedKafkaBroker embeddedKafka;
-
-	@Autowired
 	private ProductReconciliationRepository productReconciliationRepository;
 
 	private static KafkaTemplate<DataIntegrityResult, String> template;
 
 	private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 
-	private KafkaTemplate<DataIntegrityResult, String> buildKafkaTemplate() {
-		Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
-		ProducerFactory<DataIntegrityResult, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-		return new KafkaTemplate<>(pf);
-	}
-
 	@BeforeAll
 	public static void setUpBeforeClass() {
 		System.setProperty("appender", "logstashConsoleAppender");
 		System.setProperty("elasticSearchUrl", "");
+		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 	}
 
 	@BeforeEach
 	public void setUp() {
-		this.template = buildKafkaTemplate();
-		this.template.setDefaultTopic(topic);
+		KAFKA_CONTAINER_EXTENSION.createProducer();
 	}
 
 	@AfterEach
@@ -193,12 +188,7 @@ public class MessageProcessingAcceptanceTest {
 
 	private void addMessageToKafkaFromFile(final String fileName) throws InterruptedException {
 		final String fileContents = FileUtils.readFile(fileName);
-		putMessageOnKafka(fileContents);
-	}
-
-
-	private void putMessageOnKafka(final String message) throws InterruptedException {
-		template.send(topic, message);
+		KAFKA_CONTAINER_EXTENSION.runProducer(topic, fileContents);
 		productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 		productExtractor.resetLatch();
 	}
