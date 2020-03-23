@@ -11,8 +11,8 @@ import org.apache.kafka.clients.consumer.Consumer;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
-import org.apache.kafka.common.TopicPartition;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -89,7 +89,9 @@ public class FailedEventsReprocessorAcceptanceTest {
 		consumer.subscribe(Collections.singletonList(productStatusEventTopic));
 		failedEventReprocessor.reprocessFailedProductStatusEvents();
 		final ConsumerRecords<String, String> productStatusEventRecords = consumer.poll(Duration.ofMillis(1000));
-		assertNotNull(productStatusEventRecords.records(new TopicPartition(productStatusEventTopic, 0)).get(0).value(), "Product Status Event not sent");
+		for(ConsumerRecord record: productStatusEventRecords) {
+			assertNotNull( record, "Product Status Event not sent");
+		}
 		assertEquals(Collections.emptyList(), failedProductStatusEventRepository.findAll(), "Reprocessed event not deleted from db");
 		consumer.close();
 	}
