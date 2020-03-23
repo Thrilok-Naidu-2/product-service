@@ -87,32 +87,10 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 		consumer.subscribe(Collections.singletonList(productStatusEventTopic));
-		final int giveUp = 1;
-		int noRecordsCount = 0;
-
 		failedEventReprocessor.reprocessFailedProductStatusEvents();
-
-		while (true) {
-			final ConsumerRecords<String, String> productStatusEventRecords = consumer.poll(Duration.ofMillis(1000));
-
-			if (productStatusEventRecords.count() == 0) {
-				noRecordsCount++;
-				if (noRecordsCount > giveUp) {
-					break;
-				} else {
-					continue;
-				}
-			}
-
-			assertNotNull( productStatusEventRecords.records(new TopicPartition(productStatusEventTopic, 0)).get(0).value(), "Product Status Event not sent");
-			assertEquals( Collections.emptyList(), failedProductStatusEventRepository.findAll(), "Reprocessed event not deleted from db");
-			//assertEquals(consumerRecords.records(new TopicPartition(TEST_TOPIC_NAME, 0)).get(0).value() , TEST_DATA_NAME);
-
-		}
-
-
-
-		//pollKafkaTopicAndAssertEventData(productStatusEventRecords);
+		final ConsumerRecords<String, String> productStatusEventRecords = consumer.poll(Duration.ofMillis(1000));
+		assertNotNull(productStatusEventRecords.records(new TopicPartition(productStatusEventTopic, 0)).get(0).value(), "Product Status Event not sent");
+		assertEquals(Collections.emptyList(), failedProductStatusEventRepository.findAll(), "Reprocessed event not deleted from db");
 		consumer.close();
 	}
 
