@@ -12,6 +12,7 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.I0016Parser;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.utils.files.FileUtils;
+import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -34,6 +35,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -107,7 +109,9 @@ public class MessageProcessingAcceptanceTest  {
 
         final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords = new LinkedBlockingQueue<>();
 
-        createKafkaConsumer("product_status_consumer_group", productStatusEventRecords);
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(productStatusEventTopic));
+        //createKafkaConsumer("product_status_consumer_group", productStatusEventRecords);
 
         addMessageFromFile(FILE_NAME_STATUS_04);
         addMessageFromFile(FILE_NAME_STATUS_05);
@@ -175,9 +179,9 @@ public class MessageProcessingAcceptanceTest  {
 
     }
 
-    private void createKafkaConsumer(final String consumerGroup, final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws Exception {
+   /* private void createKafkaConsumer(final String consumerGroup, final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws Exception {
         KAFKA_CONTAINER_EXTENSION.createConsumer();
-    }
+    }*/
 
     private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
 

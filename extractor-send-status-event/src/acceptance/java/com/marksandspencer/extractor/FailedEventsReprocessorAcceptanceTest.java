@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.factory.events.ProductStatueEventFactory;
 import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
+import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -22,6 +23,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.listener.KafkaMessageListenerContainer;
 
 
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -48,6 +50,9 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 	@Autowired
 	FailedEventReprocessor failedEventReprocessor;
+
+	@Autowired
+	private EmbeddedKafkaBroker embeddedKafka;
 
 	private static KafkaMessageListenerContainer<String, String> productStatusEventListenerContainer;
 
@@ -87,14 +92,36 @@ public class FailedEventsReprocessorAcceptanceTest {
 	@Test
 	public void shouldReprocessFailedEvents() throws Exception {
 		final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords = new LinkedBlockingQueue<>();
-		createKafkaConsumer("product_status_consumer_group", productStatusEventRecords);
+		//createKafkaConsumer("product_status_consumer_group", productStatusEventRecords);
+		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+		consumer.subscribe(Collections.singletonList(productStatusEventTopic));
+		/*final int giveUp = 1;
+		int noRecordsCount = 0;
+
+
+		while (true) {
+			final ConsumerRecords<String, String> consumerRecords = consumer.poll(Duration.ofMillis(1000));
+
+			if (consumerRecords.count() == 0) {
+				noRecordsCount++;
+				if (noRecordsCount > giveUp) {
+					break;
+				} else {
+					continue;
+				}
+			}
+
+			assertEquals(consumerRecords.records(new TopicPartition(TEST_TOPIC_NAME, 0)).get(0).value() , TEST_DATA_NAME);
+			consumer.commitAsync();
+
+		}*/
+
+
 		failedEventReprocessor.reprocessFailedProductStatusEvents();
 		pollKafkaTopicAndAssertEventData(productStatusEventRecords);
+		consumer.close();
 	}
 
-	private void createKafkaConsumer(final String consumerGroup, final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws Exception {
-		KAFKA_CONTAINER_EXTENSION.createConsumer();
-	}
 
 	private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
 		ConsumerRecord<String, String> receivedProductStatusEvent = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
