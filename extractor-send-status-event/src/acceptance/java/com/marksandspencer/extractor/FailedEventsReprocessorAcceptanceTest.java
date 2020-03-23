@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.factory.events.ProductStatueEventFactory;
 import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
 import org.apache.kafka.clients.consumer.Consumer;
-import org.apache.kafka.clients.consumer.ConsumerRecord;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -29,11 +28,10 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.io.IOException;
+
 import java.time.Duration;
 import java.util.Collections;
-import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.TimeUnit;
+
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -109,7 +107,6 @@ public class FailedEventsReprocessorAcceptanceTest {
 			assertNotNull( productStatusEventRecords.records(new TopicPartition(productStatusEventTopic, 0)).get(0).value(), "Product Status Event not sent");
 			assertEquals( Collections.emptyList(), failedProductStatusEventRepository.findAll(), "Reprocessed event not deleted from db");
 			//assertEquals(consumerRecords.records(new TopicPartition(TEST_TOPIC_NAME, 0)).get(0).value() , TEST_DATA_NAME);
-			consumer.commitAsync();
 
 		}
 
@@ -120,9 +117,9 @@ public class FailedEventsReprocessorAcceptanceTest {
 	}
 
 
-	private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
+	/* private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
 		ConsumerRecord<String, String> receivedProductStatusEvent = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
 		assertNotNull( receivedProductStatusEvent, "Product Status Event not sent");
 		assertEquals( Collections.emptyList(), failedProductStatusEventRepository.findAll(), "Reprocessed event not deleted from db");
-	}
+	} */
 }
