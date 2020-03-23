@@ -12,6 +12,8 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.common.TopicPartition;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,19 +22,17 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.listener.KafkaMessageListenerContainer;
 
 
-import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.util.Collections;
 import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
 @ExtendWith(SpringExtension.class)
@@ -50,11 +50,6 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 	@Autowired
 	FailedEventReprocessor failedEventReprocessor;
-
-	@Autowired
-	private EmbeddedKafkaBroker embeddedKafka;
-
-	private static KafkaMessageListenerContainer<String, String> productStatusEventListenerContainer;
 
 	@Value("${kafka.topic}")
 	private String topic;
@@ -91,18 +86,18 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 	@Test
 	public void shouldReprocessFailedEvents() throws Exception {
-		final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords = new LinkedBlockingQueue<>();
-		//createKafkaConsumer("product_status_consumer_group", productStatusEventRecords);
+
 		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 		consumer.subscribe(Collections.singletonList(productStatusEventTopic));
-		/*final int giveUp = 1;
+		final int giveUp = 1;
 		int noRecordsCount = 0;
 
+		failedEventReprocessor.reprocessFailedProductStatusEvents();
 
 		while (true) {
-			final ConsumerRecords<String, String> consumerRecords = consumer.poll(Duration.ofMillis(1000));
+			final ConsumerRecords<String, String> productStatusEventRecords = consumer.poll(Duration.ofMillis(1000));
 
-			if (consumerRecords.count() == 0) {
+			if (productStatusEventRecords.count() == 0) {
 				noRecordsCount++;
 				if (noRecordsCount > giveUp) {
 					break;
@@ -111,14 +106,16 @@ public class FailedEventsReprocessorAcceptanceTest {
 				}
 			}
 
-			assertEquals(consumerRecords.records(new TopicPartition(TEST_TOPIC_NAME, 0)).get(0).value() , TEST_DATA_NAME);
+			assertNotNull( productStatusEventRecords.records(new TopicPartition(productStatusEventTopic, 0)).get(0).value(), "Product Status Event not sent");
+			assertEquals( Collections.emptyList(), failedProductStatusEventRepository.findAll(), "Reprocessed event not deleted from db");
+			//assertEquals(consumerRecords.records(new TopicPartition(TEST_TOPIC_NAME, 0)).get(0).value() , TEST_DATA_NAME);
 			consumer.commitAsync();
 
-		}*/
+		}
 
 
-		failedEventReprocessor.reprocessFailedProductStatusEvents();
-		pollKafkaTopicAndAssertEventData(productStatusEventRecords);
+
+		//pollKafkaTopicAndAssertEventData(productStatusEventRecords);
 		consumer.close();
 	}
 
