@@ -15,6 +15,7 @@ import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 
+import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,7 +25,6 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.listener.KafkaMessageListenerContainer;
 
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
@@ -34,6 +34,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 
 import java.io.IOException;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -58,7 +59,6 @@ public class MessageProcessingAcceptanceTest  {
 
     private static final String FILE_NAME_STATUS_05 = "sample-product-status-05.xml";
 
-    private static KafkaMessageListenerContainer<String, String> productStatusEventListenerContainer;
 
     @Value("${kafka.topic}")
     private String topic;
@@ -108,15 +108,18 @@ public class MessageProcessingAcceptanceTest  {
     public void shouldSendProductStatusEvent() throws Exception {
 
         final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords = new LinkedBlockingQueue<>();
-
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
         consumer.subscribe(Collections.singletonList(productStatusEventTopic));
-        //createKafkaConsumer("product_status_consumer_group", productStatusEventRecords);
 
         addMessageFromFile(FILE_NAME_STATUS_04);
         addMessageFromFile(FILE_NAME_STATUS_05);
 
         processMessagesIntoProducts();
+
+        final ConsumerRecords<String, String> receivedProductStatusEvent = consumer.poll(Duration.ofMillis(1000));
+        for(ConsumerRecord record: receivedProductStatusEvent) {
+            productStatusEventRecords.add(record);
+        }
 
         pollKafkaTopicAndAssertEventData(productStatusEventRecords);
     }
