@@ -208,10 +208,10 @@ public class MessageProcessingAcceptanceTest  {
         ProductStatusEvent productStatusEvent1 = new ObjectMapper().readValue(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(0).value(), ProductStatusEvent.class);
         assertStatusEventData(products.get(0), productStatusEvent1);
 
-       /*  //ConsumerRecord<String, String> receivedProductStatusEvent2 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
+        //ConsumerRecord<String, String> receivedProductStatusEvent2 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
         assertNotNull(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(1), "Product Status Event not sent");
         ProductStatusEvent productStatusEvent2 = new ObjectMapper().readValue(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(1).value(), ProductStatusEvent.class);
-        assertStatusEventData(products.get(1), productStatusEvent2);  */
+        assertStatusEventData(products.get(1), productStatusEvent2);
 
 
     }
