@@ -63,7 +63,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		final List<String> varArticleListFromMongo = retrieveVariantArticleIdsFromMongo(productList);
 
-		List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getArticles).filter(articleFromSap -> articleFromSap.getArticles().size()>0).collect(Collectors.toList());
+		List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getArticles).filter(articleFromSap -> articleFromSap.getArticles().size() > 0).collect(Collectors.toList());
 
 		reconcileIDocDetails(mdInterface, iDocsListFromMongo, iDocsListFromSap, fullArticleListFromSap, dataIntegrityResult);
 		reconcileSingleOrSalesSetArticles(singleOrSSarticleListFromSap, singleOrSalesSetArticleListFromMongo, dataIntegrityResult, getFullSingleOrSSArticleFromSap(mdInterface));
@@ -150,7 +150,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		ArticleFromSap article = new ArticleFromSap();
 		article.setIdocNumber(mdInterfaceItem.getiDocNum());
 		article.setCreatedTimeStamp(DataReconciliationHelper.getInstantForDateTime(mdInterfaceItem.getiDocCreationDate() + mdInterfaceItem.getiDocCreationTime(), "yyyyMMddHHmmss"));
-		if(!("08").equals(mdInterfaceItem.getCreationStatus())){
+		if (!("08").equals(mdInterfaceItem.getCreationStatus())) {
 			article.setArticles(Arrays.asList(mdInterfaceItem.getArticleNumber()));
 		}
 		if (null != mdInterfaceItem.getMdArtVariants()) {
