@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.factory.DataIntegrityResultFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
-import com.marksandspencer.extractor.repository.ProductReconciliationRepository;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
@@ -74,7 +74,7 @@ public class MessageProcessingAcceptanceTest {
 	private EmbeddedKafkaBroker embeddedKafka;
 
 	@Autowired
-	private ProductReconciliationRepository productReconciliationRepository;
+	private ProductRepository productRepository;
 
 	private static KafkaTemplate<DataIntegrityResult, String> template;
 
@@ -110,7 +110,7 @@ public class MessageProcessingAcceptanceTest {
 	@Test
 	public void shouldAddOneDataIntegrityResultsForProductFromKafkaMessage() throws InterruptedException {
 
-		productReconciliationRepository.saveAll(DataIntegrityResultFactory.createReconciliationData());
+		productRepository.saveAll(DataIntegrityResultFactory.createProductData());
 
 		addMessageToKafkaFromFile(FILE_NAME_PRODUCT);
 

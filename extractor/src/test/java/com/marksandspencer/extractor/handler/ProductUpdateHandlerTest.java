@@ -54,8 +54,6 @@ public class ProductUpdateHandlerTest {
 
 	private final ProductUpdateHandler productUpdateHandler = new ProductUpdateHandler();
 
-	private final ProductReconcilationHandler productReconcilationHandler =  mock(ProductReconcilationHandler.class);
-
 	private static final String PRODUCT_CLOTHING_AND_HOME = "ProductClothingAndHome";
 
 	private static final String SEND_EVENTS_FLAG = "sendEvents";
@@ -75,7 +73,6 @@ public class ProductUpdateHandlerTest {
 		productUpdateEventHandler.setKafkaEventHubService(kafkaEventHubService);
 		productUpdateEventHandler.setEventIntegrityService(eventIntegrityService);
 		productUpdateHandler.setProductUpdateEventHandler(productUpdateEventHandler);
-		productUpdateHandler.setProductReconcilationHandler(productReconcilationHandler);
 		productUpdateHandler.setI0016UpdateParser(i0016UpdateParser);
 		setField(productUpdateHandler, SEND_EVENTS_FLAG, true);
 		setField(productUpdateEventHandler, SEND_STATUS_CHANGE_EVENTS_FLAG, true);

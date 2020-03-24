@@ -62,9 +62,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.productDeletedCollectionName}")
 	private String productDeletedCollectionName;
 
-	@Value("${spring.data.mongodb.productReconciliationCollectionName}")
-	private String productReconciliationCollectionName;
-
 	@Value("${spring.data.mongodb.kafkaEventHistoryCollectionName}")
 	private String kafkaEventHistoryCollectionName;
 
@@ -168,11 +165,4 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		this.kafkaEventHistoryCollectionName = kafkaEventHistoryCollectionName;
 	}
 
-	public String getProductReconciliationCollectionName() {
-		return productReconciliationCollectionName;
-	}
-
-	public void setProductReconciliationCollectionName(final String productReconciliationCollectionName) {
-		this.productReconciliationCollectionName = productReconciliationCollectionName;
-	}
 }

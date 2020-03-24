@@ -31,9 +31,6 @@ public class I0016MessageHandler {
     @Autowired
     private ProductRepository productRepository;
 
-    @Autowired
-    private ProductReconcilationHandler productReconcilationHandler;
-
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public void process(final ConsumerRecord<?, ?> record) {
@@ -52,7 +49,6 @@ public class I0016MessageHandler {
         logWithIDocNum(message);
         logger.info("Processing message.");
         final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(message);
-        productReconcilationHandler.createReconciliationData(articles, message);
         if (shouldProcessMessage(articles, message)) {
             if (shouldProcessDeletion(articles)) {
                 productDeletionHandler.processMessage(message);
