@@ -51,6 +51,12 @@ public class FailedEventsReprocessorAcceptanceTest {
 	@Autowired
 	FailedEventReprocessor failedEventReprocessor;
 
+	@Autowired
+	ProductStatusEvent productStatusEvent;
+
+	@Autowired
+	ProductStatueEventFactory productStatueEventFactory;
+
 	@Value("${kafka.topic}")
 	private String topic;
 
@@ -75,13 +81,12 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 	@BeforeEach
 	public void setUp() {
-		Producer<String,String> producer = KAFKA_CONTAINER_EXTENSION.createProducer();
-		producer.partitionsFor(topic);
+		KAFKA_CONTAINER_EXTENSION.createProducer();
 		buildTestFixure();
 	}
 
 	public void buildTestFixure() {
-		ProductStatusEvent productStatusEvent = ProductStatueEventFactory.buildProductStatusEvent();
+		productStatusEvent = ProductStatueEventFactory.buildProductStatusEvent();
 		failedProductStatusEventRepository.save(productStatusEvent);
 	}
 
