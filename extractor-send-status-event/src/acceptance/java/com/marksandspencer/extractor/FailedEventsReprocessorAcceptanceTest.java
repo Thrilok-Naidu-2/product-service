@@ -29,8 +29,12 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 
+import java.io.IOException;
 import java.time.Duration;
 import java.util.Collections;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
 
 
 @ExtendWith(SpringExtension.class)
@@ -85,21 +89,22 @@ public class FailedEventsReprocessorAcceptanceTest {
 	@Test
 	public void shouldReprocessFailedEvents() throws Exception {
 
+		final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords = new LinkedBlockingQueue<>();
 		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 		consumer.subscribe(Collections.singletonList(productStatusEventTopic));
-		//failedEventReprocessor.reprocessFailedProductStatusEvents();
-		final ConsumerRecords<String, String> productStatusEventRecords = consumer.poll(Duration.ofMillis(1000));
-		for(ConsumerRecord record: productStatusEventRecords) {
-			assertNotNull( record, "Product Status Event not sent");
+		failedEventReprocessor.reprocessFailedProductStatusEvents();
+		final ConsumerRecords<String, String> receivedProductStatusEvent = consumer.poll(Duration.ofMillis(1000));
+		for(ConsumerRecord record: receivedProductStatusEvent) {
+			productStatusEventRecords.add(record);
 		}
-		assertEquals(Collections.emptyList(), failedProductStatusEventRepository.findAll(), "Reprocessed event not deleted from db");
+		pollKafkaTopicAndAssertEventData(productStatusEventRecords);
 		consumer.close();
 	}
 
 
-	/* private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
+	 private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
 		ConsumerRecord<String, String> receivedProductStatusEvent = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
 		assertNotNull( receivedProductStatusEvent, "Product Status Event not sent");
 		assertEquals( Collections.emptyList(), failedProductStatusEventRepository.findAll(), "Reprocessed event not deleted from db");
-	} */
+	}
 }
