@@ -16,6 +16,7 @@ import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 
 import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.common.TopicPartition;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -121,7 +122,6 @@ public class MessageProcessingAcceptanceTest  {
         while (true) {
             final ConsumerRecords<String, String> receivedProductStatusEvent = consumer.poll(Duration.ofMillis(1000));
 
-
             if (receivedProductStatusEvent.count() == 0) {
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
@@ -132,11 +132,12 @@ public class MessageProcessingAcceptanceTest  {
             }
 
             assertEquals(receivedProductStatusEvent.isEmpty() , false);
+            pollKafkaTopicAndAssertEventData(receivedProductStatusEvent);
+
             consumer.commitAsync();
 
         }
 
-        //pollKafkaTopicAndAssertEventData(productStatusEventRecords);
         consumer.close();
     }
 
@@ -198,22 +199,21 @@ public class MessageProcessingAcceptanceTest  {
 
     }
 
-   /* private void createKafkaConsumer(final String consumerGroup, final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws Exception {
-        KAFKA_CONTAINER_EXTENSION.createConsumer();
-    }*/
 
-    private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords) throws InterruptedException, IOException {
-
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductStatusEvent) throws InterruptedException, IOException {
         //Assert event is sent when the new message is received
-        ConsumerRecord<String, String> receivedProductStatusEvent1 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
-        assertNotNull(receivedProductStatusEvent1, "Product Status Event not sent");
-        ProductStatusEvent productStatusEvent1 = new ObjectMapper().readValue(receivedProductStatusEvent1.value(), ProductStatusEvent.class);
+
+        //ConsumerRecord<String, String> receivedProductStatusEvent1 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
+        assertNotNull(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(0), "Product Status Event not sent");
+        ProductStatusEvent productStatusEvent1 = new ObjectMapper().readValue(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(0).value(), ProductStatusEvent.class);
         assertStatusEventData(products.get(0), productStatusEvent1);
 
-        ConsumerRecord<String, String> receivedProductStatusEvent2 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
-        assertNotNull(receivedProductStatusEvent2, "Product Status Event not sent");
-        ProductStatusEvent productStatusEvent2 = new ObjectMapper().readValue(receivedProductStatusEvent2.value(), ProductStatusEvent.class);
-        assertStatusEventData(products.get(1), productStatusEvent2);
+       /*  //ConsumerRecord<String, String> receivedProductStatusEvent2 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
+        assertNotNull(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(1), "Product Status Event not sent");
+        ProductStatusEvent productStatusEvent2 = new ObjectMapper().readValue(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(1).value(), ProductStatusEvent.class);
+        assertStatusEventData(products.get(1), productStatusEvent2);  */
+
+
     }
 
     private void assertStatusEventData(Product product, ProductStatusEvent productStatusEvent) {
