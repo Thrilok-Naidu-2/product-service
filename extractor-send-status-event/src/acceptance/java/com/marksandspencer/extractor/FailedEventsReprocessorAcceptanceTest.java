@@ -6,6 +6,8 @@ import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.factory.events.ProductStatueEventFactory;
 import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
+import com.marksandspencer.extractor.service.FailedEventReprocessorService;
+import com.marksandspencer.extractor.service.impl.FailedProductStatusEventReprocessorServiceImpl;
 import org.apache.kafka.clients.consumer.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -52,10 +54,16 @@ public class FailedEventsReprocessorAcceptanceTest {
 	FailedEventReprocessor failedEventReprocessor;
 
 	@Autowired
+	FailedEventReprocessorService failedEventReprocessorService;
+
+	@Autowired
 	ProductStatusEvent productStatusEvent;
 
 	@Autowired
 	ProductStatueEventFactory productStatueEventFactory;
+
+	@Autowired
+	FailedProductStatusEventReprocessorServiceImpl failedProductStatusEventReprocessorServiceImpl;
 
 	@Value("${kafka.topic}")
 	private String topic;
