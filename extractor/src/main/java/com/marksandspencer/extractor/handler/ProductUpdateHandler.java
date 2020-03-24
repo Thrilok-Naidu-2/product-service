@@ -37,9 +37,6 @@ public class ProductUpdateHandler {
 	private I0016UpdateParser i0016UpdateParser;
 
 	@Autowired
-	private ProductReconcilationHandler productReconcilationHandler;
-
-	@Autowired
 	private ProductDeletedRepository productDeletedRepository;
 
 	public void processMessage(final I0016Message message) {
@@ -148,14 +145,6 @@ public class ProductUpdateHandler {
 
 	public void setProductDeletedRepository(ProductDeletedRepository productDeletedRepository) {
 		this.productDeletedRepository = productDeletedRepository;
-	}
-
-	public ProductReconcilationHandler getProductReconcilationHandler() {
-		return productReconcilationHandler;
-	}
-
-	public void setProductReconcilationHandler(final ProductReconcilationHandler productReconcilationHandler) {
-		this.productReconcilationHandler = productReconcilationHandler;
 	}
 
 	public I0016UpdateParser getI0016UpdateParser() {

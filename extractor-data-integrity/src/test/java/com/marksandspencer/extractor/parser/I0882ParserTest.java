@@ -56,7 +56,7 @@ public class I0882ParserTest {
 	@Test
 	public void testParseMessageToDataIntegrityResult() throws Exception {
 		when(productDataIntegrityProcessor.getDataIntegrityResult(
-				any(I0882Message.MdInterface.class)
+				any(I0882Message.MdInterface.class), any(), any()
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
 		final List<DataIntegrityResult> actualResults = i0882Parser.parseMessageToDataIntegrityResult(message);
 		assertEquals(1, actualResults.size());
@@ -66,7 +66,7 @@ public class I0882ParserTest {
 	@Test
 	public void testParseMessageToDataIntegrityResultWithoutMdHeader() throws Exception {
 		when(productDataIntegrityProcessor.getDataIntegrityResult(
-				any(I0882Message.MdInterface.class)
+				any(I0882Message.MdInterface.class), any(), any()
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
 		Throwable exception = assertThrows(Exception.class, () -> i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdHeader));
 		assertEquals(DataIntegrityConstants.MSG_MD_HEADER_IS_NULL_OR_EMPTY, exception.getMessage());
@@ -75,7 +75,7 @@ public class I0882ParserTest {
 	@Test
 	public void testParseMessageToDataIntegrityResultWithoutMdInterface() throws Exception {
 		when(productDataIntegrityProcessor.getDataIntegrityResult(
-				any(I0882Message.MdInterface.class)
+				any(I0882Message.MdInterface.class), any(), any()
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
 		Throwable exception = assertThrows(Exception.class, () -> i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdInterface));
 		assertEquals(DataIntegrityConstants.MSG_MD_INTERFACE_IS_NULL_OR_EMPTY, exception.getMessage());
@@ -84,11 +84,11 @@ public class I0882ParserTest {
 	@Test
 	public void testParseMessageToDataIntegrityResultForI0006() throws Exception {
 		when(productDataIntegrityProcessor.getDataIntegrityResult(
-				any(I0882Message.MdInterface.class)
+				any(I0882Message.MdInterface.class), any(), any()
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
 		final List<DataIntegrityResult> actualResults = i0882Parser.parseMessageToDataIntegrityResult(locationMessage);
 		verify(productDataIntegrityProcessor, times(0)).getDataIntegrityResult(
-				any(I0882Message.MdInterface.class)
+				any(I0882Message.MdInterface.class), any(), any()
 		);
 		assertEquals(0, actualResults.size());
 	}
@@ -96,7 +96,7 @@ public class I0882ParserTest {
 	@Test
 	public void testParseMessageToDataIntegrityResultWithInvalidDateRange() throws Exception {
 		when(productDataIntegrityProcessor.getDataIntegrityResult(
-				any(I0882Message.MdInterface.class)
+				any(I0882Message.MdInterface.class), any(), any()
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
 		Throwable exception = assertThrows(Exception.class, () -> i0882Parser.parseMessageToDataIntegrityResult(messageWithInvalidDateRange));
 		assertEquals(DataIntegrityConstants.MSG_AS_DATE_RANGE_EXCEEDS_MAXIMUM_DAYS_OR_IS_INVALID, exception.getMessage());
@@ -105,7 +105,7 @@ public class I0882ParserTest {
 	@Test
 	public void testParseMessageToDataIntegrityResultWithDateRangeExceedsMaximum() throws Exception {
 		when(productDataIntegrityProcessor.getDataIntegrityResult(
-				any(I0882Message.MdInterface.class)
+				any(I0882Message.MdInterface.class), any(), any()
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
 		Throwable exception = assertThrows(Exception.class, () -> i0882Parser.parseMessageToDataIntegrityResult(messageWithDateRangeExceedsMaximum));
 		assertEquals(DataIntegrityConstants.MSG_AS_DATE_RANGE_EXCEEDS_MAXIMUM_DAYS_OR_IS_INVALID, exception.getMessage());
@@ -114,7 +114,7 @@ public class I0882ParserTest {
 	@Test
 	public void testParseMessageToDataIntegrityResultWithInvalidFranchiseName() throws Exception {
 		when(productDataIntegrityProcessor.getDataIntegrityResult(
-				any(I0882Message.MdInterface.class)
+				any(I0882Message.MdInterface.class), any(), any()
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
 		I0882Message i0882Message = message;
 		i0882Message.getPayload().getFranchiseDataSet().getIdoc().getMdHeader().setFranchiseName("NOT_ES");

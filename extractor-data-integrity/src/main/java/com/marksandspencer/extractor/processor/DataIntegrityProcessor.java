@@ -3,6 +3,8 @@ package com.marksandspencer.extractor.processor;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 
+import java.time.Instant;
+
 public interface DataIntegrityProcessor {
-	DataIntegrityResult getDataIntegrityResult(final I0882Message.MdInterface mdInterface);
+	DataIntegrityResult getDataIntegrityResult(final I0882Message.MdInterface mdInterface, Instant startTime, Instant endTime);
 }

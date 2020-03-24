@@ -628,6 +628,9 @@ public class I0882Message {
 		@XStreamImplicit(itemFieldName = "Z1MD_ART_VARKEY")
 		private List<MdArtVariant> mdArtVariants;
 
+		@XStreamAlias("BSTAT")
+		private String creationStatus;
+
 		public String getiDocNum() {
 			return iDocNum;
 		}
@@ -723,6 +726,14 @@ public class I0882Message {
 
 		public void setMdArtVariants(final List<MdArtVariant> mdArtVariants) {
 			this.mdArtVariants = mdArtVariants;
+		}
+
+		public String getCreationStatus() {
+			return creationStatus;
+		}
+
+		public void setCreationStatus(final String creationStatus) {
+			this.creationStatus = creationStatus;
 		}
 	}
 
@@ -878,12 +889,23 @@ public class I0882Message {
 		@XStreamAlias("VARIANT")
 		private String variantArticle;
 
+		@XStreamAlias("VAR_BSTAT")
+		private String creationStatus;
+
 		public String getVariantArticle() {
 			return variantArticle;
 		}
 
 		public void setVariantArticle(final String variantArticle) {
 			this.variantArticle = variantArticle;
+		}
+
+		public String getCreationStatus() {
+			return creationStatus;
+		}
+
+		public void setCreationStatus(final String creationStatus) {
+			this.creationStatus = creationStatus;
 		}
 	}
 }
