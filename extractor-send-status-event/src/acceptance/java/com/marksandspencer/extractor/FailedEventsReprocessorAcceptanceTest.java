@@ -92,7 +92,7 @@ public class FailedEventsReprocessorAcceptanceTest {
 		final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords = new LinkedBlockingQueue<>();
 		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 		consumer.subscribe(Collections.singletonList(productStatusEventTopic));
-		failedEventReprocessor.reprocessFailedProductStatusEvents();
+		//failedEventReprocessor.reprocessFailedProductStatusEvents();
 		final ConsumerRecords<String, String> receivedProductStatusEvent = consumer.poll(Duration.ofMillis(1000));
 		for(ConsumerRecord record: receivedProductStatusEvent) {
 			productStatusEventRecords.add(record);
