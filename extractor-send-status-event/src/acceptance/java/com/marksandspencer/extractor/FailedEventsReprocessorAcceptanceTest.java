@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.clients.producer.Producer;
 import org.apache.kafka.common.TopicPartition;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -74,7 +75,8 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 	@BeforeEach
 	public void setUp() {
-		KAFKA_CONTAINER_EXTENSION.createProducer();
+		Producer<String,String> producer = KAFKA_CONTAINER_EXTENSION.createProducer();
+		producer.partitionsFor(topic);
 		buildTestFixure();
 	}
 
