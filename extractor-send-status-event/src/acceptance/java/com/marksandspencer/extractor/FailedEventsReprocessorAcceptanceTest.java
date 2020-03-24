@@ -87,7 +87,7 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 		consumer.subscribe(Collections.singletonList(productStatusEventTopic));
-		failedEventReprocessor.reprocessFailedProductStatusEvents();
+		//failedEventReprocessor.reprocessFailedProductStatusEvents();
 		final ConsumerRecords<String, String> productStatusEventRecords = consumer.poll(Duration.ofMillis(1000));
 		for(ConsumerRecord record: productStatusEventRecords) {
 			assertNotNull( record, "Product Status Event not sent");
