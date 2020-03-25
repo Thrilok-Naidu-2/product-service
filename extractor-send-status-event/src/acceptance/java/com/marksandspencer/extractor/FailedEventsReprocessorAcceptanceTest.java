@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extensions.KafkaContainerExtension;
-//import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.factory.events.ProductStatueEventFactory;
 import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
@@ -24,7 +24,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -37,8 +36,7 @@ import java.util.Collections;
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @DirtiesContext
-@ActiveProfiles("acceptanceTest")
-@TestPropertySource(properties = {"appender=logstashConsoleAppender", "elasticSearchUrl="})
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "appender=logstashConsoleAppender", "elasticSearchUrl="})
 public class FailedEventsReprocessorAcceptanceTest {
 
 	@Value("${kafka.statusEvent.topic}")
@@ -57,8 +55,8 @@ public class FailedEventsReprocessorAcceptanceTest {
 	@Autowired
 	private FailedProductStatusEventRepository failedProductStatusEventRepository;
 
-	//@RegisterExtension
-	//public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+	@RegisterExtension
+	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
 	@RegisterExtension
 	public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
@@ -69,13 +67,12 @@ public class FailedEventsReprocessorAcceptanceTest {
 	public static void doFirst() {
 		System.setProperty("appender", "logstashConsoleAppender");
 		System.setProperty("elasticSearchUrl", "");
-		//System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
 		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 	}
 
 	@BeforeEach
 	public void setUp() {
-
 		KAFKA_CONTAINER_EXTENSION.createProducer();
 		buildTestFixure();
 	}

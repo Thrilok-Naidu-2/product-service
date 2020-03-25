@@ -108,7 +108,6 @@ public class MessageProcessingAcceptanceTest  {
     @Test
     public void shouldSendProductStatusEvent() throws Exception {
 
-        final BlockingQueue<ConsumerRecord<String, String>> productStatusEventRecords = new LinkedBlockingQueue<>();
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
         consumer.subscribe(Collections.singletonList(productStatusEventTopic));
 
@@ -203,12 +202,10 @@ public class MessageProcessingAcceptanceTest  {
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductStatusEvent) throws InterruptedException, IOException {
         //Assert event is sent when the new message is received
 
-        //ConsumerRecord<String, String> receivedProductStatusEvent1 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
         assertNotNull(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(0), "Product Status Event not sent");
         ProductStatusEvent productStatusEvent1 = new ObjectMapper().readValue(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(0).value(), ProductStatusEvent.class);
         assertStatusEventData(products.get(0), productStatusEvent1);
 
-        //ConsumerRecord<String, String> receivedProductStatusEvent2 = productStatusEventRecords.poll(1, TimeUnit.SECONDS);
         assertNotNull(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(1), "Product Status Event not sent");
         ProductStatusEvent productStatusEvent2 = new ObjectMapper().readValue(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(1).value(), ProductStatusEvent.class);
         assertStatusEventData(products.get(1), productStatusEvent2);

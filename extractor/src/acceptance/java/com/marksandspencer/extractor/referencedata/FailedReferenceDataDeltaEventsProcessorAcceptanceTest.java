@@ -3,7 +3,9 @@ package com.marksandspencer.extractor.referencedata;
 import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.repository.referencedata.event.FailedReferenceDataDeltaEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
-import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.apache.kafka.clients.consumer.Consumer;
+import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.common.TopicPartition;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,10 +23,8 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.util.Collections;
-import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.extractor.factory.events.ReferenceDataDeltaEventFactory.buildColourReferenceDataDeltaEvent;
 import static com.marksandspencer.extractor.factory.events.ReferenceDataDeltaEventFactory.buildPrimarySizeReferenceDataDeltaEvent;
@@ -81,20 +81,37 @@ public class FailedReferenceDataDeltaEventsProcessorAcceptanceTest {
 
     @Test
     public void shouldReprocessFailedEvents() throws Exception {
-        final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
-        createKafkaConsumer("reference_data_delta_consumer_group", referenceDataDeltaEventRecords);
+
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(referenceDataDeltaEventTopic));
         failedEventReprocessor.reprocessFailedReferenceDataDeltaEvents();
-        pollKafkaTopicAndAssertEventData(referenceDataDeltaEventRecords);
+        final int giveUp = 1;
+        int noRecordsCount = 0;
+        while (true) {
+            final ConsumerRecords<String, String> receivedReferenceDataDeltaEvent = consumer.poll(Duration.ofMillis(1000));
+
+            if (receivedReferenceDataDeltaEvent.count() == 0) {
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    break;
+                } else {
+                    continue;
+                }
+            }
+
+            pollKafkaTopicAndAssertEventData(receivedReferenceDataDeltaEvent);
+
+            consumer.commitAsync();
+
+        }
+        consumer.close();
+
     }
 
-    private void createKafkaConsumer(final String consumerGroup, final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords) throws Exception {
 
-        KAFKA_CONTAINER_EXTENSION.createConsumer();
-    }
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedReferenceDataDeltaEvent) throws InterruptedException, IOException {
 
-    private void pollKafkaTopicAndAssertEventData(final BlockingQueue<ConsumerRecord<String, String>> ReferenceDataDeltaEventRecords) throws InterruptedException, IOException {
-        ConsumerRecord<String, String> receivedReferenceDataDeltaEvent = ReferenceDataDeltaEventRecords.poll(1, TimeUnit.SECONDS);
-        assertNotNull(receivedReferenceDataDeltaEvent, "Reference Data delta event not sent");
+        assertNotNull(receivedReferenceDataDeltaEvent.records(new TopicPartition(referenceDataDeltaEventTopic, 0)).get(0), "Reference Data delta event not sent");
         assertEquals(Collections.emptyList(), failedReferenceDataDeltaEventRepository.findAll(), "Reprocessed event not deleted from db");
     }
 
