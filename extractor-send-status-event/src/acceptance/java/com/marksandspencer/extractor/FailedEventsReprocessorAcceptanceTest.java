@@ -6,15 +6,12 @@ import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.factory.events.ProductStatueEventFactory;
 import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
-import com.marksandspencer.extractor.service.FailedEventReprocessorService;
-import com.marksandspencer.extractor.service.impl.FailedProductStatusEventReprocessorServiceImpl;
 import org.apache.kafka.clients.consumer.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.apache.kafka.clients.consumer.ConsumerRecords;
-import org.apache.kafka.clients.producer.Producer;
 import org.apache.kafka.common.TopicPartition;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -53,18 +50,6 @@ public class FailedEventsReprocessorAcceptanceTest {
 	@Autowired
 	FailedEventReprocessor failedEventReprocessor;
 
-	@Autowired
-	FailedEventReprocessorService failedEventReprocessorService;
-
-	@Autowired
-	ProductStatusEvent productStatusEvent;
-
-	@Autowired
-	ProductStatueEventFactory productStatueEventFactory;
-
-	@Autowired
-	FailedProductStatusEventReprocessorServiceImpl failedProductStatusEventReprocessorServiceImpl;
-
 	@Value("${kafka.topic}")
 	private String topic;
 
@@ -94,7 +79,7 @@ public class FailedEventsReprocessorAcceptanceTest {
 	}
 
 	public void buildTestFixure() {
-		productStatusEvent = ProductStatueEventFactory.buildProductStatusEvent();
+		ProductStatusEvent productStatusEvent = ProductStatueEventFactory.buildProductStatusEvent();
 		failedProductStatusEventRepository.save(productStatusEvent);
 	}
 
@@ -120,7 +105,7 @@ public class FailedEventsReprocessorAcceptanceTest {
 			}
 
 			assertEquals(receivedProductStatusEvent.isEmpty() , false);
-			//pollKafkaTopicAndAssertEventData(receivedProductStatusEvent);
+			pollKafkaTopicAndAssertEventData(receivedProductStatusEvent);
 
 			consumer.commitAsync();
 
