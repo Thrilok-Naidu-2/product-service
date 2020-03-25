@@ -4,7 +4,6 @@ import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
 import com.marksandspencer.extractor.factory.events.ProductStatueEventFactory;
-import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
 import org.apache.kafka.clients.consumer.Consumer;
@@ -25,7 +24,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -38,7 +36,6 @@ import java.util.Collections;
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @DirtiesContext
-@ActiveProfiles("acceptanceTest")
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "appender=logstashConsoleAppender", "elasticSearchUrl="})
 public class FailedEventsReprocessorAcceptanceTest {
 
@@ -51,8 +48,6 @@ public class FailedEventsReprocessorAcceptanceTest {
 	@Autowired
 	FailedEventReprocessor failedEventReprocessor;
 
-	@Autowired
-	KafkaMessageSender kafkaMessageSender;
 
 	@Value("${kafka.topic}")
 	private String topic;
@@ -78,6 +73,7 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 	@BeforeEach
 	public void setUp() {
+		MONGO_CONTAINER_RULE.createConnectionToMongo();
 		KAFKA_CONTAINER_EXTENSION.createProducer();
 		buildTestFixure();
 	}
