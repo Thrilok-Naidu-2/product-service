@@ -21,7 +21,7 @@ import java.util.function.Consumer;
 @Configuration
 @EnableJms
 @EnableTransactionManagement
-@Profile({"!acceptanceTest"})
+@Profile({"stage", "dev", "prod"})
 public class MqSecondaryConfig {
 
     @Value("${mq.host2}")
