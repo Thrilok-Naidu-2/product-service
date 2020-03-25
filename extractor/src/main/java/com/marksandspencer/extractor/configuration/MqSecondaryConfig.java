@@ -7,7 +7,6 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.jms.annotation.EnableJms;
 import org.springframework.jms.config.DefaultJmsListenerContainerFactory;
 import org.springframework.jms.core.JmsTemplate;
@@ -21,7 +20,6 @@ import java.util.function.Consumer;
 @Configuration
 @EnableJms
 @EnableTransactionManagement
-@Profile({"stage", "dev"})
 public class MqSecondaryConfig {
 
     @Value("${mq.host2}")
