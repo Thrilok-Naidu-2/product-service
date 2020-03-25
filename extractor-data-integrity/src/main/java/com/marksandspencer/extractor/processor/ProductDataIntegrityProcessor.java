@@ -17,6 +17,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
@@ -63,7 +64,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		final List<String> varArticleListFromMongo = retrieveVariantArticleIdsFromMongo(productList);
 
-		List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getArticles).filter(articleFromSap -> articleFromSap.getArticles().size() > 0).collect(Collectors.toList());
+		List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getArticles).collect(Collectors.toList());
 
 		reconcileIDocDetails(mdInterface, iDocsListFromMongo, iDocsListFromSap, fullArticleListFromSap, dataIntegrityResult);
 		reconcileSingleOrSalesSetArticles(singleOrSSarticleListFromSap, singleOrSalesSetArticleListFromMongo, dataIntegrityResult, getFullSingleOrSSArticleFromSap(mdInterface));
@@ -129,6 +130,8 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		int count = iDocsListFromSap.stream().mapToInt(s -> (int) iDocsListFromMongo.stream().filter(s::equals).count()).sum();
 
+		fullArticleListFromSap.stream().filter(articleFromSap -> articleFromSap.getArticles().isEmpty()).map(ArticleFromSap::getIdocNumber).forEach(difference::remove);
+
 		dataIntegrityResult.setiDocCountInMongo(count);
 		dataIntegrityResult.setiDocCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getIdocCount()));
 
@@ -148,13 +151,19 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 	private static ArticleFromSap getArticles(I0882Message.MdInterfaceItem mdInterfaceItem) {
 		ArticleFromSap article = new ArticleFromSap();
+		List<String> articlesList = new ArrayList<>();
+
 		article.setIdocNumber(mdInterfaceItem.getiDocNum());
 		article.setCreatedTimeStamp(DataReconciliationHelper.getInstantForDateTime(mdInterfaceItem.getiDocCreationDate() + mdInterfaceItem.getiDocCreationTime(), "yyyyMMddHHmmss"));
-		if (!("08").equals(mdInterfaceItem.getCreationStatus())) {
-			article.setArticles(Arrays.asList(mdInterfaceItem.getArticleNumber()));
-		}
-		if (null != mdInterfaceItem.getMdArtVariants()) {
-			article.setArticles(mdInterfaceItem.getMdArtVariants().stream().filter(mdArtVariant -> !("08").equals(mdArtVariant.getCreationStatus())).map(mdArtVariant -> mdArtVariant.getVariantArticle()).collect(Collectors.toList()));
+		if (!("08").equals(mdInterfaceItem.getCreationStatus()) && ParserUtils.isArticleCategoryValidToProcess(mdInterfaceItem.getArticleCategory())) {
+			articlesList.add(mdInterfaceItem.getArticleNumber());
+			article.setArticles(articlesList);
+		} else if (null != mdInterfaceItem.getMdArtVariants()) {
+			article.setIdocNumber(mdInterfaceItem.getiDocNum());
+			articlesList = mdInterfaceItem.getMdArtVariants().stream().filter(mdArtVariant -> !("08").equals(mdArtVariant.getCreationStatus())).map(I0882Message.MdArtVariant::getVariantArticle).collect(Collectors.toList());
+			article.setArticles(articlesList);
+		} else {
+			article.setArticles(Collections.EMPTY_LIST);
 		}
 		return article;
 	}
