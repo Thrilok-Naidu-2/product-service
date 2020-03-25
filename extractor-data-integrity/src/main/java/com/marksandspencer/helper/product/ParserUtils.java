@@ -52,6 +52,10 @@ public class ParserUtils {
 		return article -> ("02").equals(article.getProductCategory());
 	}
 
+    public static boolean isArticleCategoryValidToProcess(String articleCategory) {
+		return SALES_SET.equals(articleCategory) || SINGLE_ARTICLE.equals(articleCategory);
+    }
+
 	public static String getMessageIDocNumber(final I0882Message message) {
 
 		if (message.getPayload() != null
