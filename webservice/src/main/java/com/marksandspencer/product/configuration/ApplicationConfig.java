@@ -88,7 +88,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		if (securityConfig.getAzureConn()) {
 			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder()
 					.applicationName(APPLICATION_NAME)
-					.sslEnabled(true)
+					.sslEnabled(true).sslInvalidHostNameAllowed(true)
 					.maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
 		} else {
 			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder()

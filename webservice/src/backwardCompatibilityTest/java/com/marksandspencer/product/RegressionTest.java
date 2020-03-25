@@ -83,8 +83,137 @@ public class RegressionTest {
         RestAssured.authentication = basic(user.getName(), user.getPassword());
         path = productConfig.getEndpoint() + ":" + port;
     }
+    @Test
+    void shouldGetAllProductsBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_ALL_PRODUCTS_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_ALL_PRODUCTS_OPERATION);
 
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldGetProductByProductIdBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_PRODUCT_BY_PRODUCTID_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_PRODUCT_BY_PRODUCTID_OPERATION);
 
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldGetBillOfMaterialByProductIdBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_BILLOFMATERIAL_BY_PRODUCTID_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_BILLOFMATERIAL_BY_PRODUCTID_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldGetProductsByBomIdBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_PRODUCTS_BY_BOMID_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_PRODUCTS_BY_BOMID_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldGetProductsBySearchProductsBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_PRODUCTS_BY_SEARCH_PRODUCTS_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_PRODUCTS_BY_SEARCH_PRODUCTS_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldPostGroupingByHierarchyBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_GROUPING_BY_HIERARCHY_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_GROUPING_BY_HIERARCHY_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldPostListingByHierarchyBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_LISTING_BY_HIERARCHY_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_LISTING_BY_HIERARCHY_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldPostGroupingBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_GROUPING_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_GROUPING_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldPostListingByStrokeNumberBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_LISTING_BY_STROKE_NUMBER_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_LISTING_BY_STROKE_NUMBER_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldGetProductByBarcodeAndStatusBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_PRODUCT_BY_BARCODE_AND_STATUS_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_PRODUCT_BY_BARCODE_AND_STATUS_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldPostByProductIdsBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_BY_PRODUCT_IDS_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_BY_PRODUCT_IDS_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldPostProductByHierarchyLevelBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_PRODUCT_BY_HIERARCHYLEVEL_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_PRODUCT_BY_HIERARCHYLEVEL_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldPostProductsByBarcodeBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_PRODUCTS_BY_BARCODE_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_PRODUCTS_BY_BARCODE_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldGetProductByProductIdSupplychainBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_PRODUCT_BY_PRODUCTID_SUPPLYCHAIN_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_PRODUCT_BY_PRODUCTID_SUPPLYCHAIN_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    @Test
+    void shouldPostProductByProductIdSupplyChainBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_PRODUCT_BY_PRODUCTID_SUPPLYCHAIN_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_PRODUCT_BY_PRODUCTID_SUPPLYCHAIN_OPERATION);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+    private void assertBackwardsCompatibility(final ResponseDifference responseDifference) {
+        ResponseBodyDifference responseBodyDifference = responseDifference.getResponseBodyDiff();
+        if (!isEmpty(responseBodyDifference.getEntriesOnlyOnCandidate())) {
+            System.out.println("Warning, Entries Only On Candidate: " + responseBodyDifference.getEntriesOnlyOnCandidate());
+        }
+        assertAll(
+                () -> assertThat("HTTP status:" + responseDifference.getStatusDiff(), isNullOrEmpty(responseDifference.getStatusDiff())),
+                () -> assertThat("Entries only on primary:" + responseBodyDifference.getEntriesOnlyOnPrimary(), isEmpty(responseBodyDifference.getEntriesOnlyOnPrimary())),
+                () -> assertThat("Entries differing:" + responseBodyDifference.getEntriesDiffering(), isEmpty(responseBodyDifference.getEntriesDiffering()))
+        );
+    }
 }
 
 
