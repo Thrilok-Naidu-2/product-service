@@ -1,18 +1,24 @@
 package com.marksandspencer.extractor.factory;
 
 
+import com.marksandspencer.extractor.domain.enums.ProductCategory;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.domain.persistence.ProductReconciliation;
+import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.projection.SourceTransactionIdCount;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class DataIntegrityResultFactory {
 
 	private static final String VARIANT_PRODUCT_CATEGORY = "02";
+
+	private static final String SOURCE_TRANSACTION_ID = "0000001260934274";
 
 	public static List<DataIntegrityResult> createDataIntegrityResultsList() {
 
@@ -61,50 +67,58 @@ public class DataIntegrityResultFactory {
 
 	}
 
-	public static List<ProductReconciliation> createReconciliationData() {
+	public static List<Product> createProductData() {
+		List<Product> productList = new ArrayList<>();
+		Product product = createVariantProduct(SOURCE_TRANSACTION_ID, "000000020031060001");
+		Product product1 = createVariantProduct(SOURCE_TRANSACTION_ID, "000000020031060002");
+		Product product2 = createVariantProduct(SOURCE_TRANSACTION_ID, "000000020031060003");
+		Product product3 = createVariantProduct(SOURCE_TRANSACTION_ID, "000000020031060004");
+		Product product4 = createVariantProduct(SOURCE_TRANSACTION_ID, "000000020031060005");
 
-		List<ProductReconciliation> productReconciliationList = new ArrayList<>();
+		Product product6 = createSingleOrSSArticle("0000001260934289", "000000000060029668");
+		Product product7 = createSingleOrSSArticle("0000001260934288", "000000000020085678");
+		Product product8 = createSingleOrSSArticle("0000001260934278", "000000000060000171");
+		Product product9 = createSingleOrSSArticle("0000001260934277", "000000000060019392");
+		Product product10 = createSingleOrSSArticle("0000001260934282", "000000000021126754");
+		product10.setLastUpdatedSource(retrieveTimeStamp("20200615000000"));
 
-		ProductReconciliation productVariantReconciliation = new ProductReconciliation();
-		productVariantReconciliation.setIdocNumber("0000001260934274");
-		productVariantReconciliation.setArticlesProcessed(createVariantArticleList());
+		productList.add(product);
+		productList.add(product1);
+		productList.add(product2);
+		productList.add(product3);
+		productList.add(product4);
+		productList.add(product6);
+		productList.add(product7);
+		productList.add(product8);
+		productList.add(product9);
+		productList.add(product10);
 
-		productReconciliationList.add(createProductReconciliation("0000001260934289", "000000000060029668", "10"));
-		productReconciliationList.add(createProductReconciliation("0000001260934288", "000000000020085678", "00"));
-		productReconciliationList.add(createProductReconciliation("0000001260934278", "000000000060000171", "00"));
-		productReconciliationList.add(createProductReconciliation("0000001260934277", "000000000060019392", "10"));
-		productReconciliationList.add(createProductReconciliation("0000001260934200", "000000000060019300", "10"));
-		productReconciliationList.add(productVariantReconciliation);
-
-		return productReconciliationList;
+		return productList;
 	}
 
-	public static ProductReconciliation createProductReconciliation(String idocNumber, String productId, String productCategory) {
-		ProductReconciliation productReconciliation = new ProductReconciliation();
-		productReconciliation.setIdocNumber(idocNumber);
-		productReconciliation.setArticlesProcessed(createArticleList(productId, productCategory));
-		return productReconciliation;
+	private static Product createVariantProduct(String idoc, String productId) {
+		Product product = new Product();
+		product.setProductId(productId);
+		product.setSourceTransactionId(idoc);
+		product.setStatus("05");
+		product.setProductCategory(ProductCategory.VARIANT_ART);
+		product.setLastUpdatedSource(retrieveTimeStamp("20180615000000"));
+		return product;
 	}
 
-	public static List<ProductReconciliation.Article> createArticleList(String productId, String category) {
-		return Collections.singletonList(createArticle(productId, category));
+
+	private static Product createSingleOrSSArticle(String idoc, String productId) {
+		Product product = new Product();
+		product.setProductId(productId);
+		product.setSourceTransactionId(idoc);
+		product.setStatus("05");
+		product.setProductCategory(ProductCategory.SINGLE_ART);
+		product.setLastUpdatedSource(retrieveTimeStamp("20180615000000"));
+		return product;
 	}
 
-	public static List<ProductReconciliation.Article> createVariantArticleList() {
-
-		List<ProductReconciliation.Article> articleList = new ArrayList<>();
-
-		articleList.add(createArticle("000000020031060001", VARIANT_PRODUCT_CATEGORY));
-		articleList.add(createArticle("000000020031060002", VARIANT_PRODUCT_CATEGORY));
-		articleList.add(createArticle("000000020031060003", VARIANT_PRODUCT_CATEGORY));
-		articleList.add(createArticle("000000020031060004", VARIANT_PRODUCT_CATEGORY));
-		articleList.add(createArticle("000000020031060005", VARIANT_PRODUCT_CATEGORY));
-		articleList.add(createArticle("000000020031060006", VARIANT_PRODUCT_CATEGORY));
-
-		return articleList;
-	}
-
-	public static ProductReconciliation.Article createArticle(String productId, String category) {
-		return new ProductReconciliation.Article(productId, category);
+	private static Instant retrieveTimeStamp(String createdTimeStamp) {
+		LocalDateTime localDateTime = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").parse(createdTimeStamp, LocalDateTime::from);
+		return localDateTime.toInstant(ZoneOffset.UTC);
 	}
 }

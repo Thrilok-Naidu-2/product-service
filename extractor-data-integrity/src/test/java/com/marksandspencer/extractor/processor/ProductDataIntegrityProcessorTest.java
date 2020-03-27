@@ -3,8 +3,9 @@ package com.marksandspencer.extractor.processor;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.factory.DataIntegrityResultFactory;
-import com.marksandspencer.extractor.repository.ProductReconciliationRepository;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
+import com.marksandspencer.helper.product.DataReconciliationHelper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
@@ -20,6 +21,8 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.time.Instant;
+
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -30,11 +33,15 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class ProductDataIntegrityProcessorTest {
 
+	public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("20180601000000", "yyyyMMddHHmmss");
+
+	public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("20180629235959", "yyyyMMddHHmmss");
+
 	@Autowired
 	private DataIntegrityProcessor dataIntegrityProcessor;
 
 	@Autowired
-	private ProductReconciliationRepository productReconciliationRepository;
+	private ProductRepository productRepository;
 
 	@Autowired
 	public EmbeddedKafkaBroker embeddedKafka;
@@ -51,31 +58,28 @@ public class ProductDataIntegrityProcessorTest {
 
 	@AfterEach
 	public void tearUp() {
-		productReconciliationRepository.deleteAll();
+		productRepository.deleteAll();
 	}
-
 
 	@Test
 	public void testDataIntegrityResult() {
 
-		productReconciliationRepository.saveAll(DataIntegrityResultFactory.createReconciliationData());
-
+		productRepository.saveAll(DataIntegrityResultFactory.createProductData());
 		productMessage = I0882MessageCreator.createBareMinimumI0882MessageForI0016();
 		mdInterface = I0882MessageCreator.getMdInterface(productMessage, 0);
 
-		DataIntegrityResult dataIntegrityResult = dataIntegrityProcessor.getDataIntegrityResult(mdInterface);
+		DataIntegrityResult dataIntegrityResult = dataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 
 		Assertions.assertEquals(5, dataIntegrityResult.getiDocCountInMongo());
 		Assertions.assertEquals(9371, dataIntegrityResult.getiDocCountInSap());
-		Assertions.assertEquals(33, dataIntegrityResult.getAdditionalIDocsInSap().size());
+		Assertions.assertEquals(32, dataIntegrityResult.getAdditionalIDocsInSap().size());
 
 		Assertions.assertEquals(16, dataIntegrityResult.getVarArticleCountInSap());
 		Assertions.assertEquals(5, dataIntegrityResult.getVarArticleCountInMongo());
 		Assertions.assertEquals(11, dataIntegrityResult.getAdditionalVarArticlesInSap().size());
 
 		Assertions.assertEquals(35, dataIntegrityResult.getSingleOrSSArticleCountInSap());
-		Assertions.assertEquals(4, dataIntegrityResult.getSingleOrSSArticleCountInMongo());
-		Assertions.assertEquals(31, dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().size());
-
+		Assertions.assertEquals(5, dataIntegrityResult.getSingleOrSSArticleCountInMongo());
+		Assertions.assertEquals(30, dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().size());
 	}
 }

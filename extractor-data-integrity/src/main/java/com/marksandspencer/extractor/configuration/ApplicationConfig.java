@@ -39,8 +39,8 @@ import java.util.Arrays;
 @ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
 public class ApplicationConfig implements WebMvcConfigurer {
 
-	@Value("${spring.data.mongodb.productReconciliationCollectionName}")
-	private String productReconciliationCollectionName;
+	@Value("${spring.data.mongodb.productCollectionName}")
+	private String productCollectionName;
 
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
@@ -66,12 +66,12 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		return MongoClientOptions.builder().sslEnabled(azureConn).applicationName("product-service-extractor-data-integrity-test").maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
 	}
 
-	public String getProductReconciliationCollectionName() {
-		return productReconciliationCollectionName;
+	public String getProductCollectionName() {
+		return productCollectionName;
 	}
 
-	public void setProductReconciliationCollectionName(final String productReconciliationCollectionName) {
-		this.productReconciliationCollectionName = productReconciliationCollectionName;
+	public void setProductCollectionName(final String productCollectionName) {
+		this.productCollectionName = productCollectionName;
 	}
 
 	@Bean

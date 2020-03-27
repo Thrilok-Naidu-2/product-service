@@ -21,7 +21,7 @@ import java.util.function.Consumer;
 @Configuration
 @EnableJms
 @EnableTransactionManagement
-@Profile({"stage", "dev"})
+@Profile({"stage", "dev", "prod"})
 public class MqSecondaryConfig {
 
     @Value("${mq.host2}")

@@ -46,10 +46,6 @@ public class ProductDeletionHandler {
     @Autowired
     private ProductDeleteEventHandler productDeleteEventHandler;
 
-    @Autowired
-    private ProductReconcilationHandler productReconcilationHandler;
-
-
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public void processMessage(final I0016Message message) {
@@ -273,11 +269,4 @@ public class ProductDeletionHandler {
         this.i0016DeletionParser = i0016DeletionParser;
     }
 
-    public ProductReconcilationHandler getProductReconcilationHandler() {
-        return productReconcilationHandler;
-    }
-
-    public void setProductReconcilationHandler(final ProductReconcilationHandler productReconcilationHandler) {
-        this.productReconcilationHandler = productReconcilationHandler;
-    }
 }

@@ -1,7 +1,7 @@
 package com.marksandspencer.helper.product;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
-import com.marksandspencer.extractor.domain.persistence.ProductReconciliation;
+import com.marksandspencer.extractor.domain.persistence.Product;
 
 import java.util.function.Predicate;
 
@@ -44,14 +44,17 @@ public class ParserUtils {
 		return item -> item.getArticleCategory() != null && (SALES_SET.equals(item.getArticleCategory()) || SINGLE_ARTICLE.equals(item.getArticleCategory()));
 	}
 
-	public static Predicate<ProductReconciliation.Article> isProductCategorySingleOrSalesSet() {
+	public static Predicate<Product> isProductCategorySingleOrSalesSet() {
 		return article -> ("00").equals(article.getProductCategory()) || ("10").equals(article.getProductCategory());
-
 	}
 
-	public static Predicate<ProductReconciliation.Article> isProductCategoryVariant() {
+	public static Predicate<Product> isProductCategoryVariant() {
 		return article -> ("02").equals(article.getProductCategory());
 	}
+
+    public static boolean isArticleCategoryValidToProcess(String articleCategory) {
+		return SALES_SET.equals(articleCategory) || SINGLE_ARTICLE.equals(articleCategory);
+    }
 
 	public static String getMessageIDocNumber(final I0882Message message) {
 
