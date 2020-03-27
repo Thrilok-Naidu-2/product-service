@@ -1,5 +1,8 @@
 package com.marksandspencer.extractor;
 
+
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
@@ -34,15 +37,11 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.kafka.core.DefaultKafkaProducerFactory;
-import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.EmbeddedKafkaBroker;
-import org.springframework.kafka.test.context.EmbeddedKafka;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -55,7 +54,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -81,8 +79,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest (webEnvironment = RANDOM_PORT )
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
-@EmbeddedKafka(topics = {"sample-topic"})
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "kafka.referenceDataDeltaEvent.enabled=false"})
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "kafka.referenceDataDeltaEvent.enabled=false"})
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT = "sample-product.xml";
@@ -202,16 +199,18 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     SecondarySizeRepository secondarySizeRepository;
 
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
+
     @MockBean(name = "kafkaEventHubService")
     KafkaEventHubService kafkaEventHubService;
 
     @MockBean(name = "eventIntegrityService")
     KafkaEventIntegrityService eventIntegrityService;
 
-    @Autowired
-    public EmbeddedKafkaBroker embeddedKafka;
-
-    private static KafkaTemplate<Product, String> template;
 
     private final List<ProductMessage> messages = new ArrayList<>();
 
@@ -227,13 +226,13 @@ public class MessageProcessingAcceptanceTest {
     public static void setUpBeforeClass() {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     @BeforeEach
     public void setUpKafka() throws Exception {
-        final Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
-        final DefaultKafkaProducerFactory<Product, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        template = new KafkaTemplate<>(pf);
+        KAFKA_CONTAINER_EXTENSION.createProducer();
     }
 
     @AfterEach
@@ -773,7 +772,9 @@ public class MessageProcessingAcceptanceTest {
 
     private void processMessagesIntoProducts() throws InterruptedException {
         for (final ProductMessage message : messages) {
-            putMessageOnKafka(message.getMessage());
+            KAFKA_CONTAINER_EXTENSION.runProducer(topic, message.getMessage());
+            productExtractor.getI0016Latch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            productExtractor.resetI0016Latch();
             products.addAll(findProductsInRepositoryByMessage(message));
         }
     }
@@ -792,11 +793,6 @@ public class MessageProcessingAcceptanceTest {
         return message.getProductIds().stream().map(productId -> findByDeletedProductId(productId)).distinct().collect(Collectors.toList());
     }
 
-    private void putMessageOnKafka(final String message) throws InterruptedException {
-        template.send(topic, message);
-        productExtractor.getI0016Latch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        productExtractor.resetI0016Latch();
-    }
 
     private Product findByProductId(final String productId) {
         return productRepository.findByProductId(productId);
