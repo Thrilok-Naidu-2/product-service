@@ -24,7 +24,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 import static org.springframework.util.CollectionUtils.isEmpty;
 
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("dev")
+@ActiveProfiles("backwardcompatibility")
 public class SwaggerContractTest {
 
     static final String SWAGGER_V2_APIDOCS_PATH = "/v2/api-docs";

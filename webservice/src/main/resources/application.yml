@@ -81,7 +81,7 @@ spring:
       username: esuser
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v6
+      collectionName: Product_12
       replicaset: dev-es-azure-eun-0001-shard-0
       port: 27017
 
@@ -113,7 +113,7 @@ spring:
       username: esuser
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v6
+      collectionName: Product_12
       replicaset: dev-es-azure-eun-0001-shard-0
       port: 27017
 primary:

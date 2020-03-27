@@ -7,6 +7,7 @@ import com.marksandspencer.utils.backwardcompatibility.model.ResponseDifference;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,31 +34,41 @@ public class RegressionTest {
 
     private static final String GET_ALL_PRODUCTS_OPERATION="/api/products/v1/listing";
 
-    private static final String GET_PRODUCT_BY_PRODUCTID_OPERATION="/api/products/v1/id/{productId}";
+    private static final String GET_PRODUCT_BY_PRODUCTID_OPERATION="/api/products/v1/id/000000022126874029";
 
-    private static final String GET_BILLOFMATERIAL_BY_PRODUCTID_OPERATION="/api/products/v1/bom/id/{productId}";
+    private static final String GET_BILLOFMATERIAL_BY_PRODUCTID_OPERATION="/api/products/v1/bom/id/000000022126874029";
 
-    private static final String GET_PRODUCTS_BY_BOMID_OPERATION="/api/products/v1/details/bom/{bomId}";
+    private static final String GET_PRODUCTS_BY_BOMID_OPERATION="/api/products/v1/details/bom/000000000020001220";
 
     private static final String GET_PRODUCTS_BY_SEARCH_PRODUCTS_OPERATION="/api/products/v1/search";
 
-    private static final String POST_GROUPING_BY_HIERARCHY_OPERATION="/api/products/v1/grouping/items";
+    private static final String POST_GROUPING_BY_HIERARCHY_OPERATION="/api/products/v1/grouping/items?grouping=colourCode";
+
+    private static final String BODY_POST_HIERARCHYLEVEL8VALUE_JSON="{\"hierarchyLevel8\": [\"G8-T3312B\"]},\"searchAttribute\": \"\",\"searchValues\": [\"\"]}";
 
     private static final String POST_LISTING_BY_HIERARCHY_OPERATION="/api/products/v1/listing/items";
 
-    private static final String POST_GROUPING_OPERATION="/api/products/v1/grouping/strokes";
+    private static final String BODY_POST_STROKENUMBER_JSON="{\"strokeNumber\": [\"7369Y\"]}";
+
+    private static final String POST_GROUPING_OPERATION="/api/products/v1/grouping/strokes?grouping=strokeNumber";
 
     private static final String POST_LISTING_BY_STROKE_NUMBER_OPERATION="/api/products/v1/listing/strokes";
 
-    private static final String GET_PRODUCT_BY_BARCODE_AND_STATUS_OPERATION="/api/products/v1/details";
+    private static final String GET_PRODUCT_BY_BARCODE_AND_STATUS_OPERATION="/api/products/v1/details?barcode=01129229";
+
+    private static final String BODY_POST_PRODUCTID_JSON="{\"productId\": [\"000000022126874029\"],\"searchAttribute\":\"\",\"searchValues\": [\"\"]}";
 
     private static final String POST_BY_PRODUCT_IDS_OPERATION="/api/products/v1/ids";
 
     private static final String POST_PRODUCT_BY_HIERARCHYLEVEL_OPERATION="/api/products/v1/details/hierarchyLevel8Values";
 
+    private static final String BODY_POST_BARCODE_JSON="{\"barcodes\": [\"01129229\"],\"searchAttribute\": \"string\",\"searchValues\": [\"string\"]}";
+
     private static final String POST_PRODUCTS_BY_BARCODE_OPERATION="/api/products/v1/details/barcodes";
 
-    private static final String GET_PRODUCT_BY_PRODUCTID_SUPPLYCHAIN_OPERATION="/api/products/v1/context/supplychain/id/{productId}";
+    private static final String GET_PRODUCT_BY_PRODUCTID_SUPPLYCHAIN_OPERATION="/api/products/v1/context/supplychain/id/000000000060165244";
+
+    private static final String BODY_POST_SUPPLYCHAIN_PRODUCTID_JSON="{\"productId\": [\"000000000060165244\"],\"searchAttribute\": \"string\",\"searchValues\": [\"string\"]}";
 
     private static final String POST_PRODUCT_BY_PRODUCTID_SUPPLYCHAIN_OPERATION="/api/products/v1/context/supplychain/ids";
 
@@ -125,32 +136,34 @@ public class RegressionTest {
     }
     @Test
     void shouldPostGroupingByHierarchyBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_GROUPING_BY_HIERARCHY_OPERATION);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_GROUPING_BY_HIERARCHY_OPERATION);
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_HIERARCHYLEVEL8VALUE_JSON).post(path + POST_GROUPING_BY_HIERARCHY_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_HIERARCHYLEVEL8VALUE_JSON).post(primaryHost + POST_GROUPING_BY_HIERARCHY_OPERATION);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
     }
     @Test
     void shouldPostListingByHierarchyBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_LISTING_BY_HIERARCHY_OPERATION);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_LISTING_BY_HIERARCHY_OPERATION);
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_HIERARCHYLEVEL8VALUE_JSON).post(path + POST_LISTING_BY_HIERARCHY_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_HIERARCHYLEVEL8VALUE_JSON).post(primaryHost + POST_LISTING_BY_HIERARCHY_OPERATION);
+
+
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
     }
     @Test
     void shouldPostGroupingBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_GROUPING_OPERATION);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_GROUPING_OPERATION);
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_STROKENUMBER_JSON).post(path + POST_GROUPING_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_STROKENUMBER_JSON).post(primaryHost + POST_GROUPING_OPERATION);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
     }
     @Test
     void shouldPostListingByStrokeNumberBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_LISTING_BY_STROKE_NUMBER_OPERATION);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_LISTING_BY_STROKE_NUMBER_OPERATION);
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_STROKENUMBER_JSON).post(path + POST_LISTING_BY_STROKE_NUMBER_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_STROKENUMBER_JSON).post(primaryHost + POST_LISTING_BY_STROKE_NUMBER_OPERATION);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
@@ -165,24 +178,23 @@ public class RegressionTest {
     }
     @Test
     void shouldPostByProductIdsBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_BY_PRODUCT_IDS_OPERATION);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_BY_PRODUCT_IDS_OPERATION);
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCTID_JSON).post(path + POST_BY_PRODUCT_IDS_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCTID_JSON).post(primaryHost + POST_BY_PRODUCT_IDS_OPERATION);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
     }
     @Test
     void shouldPostProductByHierarchyLevelBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_PRODUCT_BY_HIERARCHYLEVEL_OPERATION);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_PRODUCT_BY_HIERARCHYLEVEL_OPERATION);
-
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_HIERARCHYLEVEL8VALUE_JSON).post(path + POST_PRODUCT_BY_HIERARCHYLEVEL_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_HIERARCHYLEVEL8VALUE_JSON).post(primaryHost + POST_PRODUCT_BY_HIERARCHYLEVEL_OPERATION);
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
     }
     @Test
     void shouldPostProductsByBarcodeBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_PRODUCTS_BY_BARCODE_OPERATION);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_PRODUCTS_BY_BARCODE_OPERATION);
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_BARCODE_JSON).post(path + POST_PRODUCTS_BY_BARCODE_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_BARCODE_JSON).post(primaryHost + POST_PRODUCTS_BY_BARCODE_OPERATION);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
@@ -197,8 +209,8 @@ public class RegressionTest {
     }
     @Test
     void shouldPostProductByProductIdSupplyChainBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_PRODUCT_BY_PRODUCTID_SUPPLYCHAIN_OPERATION);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_PRODUCT_BY_PRODUCTID_SUPPLYCHAIN_OPERATION);
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_SUPPLYCHAIN_PRODUCTID_JSON).post(path + POST_PRODUCT_BY_PRODUCTID_SUPPLYCHAIN_OPERATION);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_SUPPLYCHAIN_PRODUCTID_JSON).post(primaryHost + POST_PRODUCT_BY_PRODUCTID_SUPPLYCHAIN_OPERATION);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
