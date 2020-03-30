@@ -32,8 +32,9 @@ import static com.marksandspencer.extractor.factory.events.ReferenceDataDeltaEve
 import static com.marksandspencer.extractor.factory.events.ReferenceDataDeltaEventFactory.buildSecondarySizeReferenceDataDeltaEvent;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT; 
 
+@Ignore
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("acceptanceTest")
@@ -81,7 +82,6 @@ public class FailedReferenceDataDeltaEventsProcessorAcceptanceTest {
     }
 
     //enable after the container test slowness issue is resolved MFS-4483
-    @Ignore
     @Test
     public void shouldReprocessFailedEvents() throws Exception {
 
