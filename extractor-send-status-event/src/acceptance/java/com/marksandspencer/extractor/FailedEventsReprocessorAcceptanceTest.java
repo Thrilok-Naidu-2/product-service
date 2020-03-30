@@ -98,8 +98,6 @@ public class FailedEventsReprocessorAcceptanceTest {
 				noRecordsCount++;
 				if (noRecordsCount > giveUp) {
 					break;
-				} else {
-					continue;
 				}
 			}
 
