@@ -1,13 +1,14 @@
 plugins {
     id "java"
-    id "org.springframework.boot"               version "2.1.1.RELEASE"
-    id "io.spring.dependency-management"        version "1.0.6.RELEASE"
-    id "com.marksandspencer.acceptance-test"    version "1.0.2"
-    id "com.marksandspencer.integration-test"   version "1.0.1"
-    id "com.bmuschko.docker-remote-api"         version "3.6.0"
-    id "com.bmuschko.docker-java-application"   version "3.6.0"
-    id "com.moowork.node"                       version "1.2.0"
-    id "com.github.ManifestClasspath" version "0.1.0-RELEASE"
+    id "org.springframework.boot"                           version "2.1.1.RELEASE"
+    id "io.spring.dependency-management"                    version "1.0.6.RELEASE"
+    id "com.marksandspencer.acceptance-test"                version "1.0.2"
+    id "com.marksandspencer.integration-test"               version "1.0.1"
+    id "com.marksandspencer.backward-compatibility-test"    version "1.0.0"
+    id "com.bmuschko.docker-remote-api"                     version "3.6.0"
+    id "com.bmuschko.docker-java-application"               version "3.6.0"
+    id "com.moowork.node"                                   version "1.2.0"
+    id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
 }
 
 
@@ -100,6 +101,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     // these are across all the java apps since concourse will call the tests even if there are none in the project
     apply plugin: "com.marksandspencer.integration-test"
     apply plugin: "com.marksandspencer.acceptance-test"
+    apply plugin: "com.marksandspencer.backward-compatibility-test"
 
     // not stack
     dependencies {
@@ -172,7 +174,13 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     integrationTest {
         systemProperties = System.properties
     }
+
+    backwardCompatibilityTest {
+        systemProperties = System.properties
+        systemProperties['user.dir'] = workingDir
+    }
 }
+
 
 configure(subprojects.findAll {it.name in ["webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
     apply plugin: "com.moowork.node"
