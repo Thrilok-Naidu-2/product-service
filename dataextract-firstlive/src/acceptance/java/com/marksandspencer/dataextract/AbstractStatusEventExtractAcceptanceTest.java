@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
@@ -19,15 +20,18 @@ import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.apache.http.HttpStatus;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.BufferedReader;
@@ -62,6 +66,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @ActiveProfiles("acceptancetest")
 @DirtiesContext
 public abstract class AbstractStatusEventExtractAcceptanceTest {
@@ -102,6 +107,14 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
 
     @LocalServerPort
     protected int port;
+
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @BeforeAll
+    public static void setUpEnvVars() throws Exception {
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+    }
 
     @Autowired
     protected ProductConfig productConfig;

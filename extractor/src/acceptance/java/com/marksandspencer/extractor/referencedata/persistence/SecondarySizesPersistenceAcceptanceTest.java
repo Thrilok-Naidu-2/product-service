@@ -1,22 +1,26 @@
 package com.marksandspencer.extractor.referencedata.persistence;
 
-
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SecondarySizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.handler.referencedata.validate.SecondarySizesChangeValidator;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.test.context.TestPropertySource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnableAutoConfiguration
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<SecondarySizeCategory> {
 
     private static final String I0022_SECONDARY_SIZE_UNKNOWN_TYPE = "referencedata/persistence/size/secondary/messages/I022-unknown-type.xml";
@@ -88,6 +92,15 @@ public class SecondarySizesPersistenceAcceptanceTest extends AbstractReferenceDa
     protected Class<SecondarySizeCategory[]> getReferenceDataArrayClass() {
         return SecondarySizeCategory[].class;
     }
+
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @BeforeAll
+    public static void setUpEnvVars() throws Exception {
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+    }
+
 
     @Test
     public void shouldNotProcessMessageWithOnlyUnknownDocType() throws Exception {

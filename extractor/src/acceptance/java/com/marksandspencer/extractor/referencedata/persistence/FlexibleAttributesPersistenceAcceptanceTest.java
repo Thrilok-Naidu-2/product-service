@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.referencedata.persistence;
 
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.referencedata.AttributeValue;
 import com.marksandspencer.extractor.domain.persistence.referencedata.AttributeValueDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.FlexibleAttribute;
@@ -8,15 +9,20 @@ import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptan
 import com.marksandspencer.extractor.repository.referencedata.FlexibleAttributeRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.Arrays;
 
+import org.junit.jupiter.api.BeforeAll;
+import org.springframework.test.context.TestPropertySource;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnableAutoConfiguration
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class FlexibleAttributesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<FlexibleAttribute> {
 
     private static final String I0022_FLEXIBLE_ATTRIBUTE_DEFAULT = "referencedata/persistence/flexibleattribute/messages/I0022-flexibleattribute-default.xml";
@@ -53,6 +59,14 @@ public class FlexibleAttributesPersistenceAcceptanceTest extends AbstractReferen
 	protected Class<FlexibleAttribute[]> getReferenceDataArrayClass() {
 		return FlexibleAttribute[].class;
 	}
+
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @BeforeAll
+    public static void setUpEnvVars() throws Exception {
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+    }
 
     @Test
     public void shouldProcessMessageToDb() throws Exception {
