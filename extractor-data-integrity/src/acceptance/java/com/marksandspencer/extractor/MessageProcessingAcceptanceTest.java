@@ -56,7 +56,7 @@ public class MessageProcessingAcceptanceTest {
 	@Value("${kafka.timeout}")
 	private int kafkaTimeout;
 
-    @RegisterExtension
+        @RegisterExtension
 	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
 	@RegisterExtension
@@ -74,8 +74,6 @@ public class MessageProcessingAcceptanceTest {
 	@Autowired
 	private ProductRepository productRepository;
 
-	private static KafkaTemplate<DataIntegrityResult, String> template;
-
 	private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 
 
@@ -83,7 +81,7 @@ public class MessageProcessingAcceptanceTest {
 	public static void setUpBeforeClass() {
 		System.setProperty("appender", "logstashConsoleAppender");
 		System.setProperty("elasticSearchUrl", "");
-        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+                System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
 		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 	}
 
