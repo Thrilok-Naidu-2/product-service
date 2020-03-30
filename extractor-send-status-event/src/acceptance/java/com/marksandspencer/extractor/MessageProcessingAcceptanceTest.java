@@ -125,9 +125,7 @@ public class MessageProcessingAcceptanceTest  {
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
                     break;
-                } else {
-                    continue;
-                }
+                } 
             }
 
             assertEquals(receivedProductStatusEvent.isEmpty() , false);
