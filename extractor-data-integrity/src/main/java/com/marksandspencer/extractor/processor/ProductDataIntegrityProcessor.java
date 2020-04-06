@@ -155,12 +155,12 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		article.setIdocNumber(mdInterfaceItem.getiDocNum());
 		article.setCreatedTimeStamp(DataReconciliationHelper.getInstantForDateTime(mdInterfaceItem.getiDocCreationDate() + mdInterfaceItem.getiDocCreationTime(), "yyyyMMddHHmmss"));
-		if (!("08").equals(mdInterfaceItem.getCreationStatus()) && ParserUtils.isArticleCategoryValidToProcess(mdInterfaceItem.getArticleCategory())) {
+		if (STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()) && ParserUtils.isArticleCategoryValidToProcess(mdInterfaceItem.getArticleCategory())) {
 			articlesList.add(mdInterfaceItem.getArticleNumber());
 			article.setArticles(articlesList);
 		} else if (null != mdInterfaceItem.getMdArtVariants()) {
 			article.setIdocNumber(mdInterfaceItem.getiDocNum());
-			articlesList = mdInterfaceItem.getMdArtVariants().stream().filter(mdArtVariant -> !("08").equals(mdArtVariant.getCreationStatus())).map(I0882Message.MdArtVariant::getVariantArticle).collect(Collectors.toList());
+			articlesList = mdInterfaceItem.getMdArtVariants().stream().filter(mdArtVariant -> STATUS_CODES_AVAILABLE.contains(mdArtVariant.getCreationStatus())).map(I0882Message.MdArtVariant::getVariantArticle).collect(Collectors.toList());
 			article.setArticles(articlesList);
 		} else {
 			article.setArticles(Collections.EMPTY_LIST);
