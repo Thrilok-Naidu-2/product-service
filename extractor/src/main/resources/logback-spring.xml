@@ -92,10 +92,8 @@
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
     <logger name="product-service-extractor-aop" additivity="false" level="trace">
         <appender-ref ref="${appender}"/>
-        <appender-ref ref = "rollingFileJsonAppender" />
     </logger>
     <root level="INFO">
         <appender-ref ref="${appender}"/>
-        <appender-ref ref = "rollingFileJsonAppender" />
     </root>
 </configuration>
