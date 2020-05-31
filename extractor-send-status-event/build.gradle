@@ -30,8 +30,6 @@ dependencies {
     compile "org.springframework:spring-oxm:5.1.3.RELEASE"
     compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
     testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
-    compile "net.logstash.logback:logstash-logback-encoder:4.8"
-    compile "ch.qos.logback:logback-access:1.2.1"
     compile "com.thoughtworks.xstream:xstream:1.4.11.1"
     compile "com.marksandspencer:common-utils:1.0.6"
     compile group: 'com.internetitem', name: 'logback-elasticsearch-appender', version: '1.6'
