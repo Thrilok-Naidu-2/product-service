@@ -736,7 +736,7 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
         Product product = products.get(0);
-        assertTrue(product.getVersion().get(0).getBarcodes().getUpc().contains("00000000"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getShortCode().contains("00000000"));
     }
 
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
