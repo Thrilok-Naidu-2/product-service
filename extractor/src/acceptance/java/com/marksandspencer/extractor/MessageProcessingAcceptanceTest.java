@@ -163,7 +163,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT_VERSION = "sample-product-version.xml";
 
-    private static final String FILE_WITH_BARCODE = "sample-product-with -barcode.xml";
+    private static final String FILE_WITH_BARCODE = "sample-product-with-barcode.xml";
 
     private static final LocalDate START_DATE = LocalDate.parse("20120802", DateTimeFormatter.BASIC_ISO_DATE);
 
@@ -737,6 +737,21 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
         Product product = products.get(0);
         assertTrue(product.getVersion().get(0).getBarcodes().getShortCode().contains("00000000"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000001"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000002"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000003"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000004"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000005"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000006"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000007"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getEan8().contains("00000008"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getEan8().contains("00000009"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getUpc().contains("00000010"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getUpc().contains("00000011"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getUpc().contains("00000012"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getUpc().contains("00000013"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getUpc().contains("00000014"));
+        assertTrue(product.getVersion().get(0).getBarcodes().getUpcA().contains("00000015"));
     }
 
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
