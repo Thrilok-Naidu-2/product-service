@@ -163,7 +163,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT_VERSION = "sample-product-version.xml";
 
-    private static final String FILE_WITH_BARCODE = "sample-product-with-barcode.xml";
+    private static final String FILE_WITH_BARCODE = "sample-product-with -barcode.xml";
 
     private static final LocalDate START_DATE = LocalDate.parse("20120802", DateTimeFormatter.BASIC_ISO_DATE);
 
