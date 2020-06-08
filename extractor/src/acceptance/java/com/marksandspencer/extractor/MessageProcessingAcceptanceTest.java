@@ -155,6 +155,38 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String DELETED_PRODUCT_BARCODE = "06478636";
 
+    private static final String SHORT_CODE_Z3 = "00000000";
+
+    private static final String EAN13_Z4 = "00000001";
+
+    private static final String EAN13_Z5 = "00000002";
+
+    private static final String EAN13_Z6 = "00000003";
+
+    private static final String EAN13_Z7 = "00000004";
+
+    private static final String EAN13_Z8 = "00000005";
+
+    private static final String EAN13_ZE = "00000006";
+
+    private static final String EAN13_ZI = "00000007";
+
+    private static final String EAN8_ZB = "00000008";
+
+    private static final String EAN8_ZC = "00000009";
+
+    private static final String UPC_Z1 = "00000010";
+
+    private static final String UPC_Z2 = "00000011";
+
+    private static final String UPC_Z9 = "00000012";
+
+    private static final String UPC_ZA = "00000013";
+
+    private static final String UPC_ZF = "00000014";
+
+    private static final String UPCA_ZD = "00000015";
+
     private static final EventHistory EVENT_HISTORY = EventHistoryFactory.buildEventHistory();
 
     private static final String KAFKA_EVENT_HUB_EXCEPTION_MESSAGE = "Unexpected Exception thrown calling kafka eventhub";
@@ -736,22 +768,22 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
         Product product = products.get(0);
-        assertTrue(product.getVersion().get(0).getBarcodes().getShortCode().contains("00000000"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000001"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000002"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000003"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000004"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000005"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000006"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getEan13().contains("00000007"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getEan8().contains("00000008"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getEan8().contains("00000009"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getUpc().contains("00000010"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getUpc().contains("00000011"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getUpc().contains("00000012"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getUpc().contains("00000013"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getUpc().contains("00000014"));
-        assertTrue(product.getVersion().get(0).getBarcodes().getUpcA().contains("00000015"));
+        assertEquals(product.getVersion().get(0).getBarcodes().getShortCode().get(0),SHORT_CODE_Z3);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(0),EAN13_Z4);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(1),EAN13_Z5);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(2),EAN13_Z6);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(3),EAN13_Z7);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(4),EAN13_Z8);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(5),EAN13_ZE);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(6),EAN13_ZI);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan8().get(0),EAN8_ZB);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan8().get(1),EAN8_ZC);
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc().get(0),UPC_Z1);
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc().get(1),UPC_Z2);
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc().get(2),UPC_Z9);
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc().get(3),UPC_ZA);
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc().get(4),UPC_ZF);
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpcA().get(0),UPCA_ZD);
     }
 
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
