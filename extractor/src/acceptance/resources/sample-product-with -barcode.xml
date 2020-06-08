@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns0:MnSDocument xmlns:ns0="marksspencer.com/is/2009/schemas/envelope/">
+    <ns0:Header>
+        <MessageId>58C5FE66B1B62510E10080000A9020E8</MessageId>
+        <CorrelationId>0000000011600593</CorrelationId>
+        <CreatedTimestamp>2017-03-14T13:23:03</CreatedTimestamp>
+        <SourceApplicationName>SAP</SourceApplicationName>
+        <InterfaceId>I016</InterfaceId>
+        <InterfaceName>Article Master Distribution</InterfaceName>
+        <PayloadName>Article Update</PayloadName>
+        <BatchMessageCount>1</BatchMessageCount>
+        <BatchRecordCount>1</BatchRecordCount>
+        <ns0:IntegrationExtension>
+            <Extension name="" />
+            <TableName>EDI_DC40</TableName>
+            <Client>400</Client>
+            <IDocNum>0000000011600593</IDocNum>
+            <SAPIDocRel>731</SAPIDocRel>
+            <IDocStatus>30</IDocStatus>
+            <Direction>1</Direction>
+            <OutputMode>4</OutputMode>
+            <BasicTypeName>ZMDB_ARTMAS05</BasicTypeName>
+            <MessageType>ARTMAS</MessageType>
+            <SenderPort>SAPFCI</SenderPort>
+            <SenderPartnerType>LS</SenderPartnerType>
+            <SenderPartnerNum>FCICLNT400</SenderPartnerNum>
+            <ReceiverPort>FXICLNT470</ReceiverPort>
+            <ReceiverPartnerType>LS</ReceiverPartnerType>
+            <ReceiverPartnerNum>FXICLNT470</ReceiverPartnerNum>
+            <CreationDate>20170314</CreationDate>
+            <CreationTime>132303</CreationTime>
+            <Serialization>20170314132303</Serialization>
+            <MessageID>0000000011600593</MessageID>
+        </ns0:IntegrationExtension>
+    </ns0:Header>
+    <ns0:Payload>
+        <ns0:ArticleHeader>
+            <ParentArticleNo>000000000021200085</ParentArticleNo>
+            <ArticleType>Z002</ArticleType>
+            <MerchandiseCat>A51020102</MerchandiseCat>
+            <ArticleCategory>01</ArticleCategory>
+            <Article>
+                <Function>005</Function>
+                <ArticleNo>222222222200022222</ArticleNo>
+                <ArticleCategory>02</ArticleCategory>
+                <CreatedOn>20110217</CreatedOn>
+                <BaseUoM>EA</BaseUoM>
+                <AssortmentListType>A</AssortmentListType>
+                <CreationStatus>05</CreationStatus>
+                <OrderType />
+                <AlcoholPercentage>0.0</AlcoholPercentage>
+                <BarcodeReqInd />
+                <DisplayMethod></DisplayMethod>
+                <DeliveryMethod />
+                <DeliveryMethodStartDate />
+                <SubDept />
+                <Stroke></Stroke>
+                <ColourCode></ColourCode>
+                <PrimSizeRange></PrimSizeRange>
+                <PrimSizeIndex></PrimSizeIndex>
+                <SecSizeRange />
+                <SecSizeIndex />
+                <TillCardInd>1</TillCardInd>
+                <CustomMadeInd />
+                <PrimSizeDesc></PrimSizeDesc>
+                <SecSizeDesc />
+                <ARMethodNonOutlets />
+                <ARMethodNonOutletsDesc />
+                <ARMethodOutlets />
+                <ARMethodOutletsDesc />
+                <ColourDesc></ColourDesc>
+                <SuspendedDate></SuspendedDate>
+                <ArticleDescription>
+                    <Function>005</Function>
+                    <LangKey>E</LangKey>
+                    <LangKeyISO>EN</LangKeyISO>
+                    <ArticleDesc>1136  PANA PTX60 H/THEA  Y0, 1SIZE</ArticleDesc>
+                </ArticleDescription>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>EA</UoM>
+                    <UoMISO>EA</UoMISO>
+                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <MainIntlArticleNo>06478636</MainIntlArticleNo>
+                    <MainIntlArticleNoCat>Z1</MainIntlArticleNoCat>
+                    <Length>0.000</Length>
+                    <Width>0.000</Width>
+                    <Height>0.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>0.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>EA</DisplayUoM>
+                    <DisplayUoMISO>EA</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000000</IntlArticleNo>
+                        <IntlArticleNoCat>Z3</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000001</IntlArticleNo>
+                        <IntlArticleNoCat>Z4</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000002</IntlArticleNo>
+                        <IntlArticleNoCat>Z5</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000003</IntlArticleNo>
+                        <IntlArticleNoCat>Z6</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000004</IntlArticleNo>
+                        <IntlArticleNoCat>Z7</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000005</IntlArticleNo>
+                        <IntlArticleNoCat>Z8</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000006</IntlArticleNo>
+                        <IntlArticleNoCat>ZE</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000007</IntlArticleNo>
+                        <IntlArticleNoCat>ZI</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000008</IntlArticleNo>
+                        <IntlArticleNoCat>ZB</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000009</IntlArticleNo>
+                        <IntlArticleNoCat>ZC</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000010</IntlArticleNo>
+                        <IntlArticleNoCat>Z1</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000011</IntlArticleNo>
+                        <IntlArticleNoCat>Z2</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000012</IntlArticleNo>
+                        <IntlArticleNoCat>Z9</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000013</IntlArticleNo>
+                        <IntlArticleNoCat>ZA</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000011</IntlArticleNo>
+                        <IntlArticleNoCat>ZF</IntlArticleNoCat>
+                    </EAN>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>00000012</IntlArticleNo>
+                        <IntlArticleNoCat>ZD</IntlArticleNoCat>
+                    </EAN>
+                    <UoMArtText>
+                        <ArticleNo>000000021200085999</ArticleNo>
+                        <Function>005</Function>
+                        <LangKey>E</LangKey>
+                        <LangKeyISO>EN</LangKeyISO>
+                        <TextID>02</TextID>
+                        <ConsecutiveNo>01</ConsecutiveNo>
+                        <UoMArticleDesc>PANA PTX60 H/THEA</UoMArticleDesc>
+                        <GenAltUOM>EA</GenAltUOM>
+                    </UoMArtText>
+                </UOM>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>CN</DepCtry>
+                    <DepCtryISO>CN</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>GB</DepCtry>
+                    <DepCtryISO>GB</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <InputTaxInd>1</InputTaxInd>
+                </Tax>
+                <POS>
+                    <Function>005</Function>
+                    <SalesOrg>1000</SalesOrg>
+                    <DistrributionChannel>01</DistrributionChannel>
+                    <UnitType />
+                    <CouponAcceptInd></CouponAcceptInd>
+                    <ServiceWarranty></ServiceWarranty>
+                    <ScalesGroup>2</ScalesGroup>
+                </POS>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>08</HierarchyLevel>
+                    <HierarchyNode>G8-T0441V</HierarchyNode>
+                    <HierarchyNodeDesc>PANASONIC</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>07</HierarchyLevel>
+                    <HierarchyNode>G7-T0456</HierarchyNode>
+                    <HierarchyNodeDesc>HOME THEATRE</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>06</HierarchyLevel>
+                    <HierarchyNode>G6-T048</HierarchyNode>
+                    <HierarchyNodeDesc>HOME VIDEO</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>05</HierarchyLevel>
+                    <HierarchyNode>G5-T04</HierarchyNode>
+                    <HierarchyNodeDesc>TECHNOLOGY</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>04</HierarchyLevel>
+                    <HierarchyNode>G4-30</HierarchyNode>
+                    <HierarchyNodeDesc>Gifting</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>03</HierarchyLevel>
+                    <HierarchyNode>G3-05</HierarchyNode>
+                    <HierarchyNodeDesc>HOME FURNISHINGS</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>02</HierarchyLevel>
+                    <HierarchyNode>G2-GM</HierarchyNode>
+                    <HierarchyNodeDesc>GM1</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>01</HierarchyLevel>
+                    <HierarchyNode>MS</HierarchyNode>
+                    <HierarchyNodeDesc>M&amp;S Active Hierarchy</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <Site>
+                    <Function>005</Function>
+                    <Site>Z101</Site>
+                    <PurchasingGroup>T04</PurchasingGroup>
+                    <RPType>ND</RPType>
+                    <PeriodInd>W</PeriodInd>
+                    <DistributionProfile>001</DistributionProfile>
+                    <AgeRestrictionCode />
+                    <CountLineInd />
+                    <TradingPattern />
+                    <SalesProfile />
+                    <TradingPatternDesc />
+                    <SalesProfileDesc />
+                    <PackagingGrp />
+                    <CatalogueGrp />
+                    <EstimationDate>00000000</EstimationDate>
+                </Site>
+            </Article>
+        </ns0:ArticleHeader>
+    </ns0:Payload>
+</ns0:MnSDocument>

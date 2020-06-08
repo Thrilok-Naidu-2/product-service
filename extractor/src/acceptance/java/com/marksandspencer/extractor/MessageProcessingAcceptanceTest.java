@@ -63,6 +63,7 @@ import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEF
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -161,6 +162,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String FILE_NAME_PRODUCT_EAN_ZF = "sample-product_ean_ZF.xml";
 
     private static final String FILE_NAME_PRODUCT_VERSION = "sample-product-version.xml";
+
+    private static final String FILE_WITH_BARCODE = "sample-product-with-barcode.xml";
 
     private static final LocalDate START_DATE = LocalDate.parse("20120802", DateTimeFormatter.BASIC_ISO_DATE);
 
@@ -724,6 +727,16 @@ public class MessageProcessingAcceptanceTest {
         Product product = products.get(0);
         assertNull(product.getDemandPlanning().get(1).getActiveForOrderingStart());
         assertNull(product.getDemandPlanning().get(1).getActiveForOrderingEnd());
+    }
+
+    @Test
+    public void shouldAddBarcodeFromMessage() throws InterruptedException {
+
+        addMessageFromFile(FILE_WITH_BARCODE);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertTrue(product.getVersion().get(0).getBarcodes().getUpc().contains("00000000"));
     }
 
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
