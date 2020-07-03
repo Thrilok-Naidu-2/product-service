@@ -68,7 +68,8 @@ import java.util.Map;
         "suspendedDate",
         "suppliers",
         "deliveryData",
-        "productHierarchies"
+        "productHierarchies",
+        "hazardousMaterialNo"
         })
 // This is the annotation for MongoDB
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
@@ -260,6 +261,9 @@ public class Product {
 
     @JsonProperty
     private Hierarchies hierarchies;
+
+    @JsonProperty
+    private String hazardousMaterialNo;
 
     public DeliveryData getDeliveryData() {
         return deliveryData;
@@ -641,6 +645,14 @@ public class Product {
         this.productHierarchies = productHierarchies;
     }
 
+    public String getHazardousMaterialNo() {
+        return hazardousMaterialNo;
+    }
+
+    public void setHazardousMaterialNo(String hazardousMaterialNo) {
+        this.hazardousMaterialNo = hazardousMaterialNo;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -696,6 +708,7 @@ public class Product {
                 .append(boms, product.boms)
                 .append(deliveryData, product.deliveryData)
                 .append(productHierarchies, product.productHierarchies)
+                .append(hazardousMaterialNo, product.hazardousMaterialNo)
                 .isEquals();
     }
 
@@ -748,6 +761,7 @@ public class Product {
                 .append(boms)
                 .append(deliveryData)
                 .append(productHierarchies)
+                .append(hazardousMaterialNo)
                 .toHashCode();
     }
 
@@ -800,6 +814,7 @@ public class Product {
                 .append("boms", boms)
                 .append("deliveryData", deliveryData)
                 .append("productHierarchies", productHierarchies)
+                .append("hazardousMaterialNo", hazardousMaterialNo)
                 .toString();
     }
 

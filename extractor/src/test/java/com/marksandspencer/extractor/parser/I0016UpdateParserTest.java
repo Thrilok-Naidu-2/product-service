@@ -2633,4 +2633,12 @@ public class I0016UpdateParserTest {
 
 	}
 
+	@Test
+	public void shouldSetHazardousMaterialNo() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertThat(resultProductList.get(0).getHazardousMaterialNo(), is("3164"));
+	}
+
 }

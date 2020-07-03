@@ -207,6 +207,10 @@ public class MessageProcessingAcceptanceTest {
 
     private static final LocalDate END_DATE1 = LocalDate.parse("20191231", DateTimeFormatter.BASIC_ISO_DATE);
 
+    private static final String HAZARDOUS_MATERIAL_NO = "000000000000003164";
+
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO = "sample-product-hazardous-material-no.xml";
+
     @Value("${kafka.i0016.topic}")
     private String topic;
 
@@ -784,6 +788,16 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(product.getVersion().get(0).getBarcodes().getUpc().get(3),UPC_ZA);
         assertEquals(product.getVersion().get(0).getBarcodes().getUpc().get(4),UPC_ZF);
         assertEquals(product.getVersion().get(0).getBarcodes().getUpcA().get(0),UPCA_ZD);
+    }
+
+    @Test
+    public void shouldHazardousMaterialNo() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_HAZARDOUS_MATERIAL_NO);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals(HAZARDOUS_MATERIAL_NO, product.getHazardousMaterialNo());
     }
 
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {

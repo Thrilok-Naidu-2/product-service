@@ -385,6 +385,7 @@ public class I0016UpdateParser {
         product.setTax(createTax(article));
         product.setHierarchies(createHierarchies(i0016Message, article));
         product.setBoms(createBillOfMaterials(article));
+        product.setHazardousMaterialNo(article.getHazardousMaterialNo());
         return product;
     }
 
