@@ -34,6 +34,7 @@ import java.util.List;
         "parentProductId",
         "legacyProductId",
         "merchandiseCat",
+        "hazardousMaterialNo",
         "barcodes",
         "status",
         "assortmentListType",
@@ -222,7 +223,16 @@ public class Product {
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
 
+    @JsonProperty
+    private String hazardousMaterialNo;
 
+    public String getHazardousMaterialNo() {
+        return hazardousMaterialNo;
+    }
+
+    public void setHazardousMaterialNo(String hazardousMaterialNo) {
+        this.hazardousMaterialNo = hazardousMaterialNo;
+    }
 
     public Hierarchies getHierarchies() {
         return hierarchies;
@@ -633,6 +643,7 @@ public class Product {
                 .append(properties)
                 .append(hierarchies)
                 .append(boms)
+                .append(hazardousMaterialNo)
                 .toHashCode();
     }
 
@@ -678,6 +689,7 @@ public class Product {
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
                 .append("boms", boms)
+                .append("hazardousMaterialNo", hazardousMaterialNo)
                 .toString();
     }
 

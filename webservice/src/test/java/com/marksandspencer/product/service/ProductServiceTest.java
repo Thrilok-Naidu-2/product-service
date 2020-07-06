@@ -225,6 +225,8 @@ public class ProductServiceTest {
 
 	private static final LocalDate REPSTART_DATE1 = LocalDate.of(2013, Month.SEPTEMBER, 27);
 
+	private static final String HAZARDOUS_MATERIAL_NO = "3164";
+
 	@BeforeEach
 	public void setup() {
 		productService = new ProductServiceImpl(productRepository);
@@ -976,6 +978,14 @@ public class ProductServiceTest {
 		final Page<ProductListing> pagedListing = productService.getProductsByBomId(defaultPageRequest, BOM_ID);
 		assertThat(pagedListing.getTotalElements(), is(0L));
 		assertThat(pagedListing.getContent().isEmpty(), is(true));
+	}
+
+	@Test
+	public void shouldGetHazardousMaterialNoByProductId() {
+		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
+
+		final Product product = productService.getProductByProductId(PRODUCT_ID);
+		assertThat(product.getHazardousMaterialNo(), is(HAZARDOUS_MATERIAL_NO));
 	}
 
 	private void assertGroupsByGroupingWithOptionalFilterMatchGroups() {

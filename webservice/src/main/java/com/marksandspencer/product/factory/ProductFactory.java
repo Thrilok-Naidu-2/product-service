@@ -59,6 +59,8 @@ public class ProductFactory {
 
 	private static final String UNITS_OF_VOLUME = "MQ";
 
+	private static final String HAZARDOUS_MATERIAL_NO = "3164";
+
 	/**
 	 * Create a mock list of products.
 	 *
@@ -352,6 +354,7 @@ public class ProductFactory {
 		setLegacySize(product);
 		setColourDetails(product);
 		setHierarchies(product);
+		product.setHazardousMaterialNo(HAZARDOUS_MATERIAL_NO);
 		return product;
 	}
 
