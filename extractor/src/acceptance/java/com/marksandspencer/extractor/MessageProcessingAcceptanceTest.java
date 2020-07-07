@@ -797,7 +797,7 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
         Product product = products.get(0);
-        assertEquals(HAZARDOUS_MATERIAL_NO, product.getHazardousMaterialNo());
+        assertEquals(HAZARDOUS_MATERIAL_NO, product.getHazardousMaterialNumber());
     }
 
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {

@@ -26,6 +26,7 @@ import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
+import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
@@ -385,8 +386,20 @@ public class I0016UpdateParser {
         product.setTax(createTax(article));
         product.setHierarchies(createHierarchies(i0016Message, article));
         product.setBoms(createBillOfMaterials(article));
-        product.setHazardousMaterialNo(article.getHazardousMaterialNo());
+        String hazardousMaterialNo = formatHazardousMaterialNo(article.getHazardousMaterialNo());
+        product.setHazardousMaterialNumber(hazardousMaterialNo);
+        Boolean hazardousMaterialNoCondition = hazardousMaterialNo.equals(LoggingConstants.STRING_NOT_DEFINED);
+        product.setHazardousMaterialDescription(!hazardousMaterialNoCondition ? parseHazardousMaterialDescription(hazardousMaterialNo): HazardousMaterialDescriptionEnum.NOT_DEFINED);
         return product;
+    }
+
+    private HazardousMaterialDescriptionEnum parseHazardousMaterialDescription(String hazardousMaterialNo) {
+        final HazardousMaterialDescriptionEnum hazardousMaterialDescription = ProductConstants.hazardousMaterialDescriptionMap.get(trimField(hazardousMaterialNo));
+        return null != hazardousMaterialDescription ? hazardousMaterialDescription : HazardousMaterialDescriptionEnum.NOT_DEFINED;
+    }
+
+    private String formatHazardousMaterialNo(String hazardousMaterialNo) {
+        return !isEmpty(hazardousMaterialNo) && null != hazardousMaterialNo ? hazardousMaterialNo.replaceAll("^0+", ""): LoggingConstants.STRING_NOT_DEFINED;
     }
 
     private Instant getLastUpdatedSource(final I0016Message i0016Message) {

@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
+import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
@@ -69,7 +70,8 @@ import java.util.Map;
         "suppliers",
         "deliveryData",
         "productHierarchies",
-        "hazardousMaterialNo"
+        "hazardousMaterialNumber",
+        "hazardousMaterialDescription"
         })
 // This is the annotation for MongoDB
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
@@ -263,7 +265,10 @@ public class Product {
     private Hierarchies hierarchies;
 
     @JsonProperty
-    private String hazardousMaterialNo;
+    private String hazardousMaterialNumber;
+
+    @JsonProperty
+    private HazardousMaterialDescriptionEnum hazardousMaterialDescription;
 
     public DeliveryData getDeliveryData() {
         return deliveryData;
@@ -276,6 +281,14 @@ public class Product {
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<ProductHierarchy> productHierarchies;
+
+    public HazardousMaterialDescriptionEnum getHazardousMaterialDescription() {
+        return hazardousMaterialDescription;
+    }
+
+    public void setHazardousMaterialDescription(HazardousMaterialDescriptionEnum hazardousMaterialDescription) {
+        this.hazardousMaterialDescription = hazardousMaterialDescription;
+    }
 
     public List<Pack> getPack() {
         return pack;
@@ -645,12 +658,12 @@ public class Product {
         this.productHierarchies = productHierarchies;
     }
 
-    public String getHazardousMaterialNo() {
-        return hazardousMaterialNo;
+    public String getHazardousMaterialNumber() {
+        return hazardousMaterialNumber;
     }
 
-    public void setHazardousMaterialNo(String hazardousMaterialNo) {
-        this.hazardousMaterialNo = hazardousMaterialNo;
+    public void setHazardousMaterialNumber(String hazardousMaterialNumber) {
+        this.hazardousMaterialNumber = hazardousMaterialNumber;
     }
 
     @Override
@@ -708,7 +721,8 @@ public class Product {
                 .append(boms, product.boms)
                 .append(deliveryData, product.deliveryData)
                 .append(productHierarchies, product.productHierarchies)
-                .append(hazardousMaterialNo, product.hazardousMaterialNo)
+                .append(hazardousMaterialNumber, product.hazardousMaterialNumber)
+                .append(hazardousMaterialDescription, product.hazardousMaterialDescription)
                 .isEquals();
     }
 
@@ -761,7 +775,8 @@ public class Product {
                 .append(boms)
                 .append(deliveryData)
                 .append(productHierarchies)
-                .append(hazardousMaterialNo)
+                .append(hazardousMaterialNumber)
+                .append(hazardousMaterialDescription)
                 .toHashCode();
     }
 
@@ -814,7 +829,8 @@ public class Product {
                 .append("boms", boms)
                 .append("deliveryData", deliveryData)
                 .append("productHierarchies", productHierarchies)
-                .append("hazardousMaterialNo", hazardousMaterialNo)
+                .append("hazardousMaterialNumber", hazardousMaterialNumber)
+                .append("hazardousMaterialDescription", hazardousMaterialDescription)
                 .toString();
     }
 
