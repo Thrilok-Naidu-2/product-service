@@ -387,9 +387,10 @@ public class I0016UpdateParser {
         product.setHierarchies(createHierarchies(i0016Message, article));
         product.setBoms(createBillOfMaterials(article));
         String hazardousMaterialNo = formatHazardousMaterialNo(article.getHazardousMaterialNo());
-        product.setHazardousMaterialNumber(hazardousMaterialNo);
+        Boolean isValid = ProductConstants.hazardousMaterialDescriptionMap.containsKey(hazardousMaterialNo);
+        product.setHazardousMaterialNumber(isValid ? hazardousMaterialNo : LoggingConstants.STRING_NOT_DEFINED);
         Boolean hazardousMaterialNoCondition = hazardousMaterialNo.equals(LoggingConstants.STRING_NOT_DEFINED);
-        product.setHazardousMaterialDescription(!hazardousMaterialNoCondition ? parseHazardousMaterialDescription(hazardousMaterialNo): HazardousMaterialDescriptionEnum.NOT_DEFINED);
+        product.setHazardousMaterialDescription(!hazardousMaterialNoCondition ? parseHazardousMaterialDescription(hazardousMaterialNo) : HazardousMaterialDescriptionEnum.NOT_DEFINED);
         return product;
     }
 
@@ -399,7 +400,7 @@ public class I0016UpdateParser {
     }
 
     private String formatHazardousMaterialNo(String hazardousMaterialNo) {
-        return !isEmpty(hazardousMaterialNo) && null != hazardousMaterialNo ? hazardousMaterialNo.replaceAll("^0+", ""): LoggingConstants.STRING_NOT_DEFINED;
+        return !isEmpty(hazardousMaterialNo) && null != hazardousMaterialNo ? hazardousMaterialNo.replaceAll("^0+", "") : LoggingConstants.STRING_NOT_DEFINED;
     }
 
     private Instant getLastUpdatedSource(final I0016Message i0016Message) {

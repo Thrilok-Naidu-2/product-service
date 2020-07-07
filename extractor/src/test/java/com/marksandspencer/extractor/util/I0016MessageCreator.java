@@ -153,7 +153,7 @@ public class I0016MessageCreator {
         article.setStorageConditions("A");
         article.setDeliveryMethod("B");
         article.setDeliveryMethodStartDate("99991231");
-        article.setHazardousMaterialNo("3164");
+        article.setHazardousMaterialNo("000000000000003164");
         return article;
     }
 
