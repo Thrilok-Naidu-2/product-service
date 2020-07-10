@@ -250,6 +250,8 @@ public class ProductFactory {
 		productProperties.setBoxedHanging(ProductEnums.BoxedHanging.HANGING);
 		productProperties.setCustomMade(false);
 		productProperties.setSupplyChainType("F02");
+		productProperties.setHazardousMaterialNumber("1263");
+		productProperties.setHazardousMaterialDescription(ProductEnums.HazardousMaterialDescription.NAIL_POLISH_CLASS_3);
 		product.setProperties(productProperties);
 
 		final ProductGroups groups = new ProductGroups();
