@@ -214,7 +214,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String HAZARDOUS_MATERIAL_NO_OXIDISING = "1479";
 
-    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_OXIDISING = "sample-product-hazardous-material-oxidising.xml";
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_OXIDISING = "sample-product-hazardous-material-no-oxidising.xml";
 
     private static final String HAZARDOUS_MATERIAL_NO_PERFUME_CLASS = "1266";
 
@@ -222,11 +222,11 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String HAZARDOUS_MATERIAL_NO_AEROSOL = "1950";
 
-    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_AEROSOL = "sample-product-hazardous-material-aerosol.xml";
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_AEROSOL = "sample-product-hazardous-material-no-aerosol.xml";
 
     private static final String HAZARDOUS_MATERIAL_NO_HARMFUL = "1973";
 
-    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_HARMFUL = "sample-product-hazardous-material-harmful.xml";
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_HARMFUL = "sample-product-hazardous-material-no-harmful.xml";
 
     private static final String HAZARDOUS_MATERIAL_NO_HIGHLY_FLAMMABLE = "3164";
 
