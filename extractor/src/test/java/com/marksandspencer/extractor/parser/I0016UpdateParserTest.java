@@ -17,6 +17,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDesc
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
+import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -2631,6 +2632,23 @@ public class I0016UpdateParserTest {
 		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getActiveForOrderingStart());
 		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getActiveForOrderingEnd());
 
+	}
+
+	@Test
+	public void shouldSetHazardousMaterialNo() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertThat(resultProductList.get(0).getHazardousMaterialNumber(), is("3164"));
+		assertEquals(resultProductList.get(0).getHazardousMaterialNumber().length(), 4);
+	}
+
+	@Test
+	public void shouldSetHazardousMaterialDescription() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertThat(resultProductList.get(0).getHazardousMaterialDescription(), is(HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE));
 	}
 
 }
