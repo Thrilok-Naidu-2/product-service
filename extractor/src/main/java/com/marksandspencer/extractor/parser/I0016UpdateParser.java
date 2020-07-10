@@ -363,6 +363,9 @@ public class I0016UpdateParser {
             product.setProductLife(createProductLife(article));
         }
 
+        product.setHazardousMaterialNumber(formatHazardousMaterialNo(article.getHazardousMaterialNo()));
+        product.setHazardousMaterialDescription(getHazardousMaterialDescription(formatHazardousMaterialNo(article.getHazardousMaterialNo())));
+
         return product;
     }
 
@@ -386,21 +389,22 @@ public class I0016UpdateParser {
         product.setTax(createTax(article));
         product.setHierarchies(createHierarchies(i0016Message, article));
         product.setBoms(createBillOfMaterials(article));
-        String hazardousMaterialNo = formatHazardousMaterialNo(article.getHazardousMaterialNo());
-        Boolean isValid = ProductConstants.hazardousMaterialDescriptionMap.containsKey(hazardousMaterialNo);
-        product.setHazardousMaterialNumber(isValid ? hazardousMaterialNo : LoggingConstants.STRING_NOT_DEFINED);
-        Boolean hazardousMaterialNoCondition = hazardousMaterialNo.equals(LoggingConstants.STRING_NOT_DEFINED);
-        product.setHazardousMaterialDescription(!hazardousMaterialNoCondition ? parseHazardousMaterialDescription(hazardousMaterialNo) : HazardousMaterialDescriptionEnum.NOT_DEFINED);
         return product;
     }
 
-    private HazardousMaterialDescriptionEnum parseHazardousMaterialDescription(String hazardousMaterialNo) {
-        final HazardousMaterialDescriptionEnum hazardousMaterialDescription = ProductConstants.hazardousMaterialDescriptionMap.get(trimField(hazardousMaterialNo));
-        return null != hazardousMaterialDescription ? hazardousMaterialDescription : HazardousMaterialDescriptionEnum.NOT_DEFINED;
+    private HazardousMaterialDescriptionEnum getHazardousMaterialDescription(String hazardousMaterialNo) {
+        if (hazardousMaterialNo != null && !LoggingConstants.STRING_NOT_DEFINED.equals(hazardousMaterialNo)) {
+            return ProductConstants.hazardousMaterialDescriptionMap.get(hazardousMaterialNo);
+        }
+        return HazardousMaterialDescriptionEnum.NOT_DEFINED;
     }
 
     private String formatHazardousMaterialNo(String hazardousMaterialNo) {
-        return !isEmpty(hazardousMaterialNo) && null != hazardousMaterialNo ? hazardousMaterialNo.replaceAll("^0+", "") : LoggingConstants.STRING_NOT_DEFINED;
+        if (hazardousMaterialNo != null) {
+            String formattedHazardousMaterialNo = hazardousMaterialNo.replaceAll("^0+", "");
+            return ProductConstants.hazardousMaterialDescriptionMap.get(formattedHazardousMaterialNo) != null ? formattedHazardousMaterialNo : LoggingConstants.STRING_NOT_DEFINED;
+        }
+        return LoggingConstants.STRING_NOT_DEFINED;
     }
 
     private Instant getLastUpdatedSource(final I0016Message i0016Message) {

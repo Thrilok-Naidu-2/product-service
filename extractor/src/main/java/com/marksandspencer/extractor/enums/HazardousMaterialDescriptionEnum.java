@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonValue;
 
 import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
-import com.marksandspencer.utils.logging.LoggingConstants;
 
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -20,7 +19,7 @@ public enum HazardousMaterialDescriptionEnum implements EnumCustomConvertable {
     HIGHLY_FLAMMABLE("Highly Flammable"),
     CORROSIVE("Corrosive"),
     LITHIUM_ION_BATTERIES("Lithium Ion batteries"),
-    NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
+    NOT_DEFINED("NotDefined");
 
     private String value;
 
