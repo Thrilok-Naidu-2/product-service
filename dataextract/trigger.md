@@ -22,3 +22,4 @@
 * Run shouldValidateRamlForApiConsole Test
 * retriggering build in dev
 * triggering new build for non-privileged user test
+* triggering new build
