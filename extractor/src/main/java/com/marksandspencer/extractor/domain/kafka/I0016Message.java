@@ -300,6 +300,9 @@ public class I0016Message {
         @XStreamAlias("SupplyChainType")
         private String supplyChainType;
 
+        @XStreamAlias("HazardArticleNo")
+        private String hazardousMaterialNo;
+
         public String getDeliveryMethodStartDate() {
             return deliveryMethodStartDate;
         }
@@ -690,6 +693,14 @@ public class I0016Message {
 
         public void setSupplyChainType(String supplyChainType) {
             this.supplyChainType = supplyChainType;
+        }
+
+        public String getHazardousMaterialNo() {
+            return hazardousMaterialNo;
+        }
+
+        public void setHazardousMaterialNo(String hazardousMaterialNo) {
+            this.hazardousMaterialNo = hazardousMaterialNo;
         }
     }
 
