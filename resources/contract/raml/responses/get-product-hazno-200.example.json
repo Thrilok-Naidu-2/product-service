@@ -1,0 +1,343 @@
+{
+  "productId": "7845",
+  "productDescriptions" : [
+    {
+      "textDescType" : "LONG",
+      "textDesc" : "6078Q  O/LET FLOCK A0, 16",
+      "textLanguage": "EN"
+    },
+    {
+      "textDescType" : "TILL",
+      "textDesc" : "O/LET FLOCK",
+      "textLanguage": "EN"
+    }
+  ],
+  "baseTradeItemFormat": "EA",
+  "barcodes": {
+    "upc" : "12351234",
+    "ean8" : "12345678",
+    "ean13" : "1234512345123",
+    "shortCode" : "12345",
+    "upcA" : "182289010021"
+
+  },
+  "status" : "05",
+  "assortmentListType" : "Outlet",
+  "parentProductId" : "12309",
+  "legacyProductId": "06478636",
+  "productType" : "Fashion",
+  "merchandiseCat" : "Pants",
+  "productCategory" : "SingleArticle",
+  "lastUpdatedSource" : "2011-02-17T00:00:00.000Z",
+  "strokeNumber" : "1004",
+  "barcodeIndicator": true,
+  "hierarchyLevel8": "G8-T0114V",
+  "colourCode": "Y0",
+  "hazardousMaterialNumber" : "3164",
+  "hazardousMaterialDescription" : "Highly Flammable",
+  "colourDesc": "Red",
+  "consumerInformation": {
+    "alcoholPercentage": 0.0,
+    "numberOfServings": 0.25
+  },
+  "size": {
+    "primarySizeDesc" : "primary",
+    "primarySizePosition" : 0,
+    "secondarySizePosition" : 1,
+    "secondarySizeDesc" : "secondary"
+  },
+  "legacySize": {
+    "primarySizeRange": "R2",
+    "primarySizeIndex": 1,
+    "secondarySizeRange": "S2",
+    "secondarySizeIndex": 2
+  },
+  "colours": [
+    {
+      "chart": "MandS",
+      "code": "Y0",
+      "descriptions": [
+        {
+          "description": "BLACK",
+          "language": "EN"
+        }
+      ]
+    }
+  ],
+  "ecomExclusive" : false,
+  "season": {
+    "season" : "Summer",
+    "year" : "2017"
+  },
+  "productLife": {
+    "totalShelfLife" : "0",
+    "periodIndicator" : "Month"
+  },
+  "demandPlanning": [
+    {
+      "country": "GB",
+      "status": "Active",
+      "activationDate": "2016-11-14",
+      "salesProfile": "2590",
+      "salesProfileDesc": "MEALS",
+      "activeForOrderingStart": "2015-11-14",
+      "activeForOrderingEnd": "9999-12-30"
+    },
+    {
+      "country": "IE",
+      "status": "Active",
+      "activationDate": "2016-11-14",
+      "salesProfile": "2517",
+      "salesProfileDesc": "STANDARD TRADE",
+      "activeForOrderingStart": "2012-11-14",
+      "activeForOrderingEnd": "9999-12-30"
+    },
+    {
+      "country": "FR",
+      "status": "Active",
+      "activationDate": "2016-11-14",
+      "salesProfile": "239",
+      "salesProfileDesc": "HORTICULTURE",
+      "activeForOrderingStart": "2010-11-20",
+      "activeForOrderingEnd": "9999-12-30"
+    },
+    {
+      "country": "NL",
+      "status": "Active",
+      "activationDate": "2016-11-14",
+      "salesProfile": "2520",
+      "salesProfileDesc": "TO GO",
+      "activeForOrderingStart": "2015-11-12",
+      "activeForOrderingEnd": "9999-12-30"
+    },
+    {
+      "country": "BE",
+      "status": "Active",
+      "activationDate": "2016-11-14",
+      "salesProfile": "2519",
+      "salesProfileDesc": "WINES & DRINKS",
+      "activeForOrderingStart": "2013-12-30",
+      "activeForOrderingEnd": "9999-12-30"
+    }
+  ],
+  "version": [
+    {
+      "version": 0,
+      "depth": "360.00",
+      "height": "220.00",
+      "width": "640.00",
+      "unitsOfDimension": "mm",
+      "volume": "73728000.00",
+      "unitsOfVolume": "MMQ",
+      "grossWeight": "0.00",
+      "unitNetWeight": 55,
+      "drainedWeight": 33,
+      "repStartDate": "2015-03-20",
+      "repEndDate": "9999-12-03",
+      "unitsOfWeight": "KGM",
+      "barcodes": {
+        "shortCode" : ["12345"],
+        "ean13" : ["1234512345123"],
+        "ean8" : ["12345678"],
+        "upc" : ["12351234"],
+        "upcA" : ["182289010021"]
+      },
+      "comparativePricing": {
+        "value": 0.00,
+        "unitsOfComparison": "ml"
+      }
+    },
+    {
+      "version": 20150320,
+      "depth": "460.00",
+      "height": "320.00",
+      "width": "740.00",
+      "unitsOfDimension": "mm",
+      "volume": "83728000.00",
+      "unitsOfVolume": "MMQ",
+      "grossWeight": "0.00",
+      "unitNetWeight": 65,
+      "drainedWeight": 43,
+      "unitsOfWeight": "KGM",
+      "repStartDate": "2015-03-20",
+      "repEndDate": "9999-12-03",
+      "barcodes": {
+        "shortCode" : ["12345"],
+        "ean13" : ["1234512345123"],
+        "ean8" : ["12345678"],
+        "upc" : ["12351234"],
+        "upcA" : ["182289010021"]
+      },
+      "comparativePricing": {
+        "value": 0.00,
+        "unitsOfComparison": "ml"
+      }
+    }
+  ],
+  "groups": {
+    "order": "DepositPaid",
+    "hospOrderingGrpID" : "000000060105750003"
+  },
+  "productRestrictions" : {
+    "ageRestriction" : [
+      {
+        "country" : "BE",
+        "value" : 1
+      },
+      {
+        "country" : "GB",
+        "value" : 2
+      },
+      {
+        "country" : "IE",
+        "value" : 0
+      },
+      {
+        "country" : "FR",
+        "value" : 0
+      }
+    ]
+  },
+  "tax" : [
+    {
+      "country" : "IE",
+      "outputTax" : [
+        {
+          "outputTaxType":1,
+          "category" : "MWST",
+          "classification" : "1"
+        },
+        {
+          "outputTaxType":2,
+          "category" : "MWST",
+          "classification" : "1"
+        }
+      ],
+      "splitTaxRate" : [],
+      "inputTaxIndicator" : "1",
+      "agencyCode":"Revenue Canada"
+    },
+
+    {
+      "country" : "FR",
+      "outputTax" : [
+        {
+          "outputTaxType":1,
+          "category" : "MWST",
+          "classification" : "1"
+        },
+        {
+          "outputTaxType":2,
+          "category" : "MWST",
+          "classification" : "1"
+        }
+      ],
+      "splitTaxRate" : [],
+      "inputTaxIndicator" : "2",
+      "agencyCode":"CA"
+    },
+
+    {
+      "country" : "BE",
+      "outputTax" : [
+        {
+          "outputTaxType":1,
+          "category" : "MWST",
+          "classification" : "1"
+        },
+        {
+          "outputTaxType":2,
+          "category" : "MWST",
+          "classification" : "1"
+        }
+      ],
+      "splitTaxRate" : [],
+      "inputTaxIndicator" : "1",
+      "agencyCode":"Customs"
+    },
+
+    {
+      "country" : "GB",
+      "outputTax" : [
+        {
+          "outputTaxType":1,
+          "category" : "JTX1",
+          "classification" : "1"
+        },
+        {
+          "outputTaxType":2,
+          "category" : "JTX2",
+          "classification" : "1"
+        },
+        {
+          "outputTaxType":3,
+          "category" : "JTX3",
+          "classification" : "1"
+        },
+        {
+          "outputTaxType":4,
+          "category" : "JTX4",
+          "classification" : "1"
+        }
+      ],
+      "splitTaxRate" : [],
+      "inputTaxIndicator" : "2",
+      "agencyCode":"Excise"
+    }
+  ],
+  "strokeDesc" : [
+    {
+      "language" : "EN",
+      "description" : "PANA PTX60 H/THEA"
+    }
+  ],
+  "storeDisplaySales":{
+    "displayMethod":"Unit",
+    "couponAccepted": true,
+    "serviceWarranty": true,
+    "hospStkMovementType" : "Manual"
+  },
+  "freshChilled": {
+    "tillcard": true,
+    "typeCode": true,
+    "catchweightType":"Catchweight"
+  },
+  "suspendedDate": "2016-09-27",
+  "customs": {
+    "commodityCode": "1904101000"
+  },
+  "suppliers": [
+    {
+      "supplierID": "M00188",
+      "factories": [
+        {
+          "factoryID": "M00188",
+          "primaryFactory": true
+        }
+      ]
+    },
+    {
+      "supplierID": "M09664",
+      "factories": [
+        {
+          "factoryID": "1000003478",
+          "primaryFactory": false
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "boxedHanging": "Boxed",
+    "customMade": false,
+    "supplyChainType": "F02"
+  },
+  "hierarchies": {
+    "product": "G8-T0114V",
+    "merchandising": "Pants"
+  },
+  "pack": [
+    {
+      "packID": "000000022422218004DIS"
+    }
+  ]
+}

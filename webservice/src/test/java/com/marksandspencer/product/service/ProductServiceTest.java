@@ -8,6 +8,7 @@ import com.marksandspencer.product.domain.ProductListing;
 import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
+import com.marksandspencer.product.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.factory.ProductFactory;
@@ -226,6 +227,8 @@ public class ProductServiceTest {
 	private static final LocalDate REPSTART_DATE1 = LocalDate.of(2013, Month.SEPTEMBER, 27);
 
 	private static final String HAZARDOUS_MATERIAL_NO = "3164";
+
+	private static final HazardousMaterialDescriptionEnum HAZARDOUS_MATERIAL_DESCRIPTION = HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE;
 
 	@BeforeEach
 	public void setup() {
@@ -985,7 +988,8 @@ public class ProductServiceTest {
 		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
 
 		final Product product = productService.getProductByProductId(PRODUCT_ID);
-		assertThat(product.getHazardousMaterialNo(), is(HAZARDOUS_MATERIAL_NO));
+		assertThat(product.getHazardousMaterialNumber(), is(HAZARDOUS_MATERIAL_NO));
+		assertThat(product.getHazardousMaterialDescription(), is(HAZARDOUS_MATERIAL_DESCRIPTION));
 	}
 
 	private void assertGroupsByGroupingWithOptionalFilterMatchGroups() {
