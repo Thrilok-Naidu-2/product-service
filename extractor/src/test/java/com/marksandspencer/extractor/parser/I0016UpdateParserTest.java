@@ -207,6 +207,7 @@ public class I0016UpdateParserTest {
 
 	private static final String SUPPLYCHAIN_TYPE = "F02";
 
+	private static final String HAZARDOUS_MATERIAL_NO = "3164";
 	@Mock
 	ReferenceDataService referenceDataService;
 
@@ -2382,14 +2383,14 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldCorrectlySetProductProperties() {
-		validateProductProperties("Z001", "X", ProductEnums.BoxedHanging.BOXED, true,"3164", HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
-		validateProductProperties(" Z002", "x", ProductEnums.BoxedHanging.HANGING, true, "3164", HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
-		validateProductProperties("Z003 ", " X ", ProductEnums.BoxedHanging.FREIGHT_BOX_STANDARD_HANGING, true, "3164", HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
-		validateProductProperties(" Z004 ", "", ProductEnums.BoxedHanging.STANDARD_BOX_DISPLAY_HANGING, false, "3164", HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
-		validateProductProperties("Z005 ", " ", ProductEnums.BoxedHanging.FOODS, false, "3164", HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
-		validateProductProperties("Z006", " Z ", ProductEnums.BoxedHanging.NOT_DEFINED, false, "3164", HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
-		validateProductProperties(null, null, null, false, "3164", HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
-		validateProductProperties(null, null, null, false, "3164", HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties("Z001", "X", ProductEnums.BoxedHanging.BOXED, true, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties(" Z002", "x", ProductEnums.BoxedHanging.HANGING, true, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties("Z003 ", " X ", ProductEnums.BoxedHanging.FREIGHT_BOX_STANDARD_HANGING, true, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties(" Z004 ", "", ProductEnums.BoxedHanging.STANDARD_BOX_DISPLAY_HANGING, false, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties("Z005 ", " ", ProductEnums.BoxedHanging.FOODS, false, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties("Z006", " Z ", ProductEnums.BoxedHanging.NOT_DEFINED, false, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties(null, null, null, false, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties(null, null, null, false, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
 
 	}
 
