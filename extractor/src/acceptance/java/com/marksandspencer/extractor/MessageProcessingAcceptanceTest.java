@@ -830,8 +830,8 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
         Product product = products.get(0);
-        assertEquals(product.getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_NAIL_POLISH);
-        assertEquals(product.getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.NAIL_POLISH);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_NAIL_POLISH);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.NAIL_POLISH);
     }
 
     @Test
@@ -841,8 +841,8 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
         Product product = products.get(0);
-        assertEquals(product.getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_PERFUME_CLASS);
-        assertEquals(product.getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.PERFUME);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_PERFUME_CLASS);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.PERFUME);
     }
 
     @Test
@@ -852,8 +852,8 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
         Product product = products.get(0);
-        assertEquals(product.getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_OXIDISING);
-        assertEquals(product.getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.OXIDISING);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_OXIDISING);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.OXIDISING);
     }
 
     @Test
@@ -863,8 +863,8 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
         Product product = products.get(0);
-        assertEquals(product.getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_AEROSOL);
-        assertEquals(product.getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.AEROSOL);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_AEROSOL);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.AEROSOL);
     }
 
     @Test
@@ -874,8 +874,8 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
         Product product = products.get(0);
-        assertEquals(product.getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_HARMFUL);
-        assertEquals(product.getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.HARMFUL_IRRITANT);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_HARMFUL);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.HARMFUL_IRRITANT);
     }
 
     @Test
@@ -885,8 +885,8 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
         Product product = products.get(0);
-        assertEquals(product.getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_HIGHLY_FLAMMABLE);
-        assertEquals(product.getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_HIGHLY_FLAMMABLE);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
     }
 
     @Test
@@ -896,8 +896,8 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
         Product product = products.get(0);
-        assertEquals(product.getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_CORROSIVE);
-        assertEquals(product.getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.CORROSIVE);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_CORROSIVE);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.CORROSIVE);
     }
 
     @Test
@@ -907,8 +907,8 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
         Product product = products.get(0);
-        assertEquals(product.getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_LITHIUM_IRON_BATTERIES);
-        assertEquals(product.getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.LITHIUM_ION_BATTERIES);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_LITHIUM_IRON_BATTERIES);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.LITHIUM_ION_BATTERIES);
     }
 
     @Test
@@ -918,8 +918,8 @@ public class MessageProcessingAcceptanceTest {
 
         processMessagesIntoProducts();
         Product product = products.get(0);
-        assertEquals(product.getHazardousMaterialNumber(), LoggingConstants.STRING_NOT_DEFINED);
-        assertEquals(product.getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.NOT_DEFINED);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), LoggingConstants.STRING_NOT_DEFINED);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.NOT_DEFINED);
     }
 
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
