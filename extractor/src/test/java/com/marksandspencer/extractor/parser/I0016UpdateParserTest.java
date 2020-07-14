@@ -208,6 +208,7 @@ public class I0016UpdateParserTest {
 	private static final String SUPPLYCHAIN_TYPE = "F02";
 
 	private static final String HAZARDOUS_MATERIAL_NO = "3164";
+
 	@Mock
 	ReferenceDataService referenceDataService;
 
