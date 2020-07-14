@@ -497,4 +497,49 @@ public class ProductEnums  {
 			return value;
 		}
 	}
+
+	public enum HazardousMaterialDescription implements EnumCustomConvertable {
+		NAIL_POLISH_CLASS_3("Nail Polish Class 3"),
+		PERFUME_CLASS_3("Perfume Class 3"),
+		OXIDISING("Oxidising"),
+		AEROSOL("Aerosol"),
+		HARMFUL_OR_IRRITANT("Harmful / Irritant"),
+		HIGHLY_FLAMMABLE("Highly Flammable"),
+		CORROSIVE("Corrosive"),
+		LITHIUM_ION_BATTERIES("Lithium Ion batteries"),
+		NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
+
+		private String value;
+
+		static {
+			EnumMapping.CONSTANTS.put(ProductEnums.HazardousMaterialDescription.class,
+					stream(ProductEnums.HazardousMaterialDescription.values()).collect(toMap(ProductEnums.HazardousMaterialDescription::value, Function.identity())));
+		}
+
+		HazardousMaterialDescription(final String value) {
+			this.value = value;
+		}
+
+		/**
+		 * Map the string values of HazardousMaterialDescription types to the enum.
+		 *
+		 * @param value
+		 * 		string name of the state
+		 * @return State enum matching the HazardousMaterialDescription type
+		 */
+		@JsonCreator
+		public static HazardousMaterialDescription fromValue(final String value) {
+			return EnumMapping.getEnum(HazardousMaterialDescription.class, value);
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
 }

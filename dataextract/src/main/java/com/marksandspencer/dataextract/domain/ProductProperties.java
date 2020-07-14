@@ -17,6 +17,12 @@ public class ProductProperties {
     @JsonProperty
     private String supplyChainType;
 
+    @JsonProperty
+    private String hazardousMaterialNumber;
+
+    @JsonProperty
+    private ProductEnums.HazardousMaterialDescription hazardousMaterialDescription;
+
     public ProductEnums.BoxedHanging getBoxedHanging() {
         return boxedHanging;
     }
@@ -41,12 +47,30 @@ public class ProductProperties {
         this.supplyChainType = supplyChainType;
     }
 
+    public String getHazardousMaterialNumber() {
+        return hazardousMaterialNumber;
+    }
+
+    public void setHazardousMaterialNumber(String hazardousMaterialNumber) {
+        this.hazardousMaterialNumber = hazardousMaterialNumber;
+    }
+
+    public ProductEnums.HazardousMaterialDescription getHazardousMaterialDescription() {
+        return hazardousMaterialDescription;
+    }
+
+    public void setHazardousMaterialDescription(ProductEnums.HazardousMaterialDescription hazardousMaterialDescription) {
+        this.hazardousMaterialDescription = hazardousMaterialDescription;
+    }
+
     @Override
     public String toString() {
         return "ProductProperties{"
                 + "boxedHanging='" + boxedHanging + '\''
                 + ", customMade='" + customMade + '\''
                 + ", supplyChainType='" + supplyChainType + '\''
+                + ", HazardousMaterialNumber='" + hazardousMaterialNumber + '\''
+                + ", HazardousMaterialDescription='" + hazardousMaterialDescription + '\''
                 + '}';
     }
 
@@ -66,6 +90,8 @@ public class ProductProperties {
                 .append(boxedHanging, productProperties.boxedHanging)
                 .append(customMade, productProperties.customMade)
                 .append(supplyChainType, productProperties.supplyChainType)
+                .append(hazardousMaterialNumber, productProperties.hazardousMaterialNumber)
+                .append(hazardousMaterialDescription, productProperties.hazardousMaterialDescription)
                 .isEquals();
     }
 
@@ -75,6 +101,8 @@ public class ProductProperties {
                 .append(boxedHanging)
                 .append(customMade)
                 .append(supplyChainType)
+                .append(hazardousMaterialNumber)
+                .append(hazardousMaterialDescription)
                 .toHashCode();
     }
 }
