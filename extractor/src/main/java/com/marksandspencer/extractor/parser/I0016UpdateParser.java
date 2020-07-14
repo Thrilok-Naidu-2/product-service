@@ -363,9 +363,6 @@ public class I0016UpdateParser {
             product.setProductLife(createProductLife(article));
         }
 
-        product.setHazardousMaterialNumber(formatHazardousMaterialNo(article.getHazardousMaterialNo()));
-        product.setHazardousMaterialDescription(getHazardousMaterialDescription(formatHazardousMaterialNo(article.getHazardousMaterialNo())));
-
         return product;
     }
 
@@ -1357,6 +1354,8 @@ public class I0016UpdateParser {
         productProperties.setBoxedHanging(parseTransportationGroup(article.getTransportationGroup()));
         productProperties.setCustomMade(article.getCustomMadeInd() != null && StringUtils.equalsIgnoreCase(article.getCustomMadeInd().trim(), VALUE_X));
         productProperties.setSupplyChainType(article.getSupplyChainType());
+        productProperties.setHazardousMaterialNumber(formatHazardousMaterialNo(article.getHazardousMaterialNo()));
+        productProperties.setHazardousMaterialDescription(getHazardousMaterialDescription(formatHazardousMaterialNo(article.getHazardousMaterialNo())));
         return productProperties;
     }
 
