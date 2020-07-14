@@ -207,6 +207,8 @@ public class ProductControllerTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_ERROR_SCHEMA_JSON = CONTRACT_RAML_COMMON_PATH + "/common-error-response.schema.json";
 
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_HAZ_NO_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-hazno-200.schema.json";
+
 	private static final String PRODUCT_IDS_INPUT_XML = "<products>\n"
 			+ "    <productId>1234</productId>\n"
 			+ "    <productId>5678</productId>\n"
@@ -332,7 +334,7 @@ public class ProductControllerTest {
 				.get(SINGLE_RESOURCE_PATH)
 				.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_200_SCHEMA_JSON));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_HAZ_NO_200_SCHEMA_JSON));
 	}
 
 	@Test

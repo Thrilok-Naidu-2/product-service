@@ -114,8 +114,6 @@ public class AcceptanceTest {
 
 	private static final String PRODUCTS_LISTING_PATH = "v1/listing";
 
-    private static final String HAZARDOUS_MATERIAL_NO = "3164";
-
 	@Autowired
 	private UserConfig userConfig;
 
@@ -269,16 +267,6 @@ public class AcceptanceTest {
 				.then().extract().response();
 
 		Assert.assertTrue(StringUtils.isNotBlank(listingResponse.getHeader(appUuidKey)));
-	}
-
-	@Test
-	public void shouldGetHazardousMaterialNo() {
-		final String path = baseUrl + port + productServiceUri + getProductPath + productId;
-		when(mockProductService.getProductByProductId(productId)).thenReturn(ProductFactory.getProduct());
-
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("hazardousMaterialNo", equalTo(HAZARDOUS_MATERIAL_NO));
-		verify(mockProductService, times(1)).getProductByProductId(anyString());
 	}
 
 	private static String getRandomUuid() {

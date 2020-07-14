@@ -7,7 +7,6 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.product.domain.ProductEnums.ProductType;
-import com.marksandspencer.product.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
@@ -35,7 +34,6 @@ import java.util.List;
         "parentProductId",
         "legacyProductId",
         "merchandiseCat",
-        "hazardousMaterialNo",
         "barcodes",
         "status",
         "assortmentListType",
@@ -65,9 +63,7 @@ import java.util.List;
         "customs",
         "suppliers",
         "properties",
-        "hierarchies",
-        "hazardousMaterialNumber",
-        "hazardousMaterialDescription"
+        "hierarchies"
         })
 
 /*
@@ -225,28 +221,6 @@ public class Product {
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
-
-    @JsonProperty
-    private String hazardousMaterialNumber;
-
-    @JsonProperty
-    private HazardousMaterialDescriptionEnum hazardousMaterialDescription;
-
-    public String getHazardousMaterialNumber() {
-        return hazardousMaterialNumber;
-    }
-
-    public void setHazardousMaterialNumber(String hazardousMaterialNumber) {
-        this.hazardousMaterialNumber = hazardousMaterialNumber;
-    }
-
-    public HazardousMaterialDescriptionEnum getHazardousMaterialDescription() {
-        return hazardousMaterialDescription;
-    }
-
-    public void setHazardousMaterialDescription(HazardousMaterialDescriptionEnum hazardousMaterialDescription) {
-        this.hazardousMaterialDescription = hazardousMaterialDescription;
-    }
 
     public Hierarchies getHierarchies() {
         return hierarchies;
@@ -612,8 +586,6 @@ public class Product {
                 .append(properties, product.properties)
                 .append(hierarchies, product.hierarchies)
                 .append(boms, product.boms)
-                .append(hazardousMaterialNumber, product.hazardousMaterialNumber)
-                .append(hazardousMaterialDescription, product.hazardousMaterialDescription)
                 .isEquals();
     }
 
@@ -659,8 +631,6 @@ public class Product {
                 .append(properties)
                 .append(hierarchies)
                 .append(boms)
-                .append(hazardousMaterialNumber)
-                .append(hazardousMaterialDescription)
                 .toHashCode();
     }
 
@@ -706,8 +676,6 @@ public class Product {
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
                 .append("boms", boms)
-                .append("hazardousMaterialNumber", hazardousMaterialNumber)
-                .append("hazardousMaterialDescription", hazardousMaterialDescription)
                 .toString();
     }
 

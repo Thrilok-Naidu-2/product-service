@@ -33,8 +33,6 @@
   "barcodeIndicator": true,
   "hierarchyLevel8": "G8-T0114V",
   "colourCode": "Y0",
-  "hazardousMaterialNumber" : "3164",
-  "hazardousMaterialDescription" : "Highly Flammable",
   "colourDesc": "Red",
   "consumerInformation": {
     "alcoholPercentage": 0.0,
@@ -329,7 +327,9 @@
   "properties": {
     "boxedHanging": "Boxed",
     "customMade": false,
-    "supplyChainType": "F02"
+    "supplyChainType": "F02",
+    "hazardousMaterialNumber" : "3164",
+    "hazardousMaterialDescription" : "Highly Flammable"
   },
   "hierarchies": {
     "product": "G8-T0114V",

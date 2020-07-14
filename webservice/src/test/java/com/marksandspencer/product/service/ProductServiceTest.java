@@ -988,8 +988,8 @@ public class ProductServiceTest {
 		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
 
 		final Product product = productService.getProductByProductId(PRODUCT_ID);
-		assertThat(product.getHazardousMaterialNumber(), is(HAZARDOUS_MATERIAL_NO));
-		assertThat(product.getHazardousMaterialDescription(), is(HAZARDOUS_MATERIAL_DESCRIPTION));
+		assertThat(product.getProperties().getHazardousMaterialNumber(), is(HAZARDOUS_MATERIAL_NO));
+		assertThat(product.getProperties().getHazardousMaterialDescription(), is(HAZARDOUS_MATERIAL_DESCRIPTION));
 	}
 
 	private void assertGroupsByGroupingWithOptionalFilterMatchGroups() {

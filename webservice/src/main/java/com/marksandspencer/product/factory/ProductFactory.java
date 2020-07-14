@@ -353,12 +353,13 @@ public class ProductFactory {
 		product.setCustoms(customs);
 		final ProductProperties productProperties = new ProductProperties();
 		productProperties.setSupplyChainType("F02");
+		productProperties.setHazardousMaterialNumber(HAZARDOUS_MATERIAL_NO);
+		productProperties.setHazardousMaterialDescription(HAZARDOUS_MATERIAL_DESCRIPTION);
 		product.setProperties(productProperties);
 		setLegacySize(product);
 		setColourDetails(product);
 		setHierarchies(product);
-		product.setHazardousMaterialNumber(HAZARDOUS_MATERIAL_NO);
-		product.setHazardousMaterialDescription(HAZARDOUS_MATERIAL_DESCRIPTION);
+
 		return product;
 	}
 
