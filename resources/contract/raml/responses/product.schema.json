@@ -967,7 +967,18 @@
             },
             "hazardousMaterialNumber": {
               "description": "United Nations (UN) number used to identify hazardous chemicals or classes of hazardous materials worldwide. UN ID's are of four digit number and the values with preceeding zero's from source has to be ignored. Mapped from I0016/Article/HazardousMaterialNumber",
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "1263",
+                "1266",
+                "1479",
+                "1950",
+                "1973",
+                "3164",
+                "3260",
+                "3481",
+                "NotDefined"
+              ]
             },
             "hazardousMaterialDescription": {
               "description": "Description of hazardous material is mapped from I0016/Article/HazardousMaterialNumber - 1263= Nail Polish Class 3, 1266= Perfume Class 3, 1479= Oxidising, 1950= Aerosol, 1973= Harmful / Irritant, 3164= Highly Flammable, 3260= Corrosive, 3481= Lithium Ion batteries",
@@ -980,7 +991,8 @@
                 "Harmful / Irritant",
                 "Highly Flammable",
                 "Corrosive",
-                "Lithium Ion batteries"
+                "Lithium Ion batteries",
+                "NotDefined"
               ]
             }
           }
