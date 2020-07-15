@@ -199,7 +199,9 @@
     "properties": {
       "boxedHanging": "Boxed",
       "customMade": false,
-      "supplyChainType": "F02"
+      "supplyChainType": "F02",
+      "hazardousMaterialNumber" : "NotDefined",
+      "hazardousMaterialDescription" : "NotDefined"
     },
     "hierarchies": {
       "product": "G8-T0114V",
