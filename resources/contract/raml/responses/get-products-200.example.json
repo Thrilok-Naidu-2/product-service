@@ -330,8 +330,8 @@
         "boxedHanging": "Boxed",
         "customMade": false,
         "supplyChainType": "F02",
-        "hazardousMaterialNumber" : "1950",
-        "hazardousMaterialDescription" : "Aerosol"
+        "hazardousMaterialNumber" : "3164",
+        "hazardousMaterialDescription" : "Highly Flammable"
       },
       "hierarchies": {
         "product": "G8-T0114V",

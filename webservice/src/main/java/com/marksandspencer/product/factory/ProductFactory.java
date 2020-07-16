@@ -28,6 +28,7 @@ import com.marksandspencer.product.domain.wrappers.response.ProductWithDeliveryD
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
 import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
 
+import com.marksandspencer.product.enums.HazardousMaterialDescriptionEnum;
 import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
@@ -58,6 +59,10 @@ public class ProductFactory {
 	private static final String DELIVERY_MODE = "A";
 
 	private static final String UNITS_OF_VOLUME = "MQ";
+
+	private static final String HAZARDOUS_MATERIAL_NO = "3164";
+
+	private static final HazardousMaterialDescriptionEnum HAZARDOUS_MATERIAL_DESCRIPTION = HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE;
 
 	/**
 	 * Create a mock list of products.
@@ -348,10 +353,13 @@ public class ProductFactory {
 		product.setCustoms(customs);
 		final ProductProperties productProperties = new ProductProperties();
 		productProperties.setSupplyChainType("F02");
+		productProperties.setHazardousMaterialNumber(HAZARDOUS_MATERIAL_NO);
+		productProperties.setHazardousMaterialDescription(HAZARDOUS_MATERIAL_DESCRIPTION);
 		product.setProperties(productProperties);
 		setLegacySize(product);
 		setColourDetails(product);
 		setHierarchies(product);
+
 		return product;
 	}
 

@@ -5,6 +5,7 @@ import com.marksandspencer.product.domain.ProductEnums;
 import com.marksandspencer.product.domain.ProductGroups;
 import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
+import com.marksandspencer.product.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
 import org.springframework.stereotype.Component;
 
@@ -47,6 +48,8 @@ public class ProductEnumMapping implements EnumMapping {
 		putEnumValues(BomUnitQuantityEnum.values());
 
 		putEnumValues(ProductGroups.OrderType.values());
+
+		putEnumValues(HazardousMaterialDescriptionEnum.values());
 
 	}
 
