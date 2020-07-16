@@ -199,7 +199,9 @@
     "properties": {
       "boxedHanging": "Boxed",
       "customMade": false,
-      "supplyChainType": "F02"
+      "supplyChainType": "F02",
+      "hazardousMaterialNumber" : "1950",
+      "hazardousMaterialDescription" : "Aerosol"
     },
     "hierarchies": {
       "product": "G8-T0114V",
