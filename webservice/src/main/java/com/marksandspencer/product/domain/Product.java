@@ -222,8 +222,6 @@ public class Product {
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
 
-
-
     public Hierarchies getHierarchies() {
         return hierarchies;
     }
