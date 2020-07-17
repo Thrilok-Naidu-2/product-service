@@ -217,8 +217,8 @@ configure(subprojects.findAll {it.name in ["webservice","webservice-meta","datae
     }
 
     task derefSchema(type: NodeTask) {
-        options = ['--stack-size=6000']
         script = file('deref.js')
+        options = ['--stack-size=6000']
         args = [ "../resources/contract/raml-deref/"]
         doLast {
             copy {
