@@ -39,3 +39,4 @@
 * Trigger new build for soaptest
 * Concourse-load-test (30 /Dec/2019
 * triggering new build for non-privileged-user test
+* increased nodeTask stack-size
