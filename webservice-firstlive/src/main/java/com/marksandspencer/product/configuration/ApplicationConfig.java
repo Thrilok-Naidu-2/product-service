@@ -9,7 +9,6 @@ import com.mongodb.MongoClientURI;
 import com.mongodb.ReadPreference;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
-import org.springframework.boot.web.server.WebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
@@ -120,7 +119,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	}
 
 	@Bean
-	public WebServerFactory servletContainer() {
+	public TomcatServletWebServerFactory servletContainer() {
 		final TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory();
 		final LogbackValve logbackValve = new LogbackValve();
 		logbackValve.setFilename("logback-access.xml");
