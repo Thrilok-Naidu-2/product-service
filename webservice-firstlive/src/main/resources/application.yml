@@ -69,7 +69,7 @@ spring:
       username: esuser
       database: dev-es-0001
       authentication-database: admin
-      collectionName: StatusEventEntity_v4
+      collectionName: StatusEventEntity_v6
       replicaset: dev-es-azure-eun-0001-shard-0
       port: 27017
 

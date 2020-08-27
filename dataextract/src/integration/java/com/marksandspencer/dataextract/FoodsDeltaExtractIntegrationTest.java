@@ -48,7 +48,6 @@ public class FoodsDeltaExtractIntegrationTest extends AbstractProductExtractInte
 
     @Test
     public void shouldGetBadRequestResponseForInvalidDateFormat() {
-        System.out.println(getBaseUrl() + DATA_EXTRACT_PATH + INVALID_PARAM);
         given().urlEncodingEnabled(false).when()
                 .get(getBaseUrl() + DATA_EXTRACT_PATH + INVALID_PARAM + INVALID_PARAM)
                 .then()
@@ -66,7 +65,6 @@ public class FoodsDeltaExtractIntegrationTest extends AbstractProductExtractInte
 
     @Test
     public void shouldReturnBadRequestForApplicationNameMissing() {
-        System.out.println(getBaseUrl() + DATA_EXTRACT_PATH + APPLICATION_NAME_MISSING_PARAM);
         given().urlEncodingEnabled(false).when()
                 .get(getBaseUrl() + DATA_EXTRACT_PATH + APPLICATION_NAME_MISSING_PARAM)
                 .then()

@@ -439,7 +439,6 @@ public class ProductEnums {
 		@JsonCreator
 		public static Barcodes fromValue(final String value) {
 			final Barcodes constant = BARCODES_MAP.get(value);
-			System.out.println("constant......" + constant);
 			if (constant == null) {
 				throw new IllegalArgumentException(value);
 			} else {
