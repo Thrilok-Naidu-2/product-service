@@ -90,7 +90,8 @@ public class ProductUpdateEventHandler {
                     Map<String, String> statusChangeMap = new HashMap<String, String>(1);
                     statusChangeMap.put(STATUS, changedAttributesMap.get(STATUS));
                     changedAttributesMap.remove(STATUS);
-                    buildCloudEvent(product, existingProduct, ProductCloudEventType.getForAttibuteName(STATUS));
+                    CloudEvent cloudEvent = buildCloudEvent(product, existingProduct, ProductCloudEventType.getForAttibuteName(STATUS));
+                    this.kafkaCloudEventService.emitCloudEvent(cloudEvent, false);
                     emitUpdateEvent(product, buildUpdateEvent(product, statusChangeMap));
                 }
                 if (changedAttributesMap.size() > 0 && sendAttributeChangeEvents) {
@@ -100,7 +101,7 @@ public class ProductUpdateEventHandler {
         }
     }
 
-    private void buildCloudEvent(Product product, Product existingProduct, ProductCloudEventType cloudEventType) {
+    private CloudEvent buildCloudEvent(Product product, Product existingProduct, ProductCloudEventType cloudEventType) {
         CloudEvent cloudEvent = new CloudEvent(CloudEventSpecVersion.VERSION_1,
                 UUID.randomUUID().toString(), cloudEventSoureUri, cloudEventType.getType());
         cloudEvent.setSubject(URI_PART_FOR_CLOUD_EVENT_SUBJECT + existingProduct.getProductId());
@@ -112,7 +113,7 @@ public class ProductUpdateEventHandler {
         productAttributeChangeEventData.setOldvalue(existingProduct.getStatus());
         productAttributeChangeEventData.setNewvalue(product.getStatus());
         cloudEvent.setData(productAttributeChangeEventData);
-        this.kafkaCloudEventService.emitCloudEvent(cloudEvent, false);
+        return cloudEvent;
     }
 
 
