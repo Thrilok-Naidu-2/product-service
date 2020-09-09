@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.domain.event;
 
-import com.marksandspencer.extractor.domain.event.EventTypeEnum;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 
 public class ProductAttributeChangeEventData {
