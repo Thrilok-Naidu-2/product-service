@@ -8,6 +8,7 @@ import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
 import com.marksandspencer.kafkaeventhub.domain.enums.CloudEventSpecVersion;
+import com.marksandspencer.kafkaeventhub.domain.enums.DataContentType;
 import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
 import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
 import com.marksandspencer.kafkaeventhub.domain.event.EventTrigger;
@@ -92,6 +93,7 @@ public class ProductUpdateEventHandler {
                     changedAttributesMap.remove(STATUS);
                     CloudEvent cloudEvent = buildCloudEvent(product, existingProduct, ProductCloudEventType.getForAttibuteName(STATUS));
                     this.kafkaCloudEventService.emitCloudEvent(cloudEvent, false);
+                    logger.info("Emitted status change event with id {}", cloudEvent.getCloudEventId());
                     emitUpdateEvent(product, buildUpdateEvent(product, statusChangeMap));
                 }
                 if (changedAttributesMap.size() > 0 && sendAttributeChangeEvents) {
@@ -106,7 +108,7 @@ public class ProductUpdateEventHandler {
                 UUID.randomUUID().toString(), cloudEventSoureUri, cloudEventType.getType());
         cloudEvent.setSubject(URI_PART_FOR_CLOUD_EVENT_SUBJECT + existingProduct.getProductId());
         cloudEvent.setTime(OffsetDateTime.now());
-        cloudEvent.addExtension("sourceoffset", product.getOffset());
+        cloudEvent.setDataContentType(DataContentType.APPLICATION_JSON_TYPE);
         ProductAttributeChangeEventData productAttributeChangeEventData = new ProductAttributeChangeEventData(
                 product.getProductId(), existingProduct.getAssortmentListType(),
                 cloudEventType.getAttributeName(), EventTypeEnum.UPDATE);
