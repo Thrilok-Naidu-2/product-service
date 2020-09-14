@@ -33,6 +33,7 @@ import java.util.Map;
         "messageId",
         "sourceTransactionId",
         "offset",
+        "partition",
         "lastUpdated",
         "lastUpdatedSource",
         "createdOn",
@@ -100,6 +101,9 @@ public class Product {
 
     @JsonProperty
     private String offset;
+
+    @JsonProperty
+    private String partition;
 
     @JsonProperty
     @LastModifiedDate
@@ -321,6 +325,14 @@ public class Product {
 
     public void setOffset(final String offset) {
         this.offset = offset;
+    }
+
+    public String getPartition() {
+        return partition;
+    }
+
+    public void setPartition(String partition) {
+        this.partition = partition;
     }
 
     public String getSourceTransactionId() {
@@ -659,6 +671,7 @@ public class Product {
                 .append(messageId, product.messageId)
                 .append(sourceTransactionId, product.sourceTransactionId)
                 .append(offset, product.offset)
+                .append(partition, product.partition)
                 .append(lastUpdatedSource, product.lastUpdatedSource)
                 .append(createdOn, product.createdOn)
                 .append(parentProductId, product.parentProductId)
@@ -709,6 +722,7 @@ public class Product {
                 .append(messageId)
                 .append(sourceTransactionId)
                 .append(offset)
+                .append(partition)
                 .append(lastUpdatedSource)
                 .append(createdOn)
                 .append(parentProductId)
@@ -761,6 +775,7 @@ public class Product {
                 .append("messageId", messageId)
                 .append("sourceTransactionId", sourceTransactionId)
                 .append("offset", offset)
+                .append("partition", partition)
                 .append("lastUpdated", lastUpdated)
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("createdOn", createdOn)

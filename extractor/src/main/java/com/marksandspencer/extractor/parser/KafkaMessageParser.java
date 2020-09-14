@@ -28,6 +28,7 @@ public class KafkaMessageParser {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", Objects.toString(record.offset()));
+            MDC.put("partition", Objects.toString(record.partition()));
             //logger.info("Reading message from Kafka");
             I0016Message i0016Message = unmarshalI0016Message((String) record.value());
             //logger.info("Message successfully read from Kafka");

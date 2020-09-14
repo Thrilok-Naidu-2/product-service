@@ -74,6 +74,7 @@ public class I0016DeletionParser {
         product.setStatus(getStatus(article));
         product.setMessageId(getMessageId(message));
         product.setOffset(MDC.get("offset"));
+        product.setPartition(MDC.get("partition"));
         product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
         return product;
     }

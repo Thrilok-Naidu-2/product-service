@@ -48,6 +48,7 @@ public class Listener {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", String.valueOf(record.offset()));
+            MDC.put("partition", String.valueOf(record.partition()));
             i0016MessageHandler.process(record);
             i0016Latch.countDown();
         } catch (Exception e) {
@@ -63,6 +64,7 @@ public class Listener {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", String.valueOf(record.offset()));
+            MDC.put("partition", String.valueOf(record.partition()));
             referenceDataDeltaEventMessageHandler.process(record);
             refDataLatch.countDown();
         } catch (Exception e) {
