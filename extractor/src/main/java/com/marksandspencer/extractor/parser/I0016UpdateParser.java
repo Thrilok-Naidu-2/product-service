@@ -373,6 +373,7 @@ public class I0016UpdateParser {
         product.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
         product.setSourceTransactionId(getSourceTransactionId(i0016Message));
         product.setOffset(MDC.get("offset"));
+        product.setPartition(MDC.get("partition"));
         product.setMessageId(getMessageId(i0016Message));
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));

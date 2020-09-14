@@ -163,6 +163,7 @@ public class ProductDeletionHandler {
 
     private void getDetailsFromExistingProduct(Product existingProduct, ProductDeleted productDeleted) {
         productDeleted.setLastActiveOffset(existingProduct.getOffset());
+        productDeleted.setLastActivePartition(existingProduct.getPartition());
         productDeleted.setLastActiveDate(existingProduct.getLastUpdatedSource());
         List<Version> existingProductVersions = existingProduct.getVersion();
         if (notEmptyCollection(existingProductVersions)) {
@@ -178,6 +179,7 @@ public class ProductDeletionHandler {
         productDeleted.setLastUpdatedSource(product.getLastUpdatedSource());
         productDeleted.setMessageId(product.getMessageId());
         productDeleted.setOffset(product.getOffset());
+        productDeleted.setPartition(product.getPartition());
         productDeleted.setAssortmentListType(product.getAssortmentListType());
         productDeleted.setStatus(product.getStatus());
 
