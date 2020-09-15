@@ -76,7 +76,7 @@ public class ProductUpdateEventHandler {
                                      @Autowired KafkaEventIntegrityService eventIntegrityService,
                                      @Autowired KafkaEventHubService kafkaEventHubService,
                                      @Autowired KafkaCloudEventService kafkaCloudEventService) {
-        cloudEventSoureUri = URI.create(baseUri + URI_PART_FOR_CLOUD_EVENT_SOURCE);
+        cloudEventSoureUri = URI.create(URI_PART_FOR_CLOUD_EVENT_SOURCE);
         eventUriPart = baseUri + URI_PART_FOR_CLOUD_EVENT_SUBJECT;
         this.eventIntegrityService = eventIntegrityService;
         this.kafkaEventHubService = kafkaEventHubService;

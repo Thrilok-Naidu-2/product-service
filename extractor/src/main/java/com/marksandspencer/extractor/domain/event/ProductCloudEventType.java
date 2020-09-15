@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.domain.event;
 
 public enum ProductCloudEventType {
 
-    STATUS_CHANGE_EVENT("status", "enterpriseservice.product.status_change");
+    STATUS_CHANGE_EVENT("status", "enterpriseservices.product.status_change");
 
     private final String attributeName;
 
