@@ -1,13 +1,20 @@
 package com.marksandspencer.extractor.handler.event;
 
 import com.marksandspencer.extractor.domain.event.EventEnums;
+import com.marksandspencer.extractor.domain.event.EventTypeEnum;
+import com.marksandspencer.extractor.domain.event.ProductCloudEventType;
+import com.marksandspencer.extractor.domain.event.ProductAttributeChangeEventData;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
+import com.marksandspencer.kafkaeventhub.domain.enums.CloudEventSpecVersion;
+import com.marksandspencer.kafkaeventhub.domain.enums.DataContentType;
+import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
 import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
 import com.marksandspencer.kafkaeventhub.domain.event.EventTrigger;
 import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
 import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
+import com.marksandspencer.kafkaeventhub.service.KafkaCloudEventService;
 import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
@@ -20,10 +27,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.util.Arrays;
+import java.net.URI;
+import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Component
 public class ProductUpdateEventHandler {
@@ -33,17 +42,18 @@ public class ProductUpdateEventHandler {
 
     private static final String PRODUCT_UPDATE_TRIGGER = "SAP Message";
 
-    private static final String pathToResource = "/api/products/";
+    private static final String URI_PART_FOR_CLOUD_EVENT_SOURCE = "/api/products/v1";
 
-    private static final String pathToProduct = "id/";
-
-    private static final String version = "v1/";
+    private static final String URI_PART_FOR_CLOUD_EVENT_SUBJECT = URI_PART_FOR_CLOUD_EVENT_SOURCE + "/id/";
 
     private static final String STATUS = "status";
 
-    private static final String PRODUCT_CATEGORY = "productType";
+    private final URI cloudEventSoureUri;
 
-    private static final List<String> EVENT_CHANGE_ATTRIBUTES = Arrays.asList(STATUS, PRODUCT_CATEGORY);   //TODO move to feature Toggle
+    private final String eventUriPart;
+
+    @Value("#{'${events.trigger.attributes}'.split(',')}")
+    private List<String> eventTriggerAttributes;
 
 
     @Value("${kafkaeventhub.sendEvents}")
@@ -55,32 +65,57 @@ public class ProductUpdateEventHandler {
     @Value("${kafkaeventhub.attributeChangeUpdateEvents}")
     private boolean sendAttributeChangeEvents;
 
-    @Value("${kafka.handler.baseProductUrl}")
-    private String baseUrl;
+    private final KafkaEventIntegrityService eventIntegrityService;
 
-    @Autowired
-    private KafkaEventIntegrityService eventIntegrityService;
+    private final KafkaEventHubService kafkaEventHubService;
 
-    @Autowired
-    private KafkaEventHubService kafkaEventHubService;
+    private final KafkaCloudEventService kafkaCloudEventService;
+
+
+    public ProductUpdateEventHandler(@Value("${kafka.handler.baseProductUrl}") String baseUri,
+                                     @Autowired KafkaEventIntegrityService eventIntegrityService,
+                                     @Autowired KafkaEventHubService kafkaEventHubService,
+                                     @Autowired KafkaCloudEventService kafkaCloudEventService) {
+        cloudEventSoureUri = URI.create(URI_PART_FOR_CLOUD_EVENT_SOURCE);
+        eventUriPart = baseUri + URI_PART_FOR_CLOUD_EVENT_SUBJECT;
+        this.eventIntegrityService = eventIntegrityService;
+        this.kafkaEventHubService = kafkaEventHubService;
+        this.kafkaCloudEventService = kafkaCloudEventService;
+    }
 
     public void process(final Product product, final Product existingProduct) {
         if (sendStatusChangeEvents || sendAttributeChangeEvents) {
-            Map<String, String> changedAttributesMap = getChangedAttributes(product, existingProduct);
+            Map<String, String> changedAttributesMap = extractChangedAttributes(product, existingProduct);
             if (changedAttributesMap.size() > 0) {
-                Map<String, String> statusChangeMap = new HashMap<String, String>(1);
-                statusChangeMap.put(STATUS, changedAttributesMap.get(STATUS));
-                changedAttributesMap.entrySet().removeIf(entry -> entry.getKey().equals(STATUS));
-
-                if (statusChangeMap.containsKey(STATUS) && statusChangeMap.get(STATUS).equals("05") && sendStatusChangeEvents) {
-                    emitUpdateEvent(product, buildUpdateEvent(product, statusChangeMap));
+                if (sendStatusChangeEvents && changedAttributesMap.containsKey(STATUS)) {
+                    Map<String, String> statusChangeMap = new HashMap<String, String>(1);
+                    statusChangeMap.put(STATUS, changedAttributesMap.get(STATUS));
                     changedAttributesMap.remove(STATUS);
+                    CloudEvent cloudEvent = buildCloudEvent(product, existingProduct, ProductCloudEventType.getForAttibuteName(STATUS));
+                    this.kafkaCloudEventService.emitCloudEvent(cloudEvent, false);
+                    logger.info("Emitted status change event with id {}", cloudEvent.getCloudEventId());
+                    emitUpdateEvent(product, buildUpdateEvent(product, statusChangeMap));
                 }
                 if (changedAttributesMap.size() > 0 && sendAttributeChangeEvents) {
                     emitUpdateEvent(product, buildUpdateEvent(product, changedAttributesMap));
                 }
             }
         }
+    }
+
+    private CloudEvent buildCloudEvent(Product product, Product existingProduct, ProductCloudEventType cloudEventType) {
+        CloudEvent cloudEvent = new CloudEvent(CloudEventSpecVersion.VERSION_1,
+                UUID.randomUUID().toString(), cloudEventSoureUri, cloudEventType.getType());
+        cloudEvent.setSubject(URI_PART_FOR_CLOUD_EVENT_SUBJECT + existingProduct.getProductId());
+        cloudEvent.setTime(OffsetDateTime.now());
+        cloudEvent.setDataContentType(DataContentType.APPLICATION_JSON_TYPE);
+        ProductAttributeChangeEventData productAttributeChangeEventData = new ProductAttributeChangeEventData(
+                product.getProductId(), existingProduct.getAssortmentListType(),
+                cloudEventType.getAttributeName(), EventTypeEnum.UPDATE);
+        productAttributeChangeEventData.setOldvalue(existingProduct.getStatus());
+        productAttributeChangeEventData.setNewvalue(product.getStatus());
+        cloudEvent.setData(productAttributeChangeEventData);
+        return cloudEvent;
     }
 
 
@@ -105,7 +140,7 @@ public class ProductUpdateEventHandler {
 
         eventMetaData.setChangedAttributes(changedAttributes);
         eventMetaData.setId(product.getProductId());
-        eventMetaData.setUrl(generateUri(product));
+        eventMetaData.setUrl(eventUriPart + product.getProductId());
         eventMetaData.setEventTrigger(eventTrigger);
 
         return eventMetaData;
@@ -140,32 +175,17 @@ public class ProductUpdateEventHandler {
         }
     }
 
-    private Map<String, String> getChangedAttributes(Product product, Product existingProduct) {
+    private Map<String, String> extractChangedAttributes(Product product, Product existingProduct) {
         final Map changedAttributes = new HashMap();
         final Diff diff = findDelta(product, existingProduct);
         for (Change change : diff.getChanges()) {
             if (change instanceof ValueChange) {
                 final ValueChange valueChange = (ValueChange) change;
-                if (EVENT_CHANGE_ATTRIBUTES.contains(valueChange.getPropertyName())) {
+                if (eventTriggerAttributes.contains(valueChange.getPropertyName())) {
                     changedAttributes.put(valueChange.getPropertyName(), valueChange.getRight());
                 }
             }
         }
         return changedAttributes;
-    }
-
-
-    private String generateUri(final Product product) {
-        final String apiKey = baseUrl + pathToResource + version + pathToProduct + product.getProductId();
-        return apiKey;
-    }
-
-
-    public void setKafkaEventHubService(KafkaEventHubService kafkaEventHubService) {
-        this.kafkaEventHubService = kafkaEventHubService;
-    }
-
-    public void setEventIntegrityService(KafkaEventIntegrityService eventIntegrityService) {
-        this.eventIntegrityService = eventIntegrityService;
     }
 }

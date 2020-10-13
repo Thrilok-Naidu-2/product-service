@@ -1,22 +1,27 @@
 package com.marksandspencer.extractor.referencedata.persistence;
 
-
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.handler.referencedata.validate.PrimarySizesChangeValidator;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
+
+import org.junit.jupiter.api.BeforeAll;
+import org.springframework.test.context.TestPropertySource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnableAutoConfiguration
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<PrimarySizeCategory> {
 
     private static final String I0022_PRIMARY_SIZE_UNKNOWN_TYPE = "referencedata/persistence/size/primary/messages/I022-unknown-type.xml";
@@ -78,6 +83,14 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
 
     @Autowired
     private PrimarySizesChangeValidator primarySizesChangeValidator;
+
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @BeforeAll
+    public static void setUpEnvVars() throws Exception {
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+    }
 
     @Override
     protected MongoRepository<PrimarySizeCategory, String> getReferenceDataRepository() {

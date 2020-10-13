@@ -38,7 +38,6 @@ public class ProductListingList implements GroupListing {
     }
 
     public List<ProductListing> getListing() {
-        System.out.println("getListing :" + listing.toString());
         return this.listing;
     }
 

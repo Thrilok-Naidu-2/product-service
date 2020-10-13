@@ -26,6 +26,7 @@ import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
+import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
@@ -372,6 +373,7 @@ public class I0016UpdateParser {
         product.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
         product.setSourceTransactionId(getSourceTransactionId(i0016Message));
         product.setOffset(MDC.get("offset"));
+        product.setPartition(MDC.get("partition"));
         product.setMessageId(getMessageId(i0016Message));
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
@@ -386,6 +388,21 @@ public class I0016UpdateParser {
         product.setHierarchies(createHierarchies(i0016Message, article));
         product.setBoms(createBillOfMaterials(article));
         return product;
+    }
+
+    private HazardousMaterialDescriptionEnum getHazardousMaterialDescription(String hazardousMaterialNo) {
+        if (hazardousMaterialNo != null && !LoggingConstants.STRING_NOT_DEFINED.equals(hazardousMaterialNo)) {
+            return ProductConstants.hazardousMaterialDescriptionMap.get(hazardousMaterialNo);
+        }
+        return HazardousMaterialDescriptionEnum.NOT_DEFINED;
+    }
+
+    private String formatHazardousMaterialNo(String hazardousMaterialNo) {
+        if (hazardousMaterialNo != null) {
+            String formattedHazardousMaterialNo = hazardousMaterialNo.replaceAll("^0+", "");
+            return ProductConstants.hazardousMaterialDescriptionMap.get(formattedHazardousMaterialNo) != null ? formattedHazardousMaterialNo : LoggingConstants.STRING_NOT_DEFINED;
+        }
+        return LoggingConstants.STRING_NOT_DEFINED;
     }
 
     private Instant getLastUpdatedSource(final I0016Message i0016Message) {
@@ -910,6 +927,7 @@ public class I0016UpdateParser {
                     case "Z7":
                     case "Z8":
                     case "ZE":
+                    case "ZI":
                         ean13.add(ean.getIntlArticleNo());
                         break;
                     case "ZB":
@@ -955,6 +973,7 @@ public class I0016UpdateParser {
                                     case "Z7":
                                     case "Z8":
                                     case "ZE":
+                                    case "ZI":
                                         barcodes.put(ProductEnums.BarcodeType.EAN13, ean.getIntlArticleNo());
                                         break;
                                     case "ZB":
@@ -1336,6 +1355,8 @@ public class I0016UpdateParser {
         productProperties.setBoxedHanging(parseTransportationGroup(article.getTransportationGroup()));
         productProperties.setCustomMade(article.getCustomMadeInd() != null && StringUtils.equalsIgnoreCase(article.getCustomMadeInd().trim(), VALUE_X));
         productProperties.setSupplyChainType(article.getSupplyChainType());
+        productProperties.setHazardousMaterialNumber(formatHazardousMaterialNo(article.getHazardousMaterialNo()));
+        productProperties.setHazardousMaterialDescription(getHazardousMaterialDescription(formatHazardousMaterialNo(article.getHazardousMaterialNo())));
         return productProperties;
     }
 

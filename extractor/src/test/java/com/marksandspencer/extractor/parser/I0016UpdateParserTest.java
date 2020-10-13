@@ -17,6 +17,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDesc
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
+import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -205,6 +206,8 @@ public class I0016UpdateParserTest {
 	private static final String LITRE = "L";
 
 	private static final String SUPPLYCHAIN_TYPE = "F02";
+
+	private static final String HAZARDOUS_MATERIAL_NO = "3164";
 
 	@Mock
 	ReferenceDataService referenceDataService;
@@ -1397,6 +1400,11 @@ public class I0016UpdateParserTest {
 		eanList.add(ean);
 
 		ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("UPC-ZI");
+		ean.setIntlArticleNoCat("ZI");
+		eanList.add(ean);
+
+		ean = new I0016Message.Ean();
 		ean.setIntlArticleNo("UPC-ZD");
 		ean.setIntlArticleNoCat("ZD");
 		eanList.add(ean);
@@ -1430,6 +1438,7 @@ public class I0016UpdateParserTest {
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-Z7"));
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-Z8"));
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-ZE"));
+		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getEan13().contains("UPC-ZI"));
 
 		assertTrue(resultProductList.get(0).getVersion().get(0).getBarcodes().getUpcA().contains("UPC-ZD"));
 
@@ -2375,16 +2384,18 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldCorrectlySetProductProperties() {
-		validateProductProperties("Z001", "X", ProductEnums.BoxedHanging.BOXED, true);
-		validateProductProperties(" Z002", "x", ProductEnums.BoxedHanging.HANGING, true);
-		validateProductProperties("Z003 ", " X ", ProductEnums.BoxedHanging.FREIGHT_BOX_STANDARD_HANGING, true);
-		validateProductProperties(" Z004 ", "", ProductEnums.BoxedHanging.STANDARD_BOX_DISPLAY_HANGING, false);
-		validateProductProperties("Z005 ", " ", ProductEnums.BoxedHanging.FOODS, false);
-		validateProductProperties("Z006", " Z ", ProductEnums.BoxedHanging.NOT_DEFINED, false);
-		validateProductProperties(null, null, null, false);
+		validateProductProperties("Z001", "X", ProductEnums.BoxedHanging.BOXED, true, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties(" Z002", "x", ProductEnums.BoxedHanging.HANGING, true, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties("Z003 ", " X ", ProductEnums.BoxedHanging.FREIGHT_BOX_STANDARD_HANGING, true, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties(" Z004 ", "", ProductEnums.BoxedHanging.STANDARD_BOX_DISPLAY_HANGING, false, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties("Z005 ", " ", ProductEnums.BoxedHanging.FOODS, false, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties("Z006", " Z ", ProductEnums.BoxedHanging.NOT_DEFINED, false, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties(null, null, null, false, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+		validateProductProperties(null, null, null, false, HAZARDOUS_MATERIAL_NO, HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+
 	}
 
-	private void validateProductProperties(String transportationGroup, String customMadeInd, ProductEnums.BoxedHanging expectedBoxedHanging, boolean expectedCustomMade) {
+	private void validateProductProperties(String transportationGroup, String customMadeInd, ProductEnums.BoxedHanging expectedBoxedHanging, boolean expectedCustomMade, String hazardousMaterialNumber, HazardousMaterialDescriptionEnum hazardousMaterialDescription) {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setTransportationGroup(transportationGroup);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCustomMadeInd(customMadeInd);
@@ -2393,6 +2404,8 @@ public class I0016UpdateParserTest {
 		assertEquals(expectedBoxedHanging, resultProductList.get(0).getProperties().getBoxedHanging());
 		assertEquals(expectedCustomMade, resultProductList.get(0).getProperties().getCustomMade());
 		assertEquals(SUPPLYCHAIN_TYPE, resultProductList.get(0).getProperties().getSupplyChainType());
+		assertEquals(hazardousMaterialNumber, resultProductList.get(0).getProperties().getHazardousMaterialNumber());
+		assertEquals(hazardousMaterialDescription, resultProductList.get(0).getProperties().getHazardousMaterialDescription());
 	}
 
 	@Test
@@ -2626,5 +2639,4 @@ public class I0016UpdateParserTest {
 		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getActiveForOrderingEnd());
 
 	}
-
 }

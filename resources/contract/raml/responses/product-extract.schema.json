@@ -1001,6 +1001,36 @@
               "description": "Supply chain type is a field  used to determine the type of supply chain network to which an article is associated with and the network through it is routed across the M&S supply chain. This needs to me mapped to I0016/ArticleHeader/Article/SupplyChainType ",
               "type": "string",
               "maxLength": 10
+            },
+            "hazardousMaterialNumber": {
+              "description": "United Nations (UN) number used to identify hazardous chemicals or classes of hazardous materials worldwide. UN ID's are of four digit number and the values with preceeding zero's from source has to be ignored. Mapped from I0016/Article/HazardousMaterialNumber",
+              "type": "string",
+              "enum": [
+                "1263",
+                "1266",
+                "1479",
+                "1950",
+                "1973",
+                "3164",
+                "3260",
+                "3481",
+                "NotDefined"
+              ]
+            },
+            "hazardousMaterialDescription": {
+              "description": "Description of hazardous material is mapped from I0016/Article/HazardousMaterialNumber - 1263= Nail Polish Class 3, 1266= Perfume Class 3, 1479= Oxidising, 1950= Aerosol, 1973= Harmful / Irritant, 3164= Highly Flammable, 3260= Corrosive, 3481= Lithium Ion batteries",
+              "type": "string",
+              "enum": [
+                "Nail Polish Class 3",
+                "Perfume Class 3",
+                "Oxidising",
+                "Aerosol",
+                "Harmful / Irritant",
+                "Highly Flammable",
+                "Corrosive",
+                "Lithium Ion batteries",
+                "NotDefined"
+              ]
             }
           }
         },

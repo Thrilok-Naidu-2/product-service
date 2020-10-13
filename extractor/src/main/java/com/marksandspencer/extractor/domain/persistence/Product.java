@@ -33,6 +33,7 @@ import java.util.Map;
         "messageId",
         "sourceTransactionId",
         "offset",
+        "partition",
         "lastUpdated",
         "lastUpdatedSource",
         "createdOn",
@@ -68,7 +69,9 @@ import java.util.Map;
         "suspendedDate",
         "suppliers",
         "deliveryData",
-        "productHierarchies"
+        "productHierarchies",
+        "hazardousMaterialNumber",
+        "hazardousMaterialDescription"
         })
 // This is the annotation for MongoDB
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
@@ -98,6 +101,9 @@ public class Product {
 
     @JsonProperty
     private String offset;
+
+    @JsonProperty
+    private String partition;
 
     @JsonProperty
     @LastModifiedDate
@@ -319,6 +325,14 @@ public class Product {
 
     public void setOffset(final String offset) {
         this.offset = offset;
+    }
+
+    public String getPartition() {
+        return partition;
+    }
+
+    public void setPartition(String partition) {
+        this.partition = partition;
     }
 
     public String getSourceTransactionId() {
@@ -641,6 +655,7 @@ public class Product {
         this.productHierarchies = productHierarchies;
     }
 
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -656,6 +671,7 @@ public class Product {
                 .append(messageId, product.messageId)
                 .append(sourceTransactionId, product.sourceTransactionId)
                 .append(offset, product.offset)
+                .append(partition, product.partition)
                 .append(lastUpdatedSource, product.lastUpdatedSource)
                 .append(createdOn, product.createdOn)
                 .append(parentProductId, product.parentProductId)
@@ -706,6 +722,7 @@ public class Product {
                 .append(messageId)
                 .append(sourceTransactionId)
                 .append(offset)
+                .append(partition)
                 .append(lastUpdatedSource)
                 .append(createdOn)
                 .append(parentProductId)
@@ -758,6 +775,7 @@ public class Product {
                 .append("messageId", messageId)
                 .append("sourceTransactionId", sourceTransactionId)
                 .append("offset", offset)
+                .append("partition", partition)
                 .append("lastUpdated", lastUpdated)
                 .append("lastUpdatedSource", lastUpdatedSource)
                 .append("createdOn", createdOn)

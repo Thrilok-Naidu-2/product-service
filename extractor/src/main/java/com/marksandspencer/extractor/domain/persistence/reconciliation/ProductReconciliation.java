@@ -22,6 +22,8 @@ public class ProductReconciliation {
 
 	private String offSet;
 
+	private String partition;
+
 	private String messageId;
 
 	@JsonProperty
@@ -48,6 +50,14 @@ public class ProductReconciliation {
 
 	public void setOffSet(final String offSet) {
 		this.offSet = offSet;
+	}
+
+	public String getPartition() {
+		return partition;
+	}
+
+	public void setPartition(String partition) {
+		this.partition = partition;
 	}
 
 	public String getMessageId() {
@@ -93,6 +103,7 @@ public class ProductReconciliation {
 		final ProductReconciliation that = (ProductReconciliation) o;
 		return Objects.equals(getIdocNumber(), that.getIdocNumber())
 				&& Objects.equals(getOffSet(), that.getOffSet())
+				&& Objects.equals(getPartition(), that.getPartition())
 				&& Objects.equals(getMessageId(), that.getMessageId())
 				&& Objects.equals(getLastUpdatedSource(), that.getLastUpdatedSource())
 				&& Objects.equals(getReceivedOn(), that.getReceivedOn())
@@ -101,7 +112,7 @@ public class ProductReconciliation {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(getIdocNumber(), getOffSet(), getMessageId(), getLastUpdatedSource(), getReceivedOn(), getArticlesProcessed());
+		return Objects.hash(getIdocNumber(), getOffSet(), getPartition(), getMessageId(), getLastUpdatedSource(), getReceivedOn(), getArticlesProcessed());
 	}
 
 	@Override
@@ -109,6 +120,7 @@ public class ProductReconciliation {
 		return "ProductReconciliation{"
 				+ "idocNumber='" + idocNumber + '\''
 				+ ", offSet='" + offSet + '\''
+				+ ", partition='" + partition + '\''
 				+ ", messageId='" + messageId + '\''
 				+ ", createdTimeStamp=" + lastUpdatedSource
 				+ ", receivedOn=" + receivedOn

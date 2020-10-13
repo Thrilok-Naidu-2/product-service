@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
+import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
 import org.springframework.stereotype.Component;
 
@@ -51,6 +52,8 @@ public class ProductEnumMapping implements EnumMapping {
 		putEnumValues(BomUnitQuantityEnum.values());
 
 		putEnumValues(ProductGroups.OrderType.values());
+
+		putEnumValues(HazardousMaterialDescriptionEnum.values());
 
 	}
 

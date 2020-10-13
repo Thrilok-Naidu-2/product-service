@@ -4,6 +4,13 @@ plugins {
 
 mainClassName = "com.marksandspencer.dataextract.Application"
 
+repositories {
+
+    flatDir {
+        dirs "$rootDir/gradle/dependencies/mq"
+    }
+}
+
 jar {
     enabled = true
     baseName = 'product-dataextract-service'
@@ -18,10 +25,10 @@ dependencies {
     compile "org.javers:javers-core:3.1.0"
     compile "com.thoughtworks.xstream:xstream:1.4.9"
     compile "com.fasterxml.jackson.dataformat:jackson-dataformat-csv:2.8.6"
-    compile "net.logstash.logback:logstash-logback-encoder:4.8"
-    compile "ch.qos.logback:logback-access:1.2.1"
     compile "com.microsoft.azure:azure-storage:8.0.0"
     compile "commons-io:commons-io:2.5"
+
+    testCompile "com.marksandspencer:junit-container-extension:1.0.5"
 
     compile "com.marksandspencer:blob-framework:0.9"
     compile "com.marksandspencer:common-utils:1.0.83"
