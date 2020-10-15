@@ -1,13 +1,14 @@
 plugins {
     id "java"
-    id "org.springframework.boot"               version "2.1.1.RELEASE"
-    id "io.spring.dependency-management"        version "1.0.6.RELEASE"
-    id "com.marksandspencer.acceptance-test"    version "1.0.2"
-    id "com.marksandspencer.integration-test"   version "1.0.1"
-    id "com.bmuschko.docker-remote-api"         version "3.6.0"
-    id "com.bmuschko.docker-java-application"   version "3.6.0"
-    id "com.moowork.node"                       version "1.2.0"
-    id "com.github.ManifestClasspath" version "0.1.0-RELEASE"
+    id "org.springframework.boot"                           version "2.1.1.RELEASE"
+    id "io.spring.dependency-management"                    version "1.0.6.RELEASE"
+    id "com.marksandspencer.acceptance-test"                version "1.0.2"
+    id "com.marksandspencer.integration-test"               version "1.0.1"
+    id "com.marksandspencer.backward-compatibility-test"    version "1.0.0"
+    id "com.bmuschko.docker-remote-api"                     version "3.6.0"
+    id "com.bmuschko.docker-java-application"               version "3.6.0"
+    id "com.moowork.node"                                   version "1.2.0"
+    id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
 }
 
 
@@ -100,6 +101,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     // these are across all the java apps since concourse will call the tests even if there are none in the project
     apply plugin: "com.marksandspencer.integration-test"
     apply plugin: "com.marksandspencer.acceptance-test"
+    apply plugin: "com.marksandspencer.backward-compatibility-test"
 
     // not stack
     dependencies {
@@ -115,9 +117,9 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         compile "commons-collections:commons-collections:3.2"
         compile "org.apache.commons:commons-lang3:3.5"
 
-        compile "ch.qos.logback:logback-core:1.1.11"
+        compile "ch.qos.logback:logback-core:1.2.3"
         compile "ch.qos.logback:logback-access:1.2.3"
-        compile "net.logstash.logback:logstash-logback-encoder:4.8"
+        compile "net.logstash.logback:logstash-logback-encoder:6.1"
         compile "javax.xml.bind:jaxb-api:2.3.0"
         compile group: 'com.sun.xml.bind', name: 'jaxb-impl', version: '2.2.3-1'
         compile group: 'com.sun.xml.bind', name: 'jaxb-core', version: '2.3.0.1'
@@ -129,6 +131,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
         testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
         testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
+        testCompile "com.marksandspencer:junit-container-extension:1.0.5"
         
 
         testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
@@ -172,7 +175,13 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     integrationTest {
         systemProperties = System.properties
     }
+
+    backwardCompatibilityTest {
+        systemProperties = System.properties
+        systemProperties['user.dir'] = workingDir
+    }
 }
+
 
 configure(subprojects.findAll {it.name in ["webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
     apply plugin: "com.moowork.node"
@@ -209,6 +218,7 @@ configure(subprojects.findAll {it.name in ["webservice","webservice-meta","datae
 
     task derefSchema(type: NodeTask) {
         script = file('deref.js')
+        options = ['--stack-size=7000']
         args = [ "../resources/contract/raml-deref/"]
         doLast {
             copy {

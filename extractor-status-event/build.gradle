@@ -5,6 +5,13 @@ plugins {
 
 mainClassName = "com.marksandspencer.extractor.StatusEventExtractorApplication"
 
+repositories {
+    mavenCentral()
+    flatDir {
+        dirs "../gradle/dependencies/mq"
+    }
+}
+
 jar {
     enabled = true
     baseName = 'product-service-extractor-status-event'
@@ -19,8 +26,6 @@ dependencies {
 
     compile "commons-io:commons-io:2.6"
     compile "org.apache.tomcat.embed:tomcat-embed-core"
-    compile "net.logstash.logback:logstash-logback-encoder:4.8"
-    compile "ch.qos.logback:logback-access:1.2.1"
     compile "org.javers:javers-core:5.0.0-RC1"
     compile "org.springframework.kafka:spring-kafka:2.2.0.RELEASE"
     compile "com.marksandspencer:common-utils:1.0.61"
@@ -28,6 +33,7 @@ dependencies {
     compile group: 'com.internetitem', name: 'logback-elasticsearch-appender', version: '1.6'
 
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
+    testCompile "com.marksandspencer:junit-container-extension:1.0.5"
 
     acceptanceTestCompile "org.springframework.kafka:spring-kafka-test:2.2.0.RELEASE"
     acceptanceTestCompile "org.springframework.boot:spring-boot-starter-artemis:2.1.1.RELEASE"

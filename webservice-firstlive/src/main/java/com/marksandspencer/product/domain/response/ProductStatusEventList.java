@@ -40,7 +40,6 @@ public class ProductStatusEventList {
 
 	public PageImpl<ProductStatusEventListing> getListing() {
 		final List<ProductStatusEventListing> productListings = listing.getContent();
-		System.out.println("getListing :" + productListings.toString());
 		return this.listing;
 	}
 

@@ -1,4 +1,5 @@
-{
+[
+  {
     "productId": "000000000010008565",
     "productDescriptions": [
       {
@@ -198,7 +199,9 @@
     "properties": {
       "boxedHanging": "Boxed",
       "customMade": false,
-      "supplyChainType": "F02"
+      "supplyChainType": "F02",
+      "hazardousMaterialNumber" : "1950",
+      "hazardousMaterialDescription" : "Aerosol"
     },
     "hierarchies": {
       "product": "G8-T0114V",
@@ -271,4 +274,5 @@
         "agencyCode":"Revenue Canada"
       }
     ]
-}
+  }
+]

@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
+import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -50,6 +51,8 @@ public class ProductConstants {
     public static final Map<String, DeliveryMethodEnums.FutureDeliveryType> futureDeliveryMethodDescMap;
 
     public static final Map<String, ProductEnums.BaseTradeItemFormat> baseTradeItemFormatMap;
+
+    public static final Map<String, HazardousMaterialDescriptionEnum> hazardousMaterialDescriptionMap;
 
     static {
         final Map<String, DeliveryMethodEnums.FutureDeliveryType> futureDeliveryMethodDesc = new HashMap<>();
@@ -201,6 +204,16 @@ public class ProductConstants {
         baseTradeItemFormat.put("L", ProductEnums.BaseTradeItemFormat.LTR);
         baseTradeItemFormatMap = Collections.unmodifiableMap(baseTradeItemFormat);
 
+        final Map<String, HazardousMaterialDescriptionEnum> hazardousMaterialDescription = new HashMap<>();
+        hazardousMaterialDescription.put("1263", HazardousMaterialDescriptionEnum.NAIL_POLISH);
+        hazardousMaterialDescription.put("1266", HazardousMaterialDescriptionEnum.PERFUME);
+        hazardousMaterialDescription.put("1479", HazardousMaterialDescriptionEnum.OXIDISING);
+        hazardousMaterialDescription.put("1950", HazardousMaterialDescriptionEnum.AEROSOL);
+        hazardousMaterialDescription.put("1973", HazardousMaterialDescriptionEnum.HARMFUL_IRRITANT);
+        hazardousMaterialDescription.put("3164", HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+        hazardousMaterialDescription.put("3260", HazardousMaterialDescriptionEnum.CORROSIVE);
+        hazardousMaterialDescription.put("3481", HazardousMaterialDescriptionEnum.LITHIUM_ION_BATTERIES);
+        hazardousMaterialDescriptionMap = Collections.unmodifiableMap(hazardousMaterialDescription);
     }
 
     public static final String SALES_ORG_UK = "1000";

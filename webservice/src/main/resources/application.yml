@@ -44,6 +44,9 @@ management:
   endpoint:
     prometheus:
       enabled: true
+    health:
+      show-details: always
+      enabled: true
   endpoints:
     enabled-by-default: false
     #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
@@ -58,7 +61,7 @@ management:
         prometheus: metrics
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
       exposure:
-        include: prometheus
+        include: prometheus, health
 
 ---
 spring:
@@ -81,7 +84,7 @@ spring:
       username: esuser
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v6
+      collectionName: Product_12
       replicaset: dev-es-azure-eun-0001-shard-0
       port: 27017
 
@@ -105,4 +108,21 @@ security:
   azureConn: true
 
 ---
+spring:
+  profiles: backwardcompatibility
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      username: esuser
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: Product_12
+      replicaset: dev-es-azure-eun-0001-shard-0
+      port: 27017
+primary:
+  endpoint: https://product-service.dev.platform.mnscorp.net
 
+security:
+  azureConn: true
+
+---

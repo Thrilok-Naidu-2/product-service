@@ -5,10 +5,11 @@ pluginManagement {
                 username nexusUsername
                 password nexusPassword
             }
-            url "${nexusUrl}/repository/gradle-plugins/"
+            url "${nexusUrl}/repository/maven-public/"
         }
     }
 }
+
 // All gradle modules
 include 'extractor'
 include 'extractor-data-integrity'

@@ -2,6 +2,7 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.marksandspencer.product.enums.HazardousMaterialDescriptionEnum;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -17,6 +18,28 @@ public class ProductProperties {
 
     @JsonProperty
     private String supplyChainType;
+
+    @JsonProperty
+    private String hazardousMaterialNumber;
+
+    @JsonProperty
+    private HazardousMaterialDescriptionEnum hazardousMaterialDescription;
+
+    public String getHazardousMaterialNumber() {
+        return hazardousMaterialNumber;
+    }
+
+    public void setHazardousMaterialNumber(String hazardousMaterialNumber) {
+        this.hazardousMaterialNumber = hazardousMaterialNumber;
+    }
+
+    public HazardousMaterialDescriptionEnum getHazardousMaterialDescription() {
+        return hazardousMaterialDescription;
+    }
+
+    public void setHazardousMaterialDescription(HazardousMaterialDescriptionEnum hazardousMaterialDescription) {
+        this.hazardousMaterialDescription = hazardousMaterialDescription;
+    }
 
     public ProductEnums.BoxedHanging getBoxedHanging() {
         return boxedHanging;
@@ -49,6 +72,8 @@ public class ProductProperties {
                 + "boxedHanging='" + boxedHanging + '\''
                 + ", customMade='" + customMade + '\''
                 + ", supplyChainType='" + supplyChainType + '\''
+                + ", hazardousMaterialNumber='" + hazardousMaterialNumber + '\''
+                + ", hazardousMaterialDescription='" + hazardousMaterialDescription + '\''
                 + '}';
     }
 
@@ -68,6 +93,8 @@ public class ProductProperties {
                 .append(boxedHanging, productProperties.boxedHanging)
                 .append(customMade, productProperties.customMade)
                 .append(supplyChainType, productProperties.supplyChainType)
+                .append(hazardousMaterialNumber, productProperties.hazardousMaterialNumber)
+                .append(hazardousMaterialDescription, productProperties.hazardousMaterialDescription)
                 .isEquals();
     }
 
@@ -77,6 +104,8 @@ public class ProductProperties {
                 .append(boxedHanging)
                 .append(customMade)
                 .append(supplyChainType)
+                .append(hazardousMaterialNumber)
+                .append(hazardousMaterialDescription)
                 .toHashCode();
     }
 }

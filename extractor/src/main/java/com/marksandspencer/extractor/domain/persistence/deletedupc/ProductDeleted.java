@@ -28,6 +28,8 @@ import java.util.List;
         "sourceTransactionId",
         "offset",
         "lastActiveOffset",
+        "partition",
+        "lastActivePartition",
         "lastActiveDate",
         "lastUpdated",
         "lastUpdatedSource",
@@ -58,6 +60,12 @@ public class ProductDeleted {
 
     @JsonProperty
     private String lastActiveOffset;
+
+    @JsonProperty
+    private String partition;
+
+    @JsonProperty
+    private String lastActivePartition;
 
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
@@ -126,6 +134,22 @@ public class ProductDeleted {
         this.lastActiveOffset = lastActiveOffset;
     }
 
+    public String getPartition() {
+        return partition;
+    }
+
+    public void setPartition(String partition) {
+        this.partition = partition;
+    }
+
+    public String getLastActivePartition() {
+        return lastActivePartition;
+    }
+
+    public void setLastActivePartition(String lastActivePartition) {
+        this.lastActivePartition = lastActivePartition;
+    }
+
     public Instant getLastActiveDate() {
         return lastActiveDate;
     }
@@ -188,6 +212,8 @@ public class ProductDeleted {
                 .append(sourceTransactionId, product.sourceTransactionId)
                 .append(offset, product.offset)
                 .append(lastActiveOffset, product.lastActiveOffset)
+                .append(partition, product.partition)
+                .append(lastActivePartition, product.lastActivePartition)
                 .append(lastActiveDate, product.lastActiveDate)
                 .append(lastUpdatedSource, product.lastUpdatedSource)
                 .append(status, product.status)
@@ -204,6 +230,8 @@ public class ProductDeleted {
                 .append(sourceTransactionId)
                 .append(offset)
                 .append(lastActiveOffset)
+                .append(partition)
+                .append(lastActivePartition)
                 .append(lastActiveDate)
                 .append(lastUpdatedSource)
                 .append(status)
@@ -220,6 +248,8 @@ public class ProductDeleted {
                 .append("sourceTransactionId", sourceTransactionId)
                 .append("offset", offset)
                 .append("lastActiveOffset", lastActiveOffset)
+                .append("partition", partition)
+                .append("lastActivePartition", lastActivePartition)
                 .append("lastActiveDate", lastActiveDate)
                 .append("lastUpdated", lastUpdated)
                 .append("lastUpdatedSource", lastUpdatedSource)

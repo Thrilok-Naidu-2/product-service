@@ -5,6 +5,13 @@ plugins {
 
 mainClassName = "com.marksandspencer.product.Application"
 
+repositories {
+
+    flatDir {
+        dirs "$rootDir/gradle/dependencies/mq"
+    }
+}
+
 jar {
     enabled = true
     baseName = 'product-service-webservice-firstlive'
@@ -25,9 +32,10 @@ dependencies {
     compile "org.javers:javers-core:3.1.0"
     compile "org.apache.httpcomponents:httpclient:4.5.2"
     compile "com.marksandspencer:common-utils:1.0.72"
-    compile "org.codehaus.janino:janino:3.0.7"
+    compile "org.codehaus.janino:janino:3.0.8"
     
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
+    testCompile "com.marksandspencer:junit-container-extension:1.0.5"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }

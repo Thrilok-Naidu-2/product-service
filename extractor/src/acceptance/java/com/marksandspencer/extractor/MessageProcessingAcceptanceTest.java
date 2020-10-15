@@ -18,6 +18,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SecondaryS
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
+import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.factory.events.EventHistoryFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
@@ -32,6 +33,7 @@ import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
 import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
 import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import com.marksandspencer.utils.files.FileUtils;
+import com.marksandspencer.utils.logging.LoggingConstants;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -154,6 +156,38 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String DELETED_PRODUCT_BARCODE = "06478636";
 
+    private static final String SHORT_CODE_Z3 = "00000000";
+
+    private static final String EAN13_Z4 = "00000001";
+
+    private static final String EAN13_Z5 = "00000002";
+
+    private static final String EAN13_Z6 = "00000003";
+
+    private static final String EAN13_Z7 = "00000004";
+
+    private static final String EAN13_Z8 = "00000005";
+
+    private static final String EAN13_ZE = "00000006";
+
+    private static final String EAN13_ZI = "00000007";
+
+    private static final String EAN8_ZB = "00000008";
+
+    private static final String EAN8_ZC = "00000009";
+
+    private static final String UPC_Z1 = "00000010";
+
+    private static final String UPC_Z2 = "00000011";
+
+    private static final String UPC_Z9 = "00000012";
+
+    private static final String UPC_ZA = "00000013";
+
+    private static final String UPC_ZF = "00000014";
+
+    private static final String UPCA_ZD = "00000015";
+
     private static final EventHistory EVENT_HISTORY = EventHistoryFactory.buildEventHistory();
 
     private static final String KAFKA_EVENT_HUB_EXCEPTION_MESSAGE = "Unexpected Exception thrown calling kafka eventhub";
@@ -161,6 +195,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String FILE_NAME_PRODUCT_EAN_ZF = "sample-product_ean_ZF.xml";
 
     private static final String FILE_NAME_PRODUCT_VERSION = "sample-product-version.xml";
+
+    private static final String FILE_WITH_BARCODE = "sample-product-with-barcode.xml";
 
     private static final LocalDate START_DATE = LocalDate.parse("20120802", DateTimeFormatter.BASIC_ISO_DATE);
 
@@ -171,6 +207,42 @@ public class MessageProcessingAcceptanceTest {
     private static final LocalDate END_DATE = LocalDate.parse("99991231", DateTimeFormatter.BASIC_ISO_DATE);
 
     private static final LocalDate END_DATE1 = LocalDate.parse("20191231", DateTimeFormatter.BASIC_ISO_DATE);
+
+    private static final String HAZARDOUS_MATERIAL_NO_NAIL_POLISH = "1263";
+
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_NAIL_POLISH = "sample-product-hazardous-material-no-nail-polish.xml";
+
+    private static final String HAZARDOUS_MATERIAL_NO_OXIDISING = "1479";
+
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_OXIDISING = "sample-product-hazardous-material-no-oxidising.xml";
+
+    private static final String HAZARDOUS_MATERIAL_NO_PERFUME_CLASS = "1266";
+
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_PERFUME_CLASS  = "sample-product-hazardous-material-no-perfume.xml";
+
+    private static final String HAZARDOUS_MATERIAL_NO_AEROSOL = "1950";
+
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_AEROSOL = "sample-product-hazardous-material-no-aerosol.xml";
+
+    private static final String HAZARDOUS_MATERIAL_NO_HARMFUL = "1973";
+
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_HARMFUL = "sample-product-hazardous-material-no-harmful.xml";
+
+    private static final String HAZARDOUS_MATERIAL_NO_HIGHLY_FLAMMABLE = "3164";
+
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_HIGHLY_FLAMMABLE = "sample-product-hazardous-material-no-highly-flammable.xml";
+
+    private static final String HAZARDOUS_MATERIAL_NO_CORROSIVE = "3260";
+
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_CORROSIVE = "sample-product-hazardous-material-no-corrosive.xml";
+
+    private static final String HAZARDOUS_MATERIAL_NO_LITHIUM_IRON_BATTERIES = "3481";
+
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_LITHIUM_IRON_BATTERIES = "sample-product-hazardous-material-no-lithium-iron-batteries.xml";
+
+    private static final String FILE_NAME_HAZARDOUS_MATERIAL_NO_NOT_DEFINED = "sample-product-hazardous-material-no-not-defined.xml";
+
+
 
     @Value("${kafka.i0016.topic}")
     private String topic;
@@ -724,6 +796,130 @@ public class MessageProcessingAcceptanceTest {
         Product product = products.get(0);
         assertNull(product.getDemandPlanning().get(1).getActiveForOrderingStart());
         assertNull(product.getDemandPlanning().get(1).getActiveForOrderingEnd());
+    }
+
+    @Test
+    public void shouldAddBarcodeFromMessage() throws InterruptedException {
+
+        addMessageFromFile(FILE_WITH_BARCODE);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals(product.getVersion().get(0).getBarcodes().getShortCode().get(0), SHORT_CODE_Z3);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(0), EAN13_Z4);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(1), EAN13_Z5);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(2), EAN13_Z6);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(3), EAN13_Z7);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(4), EAN13_Z8);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(5), EAN13_ZE);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan13().get(6), EAN13_ZI);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan8().get(0), EAN8_ZB);
+        assertEquals(product.getVersion().get(0).getBarcodes().getEan8().get(1), EAN8_ZC);
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc().get(0), UPC_Z1);
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc().get(1), UPC_Z2);
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc().get(2), UPC_Z9);
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc().get(3), UPC_ZA);
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpc().get(4), UPC_ZF);
+        assertEquals(product.getVersion().get(0).getBarcodes().getUpcA().get(0), UPCA_ZD);
+    }
+
+    @Test
+    public void shouldSetHazardousMaterialNoAndDescriptionForNailPolishClass() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_HAZARDOUS_MATERIAL_NO_NAIL_POLISH);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_NAIL_POLISH);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.NAIL_POLISH);
+    }
+
+    @Test
+    public void shouldSetHazardousMaterialNoAndDescriptionForNailPerfumeClass() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_HAZARDOUS_MATERIAL_NO_PERFUME_CLASS);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_PERFUME_CLASS);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.PERFUME);
+    }
+
+    @Test
+    public void shouldSetHazardousMaterialNoAndDescriptionForOxidising() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_HAZARDOUS_MATERIAL_NO_OXIDISING);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_OXIDISING);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.OXIDISING);
+    }
+
+    @Test
+    public void shouldSetHazardousMaterialNoAndDescriptionForAerosol() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_HAZARDOUS_MATERIAL_NO_AEROSOL);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_AEROSOL);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.AEROSOL);
+    }
+
+    @Test
+    public void shouldSetHazardousMaterialNoAndDescriptionForHarmful() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_HAZARDOUS_MATERIAL_NO_HARMFUL);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_HARMFUL);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.HARMFUL_IRRITANT);
+    }
+
+    @Test
+    public void shouldSetHazardousMaterialNoAndDescriptionForHighlyFlammable() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_HAZARDOUS_MATERIAL_NO_HIGHLY_FLAMMABLE);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_HIGHLY_FLAMMABLE);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE);
+    }
+
+    @Test
+    public void shouldSetHazardousMaterialNoAndDescriptionForCorrosive() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_HAZARDOUS_MATERIAL_NO_CORROSIVE);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_CORROSIVE);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.CORROSIVE);
+    }
+
+    @Test
+    public void shouldSetHazardousMaterialNoAndDescriptionForLithiumIronBatteries() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_HAZARDOUS_MATERIAL_NO_LITHIUM_IRON_BATTERIES);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), HAZARDOUS_MATERIAL_NO_LITHIUM_IRON_BATTERIES);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.LITHIUM_ION_BATTERIES);
+    }
+
+    @Test
+    public void shouldSetHazardousMaterialNoAndDescriptionForNotDefined() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_HAZARDOUS_MATERIAL_NO_NOT_DEFINED);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals(product.getProperties().getHazardousMaterialNumber(), LoggingConstants.STRING_NOT_DEFINED);
+        assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.NOT_DEFINED);
     }
 
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
