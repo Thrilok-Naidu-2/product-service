@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services 05/10/2020 - V 1.1 Included 2 new fields Brand ID and Brand Description of Product",
+	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services 05/10/2020 - V 1.1 Included 2 new fields Brand ID and Brand Description of Product V1.2 16/10/2020 Tariff Code segment is added as part of Brexit",
 	"type": "object",
 	"properties": {
 		"productId": {
@@ -967,6 +967,75 @@
 						"maxLength": 128
 					}
 				}
+			}
+		},
+		"tariffType": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"function": {
+						"description": "Functionof Tariff Code ",
+						"type": "string",
+						"maxLength": 3
+					},
+					"article": {
+						"description": "Article number of this Tariff ",
+						"type": "string",
+						"maxLength": 18
+					},
+					"countryCode": {
+						"description": "Country for which Tariff code are maintained. 2 byte Country / group Code ‘GB’ or ‘EU’ ",
+						"type": "string",
+						"maxLength": 3
+					},
+					"recordType": {
+						"description": "Tariff belongs to COMMODITY CODE - International agreed code for classifying a product’s trade status,MEURSING code = An additional code for determining trade tariffs on sweets and biscuits,EXCISE DUTY CODE = Code for classifying the excise duty due on the product in importing country",
+						"type": "string",
+						"maxLength": 15
+					},
+					"recordTypeDescription": {
+						"description": "Description of each Tariff Type For eg:Commodity Data of a UPC by Country",
+						"type": "string",
+						"maxLength": 30
+					},
+					"tariffCode": {
+						"description": "\tTariffCode indicates the actual commodity code ",
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"startDate": {
+									"description": "Validity Start date",
+									"type": "string",
+									"maxLength": 8,
+									"format": "date-time"
+								},
+								"endDate": {
+									"description": "Validity End date",
+									"type": "string",
+									"maxLength": 8,
+									"format": "date-time"
+								},
+								"tariffCode": {
+									"description": "\tTariffCode indicates the actual commodity code ",
+									"type": "string",
+									"maxLength": 20
+								}
+							},
+							"required": [
+								"startDate",
+								"endDate",
+								"tariffCode"
+							]
+						}
+					}
+				},
+				"required": [
+					"article",
+					"recordType",
+					"recordTypeDescription"
+				]
 			}
 		}
 	},
