@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services 05/10/2020 - V 1.1 Included 2 new fields Brand ID and Brand Description of Product V1.2 16/10/2020 Tariff Code segment is added as part of Brexit",
+	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services 05/10/2020 - V 1.1 Included 2 new fields Brand ID and Brand Description of Product V1.2 16/10/2020 Tariff Code segment is added as part of Brexit 19/10/2020 REMOVED ARTICLE from tariff segment, moved tariff segment within customs,changed recordtype and record description as enum fields",
 	"type": "object",
 	"properties": {
 		"productId": {
@@ -885,12 +885,75 @@
 			}
 		},
 		"customs": {
-			"description": "mports and exports of trade items typically require classification codes to determine appropriate duties and tariffs e.g. CommodityCode (CCN)",
+			"description": "Imports and exports of trade items typically require classification codes to determine appropriate duties and tariffs e.g. CommodityCode (CCN)",
 			"type": "object",
 			"properties": {
 				"commodityCode": {
 					"description": "The value for an associated import classification type.. CCN. Mapping I0016/Header/Article/CommodityCode\r\n",
 					"type": "string"
+				},
+				"tariffs": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"function": {
+								"description": "Function of Tariff Code Mapped from I0016/ArticleHeader.Article.TariffType/Function",
+								"type": "string",
+								"maxLength": 3
+							},
+							"countryCode": {
+								"description": "Country for which Tariff code are maintained. 2 byte Country / group Code ‘GB’ or ‘EU’ Mapped from I0016/ArticleHeader.Article.TariffType/CountryCode",
+								"type": "string",
+								"maxLength": 3
+							},
+							"recordType": {
+								"description": "Tariff belongs to COMMODITY CODE - International agreed code for classifying a product’s trade status,MEURSING code = An additional code for determining trade tariffs on sweets and biscuits,EXCISE DUTY CODE = Code for classifying the excise duty due on the product in importing country Mapped from I0016/ArticleHeader.Article.TariffType/recordType",
+								"type": "string",
+								"enum": [
+									"TARIFF01",
+									"TARIFF02",
+									"TARIFF03"
+								]
+							},
+							"recordTypeDescription": {
+								"description": "Description of each Tariff Type For eg:Commodity Data of a UPC by Country Mapped from I0016/ArticleHeader.Article.TariffType/RecordTypeDescription",
+								"type": "string",
+								"maxLength": 30,
+								"enum": [
+									"COMMODITYCODE",
+									"MEURSINGCODE",
+									"EXCISEDUTY"
+								]
+							},
+							"tariff": {
+								"description": "TariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode ",
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"startDate": {
+											"description": "Validity Start date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/startDate ",
+											"type": "string",
+											"maxLength": 8,
+											"format": "date-time"
+										},
+										"endDate": {
+											"description": "Validity End date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/endDate ",
+											"type": "string",
+											"maxLength": 8,
+											"format": "date-time"
+										},
+										"tariffCode": {
+											"description": "\tTariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/tariffCode ",
+											"type": "string",
+											"maxLength": 20
+										}
+									}
+								}
+							}
+						}
+					}
 				}
 			},
 			"required": [
@@ -965,65 +1028,6 @@
 						"type": "string",
 						"minLength": 18,
 						"maxLength": 128
-					}
-				}
-			}
-		},
-		"tariffType": {
-			"type": "array",
-			"items": {
-				"type": "object",
-				"properties": {
-					"function": {
-						"description": "Function of Tariff Code Mapped from I0016/ArticleHeader.Article.TariffType/Function",
-						"type": "string",
-						"maxLength": 3
-					},
-					"article": {
-						"description": "Article number of this Tariff  Mapped from I0016/ArticleHeader.Article.TariffType/Article",
-						"type": "string",
-						"maxLength": 18
-					},
-					"countryCode": {
-						"description": "Country for which Tariff code are maintained. 2 byte Country / group Code ‘GB’ or ‘EU’ Mapped from I0016/ArticleHeader.Article.TariffType/CountryCode",
-						"type": "string",
-						"maxLength": 3
-					},
-					"recordType": {
-						"description": "Tariff belongs to COMMODITY CODE - International agreed code for classifying a product’s trade status,MEURSING code = An additional code for determining trade tariffs on sweets and biscuits,EXCISE DUTY CODE = Code for classifying the excise duty due on the product in importing country Mapped from I0016/ArticleHeader.Article.TariffType/recordType",
-						"type": "string",
-						"maxLength": 15
-					},
-					"recordTypeDescription": {
-						"description": "Description of each Tariff Type For eg:Commodity Data of a UPC by Country Mapped from I0016/ArticleHeader.Article.TariffType/RecordTypeDescription",
-						"type": "string",
-						"maxLength": 30
-					},
-					"tariffCode": {
-						"description": "TariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode ",
-						"type": "array",
-						"items": {
-							"type": "object",
-							"properties": {
-								"startDate": {
-									"description": "Validity Start date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/startDate ",
-									"type": "string",
-									"maxLength": 8,
-									"format": "date-time"
-								},
-								"endDate": {
-									"description": "Validity End date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/endDate ",
-									"type": "string",
-									"maxLength": 8,
-									"format": "date-time"
-								},
-								"tariffCode": {
-									"description": "\tTariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/tariffCode ",
-									"type": "string",
-									"maxLength": 20
-								}
-							}
-						}
 					}
 				}
 			}
