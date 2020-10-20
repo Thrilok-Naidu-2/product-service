@@ -50,7 +50,7 @@ public class ProductQueryHelper  {
         return
                 "{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
                         + " 'lastUpdatedSource' : " + getDateTimeQuery("$lastUpdatedSource") + ","
-                        + "'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
+                        + "'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'brandId':1,'brandDesc':1,'assortmentListType':1,"
                         + "'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
                         + "'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,'productRestrictions':1,"
                         + "'suspendedDate' :" + getDateQuery("$suspendedDate") + COMMA_STRING
@@ -63,7 +63,7 @@ public class ProductQueryHelper  {
         String dbQuery = matchForCandh(ProductDataExtractConstants.C_AND_H, ProductDataExtractConstants.OUTLET)
 				+ 	"{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
 				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
-				+ 	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
+				+ 	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'brandId':1,'brandDesc':1,'assortmentListType':1,"
 				+ 	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,"
 				+ 	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,"
 				+   "'consumerInformation':1, 'productLife':1, 'productRestrictions':1,'ecomExclusive':'$isEcomExclusive',"
@@ -76,7 +76,7 @@ public class ProductQueryHelper  {
 
     public String getQueryForFullExtract() {
         String dbQuery =  "{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
-				+	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'assortmentListType':1,"
+				+	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'brandId':1,'brandDesc':1,'assortmentListType':1,"
 				+	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1,'customs':1,'consumerInformation':1,"
 				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
 				+	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,'productRestrictions':1,"
