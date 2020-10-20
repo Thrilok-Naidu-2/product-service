@@ -913,7 +913,8 @@
 								"enum": [
 									"TARIFF01",
 									"TARIFF02",
-									"TARIFF03"
+									"TARIFF03",
+									"NOTDEFINED"
 								]
 							},
 							"recordTypeDescription": {
@@ -923,7 +924,8 @@
 								"enum": [
 									"COMMODITYCODE",
 									"MEURSINGCODE",
-									"EXCISEDUTY"
+									"EXCISEDUTY",
+									"NOTDEFINED"
 								]
 							},
 							"tariff": {
