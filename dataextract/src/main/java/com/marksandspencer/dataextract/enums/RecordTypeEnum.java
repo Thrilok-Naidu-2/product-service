@@ -10,7 +10,7 @@ public enum RecordTypeEnum {
     TARIFF_01("TARIFF01"),
     TARIFF_02("TARIFF02"),
     TARIFF_03("TARIFF03"),
-    NotDefined(LoggingConstants.STRING_NOT_DEFINED);
+    NOTDEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 
     private final String value;

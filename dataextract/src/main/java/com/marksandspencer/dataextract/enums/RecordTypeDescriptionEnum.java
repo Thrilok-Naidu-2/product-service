@@ -10,7 +10,7 @@ public enum RecordTypeDescriptionEnum {
     COMMODITYCODE("COMMODITYCODE"),
     MEURSINGCODE("MEURSINGCODE"),
     EXCISEDUTY("EXCISEDUTY"),
-    NotDefined(LoggingConstants.STRING_NOT_DEFINED);
+    NOTDEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 
     private final String value;
