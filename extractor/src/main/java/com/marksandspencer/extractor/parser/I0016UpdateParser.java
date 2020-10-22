@@ -23,10 +23,14 @@ import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales.DisplayMethod;
 import com.marksandspencer.extractor.domain.persistence.StrokeDescription;
 import com.marksandspencer.extractor.domain.persistence.Supplier;
+import com.marksandspencer.extractor.domain.persistence.Tariff;
+import com.marksandspencer.extractor.domain.persistence.Tariffs;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
+import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
+import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
@@ -169,13 +173,67 @@ public class I0016UpdateParser {
     }
 
     private Customs createCustoms(final I0016Message.Article article) {
-        if (StringUtils.isBlank(article.getCommodityCode())) {
+        Customs customs = null;
+        if (notEmptyCollection(article.getTariffTypes()) || !StringUtils.isBlank(article.getCommodityCode())) {
+            customs = new Customs();
+            customs.setCommodityCode(article.getCommodityCode());
+            customs.setTariffs(createTariffs(article.getTariffTypes()));
+        }
+        return customs;
+    }
+
+    private List<Tariffs> createTariffs(List<I0016Message.TariffType> tariffTypes) {
+        if (!notEmptyCollection(tariffTypes)) {
             return null;
         }
-        final Customs customs = new Customs();
-        customs.setCommodityCode(article.getCommodityCode());
+        return tariffTypes.stream().map(tariffType -> parseTariffType(tariffType)).collect(Collectors.toList());
+    }
 
-        return customs;
+    public Tariffs parseTariffType(I0016Message.TariffType tariffType) {
+        if (null == tariffType) {
+            return null;
+        }
+        Tariffs tariffs = new Tariffs();
+        tariffs.setFunction(tariffType.getFunction());
+        tariffs.setCountryCode(tariffType.getCountryCode());
+        tariffs.setRecordType(parseRecordType(tariffType.getRecordType()));
+        tariffs.setRecordTypeDescription(parseRecordTypeDescriptions(tariffType.getRecordTypeDescription()));
+        tariffs.setTariff(createTariff(tariffType.getTariffCodes()));
+        return tariffs;
+    }
+
+    private List<Tariff> createTariff(List<I0016Message.TariffCode> tariffCodes) {
+        if (!notEmptyCollection(tariffCodes)) {
+            return null;
+        }
+        return tariffCodes.stream().map(tariffCode -> parseTariffCode(tariffCode)).collect(Collectors.toList());
+    }
+
+    public Tariff parseTariffCode(I0016Message.TariffCode tariffCode) {
+        if (null == tariffCode) {
+            return null;
+        }
+        Tariff tariff = new Tariff();
+        tariff.setStartDate((LocalDate) commonUtils.requiredFieldConversion(tariffCode.getStartDate(), "StartDate", LocalDate.class));
+        tariff.setEndDate((LocalDate) commonUtils.requiredFieldConversion(tariffCode.getEndDate(), "EndDate", LocalDate.class));
+        tariff.setTariffCode(tariffCode.getTariffCode());
+        return tariff;
+    }
+
+    private RecordTypeEnum parseRecordType(String recordType) {
+        if (isBlank(recordType)) {
+            return null;
+        }
+        final RecordTypeEnum mappedRecordType = ProductConstants.recordTypeEnumMap.get(trimField(recordType));
+        return mappedRecordType != null ? mappedRecordType : RecordTypeEnum.NOT_DEFINED;
+    }
+
+    private RecordTypeDescriptionEnum parseRecordTypeDescriptions(String recordTypeDescription) {
+        if (isBlank(recordTypeDescription)) {
+            return null;
+        }
+        final RecordTypeDescriptionEnum mappedRecordTypeDescription = ProductConstants.recordTypeDescriptionEnumMap.get(trimField(recordTypeDescription));
+        return mappedRecordTypeDescription != null ? mappedRecordTypeDescription : RecordTypeDescriptionEnum.NOT_DEFINED;
     }
 
     private ProductRestrictions createProductRestrictions(final I0016Message.Article article) {

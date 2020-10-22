@@ -6,6 +6,8 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
+import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
+import com.marksandspencer.extractor.enums.RecordTypeEnum;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -53,6 +55,10 @@ public class ProductConstants {
     public static final Map<String, ProductEnums.BaseTradeItemFormat> baseTradeItemFormatMap;
 
     public static final Map<String, HazardousMaterialDescriptionEnum> hazardousMaterialDescriptionMap;
+
+    public static final Map<String, RecordTypeDescriptionEnum> recordTypeDescriptionEnumMap;
+
+    public static final Map<String, RecordTypeEnum> recordTypeEnumMap;
 
     static {
         final Map<String, DeliveryMethodEnums.FutureDeliveryType> futureDeliveryMethodDesc = new HashMap<>();
@@ -214,6 +220,18 @@ public class ProductConstants {
         hazardousMaterialDescription.put("3260", HazardousMaterialDescriptionEnum.CORROSIVE);
         hazardousMaterialDescription.put("3481", HazardousMaterialDescriptionEnum.LITHIUM_ION_BATTERIES);
         hazardousMaterialDescriptionMap = Collections.unmodifiableMap(hazardousMaterialDescription);
+
+        final Map<String, RecordTypeDescriptionEnum> recordTypeDescription = new HashMap<>();
+        recordTypeDescription.put("COMMODITY CODE", RecordTypeDescriptionEnum.COMMODITYCODE);
+        recordTypeDescription.put("MEURSING CODE", RecordTypeDescriptionEnum.MEURSINGCODE);
+        recordTypeDescription.put("EXCISE DUTY", RecordTypeDescriptionEnum.EXCISEDUTY);
+        recordTypeDescriptionEnumMap = Collections.unmodifiableMap(recordTypeDescription);
+
+        final Map<String, RecordTypeEnum> recordType = new HashMap<>();
+        recordType.put("TARIFF 01", RecordTypeEnum.TARIFF_01);
+        recordType.put("TARIFF 02", RecordTypeEnum.TARIFF_02);
+        recordType.put("TARIFF 03", RecordTypeEnum.TARIFF_03);
+        recordTypeEnumMap = Collections.unmodifiableMap(recordType);
     }
 
     public static final String SALES_ORG_UK = "1000";
