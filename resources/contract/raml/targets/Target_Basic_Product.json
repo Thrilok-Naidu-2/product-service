@@ -912,9 +912,9 @@
 								"type": "string",
 								"maxLength": 30,
 								"enum": [
-									"COMMODITYCODE",
-									"MEURSINGCODE",
-									"EXCISEDUTY",
+									"CommodityCode",
+									"MeursingCode",
+									"ExciseDuty",
 									"NotDefined"
 								]
 							},
@@ -927,13 +927,13 @@
 										"startDate": {
 											"description": "Validity Start date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/startDate ",
 											"type": "string",
-											"maxLength": 8,
+											"maxLength": 10,
 											"format": "date-time"
 										},
 										"endDate": {
 											"description": "Validity End date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/endDate ",
 											"type": "string",
-											"maxLength": 8,
+											"maxLength": 10,
 											"format": "date-time"
 										},
 										"tariffCode": {
