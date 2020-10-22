@@ -7,14 +7,12 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.marksandspencer.dataextract.enums.RecordTypeEnum;
 import com.marksandspencer.dataextract.enums.RecordTypeDescriptionEnum;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "function",
         "countryCode",
-        "recordType",
         "recordTypeDescription",
         "tariff"
         })
@@ -28,13 +26,9 @@ public class Tariffs {
     @JsonPropertyDescription("Country for which Tariff code are maintained")
     private String countryCode;
 
-    @JsonProperty("recordType")
-    @JsonPropertyDescription("Tariff belongs to COMMODITY CODE - International agreed code for classifying a product")
-    private RecordTypeEnum recordTypeEnum;
-
     @JsonProperty("recordTypeDescription")
     @JsonPropertyDescription("Description of each Tariff Type For eg:Commodity Data of a UPC by Country Mapped from I0016/ArticleHeader.Article.TariffType/RecordTypeDescription")
-    private RecordTypeDescriptionEnum recordTypeDescriptionEnum;
+    private RecordTypeDescriptionEnum recordTypeDescription;
 
     @JsonProperty("tariff")
     @JsonPropertyDescription("TariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode ")
@@ -56,20 +50,12 @@ public class Tariffs {
         this.countryCode = countryCode;
     }
 
-    public RecordTypeEnum getRecordTypeEnum() {
-        return recordTypeEnum;
-    }
-
-    public void setRecordTypeEnum(RecordTypeEnum recordTypeEnum) {
-        this.recordTypeEnum = recordTypeEnum;
-    }
-
     public RecordTypeDescriptionEnum getRecordTypeDescriptionEnum() {
-        return recordTypeDescriptionEnum;
+        return recordTypeDescription;
     }
 
     public void setRecordTypeDescriptionEnum(RecordTypeDescriptionEnum recordTypeDescriptionEnum) {
-        this.recordTypeDescriptionEnum = recordTypeDescriptionEnum;
+        this.recordTypeDescription = recordTypeDescriptionEnum;
     }
 
     public List<Tariff> getTariff() {
@@ -87,14 +73,13 @@ public class Tariffs {
         Tariffs tariffs = (Tariffs) o;
         return Objects.equals(function, tariffs.function)
                 && Objects.equals(countryCode, tariffs.countryCode)
-                && recordTypeEnum == tariffs.recordTypeEnum
-                && recordTypeDescriptionEnum == tariffs.recordTypeDescriptionEnum
+                && recordTypeDescription == tariffs.recordTypeDescription
                 && Objects.equals(tariff, tariffs.tariff);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(function, countryCode, recordTypeEnum, recordTypeDescriptionEnum, tariff);
+        return Objects.hash(function, countryCode, recordTypeDescription, tariff);
     }
 
     @Override
@@ -102,8 +87,7 @@ public class Tariffs {
         return "Tariffs{"
                 + "function='" + function + '\''
                 + ", countryCode='" + countryCode + '\''
-                + ", recordTypeEnum=" + recordTypeEnum
-                + ", recordTypeDescriptionEnum=" + recordTypeDescriptionEnum
+                + ", recordTypeDescriptionEnum=" + recordTypeDescription
                 + ", tariff=" + tariff
                 + '}';
     }
