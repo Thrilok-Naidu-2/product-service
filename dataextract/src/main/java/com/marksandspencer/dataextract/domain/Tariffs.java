@@ -50,12 +50,12 @@ public class Tariffs {
         this.countryCode = countryCode;
     }
 
-    public RecordTypeDescriptionEnum getRecordTypeDescriptionEnum() {
+    public RecordTypeDescriptionEnum getRecordTypeDescription() {
         return recordTypeDescription;
     }
 
-    public void setRecordTypeDescriptionEnum(RecordTypeDescriptionEnum recordTypeDescriptionEnum) {
-        this.recordTypeDescription = recordTypeDescriptionEnum;
+    public void setRecordTypeDescription(RecordTypeDescriptionEnum recordTypeDescription) {
+        this.recordTypeDescription = recordTypeDescription;
     }
 
     public List<Tariff> getTariff() {
@@ -87,7 +87,7 @@ public class Tariffs {
         return "Tariffs{"
                 + "function='" + function + '\''
                 + ", countryCode='" + countryCode + '\''
-                + ", recordTypeDescriptionEnum=" + recordTypeDescription
+                + ", recordTypeDescription=" + recordTypeDescription
                 + ", tariff=" + tariff
                 + '}';
     }
