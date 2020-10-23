@@ -51,6 +51,9 @@ public class ProductEnumMapping implements EnumMapping {
 
 		putEnumValues(HazardousMaterialDescriptionEnum.values());
 
+		putEnumValues(ProductEnums.RecordTypeDescription.values());
+
+
 	}
 
 }

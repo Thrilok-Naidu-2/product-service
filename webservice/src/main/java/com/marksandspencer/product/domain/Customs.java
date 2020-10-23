@@ -5,11 +5,15 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.util.List;
+
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class Customs {
 
 	@JsonProperty
 	private String commodityCode;
+
+	private List<Tariffs> tariffs;
 
 	public String getCommodityCode() {
 		return commodityCode;
@@ -17,6 +21,14 @@ public class Customs {
 
 	public void setCommodityCode(final String commodityCode) {
 		this.commodityCode = commodityCode;
+	}
+
+	public List<Tariffs> getTariffs() {
+		return tariffs;
+	}
+
+	public void setTariffs(final List<Tariffs> tariffs) {
+		this.tariffs = tariffs;
 	}
 
 	@Override
@@ -29,10 +41,11 @@ public class Customs {
 			return false;
 		}
 
-		final Customs product = (Customs) o;
+		final Customs customs = (Customs) o;
 
 		return new EqualsBuilder()
-				.append(commodityCode, product.commodityCode)
+				.append(commodityCode, customs.commodityCode)
+				.append(tariffs, customs.getTariffs())
 				.isEquals();
 	}
 
@@ -40,6 +53,7 @@ public class Customs {
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
 				.append(commodityCode)
+				.append(tariffs)
 				.toHashCode();
 	}
 
@@ -47,6 +61,7 @@ public class Customs {
 	public String toString() {
 		return "Customs{"
 				+ "commodityCode='" + commodityCode + '\''
+				+ "tariffs='" + tariffs + '\''
 				+ '}';
 	}
 }
