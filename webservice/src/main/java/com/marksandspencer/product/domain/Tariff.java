@@ -1,6 +1,10 @@
 package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -10,9 +14,13 @@ import java.time.LocalDate;
 public class Tariff {
 
 	@JsonProperty
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate startDate;
 
 	@JsonProperty
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate endDate;
 
 	@JsonProperty

@@ -36,6 +36,8 @@ import java.util.List;
         "merchandiseCat",
         "barcodes",
         "status",
+        "brandId",
+        "brandDesc",
         "assortmentListType",
         "productType",
         "lastUpdatedSource",
