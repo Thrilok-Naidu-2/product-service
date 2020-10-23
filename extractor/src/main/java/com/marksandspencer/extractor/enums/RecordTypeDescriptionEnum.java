@@ -9,9 +9,9 @@ import com.marksandspencer.utils.enumconverters.EnumMapping;
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public enum RecordTypeDescriptionEnum implements EnumCustomConvertable {
 
-    COMMODITYCODE("COMMODITYCODE"),
-    MEURSINGCODE("MEURSINGCODE"),
-    EXCISEDUTY("EXCISEDUTY"),
+    COMMODITY_CODE("CommodityCode"),
+    MEURSING_CODE("MeursingCode"),
+    EXCISE_DUTY("ExciseDuty"),
     NOT_DEFINED("NotDefined");
 
     private final String value;
