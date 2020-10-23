@@ -144,6 +144,12 @@ public class Product {
     private String status;
 
     @JsonProperty
+    private String brandId;
+
+    @JsonProperty
+    private String brandDesc;
+
+    @JsonProperty
     @Indexed(name = "assortmentListType_1", background = true)
     private ProductEnums.AssortmentListType assortmentListType;
 
@@ -655,6 +661,21 @@ public class Product {
         this.productHierarchies = productHierarchies;
     }
 
+    public String getBrandId() {
+        return brandId;
+    }
+
+    public void setBrandId(final String brandId) {
+        this.brandId = brandId;
+    }
+
+    public String getBrandDesc() {
+        return brandDesc;
+    }
+
+    public void setBrandDesc(final String brandDesc) {
+        this.brandDesc = brandDesc;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -681,6 +702,8 @@ public class Product {
                 .append(productCategory, product.productCategory)
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
+                .append(brandId, product.brandId)
+                .append(brandDesc, product.brandDesc)
                 .append(assortmentListType, product.assortmentListType)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
@@ -732,6 +755,8 @@ public class Product {
                 .append(productCategory)
                 .append(barcodes)
                 .append(status)
+                .append(brandId)
+                .append(brandDesc)
                 .append(assortmentListType)
                 .append(barcodeIndicator)
                 .append(strokeNumber)
@@ -786,6 +811,8 @@ public class Product {
                 .append("productCategory", productCategory)
                 .append("barcodes", barcodes)
                 .append("status", status)
+                .append("brandId", brandId)
+                .append("brandDesc", brandDesc)
                 .append("assortmentListType", assortmentListType)
                 .append("barcodeIndicator", barcodeIndicator)
                 .append("strokeNumber", strokeNumber)

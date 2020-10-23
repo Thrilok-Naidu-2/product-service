@@ -183,6 +183,12 @@ public class I0016Message {
         @XStreamAlias("CreationStatus")
         private String creationStatus;
 
+        @XStreamAlias("BrandId")
+        private String brandId;
+
+        @XStreamAlias("BrandDesc")
+        private String brandDesc;
+
         @XStreamImplicit(itemFieldName = "ArticleDescription")
         private List<ArticleDescription> articleDescription;
 
@@ -713,7 +719,23 @@ public class I0016Message {
         public void setTariffTypes(final List<TariffType> tariffTypes) {
             this.tariffTypes = tariffTypes;
         }
-    }
+
+		public String getBrandId() {
+			return brandId;
+		}
+
+		public void setBrandId(final String brandId) {
+			this.brandId = brandId;
+		}
+
+		public String getBrandDesc() {
+			return brandDesc;
+		}
+
+		public void setBrandDesc(final String brandDesc) {
+			this.brandDesc = brandDesc;
+		}
+	}
 
     public static class Ean {
         @XStreamAlias("IntlArticleNo")

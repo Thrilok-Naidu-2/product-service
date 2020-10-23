@@ -416,6 +416,8 @@ public class I0016UpdateParser {
         product.setStrokeDesc(createStrokeDescriptions(article));
         product.setSuspendedDate(createSuspendedDate(article));
         product.setLegacyProductId(fetchLegacyProductId(article));
+        product.setBrandId(trimField(article.getBrandId()));
+        product.setBrandDesc(trimField(article.getBrandDesc()));
 
         if (isNotBlank(article.getTotalShelfLife())) {
             product.setProductLife(createProductLife(article));
