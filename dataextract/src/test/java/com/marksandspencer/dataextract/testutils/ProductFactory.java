@@ -19,6 +19,7 @@ import com.marksandspencer.dataextract.domain.ColourDescription;
 import com.marksandspencer.dataextract.domain.Hierarchies;
 import com.marksandspencer.dataextract.domain.Tax;
 import com.marksandspencer.dataextract.domain.Supplier;
+import com.marksandspencer.dataextract.domain.Tariffs;
 import com.marksandspencer.dataextract.enums.BomUnitQuantityEnum;
 
 import java.time.Instant;
@@ -47,6 +48,8 @@ public class ProductFactory {
 
 		PRODUCT_DESCRIPTION_LIST.add(description);
 		CUSTOMS.setCommodityCode("1904101000");
+		List<Tariffs> tariffList = new ArrayList<>();
+		CUSTOMS.setTariffs(tariffList);
 	}
 
 	private static final ProductEnums.ProductCategory PRODUCT_CATEGORY = ProductEnums.ProductCategory.SINGLE_ART;

@@ -41,7 +41,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -383,7 +384,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -648,7 +650,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {

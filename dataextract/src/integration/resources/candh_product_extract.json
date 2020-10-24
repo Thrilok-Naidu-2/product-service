@@ -41,7 +41,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -187,7 +188,7 @@
       "hospStkMovementType": "Automatic",
       "serviceWarranty": true
     },
-    "strokeNumber": "10z50",
+    "strokeNumber": "1050",
     "suppliers": [
       {
         "factories": [
@@ -307,7 +308,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -572,7 +574,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -837,7 +840,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -1102,7 +1106,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -1367,7 +1372,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -1632,7 +1638,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -1897,7 +1904,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -2162,7 +2170,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -2426,7 +2435,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -2691,7 +2701,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -2956,7 +2967,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -3221,7 +3233,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -3486,7 +3499,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -3751,7 +3765,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
@@ -4016,7 +4031,8 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000"
+      "commodityCode": "1904101000",
+      "tariffs" : []
     },
     "demandPlanning": [
       {
