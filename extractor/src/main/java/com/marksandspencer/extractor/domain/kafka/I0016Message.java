@@ -712,7 +712,7 @@ public class I0016Message {
             this.hazardousMaterialNo = hazardousMaterialNo;
         }
 
-       public List<TariffType> getTariffTypes() {
+        public List<TariffType> getTariffTypes() {
             return tariffTypes;
         }
 
@@ -720,22 +720,22 @@ public class I0016Message {
             this.tariffTypes = tariffTypes;
         }
 
-		public String getBrandId() {
-			return brandId;
-		}
+        public String getBrandId() {
+            return brandId;
+        }
 
-		public void setBrandId(final String brandId) {
-			this.brandId = brandId;
-		}
+        public void setBrandId(final String brandId) {
+            this.brandId = brandId;
+        }
 
-		public String getBrandDesc() {
-			return brandDesc;
-		}
+        public String getBrandDesc() {
+            return brandDesc;
+        }
 
-		public void setBrandDesc(final String brandDesc) {
-			this.brandDesc = brandDesc;
-		}
-	}
+        public void setBrandDesc(final String brandDesc) {
+            this.brandDesc = brandDesc;
+        }
+    }
 
     public static class Ean {
         @XStreamAlias("IntlArticleNo")
@@ -1682,7 +1682,7 @@ public class I0016Message {
 
     }
 
-    public static class TariffType{
+    public static class TariffType {
 
         @XStreamAlias("Function")
         private String function;
