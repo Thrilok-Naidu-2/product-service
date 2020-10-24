@@ -41,8 +41,7 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000",
-      "tariffs": []
+      "commodityCode": "1904101000"
     },
     "demandPlanning": [
       {
@@ -190,8 +189,6 @@
       "serviceWarranty": true
     },
     "strokeNumber": "1050",
-    "brandId": "10",
-    "brandDesc": "na",
     "suppliers": [
       {
         "factories": [
@@ -386,8 +383,7 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000",
-      "tariffs": []
+      "commodityCode": "1904101000"
     },
     "demandPlanning": [
       {
@@ -534,8 +530,6 @@
       "serviceWarranty": true
     },
     "strokeNumber": "1050",
-    "brandId": "10",
-    "brandDesc": "na",
     "suppliers": [
       {
         "factories": [
@@ -654,8 +648,7 @@
       "numberOfServings": 0.25
     },
     "customs": {
-      "commodityCode": "1904101000",
-      "tariffs": []
+      "commodityCode": "1904101000"
     },
     "demandPlanning": [
       {
@@ -802,8 +795,6 @@
       "serviceWarranty": true
     },
     "strokeNumber": "1050",
-    "brandId": "10",
-    "brandDesc": "na",
     "suppliers": [
       {
         "factories": [
