@@ -24,6 +24,14 @@ public class Customs {
 		this.commodityCode = commodityCode;
 	}
 
+	public List<Tariffs> getTariffs() {
+		return tariffs;
+	}
+
+	public void setTariffs(List<Tariffs> tariffs) {
+		this.tariffs = tariffs;
+	}
+
 	@Override
 	public boolean equals(final Object o) {
 		if (this == o) {
