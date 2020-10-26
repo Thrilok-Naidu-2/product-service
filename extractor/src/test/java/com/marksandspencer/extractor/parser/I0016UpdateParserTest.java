@@ -181,7 +181,7 @@ public class I0016UpdateParserTest {
 
 	private static final String FUTURE_END_DATE = "20400927";
 
-	private static final String END_DATE = "20200927";
+	private static final String END_DATE = "20250927";
 
 	private static final String END_DATE1 = "20240927";
 
@@ -193,7 +193,7 @@ public class I0016UpdateParserTest {
 
 	private static final Date REPSTART_FUTURE_DATE = Date.from(Instant.now().plus(1, ChronoUnit.DAYS));
 
-	private static final LocalDate REPEND_DATE = LocalDate.of(2020, Month.SEPTEMBER, 27);
+	private static final LocalDate REPEND_DATE = LocalDate.of(2025, Month.SEPTEMBER, 27);
 
 	private static final LocalDate REPEND_DATE2 = LocalDate.of(2018, Month.SEPTEMBER, 27);
 
