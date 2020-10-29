@@ -222,9 +222,9 @@ public class ProductConstants {
         hazardousMaterialDescriptionMap = Collections.unmodifiableMap(hazardousMaterialDescription);
 
         final Map<String, RecordTypeDescriptionEnum> recordTypeDescription = new HashMap<>();
-        recordTypeDescription.put("COMMODITYCODE", RecordTypeDescriptionEnum.COMMODITY_CODE);
-        recordTypeDescription.put("MEURSINGCODE", RecordTypeDescriptionEnum.MEURSING_CODE);
-        recordTypeDescription.put("EXCISEDUTY", RecordTypeDescriptionEnum.EXCISE_DUTY);
+        recordTypeDescription.put("COMMODITY CODE", RecordTypeDescriptionEnum.COMMODITY_CODE);
+        recordTypeDescription.put("MEURSING CODE", RecordTypeDescriptionEnum.MEURSING_CODE);
+        recordTypeDescription.put("EXCISE DUTY CODE", RecordTypeDescriptionEnum.EXCISE_DUTY);
         recordTypeDescriptionEnumMap = Collections.unmodifiableMap(recordTypeDescription);
 
         final Map<String, RecordTypeEnum> recordType = new HashMap<>();

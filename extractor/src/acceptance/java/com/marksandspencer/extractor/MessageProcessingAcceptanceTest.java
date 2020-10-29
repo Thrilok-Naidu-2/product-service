@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductHierarchy;
+import com.marksandspencer.extractor.domain.persistence.Tariffs;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
@@ -19,6 +20,8 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
+import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
+import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.factory.events.EventHistoryFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
@@ -35,6 +38,7 @@ import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -920,6 +924,53 @@ public class MessageProcessingAcceptanceTest {
         Product product = products.get(0);
         assertEquals(product.getProperties().getHazardousMaterialNumber(), LoggingConstants.STRING_NOT_DEFINED);
         assertEquals(product.getProperties().getHazardousMaterialDescription(), HazardousMaterialDescriptionEnum.NOT_DEFINED);
+    }
+
+    @Test
+    public void shouldSetBrandIdFromMessage() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals("000", product.getBrandId());
+    }
+
+    @Test
+    public void shouldSetBrandDescFromMessage() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertEquals("M&S Brand", product.getBrandDesc());
+    }
+
+    @Test
+    public void shouldSetTariffsFromMessage() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+
+        List<Tariffs> tariffs = product.getCustoms().getTariffs();
+
+        Assertions.assertNotNull(product);
+        assertEquals("005", tariffs.get(0).getFunction());
+        assertEquals("GB", tariffs.get(0).getCountryCode());
+        assertEquals(RecordTypeEnum.TARIFF_01, tariffs.get(0).getRecordType());
+        assertEquals(RecordTypeDescriptionEnum.COMMODITY_CODE, tariffs.get(0).getRecordTypeDescription());
+        assertEquals(LocalDate.parse("2020-10-08"), tariffs.get(0).getTariff().get(0).getStartDate());
+        assertEquals(LocalDate.parse("2020-11-08"), tariffs.get(0).getTariff().get(0).getEndDate());
+        assertEquals("XX", tariffs.get(0).getTariff().get(0).getTariffCode());
+
+        assertEquals(RecordTypeEnum.TARIFF_02, tariffs.get(1).getRecordType());
+        assertEquals(RecordTypeDescriptionEnum.EXCISE_DUTY, tariffs.get(1).getRecordTypeDescription());
+
+        assertEquals(RecordTypeEnum.TARIFF_03, tariffs.get(2).getRecordType());
+        assertEquals(RecordTypeDescriptionEnum.MEURSING_CODE, tariffs.get(2).getRecordTypeDescription());
+
+        assertEquals(RecordTypeEnum.NOT_DEFINED, tariffs.get(3).getRecordType());
+        assertEquals(RecordTypeDescriptionEnum.NOT_DEFINED, tariffs.get(3).getRecordTypeDescription());
+
     }
 
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
