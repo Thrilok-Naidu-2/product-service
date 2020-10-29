@@ -3,7 +3,9 @@ package com.marksandspencer.dataextract.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
@@ -21,11 +23,13 @@ public class Tariff {
 
     @JsonProperty("startDate")
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonPropertyDescription("Validity Start date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/startDate ")
     private LocalDate startDate;
 
     @JsonProperty("endDate")
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonPropertyDescription("Validity End date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/endDate ")
     private LocalDate endDate;
 
