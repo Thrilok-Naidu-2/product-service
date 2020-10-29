@@ -20,6 +20,7 @@ import com.marksandspencer.dataextract.domain.Hierarchies;
 import com.marksandspencer.dataextract.domain.Tax;
 import com.marksandspencer.dataextract.domain.Supplier;
 import com.marksandspencer.dataextract.domain.Tariffs;
+import com.marksandspencer.dataextract.domain.Tariff;
 import com.marksandspencer.dataextract.enums.BomUnitQuantityEnum;
 
 import java.time.Instant;
@@ -48,8 +49,7 @@ public class ProductFactory {
 
 		PRODUCT_DESCRIPTION_LIST.add(description);
 		CUSTOMS.setCommodityCode("1904101000");
-		List<Tariffs> tariffList = new ArrayList<>();
-		CUSTOMS.setTariffs(tariffList);
+		CUSTOMS.setTariffs(getTariffList());
 	}
 
 	private static final ProductEnums.ProductCategory PRODUCT_CATEGORY = ProductEnums.ProductCategory.SINGLE_ART;
@@ -65,6 +65,12 @@ public class ProductFactory {
 	private static final Product.Size SIZE = new Product.Size();
 
 	private static final String STATUS = "05";
+
+	private static final String BRAND_ID = "009";
+
+	private static final String BRAND_DESC = "adored";
+
+	private static final String RECORD_TYPE_DESCRIPTION = "ExciseDuty";
 
 	private static final ProductEnums.ProductType PRODUCT_TYPE = ProductEnums.ProductType.FASHION;
 
@@ -116,6 +122,8 @@ public class ProductFactory {
 		BARCODE.setUpcA(upcA);
 		product.setBarcodes(BARCODE);
 		product.setStatus(STATUS);
+		product.setBrandId(BRAND_ID);
+		product.setBrandDesc(BRAND_DESC);
 		product.setProductType(PRODUCT_TYPE);
 		product.setStrokeNumber(STROKE_NUMBER);
 		product.setHierarchyLevel8(HIERARCHY_LEVEL_8);
@@ -377,6 +385,29 @@ public class ProductFactory {
 		productHierarchies.addAll(asList(productHierarchy8, productHierarchy7, productHierarchy6, productHierarchy5, productHierarchy4, productHierarchy3, productHierarchy2, productHierarchy1));
 
 		return productHierarchies;
+	}
+
+	private static List<Tariffs> getTariffList() {
+		Tariffs tariffs = new Tariffs();
+		Tariff tariff = new Tariff();
+		List<Tariffs> tariffsList = new ArrayList<>();
+		List<Tariff> tariffList = new ArrayList<>();
+
+		LocalDate startDate = LocalDate.of(2020, 9, 8);
+		LocalDate endDate = LocalDate.of(2020, 9, 9);
+
+
+		tariff.setStartDate(startDate);
+		tariff.setEndDate(endDate);
+		tariff.setTariffCode("TARIFF01");
+		tariffList.add(tariff);
+
+		tariffs.setCountryCode("GB");
+		tariffs.setFunction("005");
+		tariffs.setRecordTypeDescription(RECORD_TYPE_DESCRIPTION);
+		tariffs.setTariff(tariffList);
+		tariffsList.add(tariffs);
+		return tariffsList;
 	}
 
 }

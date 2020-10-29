@@ -7,7 +7,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.marksandspencer.dataextract.enums.RecordTypeDescriptionEnum;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
@@ -28,7 +27,7 @@ public class Tariffs {
 
     @JsonProperty("recordTypeDescription")
     @JsonPropertyDescription("Description of each Tariff Type For eg:Commodity Data of a UPC by Country Mapped from I0016/ArticleHeader.Article.TariffType/RecordTypeDescription")
-    private RecordTypeDescriptionEnum recordTypeDescription;
+    private String recordTypeDescription;
 
     @JsonProperty("tariff")
     @JsonPropertyDescription("TariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode ")
@@ -50,11 +49,11 @@ public class Tariffs {
         this.countryCode = countryCode;
     }
 
-    public RecordTypeDescriptionEnum getRecordTypeDescription() {
+    public String getRecordTypeDescription() {
         return recordTypeDescription;
     }
 
-    public void setRecordTypeDescription(RecordTypeDescriptionEnum recordTypeDescription) {
+    public void setRecordTypeDescription(String recordTypeDescription) {
         this.recordTypeDescription = recordTypeDescription;
     }
 
@@ -73,7 +72,7 @@ public class Tariffs {
         Tariffs tariffs = (Tariffs) o;
         return Objects.equals(function, tariffs.function)
                 && Objects.equals(countryCode, tariffs.countryCode)
-                && recordTypeDescription == tariffs.recordTypeDescription
+                && Objects.equals(recordTypeDescription, tariffs.recordTypeDescription)
                 && Objects.equals(tariff, tariffs.tariff);
     }
 

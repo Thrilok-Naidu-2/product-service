@@ -42,7 +42,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -182,6 +195,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -309,7 +324,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -449,6 +477,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -575,7 +605,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -715,6 +758,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -841,7 +886,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -981,6 +1039,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -1107,7 +1167,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -1247,6 +1320,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -1373,7 +1448,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -1513,6 +1601,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -1639,7 +1729,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -1779,6 +1882,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -1905,7 +2010,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -2045,6 +2163,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -2171,7 +2291,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -2310,6 +2443,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -2436,7 +2571,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -2576,6 +2724,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -2702,7 +2852,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -2842,6 +3005,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -2968,7 +3133,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -3108,6 +3286,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -3234,7 +3414,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -3374,6 +3567,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -3500,7 +3695,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -3640,6 +3848,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -3766,7 +3976,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -3906,6 +4129,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
@@ -4032,7 +4257,20 @@
     },
     "customs": {
       "commodityCode": "1904101000",
-      "tariffs" : []
+      "tariffs" : [
+        {
+          "function" : "005",
+          "countryCode" : "GB",
+          "recordTypeDescription" : "ExciseDuty",
+          "tariff" : [
+            {
+              "startDate" : "2020-09-08",
+              "endDate" : "2020-09-09",
+              "tariffCode" : "TARIFF01"
+            }
+          ]
+        }
+      ]
     },
     "demandPlanning": [
       {
@@ -4172,6 +4410,8 @@
       "secondarySizePosition": 1
     },
     "status": "05",
+    "brandId": "009",
+    "brandDesc": "adored",
     "storeDisplaySales": {
       "couponAccepted": true,
       "displayMethod": "Unit",
