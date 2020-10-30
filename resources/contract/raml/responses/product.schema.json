@@ -152,14 +152,6 @@
             "ND"
           ]
         },
-        "brandId": {
-          "description": "Brand Id related to the product where 201 is M&S Foods Brand , 202 - Foods Branded goods. Mapping should be done to ArticleHeader.Article.BrandID field from the Source IDOC XML. Thisfield would help to filter the Branded products(Foods) from the catalogue",
-          "type": "string"
-        },
-        "brandDesc": {
-          "description": "Brand description of the product . Mapping I0016/ArticleHeader/Article/BrandDesc",
-          "type": "string"
-        },
         "productType": {
           "type": "string",
           "description": "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping",
@@ -871,61 +863,6 @@
             "commodityCode": {
               "description": "The value for an associated import classification type.. CCN. Mapping I0016/Header/Article/CommodityCode\r\n",
               "type": "string"
-            },
-            "tariffs": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "function": {
-                    "description": "Function of Tariff Code Mapped from I0016/ArticleHeader.Article.TariffType/Function",
-                    "type": "string",
-                    "maxLength": 3
-                  },
-                  "countryCode": {
-                    "description": "Country for which Tariff code are maintained. 2 byte Country / group Code ‘GB’ or ‘EU’ Mapped from I0016/ArticleHeader.Article.TariffType/CountryCode",
-                    "type": "string",
-                    "maxLength": 3
-                  },
-                  "recordTypeDescription": {
-                    "description": "Description of each Tariff Type For eg:Commodity Data of a UPC by Country Mapped from I0016/ArticleHeader.Article.TariffType/RecordTypeDescription Tariff belongs to COMMODITY CODE - International agreed code for classifying a product’s trade status,MEURSING code = An additional code for determining trade tariffs on sweets and biscuits,EXCISE DUTY CODE = Code for classifying the excise duty due on the product in importing country",
-                    "type": "string",
-                    "maxLength": 30,
-                    "enum": [
-                      "CommodityCode",
-                      "MeursingCode",
-                      "ExciseDuty",
-                      "NotDefined"
-                    ]
-                  },
-                  "tariff": {
-                    "description": "TariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode ",
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "startDate": {
-                          "description": "Validity Start date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/startDate ",
-                          "type": "string",
-                          "maxLength": 10,
-                          "format": "date-time"
-                        },
-                        "endDate": {
-                          "description": "Validity End date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/endDate ",
-                          "type": "string",
-                          "maxLength": 10,
-                          "format": "date-time"
-                        },
-                        "tariffCode": {
-                          "description": "\tTariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/tariffCode ",
-                          "type": "string",
-                          "maxLength": 20
-                        }
-                      }
-                    }
-                  }
-                }
-              }
             }
           },
           "required": [
