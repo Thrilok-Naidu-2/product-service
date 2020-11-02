@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services 05/10/2020 - V 1.1 Included 2 new fields Brand ID and Brand Description of Product V1.2 16/10/2020 Tariff Code segment is added as part of Brexit 19/10/2020 REMOVED ARTICLE from tariff segment, moved tariff segment within customs,changed recordtype and record description as enum fields, 21/10/2020 removed RecordType field as it doesnot carry relevant info, only recordTypeDescription is required",
+	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services 05/10/2020 - V 1.1 Included 2 new fields Brand ID and Brand Description of Product V1.2 16/10/2020 Tariff Code segment is added as part of Brexit 19/10/2020 REMOVED ARTICLE from tariff segment, moved tariff segment within customs,changed recordtype and record description as enum fields, 21/10/2020 removed RecordType field as it doesnot carry relevant info, only recordTypeDescription is required ,02/11/2020 changed RecordTypeDescription's enum value as ExciseDutyCode instead of ExciseDuty ",
 	"type": "object",
 	"properties": {
 		"productId": {
@@ -914,7 +914,7 @@
 								"enum": [
 									"CommodityCode",
 									"MeursingCode",
-									"ExciseDuty",
+									"ExciseDutyCode",
 									"NotDefined"
 								]
 							},
