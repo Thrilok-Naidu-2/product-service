@@ -152,6 +152,14 @@
             "ND"
           ]
         },
+        "brandId": {
+          "description": "Brand Id related to the product where 201 is M&S Foods Brand , 202 - Foods Branded goods. Mapping should be done to ArticleHeader.Article.BrandID field from the Source IDOC XML. Thisfield would help to filter the Branded products(Foods) from the catalogue",
+          "type": "string"
+        },
+        "brandDesc": {
+          "description": "Brand description of the product . Mapping I0016/ArticleHeader/Article/BrandDesc",
+          "type": "string"
+        },
         "productType": {
           "type": "string",
           "description": "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping",
@@ -459,20 +467,20 @@
               "default": 0
             },
             "depth": {
-				"description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = Article.BaseUoM",
-				"type": "string",
-			"maxLength": 17
-			},
-			"height": {
-				"description": "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Height, where UOM.UoM = Article.BaseUoM",
-				"type": "string",
-				"maxLength": 17
-			},
+              "description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 17
+            },
+            "height": {
+              "description": "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Height, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 17
+            },
             "width": {
-                "description": "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Width, where UOM.UoM = Article.BaseUoM",
-                "type": "string",
-                "maxLength": 17
-             },
+              "description": "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Width, where UOM.UoM = Article.BaseUoM",
+              "type": "string",
+              "maxLength": 17
+            },
             "unitsOfDimension": {
               "description": "ISO 3 digit dimension code for height, width, depth ISO A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm Unit Of Measure 2 Code. Mapped from I0016/ArticleHeader/Article/UoM/UoDISO, where UOM.UoM = Article.BaseUoM",
               "type": "string",
@@ -524,7 +532,6 @@
               "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
               "type": "object",
               "properties": {
-
                 "shortCode": {
                   "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
                   "type": "array",
@@ -554,7 +561,6 @@
                     "maxLength": 8
                   }
                 },
-
                 "upc": {
                   "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z1, Z2, Z9, ZA, ZF are UPC",
                   "type": "array",
@@ -918,6 +924,7 @@
                   }
                 }
               }
+            }
           },
           "required": [
             "commodityCode"
