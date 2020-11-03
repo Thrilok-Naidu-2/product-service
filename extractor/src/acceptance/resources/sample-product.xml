@@ -1298,6 +1298,54 @@
                     <CatalogueGrp />
                     <EstimationDate>20171203</EstimationDate>
                 </Site>
+                <TariffType>
+                    <Function>005</Function>
+                    <Article>000000021200085999</Article>
+                    <CountryCode>GB</CountryCode>
+                    <RecordType>TARIFF01</RecordType>
+                    <RecordTypeDescription>COMMODITY CODE</RecordTypeDescription>
+                    <TariffCode>
+                        <StartDate>20201008</StartDate>
+                        <EndDate>20201108</EndDate>
+                        <TariffCode>XX</TariffCode>
+                    </TariffCode>
+                </TariffType>
+                <TariffType>
+                    <Function>005</Function>
+                    <Article>000000021200085999</Article>
+                    <CountryCode>GB</CountryCode>
+                    <RecordType>TARIFF02</RecordType>
+                    <RecordTypeDescription>EXCISE DUTY CODE</RecordTypeDescription>
+                    <TariffCode>
+                        <StartDate>20201008</StartDate>
+                        <EndDate>20201108</EndDate>
+                        <TariffCode>XX</TariffCode>
+                    </TariffCode>
+                </TariffType>
+                <TariffType>
+                    <Function>005</Function>
+                    <Article>000000021200085999</Article>
+                    <CountryCode>GB</CountryCode>
+                    <RecordType>TARIFF03</RecordType>
+                    <RecordTypeDescription>MEURSING CODE</RecordTypeDescription>
+                    <TariffCode>
+                        <StartDate>20201008</StartDate>
+                        <EndDate>20201108</EndDate>
+                        <TariffCode>XX</TariffCode>
+                    </TariffCode>
+                </TariffType>
+                <TariffType>
+                    <Function>005</Function>
+                    <Article>000000021200085999</Article>
+                    <CountryCode>GB</CountryCode>
+                    <RecordType>TARIFF04</RecordType>
+                    <RecordTypeDescription>Description</RecordTypeDescription>
+                    <TariffCode>
+                        <StartDate>20201008</StartDate>
+                        <EndDate>20201108</EndDate>
+                        <TariffCode>XX</TariffCode>
+                    </TariffCode>
+                </TariffType>
             </Article>
         </ns0:ArticleHeader>
     </ns0:Payload>

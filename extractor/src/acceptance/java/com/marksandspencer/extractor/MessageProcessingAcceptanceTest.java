@@ -951,6 +951,7 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
         Product product = products.get(0);
 
+        Assertions.assertNotNull(product.getCustoms().getTariffs());
         List<Tariffs> tariffs = product.getCustoms().getTariffs();
 
         Assertions.assertNotNull(product);
