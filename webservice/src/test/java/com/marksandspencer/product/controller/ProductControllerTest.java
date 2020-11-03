@@ -21,8 +21,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -288,8 +286,6 @@ public class ProductControllerTest {
 
 	private final Map<String, String> expected = new HashMap<>();
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
 
 	@BeforeEach
 	public void setup() {
@@ -325,7 +321,7 @@ public class ProductControllerTest {
 				.accept(APPLICATION_JSON_VALUE)
 				.when()
 				.get(SINGLE_RESOURCE_PATH);
-		logger.debug(response.getBody().asString());
+		System.out.println(response.getBody().asString());
 
 
 		given()
