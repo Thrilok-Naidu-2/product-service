@@ -20,16 +20,13 @@ import com.marksandspencer.product.domain.ProductRestrictions;
 import com.marksandspencer.product.domain.Season;
 import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.domain.StrokeDescription;
-import com.marksandspencer.product.domain.Tariffs;
-import com.marksandspencer.product.domain.Tariff;
 import com.marksandspencer.product.domain.Tax;
 import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
+import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.domain.wrappers.response.ProductWithDeliveryDataList;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
-import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
-
 import com.marksandspencer.product.enums.HazardousMaterialDescriptionEnum;
 import org.springframework.data.domain.PageImpl;
 
