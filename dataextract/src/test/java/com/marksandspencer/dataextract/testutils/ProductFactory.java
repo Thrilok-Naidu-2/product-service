@@ -70,7 +70,7 @@ public class ProductFactory {
 
 	private static final String BRAND_DESC = "adored";
 
-	private static final String RECORD_TYPE_DESCRIPTION = "ExciseDuty";
+	private static final String RECORD_TYPE_DESCRIPTION = "ExciseDutyCode";
 
 	private static final ProductEnums.ProductType PRODUCT_TYPE = ProductEnums.ProductType.FASHION;
 
