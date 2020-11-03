@@ -13,7 +13,7 @@ public enum RecordTypeDescriptionEnum {
 
     COMMODITYCODE("CommodityCode"),
     MEURSINGCODE("MeursingCode"),
-    EXCISEDUTY("ExciseDuty"),
+    EXCISEDUTYCODE("ExciseDutyCode"),
     NOTDEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 

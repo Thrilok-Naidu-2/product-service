@@ -46,7 +46,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -328,7 +328,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -609,7 +609,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -890,7 +890,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -1171,7 +1171,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -1452,7 +1452,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -1733,7 +1733,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -2014,7 +2014,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -2295,7 +2295,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -2575,7 +2575,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -2856,7 +2856,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -3137,7 +3137,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -3418,7 +3418,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -3699,7 +3699,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -3980,7 +3980,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
@@ -4261,7 +4261,7 @@
         {
           "function" : "005",
           "countryCode" : "GB",
-          "recordTypeDescription" : "ExciseDuty",
+          "recordTypeDescription" : "ExciseDutyCode",
           "tariff" : [
             {
               "startDate" : "2020-09-08",
