@@ -156,7 +156,7 @@ public class ProductGroupingAcceptanceTest {
 
     @AfterEach
     public void tearDown() {
-        productRepository.deleteAll(newlyCreatedProducts.values());
+        productRepository.deleteAll();
     }
 
     @Test
