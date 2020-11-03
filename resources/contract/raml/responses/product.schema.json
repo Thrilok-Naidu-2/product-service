@@ -909,13 +909,13 @@
                           "description": "Validity Start date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/startDate ",
                           "type": "string",
                           "maxLength": 10,
-                          "format": "date-time"
+                          "format": "date"
                         },
                         "endDate": {
                           "description": "Validity End date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/endDate ",
                           "type": "string",
                           "maxLength": 10,
-                          "format": "date-time"
+                          "format": "date"
                         },
                         "tariffCode": {
                           "description": "\tTariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/tariffCode ",
