@@ -297,8 +297,8 @@ public class ProductFactory {
         consumerInformation.setAlcoholPercentage(0.0);
         product.setConsumerInformation(consumerInformation);
         product.setBarcodeIndicator(true);
-		product.setBrandId(BRAND_ID);
-		product.setBrandDesc(BRAND_DESC);
+//		product.setBrandId(BRAND_ID);
+//		product.setBrandDesc(BRAND_DESC);
         final Product.Size size =  new Product.Size();
         size.setPrimarySizeDesc("primary");
 		size.setPrimarySizePosition(0);

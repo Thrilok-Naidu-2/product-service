@@ -320,7 +320,7 @@ public class ProductControllerTest {
 	@Test
 	public void shouldGetProductByProductIdForJson() {
 		when(productService.getProductByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
-		
+
 		ResponseOptions response = given()
 				.accept(APPLICATION_JSON_VALUE)
 				.when()
