@@ -20,6 +20,8 @@ import com.marksandspencer.product.domain.ProductRestrictions;
 import com.marksandspencer.product.domain.Season;
 import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.domain.StrokeDescription;
+import com.marksandspencer.product.domain.Tariff;
+import com.marksandspencer.product.domain.Tariffs;
 import com.marksandspencer.product.domain.Tax;
 import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
