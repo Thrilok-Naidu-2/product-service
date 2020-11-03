@@ -11,7 +11,7 @@ public enum RecordTypeDescriptionEnum implements EnumCustomConvertable {
 
     COMMODITY_CODE("CommodityCode"),
     MEURSING_CODE("MeursingCode"),
-    EXCISE_DUTY("ExciseDuty"),
+    EXCISE_DUTY("ExciseDutyCode"),
     NOT_DEFINED("NotDefined");
 
     private final String value;

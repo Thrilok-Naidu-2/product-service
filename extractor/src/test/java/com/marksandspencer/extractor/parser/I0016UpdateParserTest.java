@@ -12,12 +12,15 @@ import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.ProductHierarchy;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
+import com.marksandspencer.extractor.domain.persistence.Tariffs;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
+import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
+import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -2639,4 +2642,65 @@ public class I0016UpdateParserTest {
 		assertNull(resultProductList.get(0).getDemandPlanning().get(0).getActiveForOrderingEnd());
 
 	}
+
+	@Test
+	public void shouldSetBrandIdAndBrandDesc() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBrandId("001");
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setBrandDesc("M&S Brand");
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertThat(resultProductList.get(0).getBrandId(), is("001"));
+		assertThat(resultProductList.get(0).getBrandDesc(), is("M&S Brand"));
+	}
+
+	@Test
+	public void shouldNotSetBrandIdAndBrandDescIfNull() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertNull(resultProductList.get(0).getBrandId());
+		assertNull(resultProductList.get(0).getBrandDesc());
+	}
+
+	@Test
+	public void shouldSetCustomsTariffs() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016WithTariffType();
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		List<Tariffs>  tariffs = resultProductList.get(0).getCustoms().getTariffs();
+
+		assertThat(tariffs.get(0).getFunction(), is("005"));
+		assertThat(tariffs.get(0).getCountryCode(), is("GB"));
+		assertThat(tariffs.get(0).getRecordType(), is(RecordTypeEnum.TARIFF_01));
+		assertThat(tariffs.get(0).getRecordTypeDescription(), is(RecordTypeDescriptionEnum.COMMODITY_CODE));
+
+		assertThat(tariffs.get(0).getTariff().get(0).getStartDate(), is(LocalDate.parse("2018-01-01")));
+		assertThat(tariffs.get(0).getTariff().get(0).getEndDate(), is(LocalDate.parse("2019-01-01")));
+		assertThat(tariffs.get(0).getTariff().get(0).getTariffCode(), is("XX"));
+
+		assertThat(tariffs.get(1).getRecordType(), is(RecordTypeEnum.TARIFF_02));
+		assertThat(tariffs.get(1).getRecordTypeDescription(), is(RecordTypeDescriptionEnum.MEURSING_CODE));
+
+		assertThat(tariffs.get(2).getRecordType(), is(RecordTypeEnum.TARIFF_03));
+		assertThat(tariffs.get(2).getRecordTypeDescription(), is(RecordTypeDescriptionEnum.EXCISE_DUTY));
+
+		assertThat(tariffs.get(3).getRecordType(), is(RecordTypeEnum.NOT_DEFINED));
+		assertThat(tariffs.get(3).getRecordTypeDescription(), is(RecordTypeDescriptionEnum.NOT_DEFINED));
+
+	}
+
+	@Test
+	public void shouldNotSetCustomTariffsIfNull() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+
+		assertNull(resultProductList.get(0).getCustoms().getTariffs());
+	}
+
+
 }
