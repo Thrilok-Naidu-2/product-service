@@ -165,7 +165,7 @@ public class ProductMultipleGroupingAcceptTest {
 
 	@AfterEach
 	public void tearDown() {
-		productRepository.deleteAll(newlyCreatedProducts.values());
+		productRepository.deleteAll();
 	}
 
 	@Test
