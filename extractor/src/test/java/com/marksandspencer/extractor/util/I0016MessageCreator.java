@@ -64,15 +64,69 @@ public class I0016MessageCreator {
         return createBareMinimumI0016MessageWithGivenArticleNumber("000000898");
     }
 
-	public static I0016Message createBareMinimumI0016MessageForReconciliation() {
-		I0016Message i0016Message = createBareMinimumI0016MessageWithGivenArticleNumber(ARTICLE_NO);
-		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setArticleCategory("01");
-		return i0016Message;
-	}
+    public static I0016Message createBareMinimumI0016WithTariffType() {
+        I0016Message i0016Message = createBareMinimumI0016Message();
+        i0016Message.getPayload().getArticleHeader().getArticles().get(0).setTariffTypes(createTariffType());
+        return i0016Message;
+    }
 
-	public static I0016Message createBareMinimumI0016MessageForReconciliationWithNewIdoc() {
-		I0016Message i0016Message = createBareMinimumI0016MessageWithGivenArticleNumber(ARTICLE_NO);
-		i0016Message.getHeader().setMessageId("58C5FE66B1B62510E10080000A9020UPDATED");
+    public static List<I0016Message.TariffType> createTariffType() {
+        List<I0016Message.TariffType> tariffTypes = new ArrayList<>();
+
+        I0016Message.TariffType tariffType = new I0016Message.TariffType();
+        tariffType.setFunction("005");
+        tariffType.setCountryCode("GB");
+        tariffType.setRecordType("TARIFF01");
+        tariffType.setRecordTypeDescription("COMMODITY CODE");
+        tariffType.setTariffCodes(createTariffCode());
+
+        I0016Message.TariffType tariffType1 = new I0016Message.TariffType();
+        tariffType1.setFunction("006");
+        tariffType1.setCountryCode("EB");
+        tariffType1.setRecordType("TARIFF02");
+        tariffType1.setRecordTypeDescription("MEURSING CODE");
+        tariffType1.setTariffCodes(createTariffCode());
+
+        I0016Message.TariffType tariffType2 = new I0016Message.TariffType();
+        tariffType2.setFunction("007");
+        tariffType2.setCountryCode("SA");
+        tariffType2.setRecordType("TARIFF03");
+        tariffType2.setRecordTypeDescription("EXCISE DUTY CODE");
+        tariffType2.setTariffCodes(createTariffCode());
+
+        I0016Message.TariffType tariffType3 = new I0016Message.TariffType();
+        tariffType3.setFunction("009");
+        tariffType3.setCountryCode("USA");
+        tariffType3.setRecordType("TARIFF04");
+        tariffType3.setRecordTypeDescription("DUTY DUTY");
+        tariffType3.setTariffCodes(createTariffCode());
+
+        tariffTypes.add(tariffType);
+        tariffTypes.add(tariffType1);
+        tariffTypes.add(tariffType2);
+        tariffTypes.add(tariffType3);
+        return tariffTypes;
+    }
+
+    public static List<I0016Message.TariffCode> createTariffCode() {
+        List<I0016Message.TariffCode> tariffCodes = new ArrayList<>();
+        I0016Message.TariffCode tariffCode = new I0016Message.TariffCode();
+        tariffCode.setStartDate("20180101");
+        tariffCode.setEndDate("20190101");
+        tariffCode.setTariffCode("XX");
+        tariffCodes.add(tariffCode);
+        return tariffCodes;
+    }
+
+    public static I0016Message createBareMinimumI0016MessageForReconciliation() {
+        I0016Message i0016Message = createBareMinimumI0016MessageWithGivenArticleNumber(ARTICLE_NO);
+        i0016Message.getPayload().getArticleHeader().getArticles().get(0).setArticleCategory("01");
+        return i0016Message;
+    }
+
+    public static I0016Message createBareMinimumI0016MessageForReconciliationWithNewIdoc() {
+        I0016Message i0016Message = createBareMinimumI0016MessageWithGivenArticleNumber(ARTICLE_NO);
+        i0016Message.getHeader().setMessageId("58C5FE66B1B62510E10080000A9020UPDATED");
 		i0016Message.getHeader().getIntegrationExtension().setiDocNum("0000000011600596");
 		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setArticleNo("000000000021200086");
 		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setArticleCategory("02");

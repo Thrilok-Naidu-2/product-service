@@ -36,6 +36,8 @@ import java.util.List;
         "merchandiseCat",
         "barcodes",
         "status",
+        "brandId",
+        "brandDesc",
         "assortmentListType",
         "productType",
         "lastUpdatedSource",
@@ -116,6 +118,12 @@ public class Product {
 
     @JsonProperty
     private String status;
+
+    @JsonProperty
+    private String brandId;
+
+    @JsonProperty
+    private String brandDesc;
 
     @JsonProperty
     private ProductEnums.AssortmentListType assortmentListType;
@@ -342,6 +350,7 @@ public class Product {
         this.status = status;
     }
 
+
     public String getStrokeNumber() {
         return strokeNumber;
     }
@@ -388,6 +397,22 @@ public class Product {
 
     public void setColourDesc(final String colourDesc) {
         this.colourDesc = colourDesc;
+    }
+
+    public String getBrandId() {
+        return brandId;
+    }
+
+    public void setBrandId(final String brandId) {
+        this.brandId = brandId;
+    }
+
+    public String getBrandDesc() {
+        return brandDesc;
+    }
+
+    public void setBrandDesc(final String brandDesc) {
+        this.brandDesc = brandDesc;
     }
 
     public ProductEnums.AssortmentListType getAssortmentListType() {
@@ -560,6 +585,8 @@ public class Product {
                 .append(baseTradeItemFormat, product.baseTradeItemFormat)
                 .append(barcodes, product.barcodes)
                 .append(status, product.status)
+                .append(brandId, product.brandId)
+                .append(brandDesc, product.brandDesc)
                 .append(assortmentListType, product.assortmentListType)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
@@ -603,6 +630,8 @@ public class Product {
                 .append(baseTradeItemFormat)
                 .append(barcodes)
                 .append(status)
+                .append(brandId)
+                .append(brandDesc)
                 .append(assortmentListType)
                 .append(strokeNumber)
                 .append(hierarchyLevel8)
@@ -648,6 +677,8 @@ public class Product {
                 .append("baseTradeItemFormat", baseTradeItemFormat)
                 .append("barcodes", barcodes)
                 .append("status", status)
+                .append("brandId", brandId)
+                .append("brandDesc", brandDesc)
                 .append("assortmentListType", assortmentListType)
                 .append("strokeNumber", strokeNumber)
                 .append("hierarchyLevel8", hierarchyLevel8)

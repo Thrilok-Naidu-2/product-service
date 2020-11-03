@@ -456,4 +456,42 @@ public class ProductEnums {
 			return this.value;
 		}
 	}
+
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+	public enum RecordTypeDescription implements EnumCustomConvertable {
+		COMMODITYCODE("CommodityCode"),
+		MEURSINGCODE("MeursingCode"),
+		EXCISEDUTY("ExciseDuty"),
+		NOT_DEFINED(ProductEnums.NOT_DEFINED);
+
+		private String value;
+
+		RecordTypeDescription(final String value) {
+			this.value = value;
+		}
+
+		/**
+		 * Map the string values of RecordTypeDescription types to the enum.
+		 *
+		 * @param value
+		 * 		string name of the RecordTypeDescription
+		 * @return enum matching the RecordTypeDescription recordTypeDescription
+		 */
+		@JsonCreator
+		public static RecordTypeDescription fromValue(final String value) {
+			return EnumMapping.getEnum(RecordTypeDescription.class, value);
+		}
+
+		@Override
+		public String toString() {
+			return this.value;
+		}
+
+		@JsonValue
+		public String value() {
+			return this.value;
+		}
+	}
+
+
 }

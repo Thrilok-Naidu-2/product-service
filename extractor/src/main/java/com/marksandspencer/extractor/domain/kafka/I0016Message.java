@@ -183,6 +183,12 @@ public class I0016Message {
         @XStreamAlias("CreationStatus")
         private String creationStatus;
 
+        @XStreamAlias("BrandId")
+        private String brandId;
+
+        @XStreamAlias("BrandDesc")
+        private String brandDesc;
+
         @XStreamImplicit(itemFieldName = "ArticleDescription")
         private List<ArticleDescription> articleDescription;
 
@@ -206,6 +212,9 @@ public class I0016Message {
 
         @XStreamAlias("CommodityCode")
         private String commodityCode;
+
+        @XStreamImplicit(itemFieldName = "TariffType")
+        private List<TariffType> tariffTypes;
 
         @XStreamAlias("BaseUoM")
         private String baseUoM;
@@ -701,6 +710,30 @@ public class I0016Message {
 
         public void setHazardousMaterialNo(String hazardousMaterialNo) {
             this.hazardousMaterialNo = hazardousMaterialNo;
+        }
+
+        public List<TariffType> getTariffTypes() {
+            return tariffTypes;
+        }
+
+        public void setTariffTypes(final List<TariffType> tariffTypes) {
+            this.tariffTypes = tariffTypes;
+        }
+
+        public String getBrandId() {
+            return brandId;
+        }
+
+        public void setBrandId(final String brandId) {
+            this.brandId = brandId;
+        }
+
+        public String getBrandDesc() {
+            return brandDesc;
+        }
+
+        public void setBrandDesc(final String brandDesc) {
+            this.brandDesc = brandDesc;
         }
     }
 
@@ -1647,5 +1680,99 @@ public class I0016Message {
             this.componentUOM = componentUOM;
         }
 
+    }
+
+    public static class TariffType {
+
+        @XStreamAlias("Function")
+        private String function;
+
+        @XStreamAlias("CountryCode")
+        private String countryCode;
+
+        @XStreamAlias("RecordType")
+        private String recordType;
+
+        @XStreamAlias("RecordTypeDescription")
+        private String recordTypeDescription;
+
+        @XStreamImplicit(itemFieldName = "TariffCode")
+        private List<TariffCode> tariffCodes;
+
+        public String getFunction() {
+            return function;
+        }
+
+        public void setFunction(final String function) {
+            this.function = function;
+        }
+
+        public String getCountryCode() {
+            return countryCode;
+        }
+
+        public void setCountryCode(final String countryCode) {
+            this.countryCode = countryCode;
+        }
+
+        public String getRecordType() {
+            return recordType;
+        }
+
+        public void setRecordType(final String recordType) {
+            this.recordType = recordType;
+        }
+
+        public String getRecordTypeDescription() {
+            return recordTypeDescription;
+        }
+
+        public void setRecordTypeDescription(final String recordTypeDescription) {
+            this.recordTypeDescription = recordTypeDescription;
+        }
+
+        public List<TariffCode> getTariffCodes() {
+            return tariffCodes;
+        }
+
+        public void setTariffCodes(final List<TariffCode> tariffCodes) {
+            this.tariffCodes = tariffCodes;
+        }
+    }
+
+    public static class TariffCode {
+
+        @XStreamAlias("StartDate")
+        private String startDate;
+
+        @XStreamAlias("EndDate")
+        private String endDate;
+
+        @XStreamAlias("TariffCode")
+        private String tariffCode;
+
+        public String getStartDate() {
+            return startDate;
+        }
+
+        public void setStartDate(final String startDate) {
+            this.startDate = startDate;
+        }
+
+        public String getEndDate() {
+            return endDate;
+        }
+
+        public void setEndDate(final String endDate) {
+            this.endDate = endDate;
+        }
+
+        public String getTariffCode() {
+            return tariffCode;
+        }
+
+        public void setTariffCode(final String tariffCode) {
+            this.tariffCode = tariffCode;
+        }
     }
 }
