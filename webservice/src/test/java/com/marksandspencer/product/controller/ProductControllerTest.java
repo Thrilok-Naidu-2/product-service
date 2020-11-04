@@ -12,7 +12,6 @@ import com.marksandspencer.product.service.ProductService;
 import com.mongodb.MongoException;
 import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import io.restassured.response.ResponseOptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
