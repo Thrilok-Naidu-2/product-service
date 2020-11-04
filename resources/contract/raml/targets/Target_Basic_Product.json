@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services 05/10/2020 - V 1.1 Included 2 new fields Brand ID and Brand Description of Product V1.2 16/10/2020 Tariff Code segment is added as part of Brexit 19/10/2020 REMOVED ARTICLE from tariff segment, moved tariff segment within customs,changed recordtype and record description as enum fields, 21/10/2020 removed RecordType field as it doesnot carry relevant info, only recordTypeDescription is required ,02/11/2020 changed RecordTypeDescription's enum value as ExciseDutyCode instead of ExciseDuty ",
+	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services 05/10/2020 - V 1.1 Included 2 new fields Brand ID and Brand Description of Product V1.2 16/10/2020 Tariff Code segment is added as part of Brexit 19/10/2020 REMOVED ARTICLE from tariff segment, moved tariff segment within customs,changed recordtype and record description as enum fields, 21/10/2020 removed RecordType field as it doesnot carry relevant info, only recordTypeDescription is required ,02/11/2020 changed RecordTypeDescription's enum value as ExciseDutyCode instead of ExciseDuty 04/11/2020 V1.3 Tariff Start date and end date format is changed to string Pattern YYYY-MM-DD  ",
 	"type": "object",
 	"properties": {
 		"productId": {
@@ -925,16 +925,14 @@
 									"type": "object",
 									"properties": {
 										"startDate": {
-											"description": "Validity Start date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/startDate ",
+											"description": "Validity Start date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/startDate in the format YYYY-MM-DD ",
 											"type": "string",
-											"maxLength": 10,
-											"format": "date-time"
+											"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 										},
 										"endDate": {
-											"description": "Validity End date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/endDate ",
+											"description": "Validity End date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/endDate in the format YYYY-MM-DD ",
 											"type": "string",
-											"maxLength": 10,
-											"format": "date-time"
+											"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 										},
 										"tariffCode": {
 											"description": "\tTariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/tariffCode ",
