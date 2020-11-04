@@ -906,16 +906,14 @@
                       "type": "object",
                       "properties": {
                         "startDate": {
-                          "description": "Validity Start date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/startDate ",
+                          "description": "Validity Start date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/startDate in the format YYYY-MM-DD ",
                           "type": "string",
-                          "maxLength": 10,
-                          "format": "date"
+                          "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
                         },
                         "endDate": {
-                          "description": "Validity End date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/endDate ",
+                          "description": "Validity End date Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/endDate in the format YYYY-MM-DD ",
                           "type": "string",
-                          "maxLength": 10,
-                          "format": "date"
+                          "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
                         },
                         "tariffCode": {
                           "description": "\tTariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader.Article.TariffType/tariffCode/tariffCode ",
