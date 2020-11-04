@@ -28,6 +28,8 @@
       "parentProductId" : "12309",
       "legacyProductId": "06478636",
       "productType" : "Fashion",
+      "brandId": "009",
+      "brandDesc": "adored",
       "merchandiseCat" : "Pants",
       "productCategory" : "SingleArticle",
       "lastUpdatedSource" : "2011-02-17T00:00:00.000Z",
@@ -304,7 +306,21 @@
       },
       "suspendedDate": "2016-09-27",
       "customs": {
-        "commodityCode": "1904101000"
+        "commodityCode": "1904101000",
+        "tariffs" : [
+          {
+            "function" : "005",
+            "countryCode" : "GB",
+            "recordTypeDescription" : "ExciseDutyCode",
+            "tariff" : [
+              {
+                "startDate" : "2020-09-08",
+                "endDate" : "2020-09-09",
+                "tariffCode" : "2018383838383"
+              }
+            ]
+          }
+        ]
       },
       "suppliers": [
         {
@@ -371,6 +387,8 @@
       "assortmentListType" : "Outlet",
       "status": "05",
       "productType": "Fashion",
+      "brandId": "009",
+      "brandDesc": "adored",
       "lastUpdatedSource": "2011-02-17T00:00:00.000Z",
       "strokeNumber": "10784",
       "barcodeIndicator": false,
@@ -554,7 +572,21 @@
       },
       "suspendedDate": "2016-09-27",
       "customs": {
-        "commodityCode": "1904101000"
+        "commodityCode": "1904101000",
+        "tariffs": [
+          {
+            "function": "005",
+            "countryCode": "GB",
+            "recordTypeDescription": "ExciseDutyCode",
+            "tariff": [
+              {
+                "startDate": "2020-09-08",
+                "endDate": "2020-09-09",
+                "tariffCode": "2018383838383"
+              }
+            ]
+          }
+        ]
       },
       "suppliers": [
         {

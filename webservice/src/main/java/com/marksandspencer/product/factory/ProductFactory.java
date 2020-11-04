@@ -20,14 +20,15 @@ import com.marksandspencer.product.domain.ProductRestrictions;
 import com.marksandspencer.product.domain.Season;
 import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.domain.StrokeDescription;
+import com.marksandspencer.product.domain.Tariff;
+import com.marksandspencer.product.domain.Tariffs;
 import com.marksandspencer.product.domain.Tax;
 import com.marksandspencer.product.domain.Version;
 import com.marksandspencer.product.domain.projections.ProductWithBom;
+import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
 import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.domain.wrappers.response.ProductWithDeliveryDataList;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
-import com.marksandspencer.product.domain.projections.ProductWithDeliveryData;
-
 import com.marksandspencer.product.enums.HazardousMaterialDescriptionEnum;
 import org.springframework.data.domain.PageImpl;
 
@@ -63,6 +64,20 @@ public class ProductFactory {
 	private static final String HAZARDOUS_MATERIAL_NO = "3164";
 
 	private static final HazardousMaterialDescriptionEnum HAZARDOUS_MATERIAL_DESCRIPTION = HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE;
+
+	private static final String BRAND_ID = "009";
+
+	private static final String BRAND_DESC = "adored";
+
+	private static final String COUNTRY_CODE = "GB";
+
+	private static final String FUNCTION = "005";
+
+	private static final String TARIFF_CODE = "2018383838383";
+
+	private static LocalDate START_DATE = LocalDate.parse("2020-09-08");
+
+	private static LocalDate END_DATE = LocalDate.parse("2020-09-09");
 
 	/**
 	 * Create a mock list of products.
@@ -282,6 +297,8 @@ public class ProductFactory {
         consumerInformation.setAlcoholPercentage(0.0);
         product.setConsumerInformation(consumerInformation);
         product.setBarcodeIndicator(true);
+		product.setBrandId(BRAND_ID);
+		product.setBrandDesc(BRAND_DESC);
         final Product.Size size =  new Product.Size();
         size.setPrimarySizeDesc("primary");
 		size.setPrimarySizePosition(0);
@@ -350,6 +367,20 @@ public class ProductFactory {
 		product.setSuspendedDate(LocalDate.of(2016, Month.SEPTEMBER, 27));
 		final Customs customs = new Customs();
 		customs.setCommodityCode("1904101000");
+		List<Tariffs> tariffsList = new ArrayList<>();
+		Tariffs tariffs = new Tariffs();
+		tariffs.setCountryCode(COUNTRY_CODE);
+		tariffs.setFunction(FUNCTION);
+		tariffs.setRecordTypeDescription(ProductEnums.RecordTypeDescription.EXCISEDUTYCODE);
+		List<Tariff> tariffList = new ArrayList<>();
+		Tariff tariff = new Tariff();
+		tariff.setStartDate(START_DATE);
+		tariff.setEndDate(END_DATE);
+		tariff.setTariffCode(TARIFF_CODE);
+		tariffList.add(tariff);
+		tariffs.setTariff(tariffList);
+		tariffsList.add(tariffs);
+		customs.setTariffs(tariffsList);
 		product.setCustoms(customs);
 		final ProductProperties productProperties = new ProductProperties();
 		productProperties.setSupplyChainType("F02");

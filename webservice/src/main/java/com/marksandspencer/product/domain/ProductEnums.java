@@ -461,7 +461,7 @@ public class ProductEnums {
 	public enum RecordTypeDescription implements EnumCustomConvertable {
 		COMMODITYCODE("CommodityCode"),
 		MEURSINGCODE("MeursingCode"),
-		EXCISEDUTY("ExciseDuty"),
+		EXCISEDUTYCODE("ExciseDutyCode"),
 		NOT_DEFINED(ProductEnums.NOT_DEFINED);
 
 		private String value;
