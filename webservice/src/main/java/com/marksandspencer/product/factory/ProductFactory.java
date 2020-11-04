@@ -65,19 +65,19 @@ public class ProductFactory {
 
 	private static final HazardousMaterialDescriptionEnum HAZARDOUS_MATERIAL_DESCRIPTION = HazardousMaterialDescriptionEnum.HIGHLY_FLAMMABLE;
 
-	private static final String BRAND_ID = "000";
+	private static final String BRAND_ID = "009";
 
-	private static final String BRAND_DESC = "M&S Brand";
+	private static final String BRAND_DESC = "adored";
 
-	private static final String COUNTRY_CODE = "FR";
+	private static final String COUNTRY_CODE = "GB";
 
-	private static final String FUNCTION = "05";
+	private static final String FUNCTION = "005";
 
-	private static final String TARIFF_CODE = "21083834929";
+	private static final String TARIFF_CODE = "2018383838383";
 
-	private static LocalDate START_DATE = LocalDate.parse("2020-08-01");
+	private static LocalDate START_DATE = LocalDate.parse("2020-09-08");
 
-	private static LocalDate END_DATE = LocalDate.parse("2020-08-31");
+	private static LocalDate END_DATE = LocalDate.parse("2020-09-09");
 
 	/**
 	 * Create a mock list of products.
@@ -371,7 +371,7 @@ public class ProductFactory {
 		Tariffs tariffs = new Tariffs();
 		tariffs.setCountryCode(COUNTRY_CODE);
 		tariffs.setFunction(FUNCTION);
-		tariffs.setRecordTypeDescription(ProductEnums.RecordTypeDescription.COMMODITYCODE);
+		tariffs.setRecordTypeDescription(ProductEnums.RecordTypeDescription.EXCISEDUTYCODE);
 		List<Tariff> tariffList = new ArrayList<>();
 		Tariff tariff = new Tariff();
 		tariff.setStartDate(START_DATE);
