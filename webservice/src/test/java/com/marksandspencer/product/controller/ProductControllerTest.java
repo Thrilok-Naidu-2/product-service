@@ -317,13 +317,6 @@ public class ProductControllerTest {
 	public void shouldGetProductByProductIdForJson() {
 		when(productService.getProductByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
 
-		ResponseOptions response = given()
-				.accept(APPLICATION_JSON_VALUE)
-				.when()
-				.get(SINGLE_RESOURCE_PATH);
-		System.out.println(response.getBody().asString());
-
-
 		given()
 				.accept(APPLICATION_JSON_VALUE)
 				.when()

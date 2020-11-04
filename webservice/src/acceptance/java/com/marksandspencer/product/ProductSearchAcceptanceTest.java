@@ -201,7 +201,7 @@ public class ProductSearchAcceptanceTest {
 
 	@AfterEach
 	public void tearDown() {
-		productRepository.deleteAll();
+		productRepository.deleteAll(newlyCreatedProducts.values());
 	}
 
 	@Test

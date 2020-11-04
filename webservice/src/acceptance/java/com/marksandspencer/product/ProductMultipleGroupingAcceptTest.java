@@ -165,7 +165,7 @@ public class ProductMultipleGroupingAcceptTest {
 
 	@AfterEach
 	public void tearDown() {
-		productRepository.deleteAll();
+		productRepository.deleteAll(newlyCreatedProducts.values());
 	}
 
 	@Test
@@ -336,7 +336,6 @@ public class ProductMultipleGroupingAcceptTest {
 		createAndAddProduct(ID_6, STROKE_NUMBER_1, COLOUR_CODE_2, PARENT_PRODUCT_ID_1, HIERARCHY_LEVEL_8_5);
 
 		final int newCount = (int) productRepository.count();
-		System.out.println("newCount"+newCount);
 		assertThat(newCount, is(initialData + 6));
 	}
 
