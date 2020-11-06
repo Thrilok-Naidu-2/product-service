@@ -22,6 +22,8 @@
 
   },
   "status" : "05",
+  "brandId": "009",
+  "brandDesc": "adored",
   "assortmentListType" : "Outlet",
   "parentProductId" : "12309",
   "legacyProductId": "06478636",
@@ -300,8 +302,6 @@
     "typeCode": true,
     "catchweightType":"Catchweight"
   },
-  "brandId": "009",
-  "brandDesc": "adored",
   "suspendedDate": "2016-09-27",
   "customs": {
     "commodityCode": "1904101000",
