@@ -152,6 +152,14 @@
             "ND"
           ]
         },
+        "brandId": {
+          "description": "Brand Id related to the product where 201 is M&S Foods Brand , 202 - Foods Branded goods. Mapping should be done to ArticleHeader.Article.BrandID field from the Source IDOC XML. Thisfield would help to filter the Branded products(Foods) from the catalogue",
+          "type": "string"
+        },
+        "brandDesc": {
+          "description": "Brand description of the product . Mapping I0016/ArticleHeader/Article/BrandDesc",
+          "type": "string"
+        },
         "productType": {
           "type": "string",
           "description": "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping",
@@ -796,14 +804,6 @@
               "description"
             ]
           }
-        },
-        "brandId": {
-          "description": "Brand Id related to the product where 201 is M&S Foods Brand , 202 - Foods Branded goods. Mapping should be done to ArticleHeader.Article.BrandID field from the Source IDOC XML. Thisfield would help to filter the Branded products(Foods) from the catalogue",
-          "type": "string"
-        },
-        "brandDesc": {
-          "description": "Brand description of the product . Mapping I0016/ArticleHeader/Article/BrandDesc",
-          "type": "string"
         },
         "suspendedDate": {
           "description": "Date when the product moved from status 5 (LIVE) to 6 (SUSPENDED). Mapping from I0016/ArticleHeader/Article/SuspendedDate",
