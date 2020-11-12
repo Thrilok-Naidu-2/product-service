@@ -1,9 +1,11 @@
 package com.marksandspencer.dataextract.configuration;
 
+import com.marksandspencer.utils.logging.LoggingFilter;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -35,6 +37,9 @@ public class ApplicationConfig {
 
     @Value("${security.azureConn:false}")
     private boolean azureConn;
+
+    @Value("${product.uuid.key:x-transaction-id}")
+    private String appUuidKey;
 
     public String getCollectionName() {
         return collectionName;
@@ -80,6 +85,16 @@ public class ApplicationConfig {
         MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
         mappingMongoConverter.afterPropertiesSet();
         return mongoTemplate;
+    }
+
+    @Bean
+    public FilterRegistrationBean filterBean() {
+        final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
+        filterRegBean.setFilter(new LoggingFilter(appUuidKey));
+        filterRegBean.addUrlPatterns("/api/products/v1/*");
+        filterRegBean.setEnabled(Boolean.TRUE);
+        filterRegBean.setName("Requestloggingfilter");
+        return filterRegBean;
     }
 
 }
