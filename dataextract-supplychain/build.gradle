@@ -30,7 +30,7 @@ dependencies {
     compile "ch.qos.logback:logback-access:1.2.3"
     compile "com.microsoft.azure:azure-storage:6.0.0"
     compile "com.marksandspencer:blob-framework:0.6"
-    compile "com.marksandspencer:common-utils:1.0.61"
+    compile "com.marksandspencer:common-utils:1.0.90"
     compile "commons-io:commons-io:2.6"
 
     testCompile "com.marksandspencer:junit-container-extension:1.0.5"
