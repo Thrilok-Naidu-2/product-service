@@ -86,7 +86,7 @@ public class ProductExtractConfig {
                                                      @Value("${dataextract.kubernetes.namespace}") final String namespace, @Value("${dataextract.kubernetes.service}") final String service,
                                                      @Value("${dataextract.kubernetes.image}") final String image, @Value("${dataextract.kubernetes.configFileLocation}") final String configFileLocation,
                                                      final ContainerResource resourceRequest, final ContainerResource resourceLimit) {
-        return new KubernetesParameters(configFileName, podName, namespace, service, image, configFileLocation, resourceRequest, resourceLimit);
+        return new KubernetesParameters(configFileName, podName, namespace, service, image, configFileLocation, resourceRequest, resourceLimit, null);
     }
 
     @Bean
