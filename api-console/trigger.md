@@ -34,3 +34,4 @@
 * triggering build for schema error
 * Triggering api-console for new version roll out
 * Triggering api-console
+* ESS-1354 Verifying dev deployment
