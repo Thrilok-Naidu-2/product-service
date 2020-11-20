@@ -113,8 +113,8 @@ public class ProductExtractConfig {
     public DataExtractHelper productdataExtractHelper(final DataExtractStatusHelper productExtractDataExtractStatusHelper,
                                                       final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
                                                       final EventHubConfig eventHubConfig,
-                                                      final BlobManagerHelper productBlobManagerHelper) {
-        return new DataExtractHelper(productExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, productBlobManagerHelper);
+                                                      final BlobManagerHelper productBlobManagerHelper, KafkaConfig kafkaConfig) {
+        return new DataExtractHelper(productExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, productBlobManagerHelper, kafkaConfig);
     }
 
     @Bean

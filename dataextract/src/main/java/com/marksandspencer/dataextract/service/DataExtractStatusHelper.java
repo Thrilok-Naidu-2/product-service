@@ -112,7 +112,7 @@ public class DataExtractStatusHelper {
 
 	private String getCurrentTimestampAsString() {
 		final LocalDateTime localDateTime = LocalDateTime.now();
-		return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
+		return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmssSSS"));
 	}
 
 

@@ -93,7 +93,7 @@ eventhub:
 dataextract:
   kubernetes:
     podName: product-dataextract
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.81
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.134
     service:  product-service
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml

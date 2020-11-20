@@ -3,13 +3,17 @@ package com.marksandspencer.dataextract.service;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
 import com.marksandspencer.dataextract.configuration.EventHubConfig;
+import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.BlobManagerHelper;
 import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 
@@ -25,13 +29,18 @@ public class DataExtractHelper {
 
 	private EventHubConfig eventHubConfig;
 
+	private KafkaConfig kafkaConfig;
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
 	public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
-							 final BlobManagerHelper blobManagerHelper) {
+							 final BlobManagerHelper blobManagerHelper, KafkaConfig kafkaConfig) {
 		this.statusHelper = statusHelper ;
 		this.blobAccountConfig = blobAccountConfig;
 		this.databaseConfig = databaseConfig;
 		this.blobManagerHelper = blobManagerHelper;
 		this.eventHubConfig = eventHubConfig;
+		this.kafkaConfig = kafkaConfig;
 	}
 
 	/** Creates EnvironmentVariables and populates environment variable to be passed to aci.
@@ -62,6 +71,7 @@ public class DataExtractHelper {
 		} else {
 			environmentVariable.put("collection", databaseConfig.getCollectionName());
 		}
+		environmentVariable.put("replicaSet", databaseConfig.getReplicaSet());
 		environmentVariable.put("accountName", blobAccountConfig.getAccountName());
 		environmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
 		environmentVariable.put("blobName", dataExtractStatus.getBlobName() );
@@ -82,11 +92,24 @@ public class DataExtractHelper {
         environmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
 
 		environmentVariable.put("statusId", statusId);
-		environmentVariable.put("transactionId", UUID.randomUUID().toString());
+		environmentVariable.put("transactionId", populateTransactionId(dataExtractStatus));
 		environmentVariable.put("query", productRequest.getDbQuery());
 		environmentVariable.put("allowDiskUse", productRequest.getAllowDiskUse());
+
+		environmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServer());
+		environmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
+		environmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
+		environmentVariable.put("concurrency", kafkaConfig.getConcurrency());
+		environmentVariable.put("topic", kafkaConfig.getEventsTopic());
 
 		return environmentVariable;
 	}
 
+	private String populateTransactionId(DataExtractStatus dataExtractStatus) {
+		var transactionId = Optional.ofNullable(dataExtractStatus)
+				.map(DataExtractStatus::getTransactionId)
+				.orElse(UUID.randomUUID().toString());
+		logger.info("dex_transactionId : {}", transactionId);
+		return transactionId;
+	}
 }
