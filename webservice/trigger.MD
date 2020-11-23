@@ -40,3 +40,4 @@
 * Concourse-load-test (30 /Dec/2019
 * triggering new build for non-privileged-user test
 * increased nodeTask stack-size
+* ESS-1354 Verifying dev deployment
