@@ -90,7 +90,7 @@
           "description": "Defines the legacy barcode(to be removed). Please refer to version/barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
           "properties": {
             "upc": {
-              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z1, Z2, Z9, ZA, ZF are UPC",
+              "description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UoM/UOM.MainIntlArticleNo",
               "type": [
                 "string",
                 "null"
@@ -564,7 +564,7 @@
                 },
 
                 "upc": {
-                  "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z1, Z2, Z9, ZA, ZF are UPC",
+                  "description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UoM/UOM.MainIntlArticleNo",
                   "type": "array",
                   "minItems": 1,
                   "items": {
