@@ -615,7 +615,7 @@
 								}
 							},
 							"upc": {
-								"description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UoM/UOM.MainIntlArticleNo",
+								"description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.",
 								"type": "array",
 								"minItems": 1,
 								"items": {
