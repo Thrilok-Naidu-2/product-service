@@ -50,7 +50,10 @@ public class ProductQueryHelper  {
         return
                 "{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
                         + " 'lastUpdatedSource' : " + getDateTimeQuery("$lastUpdatedSource") + ","
-                        + "'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'brandId':1,'brandDesc':1,'assortmentListType':1,"
+                        + "'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,"
+						+ "'brandId' :{ '$cond': { if:  { '$not':['$brandId']} , then: '$$REMOVE', else: '$brandId'}}, "
+		                + "'brandDesc' :{ '$cond': { if:  { '$not':['$brandDesc']} , then: '$$REMOVE', else: '$brandDesc'}}, "
+				        + "'assortmentListType':1,"
                         + "'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1," + mapCustoms() + COMMA_STRING
                         + "'consumerInformation':1,'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,'productRestrictions':1,"
                         + "'suspendedDate' :" + getDateQuery("$suspendedDate") + COMMA_STRING
@@ -63,7 +66,10 @@ public class ProductQueryHelper  {
         String dbQuery = matchForCandh(ProductDataExtractConstants.C_AND_H, ProductDataExtractConstants.OUTLET)
 				+ 	"{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
 				+	" 'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
-				+ 	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'brandId':1,'brandDesc':1,'assortmentListType':1,"
+				+   "'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,"
+				+   "'brandId' :{ '$cond': { if:  { '$not':['$brandId']} , then: '$$REMOVE', else: '$brandId'}}, "
+				+   "'brandDesc' :{ '$cond': { if:  { '$not':['$brandDesc']} , then: '$$REMOVE', else: '$brandDesc'}}, "
+				+   "'assortmentListType':1,"
 				+ 	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1," + mapCustoms() + COMMA_STRING
 				+ 	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,"
 				+   "'consumerInformation':1, 'productLife':1, 'productRestrictions':1,'ecomExclusive':'$isEcomExclusive',"
@@ -76,7 +82,10 @@ public class ProductQueryHelper  {
 
     public String getQueryForFullExtract() {
         String dbQuery =  "{'$project':{'_id':0,'productId':'$_id','productDescriptions' :1,'parentProductId':1,"
-				+	"'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,'brandId':1,'brandDesc':1,'assortmentListType':1,"
+				+   "'legacyProductId':1,'productType':1,'merchandiseCat':1,'productCategory':1,'barcodes':1,'status':1,"
+				+   "'brandId' :{ '$cond': { if:  { '$not':['$brandId']} , then: '$$REMOVE', else: '$brandId'}}, "
+				+   "'brandDesc' :{ '$cond': { if:  { '$not':['$brandDesc']} , then: '$$REMOVE', else: '$brandDesc'}}, "
+				+   "'assortmentListType':1,"
 				+	"'strokeNumber':1,'hierarchyLevel8':1,'barcodeIndicator':1,'colourDesc':1,'colourCode':1," + mapCustoms() + COMMA_STRING
 				+	" 'consumerInformation':1,'lastUpdatedSource' :{ '$cond': { if:  { '$not':['$lastUpdatedSource']} , then: '$$REMOVE', else: { $dateToString: { format: '%Y-%m-%dT%H:%M:%SZ', date: '$lastUpdatedSource' } } }},"
 				+	"'size':1,'legacySize':1,'colours':1,'season':1,'baseTradeItemFormat':1,'productLife':1,'productRestrictions':1,"
@@ -177,22 +186,22 @@ public class ProductQueryHelper  {
 	private String mapCustoms() {
 		return  "'customs': {"
 				+ "'commodityCode':'$customs.commodityCode',"
-				+ "'tariffs': {"
+				+ "'tariffs': { '$cond': { if:  { '$not':['$customs.tariffs']} , then: '$$REMOVE', else: { "
 				+ "'$map': {"
 				+ "'input': '$customs.tariffs'"
 				+ "'as' :'tariffs',"
 				+ "'in': {"
-				+ "'function':'$$$tariffs.function',"
-				+ "'countryCode':'$$$tariffs.countryCode',"
-				+ "'recordTypeDescription':'$$$tariffs.recordTypeDescription',"
-				+ "'tariff': {"
+				+ "'function':{ '$cond': { if:  { '$not':['$$$tariffs.function']} , then: '$$REMOVE', else: '$$$tariffs.function'}}, "
+				+ "'countryCode':{ '$cond': { if:  { '$not':['$$$tariffs.countryCode']} , then: '$$REMOVE', else: '$$$tariffs.countryCode'}}, "
+				+ "'recordTypeDescription':{ '$cond': { if:  { '$not':['$$$tariffs.recordTypeDescription']} , then: '$$REMOVE', else: '$$$tariffs.recordTypeDescription'}}, "
+				+ "'tariff': { '$cond': { if:  { '$not':['$$$tariffs.tariff']} , then: '$$REMOVE', else: { "
 				+ "'$map': {"
 				+ "'input': '$$$tariffs.tariff',"
 				+ "'in': {"
-				+ "'startDate': " + getDateQuery("$$$this.startDate") + COMMA_STRING
-				+ "'endDate': " + getDateQuery("$$$this.endDate") + COMMA_STRING
-				+ "'tariffCode':'$$$this.tariffCode'"
-				+ "}}}}}}}";
+				+ "'startDate':{ '$cond': { if:  { '$not':['$$$this.startDate']} , then: '$$REMOVE', else: " + getDateQuery("$$$this.startDate") + "}},"
+				+ "'endDate':{ '$cond': { if:  { '$not':['$$$this.endDate']} , then: '$$REMOVE', else: " + getDateQuery("$$$this.endDate") + "}},"
+				+ "'tariffCode':{ '$cond': { if:  { '$not':['$$$this.tariffCode']} , then: '$$REMOVE', else: '$$$this.tariffCode'}}, "
+				+ "}}}}}}}}}}}";
 	}
 
     private String getDateQuery(String field) {
