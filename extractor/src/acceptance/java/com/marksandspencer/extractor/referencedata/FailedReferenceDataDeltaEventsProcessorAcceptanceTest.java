@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.referencedata;
 
-import com.marksandspencer.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.extensions.services.containers.MongoContainerExtension;
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.repository.referencedata.event.FailedReferenceDataDeltaEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
