@@ -2703,12 +2703,19 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void shouldSetProductType() {
+	public void shouldSetProductTypeConsignment() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		sapMessage.getPayload().getArticleHeader().setArticleType("Z025");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(resultProductList.get(0).getProductType(), ProductEnums.ProductType.CONSIGNMENT);
 	}
 
+    @Test
+    public void shouldSetProductTypeCustomFurnitureArticles() {
+        final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+        sapMessage.getPayload().getArticleHeader().setArticleType("Z024");
+        final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+        assertEquals(resultProductList.get(0).getProductType(), ProductEnums.ProductType.CUSTOM_FURNITURE_ARTICLES);
+    }
 
 }
