@@ -54,6 +54,8 @@
 				"HospitalityDummyCoupon",
 				"DummyProductForProductHierarchy",
 				"FurnitureSundryProducts",
+				"CustomFurnitureArticles",
+				"Consignment",
 				"Service",
 				"NonMerchandiseStocked",
 				"Empties",

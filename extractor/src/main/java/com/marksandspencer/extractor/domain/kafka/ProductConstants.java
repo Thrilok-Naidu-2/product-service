@@ -134,6 +134,8 @@ public class ProductConstants {
         productTypes.put("Z021", ProductEnums.ProductType.HOSPITALITY_DUMMY_COUPON);
         productTypes.put("Z022", ProductEnums.ProductType.DUMMY_ART_FOR_ART_HIERAR);
         productTypes.put("Z023", ProductEnums.ProductType.FURNITURE_SUNDRY_ARTICLES);
+        productTypes.put("Z024", ProductEnums.ProductType.CUSTOM_FURNITURE_ARTICLES);
+        productTypes.put("Z025", ProductEnums.ProductType.CONSIGNMENT);
         productTypes.put("ZDIN", ProductEnums.ProductType.SERVICE);
         productTypes.put("ZN01", ProductEnums.ProductType.NON_MERCHANDISE_STOCKED);
         productTypes.put("ZN03", ProductEnums.ProductType.EMPTIES);
