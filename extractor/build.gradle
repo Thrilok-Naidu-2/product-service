@@ -48,7 +48,7 @@ dependencies {
 
 
     testCompile group: 'de.flapdoodle.embed', name: 'de.flapdoodle.embed.mongo', version: '2.1.1'
-    testCompile "com.marksandspencer:junit-container-extension:1.0.5"
+    testCompile "com.marksandspencer:junit-container-extension:2.0.0"
 
     acceptanceTestCompile group: 'org.springframework.boot', name: 'spring-boot-starter-artemis', version: '2.1.1.RELEASE'
     acceptanceTestCompile group: 'org.apache.activemq', name: 'artemis-jms-server', version: '2.6.3'

@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.referencedata.persistence;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.referencedata.AttributeValue;
 import com.marksandspencer.extractor.domain.persistence.referencedata.AttributeValueDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.FlexibleAttribute;
