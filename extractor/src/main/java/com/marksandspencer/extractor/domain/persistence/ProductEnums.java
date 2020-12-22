@@ -251,7 +251,7 @@ public class ProductEnums {
 		DUMMY_ART_FOR_ART_HIERAR("DummyProductForProductHierarchy"),
 		FURNITURE_SUNDRY_ARTICLES("FurnitureSundryProducts"),
 		CUSTOM_FURNITURE_ARTICLES("CustomFurnitureArticles"),
-        CONSIGNMENT("Consignment"),
+        	CONSIGNMENT("Consignment"),
 		SERVICE("Service"),
 		NON_MERCHANDISE_STOCKED("NonMerchandiseStocked"),
 		EMPTIES("Empties"),
