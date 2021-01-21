@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.kafka.Product;
+import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
@@ -16,16 +16,16 @@ public class KafkaMessageHandler {
 	private KafkaMessageParser kafkaMessageParser;
 
 	@Autowired
-	private DataIntegrityHandler dataIntegrityHandler;
+	private EventHandler eventHandler;
 
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public void process(final ConsumerRecord<?, ?> record) {
 		try {
-			Product product = kafkaMessageParser.unmarshalProductMessage(record);
+			RawProductEvent rawProductEvent = kafkaMessageParser.unmarshalProductMessage(record);
 			logger.info("Message Parsed successfully.");
-			process(product);
+			process(rawProductEvent);
 		} catch (Exception e) {
 			logger.error("Processing message failed.", e);
 		} finally {
@@ -33,11 +33,12 @@ public class KafkaMessageHandler {
 		}
 	}
 
-	public void process(final Product message) {
-		logWithMessageId(message);
-		logWithIDocNumber(message);
+	public void process(final RawProductEvent message) {
+		Product product = message.getFulldocument();
+		logWithMessageId(product);
+		logWithIDocNumber(product);
 		logger.info("Processing message.");
-		dataIntegrityHandler.processMessage(message);
+		eventHandler.process(message);
 	}
 
 	private void logWithMessageId(final Product product) {

@@ -30,7 +30,8 @@ logging:
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  topic: i0016_event
+  raw-event-topic: i0016_event
+  all-event-topic: es_events_products_all_v1x00
   group: local_i0016eventextractor_1
   concurrency: 2
   handler:

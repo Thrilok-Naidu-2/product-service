@@ -1,0 +1,138 @@
+package com.marksandspencer.extractor.domain.kafka;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+
+import java.time.Instant;
+import java.util.List;
+
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
+public class RawProductEvent {
+
+	private String _data;
+
+	private Product fulldocument;
+
+	private String operationType;
+
+	private DocumentKey documentKey;
+
+	public String get_data() {
+		return _data;
+	}
+
+	public void set_data(final String _data) {
+		this._data = _data;
+	}
+
+	public Product getFulldocument() {
+		return fulldocument;
+	}
+
+	public void setFulldocument(final Product fulldocument) {
+		this.fulldocument = fulldocument;
+	}
+
+	public String getOperationType() {
+		return operationType;
+	}
+
+	public void setOperationType(final String operationType) {
+		this.operationType = operationType;
+	}
+
+	public DocumentKey getDocumentKey() {
+		return documentKey;
+	}
+
+	public void setDocumentKey(final DocumentKey documentKey) {
+		this.documentKey = documentKey;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+		RawProductEvent that = (RawProductEvent) o;
+		return new EqualsBuilder()
+				.append(_data, that._data)
+				.append(fulldocument, that.fulldocument)
+				.append(operationType, that.operationType)
+				.append(documentKey, that.documentKey)
+				.isEquals();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(_data)
+				.append(fulldocument)
+				.append(operationType)
+				.append(documentKey)
+				.toHashCode();
+	}
+
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("_data", _data)
+				.append("fulldocument", fulldocument)
+				.append("operationType", operationType)
+				.append("documentKey", documentKey)
+				.toString();
+	}
+
+	@JsonInclude(JsonInclude.Include.NON_EMPTY)
+	public static class DocumentKey {
+		private String _id;
+
+		public String get_id() {
+			return _id;
+		}
+
+		public void set_id(final String _id) {
+			this._id = _id;
+		}
+
+		@Override
+		public boolean equals(Object o) {
+			if (this == o) {
+				return true;
+			}
+			if (o == null || getClass() != o.getClass()) {
+				return false;
+			}
+			DocumentKey that = (DocumentKey) o;
+			return new EqualsBuilder()
+					.append(_id, that._id)
+					.isEquals();
+		}
+
+		@Override
+		public int hashCode() {
+			return new HashCodeBuilder(17, 37)
+					.append(_id)
+					.toHashCode();
+		}
+
+		@Override
+		public String toString() {
+			return new ToStringBuilder(this)
+					.append("_id", _id)
+					.toString();
+		}
+	}
+
+}
+

@@ -1,0 +1,183 @@
+package com.marksandspencer.extractor.domain.event;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+
+import java.time.Instant;
+
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
+public class ProductEvent {
+
+	private String id;
+	private String datacontenttype;
+	private String source;
+	private String specversion;
+	private String subject;
+	private Instant time;
+	private String type;
+	private Data data;
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(final String id) {
+		this.id = id;
+	}
+
+	public String getDatacontenttype() {
+		return datacontenttype;
+	}
+
+	public void setDatacontenttype(final String datacontenttype) {
+		this.datacontenttype = datacontenttype;
+	}
+
+	public String getSource() {
+		return source;
+	}
+
+	public void setSource(final String source) {
+		this.source = source;
+	}
+
+	public String getSpecversion() {
+		return specversion;
+	}
+
+	public void setSpecversion(final String specversion) {
+		this.specversion = specversion;
+	}
+
+	public String getSubject() {
+		return subject;
+	}
+
+	public void setSubject(final String subject) {
+		this.subject = subject;
+	}
+
+	public Data getData() {
+		return data;
+	}
+
+	public void setData(final Data data) {
+		this.data = data;
+	}
+
+	public Instant getTime() {
+		return time;
+	}
+
+	public void setTime(final Instant time) {
+		this.time = time;
+	}
+
+	public String getType() {
+		return type;
+	}
+
+	public void setType(final String type) {
+		this.type = type;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+		ProductEvent that = (ProductEvent) o;
+		return new EqualsBuilder()
+				.append(id, that.id)
+				.append(data, that.data)
+				.append(datacontenttype, that.datacontenttype)
+				.append(source, that.source)
+				.append(specversion, that.specversion)
+				.append(subject, that.subject)
+				.append(time, that.time)
+				.append(type, that.type)
+				.isEquals();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(id)
+				.append(data)
+				.append(datacontenttype)
+				.append(source)
+				.append(specversion)
+				.append(subject)
+				.append(time)
+				.append(type)
+				.toHashCode();
+	}
+
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("id", id)
+				.append("data", data)
+				.append("datacontenttype", datacontenttype)
+				.append("source",source)
+				.append("specversion",specversion)
+				.append("subject", subject)
+				.append("time",time)
+				.append("type", type)
+
+				.toString();
+	}
+
+
+	@JsonInclude(JsonInclude.Include.NON_EMPTY)
+	public static class Data {
+		private Product product;
+
+		public Product getProduct() {
+			return product;
+		}
+
+		public void setProduct(final Product product) {
+			this.product = product;
+		}
+
+		@Override
+		public boolean equals(Object o) {
+			if (this == o) {
+				return true;
+			}
+			if (o == null || getClass() != o.getClass()) {
+				return false;
+			}
+			Data that = (Data) o;
+			return new EqualsBuilder()
+					.append(product, that.product)
+					.isEquals();
+		}
+
+		@Override
+		public int hashCode() {
+			return new HashCodeBuilder(17, 37)
+					.append(product)
+					.toHashCode();
+		}
+
+		@Override
+		public String toString() {
+			return new ToStringBuilder(this)
+					.append("product", product)
+					.toString();
+		}
+
+
+
+	}
+
+
+}

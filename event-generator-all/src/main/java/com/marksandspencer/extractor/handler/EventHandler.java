@@ -1,13 +1,8 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.Product;
-import com.marksandspencer.extractor.domain.Version;
-import com.marksandspencer.extractor.domain.enums.ChangeTypeEnums;
-import com.marksandspencer.extractor.domain.event.Event;
-import com.marksandspencer.extractor.domain.event.EventEnums;
-import com.marksandspencer.extractor.domain.event.ProductStatusEvent;
+import com.marksandspencer.extractor.domain.event.ProductEvent;
+import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
-import com.marksandspencer.extractor.repository.FailedProductStatusEventRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,10 +10,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Component
 public class EventHandler {
@@ -33,67 +25,54 @@ public class EventHandler {
 
 	private final KafkaMessageSender kafkaMessageSender;
 
-	private static final String PATH_TO_RESOURCE = "/api/products/v1/details/id/";
+	private static final String CONTENT_TYPE = "application/json";
+
+	private static final String SOURCE = "/api/products/v1";
+
+	private static final String SUBJECT = "/api/products/v1/id/";
+
+
+	private static final String SPEC_VERSION = "1.0";
+
+	private static final String TYPE = "enterpriseservices.product.all";
 
 	@Autowired
-	public EventHandler(final KafkaMessageSender kafkaMessageSender, FailedProductStatusEventRepository failedProductStatusEventRepository) {
+	public EventHandler(final KafkaMessageSender kafkaMessageSender) {
 		this.kafkaMessageSender = kafkaMessageSender;
-		this.failedProductStatusEventRepository = failedProductStatusEventRepository;
 	}
 
-	public void process(final Product product) {
+	public void process(final RawProductEvent rawProductEvent) {
 		if (sendStatusEvent) {
-			final Event productStatusEvent = buildEvent(product);
+			final ProductEvent productEvent = buildEvent(rawProductEvent);
 			try {
-				logger.info("Sending Product Status Event to Kafka :" + productStatusEvent.toString());
-				kafkaMessageSender.sendMessage(productStatusEvent);
+				logger.info("Sending Product Event to Kafka :" + productEvent.toString());
+				kafkaMessageSender.sendMessage(productEvent);
 			} catch (Exception e) {
-				pushEventToBackoutCollection((ProductStatusEvent) productStatusEvent);
-				logger.error("Error occurred while sending Product Status Event. Event pushed to backout collection.");
+				logger.error("Error occurred while sending Product Status Event.");
 			}
 		}
 	}
 
-	public ProductStatusEvent buildEvent(Product product) {
-		ProductStatusEvent productStatusEvent = new ProductStatusEvent();
+	public ProductEvent buildEvent(RawProductEvent rawProductEvent) {
+		ProductEvent productEvent = new ProductEvent();
 		UUID eventId = UUID.randomUUID();
-		productStatusEvent.setEventId(eventId.toString());
-		productStatusEvent.setEventName(EventEnums.PRODUCT_STATUS_EVENT.value());
-		productStatusEvent.setEventType(ChangeTypeEnums.UPDATE.value());
-		productStatusEvent.setEventTime(Instant.now());
+		RawProductEvent.DocumentKey documentKey = rawProductEvent.getDocumentKey();
 
-		ProductStatusEvent.EventMessage eventMessage = new ProductStatusEvent.EventMessage();
-		eventMessage.setProductId(product.getProductId());
-		eventMessage.setAssortmentListType(product.getAssortmentListType().value());
-		eventMessage.setStatus(product.getStatus());
-		eventMessage.setLastUpdatedSource(product.getLastUpdatedSource());
-		List<ProductStatusEvent.Version> versions = product.getVersion().stream().map(version -> createVersion(version)).collect(Collectors.toList());
+		if(documentKey != null) {
+			productEvent.setId(documentKey.get_id());
+		}
+		productEvent.setDatacontenttype(CONTENT_TYPE);
+		productEvent.setSource(SOURCE);
+		productEvent.setSpecversion(SPEC_VERSION);
+		productEvent.setSubject(SUBJECT + rawProductEvent.get_data());
+		productEvent.setType(TYPE);
+		productEvent.setTime(Instant.now());
 
-		eventMessage.setVersion(versions);
-
-		List<ProductStatusEvent.EventMessage> eventMessages = new ArrayList<>();
-		eventMessages.add(eventMessage);
-
-		productStatusEvent.setEventMessages(eventMessages);
-
-		productStatusEvent.setEventUrl(generateUri(product));
-
-		return productStatusEvent;
+		return productEvent;
 	}
 
-	private String generateUri(final Product product) {
-		final String apiKey = baseUrl + PATH_TO_RESOURCE + product.getProductId();
-		return apiKey;
-	}
 
-	private ProductStatusEvent.Version createVersion(Version version) {
-		ProductStatusEvent.Version versionInfo = new ProductStatusEvent.Version();
-		versionInfo.setBarcodes(version.getBarcodes());
-		versionInfo.setVersion(version.getVersion());
-		return versionInfo;
-	}
 
-	private void pushEventToBackoutCollection(ProductStatusEvent productStatusEvent) {
-		failedProductStatusEventRepository.save(productStatusEvent);
-	}
+
+
 }

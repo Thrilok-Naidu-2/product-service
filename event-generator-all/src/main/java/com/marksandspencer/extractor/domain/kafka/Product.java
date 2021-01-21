@@ -75,7 +75,7 @@ public class Product {
      * the entire product object.
      */
     @JsonProperty
-    private String productId;
+    private String _id;
 
     @JsonProperty
     private String messageId;

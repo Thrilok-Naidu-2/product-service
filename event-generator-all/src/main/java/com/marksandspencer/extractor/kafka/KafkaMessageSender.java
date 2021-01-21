@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.domain.event.Event;
+import com.marksandspencer.extractor.domain.event.ProductEvent;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.clients.producer.RecordMetadata;
@@ -17,7 +18,7 @@ public class KafkaMessageSender {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${kafka.statusEvent.topic}")
+	@Value("${kafka.all-event-topic}")
 	private String topic;
 
 	private final KafkaProducer kafkaProducer;
@@ -27,10 +28,10 @@ public class KafkaMessageSender {
 		this.kafkaProducer = kafkaProducer;
 	}
 
-	public Event sendMessage(final Event event) throws Exception {
+	public ProductEvent sendMessage(final ProductEvent productEvent) throws Exception {
 		try {
-			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", event, topic);
-			Future<RecordMetadata> record = kafkaProducer.send(new ProducerRecord(topic, event));
+			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", productEvent, topic);
+			Future<RecordMetadata> record = kafkaProducer.send(new ProducerRecord(topic, productEvent));
 			RecordMetadata messageMetaData = record.get();
 			logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
 			kafkaProducer.flush();
@@ -38,6 +39,6 @@ public class KafkaMessageSender {
 			logger.error("Kafka processing failed: " + exception.getMessage());
 			throw exception;
 		}
-		return event;
+		return productEvent;
 	}
 }
