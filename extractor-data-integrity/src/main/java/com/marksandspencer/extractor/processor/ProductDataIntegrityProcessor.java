@@ -3,7 +3,9 @@ package com.marksandspencer.extractor.processor;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.ArticleFromSap;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.domain.persistence.DeletedProduct;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.repository.DeletedProductRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 import com.marksandspencer.helper.product.ParserUtils;
@@ -29,6 +31,9 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 	@Autowired
 	ProductRepository productRepository;
+
+	@Autowired
+	DeletedProductRepository deletedProductRepository;
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -69,6 +74,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		reconcileIDocDetails(mdInterface, iDocsListFromMongo, iDocsListFromSap, fullArticleListFromSap, dataIntegrityResult);
 		reconcileSingleOrSalesSetArticles(singleOrSSarticleListFromSap, singleOrSalesSetArticleListFromMongo, dataIntegrityResult, getFullSingleOrSSArticleFromSap(mdInterface));
 		reconcileVariantArticles(variantArticleListFromSap, varArticleListFromMongo, dataIntegrityResult, getFullVariantArticleFromSap(mdInterface));
+		reconcileStatusOfDeletedArticles(dataIntegrityResult, mdInterface);
 		return dataIntegrityResult;
 	}
 
@@ -87,9 +93,18 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 			validArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !validArticleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
 		}
 
+		List<DeletedProduct> deletedProductList = deletedProductRepository.findAllByProductIdIn(difference);
+		List<String> deletedProductIds = deletedProductList.stream().map(product -> product.getProductId()).distinct().collect(Collectors.toList());
+		difference.removeAll(deletedProductIds);
+
+		List<DataIntegrityResult.DeletedProduct> deletedProductLists = new ArrayList<>();
+		deletedProductIds.stream().forEach(id -> createDeletedProductList(id, deletedProductLists));
+
+
 		dataIntegrityResult.setSingleOrSSArticleCountInSap(articleListFromSap.size());
 		dataIntegrityResult.setSingleOrSSArticleCountInMongo(validArticleListFromMongo.size());
 		dataIntegrityResult.setAdditionalSingleOrSSArticlesInSap(difference);
+		dataIntegrityResult.setDeletedSingleOrSSArticles(deletedProductLists);
 	}
 
 	private void reconcileVariantArticles(final List<String> articleListFromSap, final List<String> variantArticleListFromMongo, final DataIntegrityResult dataIntegrityResult, final List<Product> fullVariantListFromSap) {
@@ -108,10 +123,18 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 			validArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !validArticleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
 		}
 
+		List<DeletedProduct> deletedProductList = deletedProductRepository.findAllByProductIdIn(difference);
+		List<String> deletedProductIds = deletedProductList.stream().map(product -> product.getProductId()).distinct().collect(Collectors.toList());
+		difference.removeAll(deletedProductIds);
+
+		List<DataIntegrityResult.DeletedProduct> deletedProductLists = new ArrayList<>();
+		deletedProductIds.stream().forEach(id -> createDeletedProductList(id, deletedProductLists));
+
 		dataIntegrityResult.setVarArticleCountInSap(articleListFromSap.size());
 		dataIntegrityResult.setVarArticleCountInMongo(validArticleListFromMongo.size());
 
 		dataIntegrityResult.setAdditionalVarArticlesInSap(difference);
+		dataIntegrityResult.setDeletedVarArticles(deletedProductLists);
 	}
 
 	/**
@@ -242,6 +265,44 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		articlesFromMongo.forEach(articleFromMongo -> distinctProductListFromSap.stream().filter(articleFromSap -> articleFromMongo.getProductId().equals(articleFromSap.getProductId()) && articleFromMongo.getLastUpdatedSource().compareTo(articleFromSap.getLastUpdatedSource()) >= 0)
 				.map(product1 -> articleFromMongo).forEach(updatedProducts::add));
 		return updatedProducts;
+	}
+
+	private void createDeletedProductList(String id, List<DataIntegrityResult.DeletedProduct> deletedProductLists) {
+		DataIntegrityResult.DeletedProduct deletedProduct = new DataIntegrityResult.DeletedProduct();
+		deletedProduct.setProductId(id);
+		deletedProductLists.add(deletedProduct);
+	}
+
+	private void reconcileStatusOfDeletedArticles(DataIntegrityResult dataIntegrityResult, I0882Message.MdInterface mdInterface) {
+		if (dataIntegrityResult.getDeletedSingleOrSSArticles().size() != 0) {
+			dataIntegrityResult.getDeletedSingleOrSSArticles().forEach(deletedProduct -> deletedProduct.setStatus(getStatusOfSingleOrSSArticle(deletedProduct.getProductId(), mdInterface)));
+		}
+
+		if (dataIntegrityResult.getDeletedVarArticles().size() != 0) {
+			dataIntegrityResult.getDeletedVarArticles().forEach(deletedProduct -> deletedProduct.setStatus(getStatusOfVarArticle(deletedProduct.getProductId(), mdInterface)));
+		}
+	}
+
+	private String getStatusOfSingleOrSSArticle(String productId, I0882Message.MdInterface mdInterface) {
+		for (I0882Message.MdInterfaceItem mdInterfaceItem : mdInterface.getMdInterfaceItems()) {
+			if (mdInterfaceItem.getArticleNumber().equals(productId) && STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus())) {
+				return mdInterfaceItem.getCreationStatus();
+			}
+		}
+		return null;
+	}
+
+	private String getStatusOfVarArticle(String productId, I0882Message.MdInterface mdInterface) {
+		for (I0882Message.MdInterfaceItem mdInterfaceItem : mdInterface.getMdInterfaceItems()) {
+			if (mdInterfaceItem.getMdArtVariants() != null) {
+				for (I0882Message.MdArtVariant mdArtVariant : mdInterfaceItem.getMdArtVariants()) {
+					if (mdArtVariant.getVariantArticle().equals(productId) && STATUS_CODES_AVAILABLE.contains(mdArtVariant.getCreationStatus())) {
+						return mdArtVariant.getCreationStatus();
+					}
+				}
+			}
+		}
+		return null;
 	}
 }
 
