@@ -9,6 +9,7 @@ import com.marksandspencer.extractor.repository.DeletedProductRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 import com.marksandspencer.helper.product.ParserUtils;
+import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -289,7 +290,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				return mdInterfaceItem.getCreationStatus();
 			}
 		}
-		return null;
+		return StringUtils.EMPTY;
 	}
 
 	private String getStatusOfVarArticle(String productId, I0882Message.MdInterface mdInterface) {
@@ -302,7 +303,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				}
 			}
 		}
-		return null;
+		return StringUtils.EMPTY;
 	}
 }
 
