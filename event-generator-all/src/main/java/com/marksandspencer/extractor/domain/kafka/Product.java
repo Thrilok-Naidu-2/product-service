@@ -5,15 +5,38 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.domain.Barcodes;
+import com.marksandspencer.extractor.domain.BillOfMaterial;
+import com.marksandspencer.extractor.domain.Colour;
+import com.marksandspencer.extractor.domain.ConsumerInformation;
+import com.marksandspencer.extractor.domain.Customs;
+import com.marksandspencer.extractor.domain.DeliveryData;
+import com.marksandspencer.extractor.domain.DemandPlanning;
+import com.marksandspencer.extractor.domain.Description;
+import com.marksandspencer.extractor.domain.FreshChilled;
+import com.marksandspencer.extractor.domain.Hierarchies;
+import com.marksandspencer.extractor.domain.LegacySize;
+import com.marksandspencer.extractor.domain.Pack;
+import com.marksandspencer.extractor.domain.ProductGroups;
+import com.marksandspencer.extractor.domain.ProductHierarchy;
+import com.marksandspencer.extractor.domain.ProductLife;
+import com.marksandspencer.extractor.domain.ProductProperties;
+import com.marksandspencer.extractor.domain.ProductRestrictions;
+import com.marksandspencer.extractor.domain.ProductSeason;
+import com.marksandspencer.extractor.domain.Size;
+import com.marksandspencer.extractor.domain.StoreDisplaySales;
+import com.marksandspencer.extractor.domain.StrokeDescription;
+import com.marksandspencer.extractor.domain.Supplier;
+import com.marksandspencer.extractor.domain.Tax;
+import com.marksandspencer.extractor.domain.Version;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
-import com.marksandspencer.extractor.domain.kafka.ProductEnums.TextDescType;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-
+import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -121,7 +144,7 @@ public class Product {
     private ProductEnums.ProductCategory productCategory;
 
     @JsonProperty
-    private Map<ProductEnums.BarcodeType, String> barcodes;
+    private Barcodes barcodes;
 
     @JsonProperty
     private String status;
@@ -167,7 +190,7 @@ public class Product {
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private List<Product.Description> productDescriptions;
+    private List<Description> productDescriptions;
 
     @JsonProperty
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -271,12 +294,12 @@ public class Product {
         this.pack = pack;
     }
 
-    public String getProductId() {
-        return productId;
+    public String get_id() {
+        return _id;
     }
 
-    public void setProductId(final String productId) {
-        this.productId = productId;
+    public void set_id(final String _id) {
+        this._id = _id;
     }
 
     public LocalDate getCreatedOn() {
@@ -375,12 +398,12 @@ public class Product {
         this.productCategory = productCategory;
     }
 
-    public Map<ProductEnums.BarcodeType, String> getBarcodes() {
+    public Barcodes getBarcodes() {
         return barcodes;
     }
 
-    public void setBarcodes(final Map<ProductEnums.BarcodeType, String> barcode) {
-        this.barcodes = barcode;
+    public void setBarcodes(final Barcodes barcodes) {
+        this.barcodes = barcodes;
     }
 
     public String getStatus() {
@@ -667,7 +690,7 @@ public class Product {
         return new EqualsBuilder()
                 .append(barcodeIndicator, product.barcodeIndicator)
                 .append(isEcomExclusive, product.isEcomExclusive)
-                .append(productId, product.productId)
+                .append(_id, product._id)
                 .append(messageId, product.messageId)
                 .append(sourceTransactionId, product.sourceTransactionId)
                 .append(offset, product.offset)
@@ -720,7 +743,7 @@ public class Product {
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(productId)
+                .append(_id)
                 .append(messageId)
                 .append(sourceTransactionId)
                 .append(offset)
@@ -775,7 +798,7 @@ public class Product {
     @Override
     public String toString() {
         return new ToStringBuilder(this)
-                .append("productId", productId)
+                .append("productId", _id)
                 .append("messageId", messageId)
                 .append("sourceTransactionId", sourceTransactionId)
                 .append("offset", offset)
@@ -827,431 +850,5 @@ public class Product {
                 .toString();
     }
 
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    public static class DemandPlanning {
 
-        @JsonProperty
-        private String country;
-
-        @JsonProperty
-        private ProductEnums.DemandPlanningStatus demandPlanningStatus;
-
-        @JsonProperty
-        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-        private LocalDate activationDate;
-
-        @JsonProperty
-        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-        private LocalDate activeForOrderingStart;
-
-        @JsonProperty
-        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-        private LocalDate activeForOrderingEnd;
-
-        @JsonProperty
-        private String salesProfile;
-
-        @JsonProperty
-        private String salesProfileDesc;
-
-        public LocalDate getActiveForOrderingStart() {
-            return activeForOrderingStart;
-        }
-
-        public void setActiveForOrderingStart(final LocalDate activeForOrderingStart) {
-            this.activeForOrderingStart = activeForOrderingStart;
-        }
-
-        public LocalDate getActiveForOrderingEnd() {
-            return activeForOrderingEnd;
-        }
-
-        public void setActiveForOrderingEnd(final LocalDate activeForOrderingEnd) {
-            this.activeForOrderingEnd = activeForOrderingEnd;
-        }
-
-        public String getCountry() {
-            return country;
-        }
-
-        public void setCountry(String country) {
-            this.country = country;
-        }
-
-        public ProductEnums.DemandPlanningStatus getDemandPlanningStatus() {
-            return demandPlanningStatus;
-        }
-
-        public void setDemandPlanningStatus(ProductEnums.DemandPlanningStatus demandPlanningStatus) {
-            this.demandPlanningStatus = demandPlanningStatus;
-        }
-
-        public LocalDate getActivationDate() {
-            return activationDate;
-        }
-
-        public void setActivationDate(LocalDate activationDate) {
-            this.activationDate = activationDate;
-        }
-
-        public String getSalesProfile() {
-            return salesProfile; }
-
-        public void setSalesProfile(String salesProfile) {
-            this.salesProfile = salesProfile; }
-
-        public String getSalesProfileDesc() {
-            return salesProfileDesc; }
-
-        public void setSalesProfileDesc(String salesProfileDesc) {
-            this.salesProfileDesc = salesProfileDesc; }
-
-        @Override
-        public String toString() {
-            final StringBuffer sb = new StringBuffer("DemandPlanning{");
-            sb.append("country='").append(country).append('\'');
-            sb.append(", demandPlanningStatus=").append(demandPlanningStatus);
-            sb.append(", activationDate=").append(activationDate);
-            sb.append(", salesProfile='").append(salesProfile).append('\'');
-            sb.append(", salesProfileDesc='").append(salesProfileDesc).append('\'');
-            sb.append(", activeForOrderingStart='").append(activeForOrderingStart).append('\'');
-            sb.append(", activeForOrderingEnd='").append(activeForOrderingEnd).append('\'');
-
-            sb.append('}');
-            return sb.toString();
-        }
-    }
-
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    public static class Description {
-
-        @JsonProperty
-        @JsonInclude(JsonInclude.Include.NON_EMPTY)
-        private TextDescType textDescType;
-
-        @JsonProperty
-        private String textDesc;
-
-        @JsonProperty
-        private String textLanguage;
-
-        public TextDescType getTextDescType() {
-            return textDescType;
-        }
-
-        public void setTextDescType(final TextDescType textDescType) {
-            this.textDescType = textDescType;
-        }
-
-        public String getTextDesc() {
-            return textDesc;
-        }
-
-        public void setTextDesc(final String textDesc) {
-            this.textDesc = textDesc;
-        }
-
-        public String getTextLanguage() {
-            return textLanguage;
-        }
-
-        public void setTextLanguage(final String textLanguage) {
-            this.textLanguage = textLanguage;
-        }
-
-
-        @Override
-        public boolean equals(final Object o) {
-            if (this == o) {
-                return true;
-            }
-            if (!(o instanceof Description)) {
-                return false;
-            }
-
-            final Description that = (Description) o;
-
-            if (getTextDescType() != that.getTextDescType()) {
-                return false;
-            }
-            if (!getTextDesc().equals(that.getTextDesc())) {
-                return false;
-            }
-            return getTextLanguage().equals(that.getTextLanguage());
-        }
-
-        @Override
-        public int hashCode() {
-            int result = getTextDescType().hashCode();
-            result = 31 * result + getTextDesc().hashCode();
-            result = 31 * result + getTextLanguage().hashCode();
-            return result;
-        }
-
-        @Override
-        public String toString() {
-            return "Description{"
-                    + "textDescType="
-                    + textDescType
-                    + ", textDesc='" + textDesc + '\''
-                    + ", textLanguage='" + textLanguage + '\''
-                    + '}';
-        }
-    }
-
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    public static class ProductLife {
-
-        @JsonProperty
-        private ProductEnums.PeriodIndicatorEnum periodIndicator;
-
-        @JsonProperty
-        private String totalShelfLife;
-
-        public ProductEnums.PeriodIndicatorEnum getPeriodIndicator() {
-            return periodIndicator;
-        }
-
-        public void setPeriodIndicator(final ProductEnums.PeriodIndicatorEnum periodIndicator) {
-            this.periodIndicator = periodIndicator;
-        }
-
-        public String getTotalShelfLife() {
-            return totalShelfLife;
-        }
-
-        public void setTotalShelfLife(final String totalShelfLife) {
-            this.totalShelfLife = totalShelfLife;
-        }
-
-        @Override
-        public boolean equals(final Object o) {
-            if (this == o) {
-                return true;
-            }
-
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-
-            final ProductLife that = (ProductLife) o;
-
-            return new EqualsBuilder()
-                    .append(periodIndicator, that.periodIndicator)
-                    .append(totalShelfLife, that.totalShelfLife)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(periodIndicator)
-                    .append(totalShelfLife)
-                    .toHashCode();
-        }
-
-
-        @Override
-        public String toString() {
-            return new ToStringBuilder(this)
-                    .append("periodIndicator", periodIndicator)
-                    .append("totalShelfLife", totalShelfLife)
-                    .toString();
-        }
-    }
-
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    public static class Size {
-
-        @JsonProperty
-        private String primarySizeDesc;
-
-        @JsonProperty
-        private Integer primarySizePosition;
-
-        @JsonProperty
-        private String secondarySizeDesc;
-
-        @JsonProperty
-        private Integer secondarySizePosition;
-
-        public Size() {
-        }
-
-        public Size(final String primarySizeDesc, final Integer primarySizePosition, final String secondarySizeDesc, final Integer secondarySizePosition) {
-            this.primarySizeDesc = primarySizeDesc;
-            this.primarySizePosition = primarySizePosition;
-            this.secondarySizeDesc = secondarySizeDesc;
-            this.secondarySizePosition = secondarySizePosition;
-        }
-
-        public String getPrimarySizeDesc() {
-            return primarySizeDesc;
-        }
-
-        public void setPrimarySizeDesc(final String primarySizeDesc) {
-            this.primarySizeDesc = primarySizeDesc;
-        }
-
-        public Integer getPrimarySizePosition() {
-            return primarySizePosition;
-        }
-
-        public void setPrimarySizePosition(final Integer primarySizePosition) {
-            this.primarySizePosition = primarySizePosition;
-        }
-
-        public String getSecondarySizeDesc() {
-            return secondarySizeDesc;
-        }
-
-        public void setSecondarySizeDesc(final String secondarySizeDesc) {
-            this.secondarySizeDesc = secondarySizeDesc;
-        }
-
-        public Integer getSecondarySizePosition() {
-            return secondarySizePosition;
-        }
-
-        public void setSecondarySizePosition(final Integer secondarySizePosition) {
-            this.secondarySizePosition = secondarySizePosition;
-        }
-
-
-        @Override
-        public boolean equals(final Object o) {
-            if (this == o) {
-                return true;
-            }
-
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-
-            final Size size = (Size) o;
-
-            return new EqualsBuilder()
-                    .append(primarySizePosition, size.primarySizePosition)
-                    .append(primarySizeDesc, size.primarySizeDesc)
-                    .append(secondarySizeDesc, size.secondarySizeDesc)
-                    .append(secondarySizePosition, size.secondarySizePosition)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(primarySizeDesc)
-                    .append(primarySizePosition)
-                    .append(secondarySizeDesc)
-                    .append(secondarySizePosition)
-                    .toHashCode();
-        }
-
-        @Override
-        public String toString() {
-            return new ToStringBuilder(this)
-                    .append("primarySizeDesc", primarySizeDesc)
-                    .append("primarySizePosition", primarySizePosition)
-                    .append("secondarySizeDesc", secondarySizeDesc)
-                    .append("secondarySizePosition", secondarySizePosition)
-                    .toString();
-        }
-    }
-
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    public static class ConsumerInformation {
-
-        @JsonProperty
-        private Double alcoholPercentage;
-
-        @JsonProperty
-        private Double numberOfServings;
-
-        public Double getAlcoholPercentage() {
-            return alcoholPercentage;
-        }
-
-        public void setAlcoholPercentage(final Double alcoholPercentage) {
-            this.alcoholPercentage = alcoholPercentage;
-        }
-
-        public Double getNumberOfServings() {
-            return numberOfServings;
-        }
-
-        public void setNumberOfServings(Double numberOfServings) {
-            this.numberOfServings = numberOfServings;
-        }
-
-        @Override
-        public String toString() {
-            return new ToStringBuilder(this)
-                    .append("alcoholPercentage", alcoholPercentage)
-                    .append("numberOfServings", numberOfServings)
-                    .toString();
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-
-            if (o == null || getClass() != o.getClass()) return false;
-
-            ConsumerInformation that = (ConsumerInformation) o;
-
-            return new EqualsBuilder()
-                    .append(alcoholPercentage, that.alcoholPercentage)
-                    .append(numberOfServings, that.numberOfServings)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(alcoholPercentage)
-                    .append(numberOfServings)
-                    .toHashCode();
-        }
-    }
-
-    public static class Pack {
-
-        @JsonProperty
-        private String packID;
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-
-            Pack pack = (Pack) o;
-
-            return packID != null ? packID.equals(pack.packID) : pack.packID == null;
-        }
-
-        @Override
-        public int hashCode() {
-            return packID != null ? packID.hashCode() : 0;
-        }
-
-        public String getPackID() {
-
-            return packID;
-        }
-
-        public void setPackID(String packID) {
-            this.packID = packID;
-        }
-
-        @Override
-        public String toString() {
-            return "Pack{"
-                    + "packID='" + packID + '\''
-                    + '}';
-        }
-    }
 }

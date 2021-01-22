@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.factory;
 
 
 import com.marksandspencer.extractor.domain.enums.ProductCategory;
-import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.projection.SourceTransactionIdCount;
 import com.marksandspencer.helper.product.DataReconciliationHelper;

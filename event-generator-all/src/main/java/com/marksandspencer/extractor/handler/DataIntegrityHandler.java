@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
-import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.parser.I0882Parser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import org.slf4j.Logger;

@@ -19,6 +19,7 @@ public class ProductEvent {
 	private Instant time;
 	private String type;
 	private Data data;
+	private String idoc;
 
 	public String getId() {
 		return id;
@@ -84,6 +85,14 @@ public class ProductEvent {
 		this.type = type;
 	}
 
+	public String getIdoc() {
+		return idoc;
+	}
+
+	public void setIdoc(final String idoc) {
+		this.idoc = idoc;
+	}
+
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) {
@@ -102,6 +111,7 @@ public class ProductEvent {
 				.append(subject, that.subject)
 				.append(time, that.time)
 				.append(type, that.type)
+				.append(idoc, that.idoc)
 				.isEquals();
 	}
 
@@ -116,6 +126,7 @@ public class ProductEvent {
 				.append(subject)
 				.append(time)
 				.append(type)
+				.append(idoc)
 				.toHashCode();
 	}
 
@@ -130,7 +141,7 @@ public class ProductEvent {
 				.append("subject", subject)
 				.append("time",time)
 				.append("type", type)
-
+				.append("idoc", idoc)
 				.toString();
 	}
 

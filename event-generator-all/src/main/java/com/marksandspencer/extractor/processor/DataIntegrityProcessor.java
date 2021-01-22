@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
-import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 
 import java.time.Instant;
 

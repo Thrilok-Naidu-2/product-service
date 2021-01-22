@@ -1,27 +1,20 @@
 package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.event.ProductEvent;
+import com.marksandspencer.extractor.domain.kafka.Product;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
-import java.util.UUID;
 
 @Component
 public class EventHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-	@Value("${baseProductUrl}")
-	private String baseUrl;
-
-	@Value("${kafka.statusEvent.enabled}")
-	private boolean sendStatusEvent;
 
 	private final KafkaMessageSender kafkaMessageSender;
 
@@ -42,7 +35,10 @@ public class EventHandler {
 	}
 
 	public void process(final RawProductEvent rawProductEvent) {
-		if (sendStatusEvent) {
+
+		Product product = rawProductEvent.getFulldocument();
+		product.getAssortmentListType()
+
 			final ProductEvent productEvent = buildEvent(rawProductEvent);
 			try {
 				logger.info("Sending Product Event to Kafka :" + productEvent.toString());
@@ -50,12 +46,11 @@ public class EventHandler {
 			} catch (Exception e) {
 				logger.error("Error occurred while sending Product Status Event.");
 			}
-		}
+
 	}
 
 	public ProductEvent buildEvent(RawProductEvent rawProductEvent) {
 		ProductEvent productEvent = new ProductEvent();
-		UUID eventId = UUID.randomUUID();
 		RawProductEvent.DocumentKey documentKey = rawProductEvent.getDocumentKey();
 
 		if(documentKey != null) {
@@ -67,12 +62,61 @@ public class EventHandler {
 		productEvent.setSubject(SUBJECT + rawProductEvent.get_data());
 		productEvent.setType(TYPE);
 		productEvent.setTime(Instant.now());
+		com.marksandspencer.extractor.domain.event.Product fullProduct = mapProduct(rawProductEvent, productEvent);
+
+		ProductEvent.Data data = new ProductEvent.Data();
+		data.setProduct(fullProduct);
+		productEvent.setData(data);
 
 		return productEvent;
 	}
 
-
-
+	private com.marksandspencer.extractor.domain.event.Product mapProduct(final RawProductEvent rawProductEvent, final ProductEvent productEvent) {
+		Product product = rawProductEvent.getFulldocument();
+		productEvent.setIdoc(product.getSourceTransactionId());
+		com.marksandspencer.extractor.domain.event.Product fullProduct = new com.marksandspencer.extractor.domain.event.Product();
+		fullProduct.setProductId(product.get_id());
+		fullProduct.setParentProductId(product.getParentProductId());
+		fullProduct.setLegacyProductId(product.getLegacyProductId());
+		fullProduct.setProductType(product.getProductType());
+		fullProduct.setMerchandiseCat(product.getMerchandiseCat());
+		fullProduct.setBarcodes(product.getBarcodes());
+		fullProduct.setStatus(product.getStatus());
+		fullProduct.setBrandId(product.getBrandId());
+		fullProduct.setBrandDesc(product.getBrandDesc());
+		fullProduct.setAssortmentListType(product.getAssortmentListType());
+		fullProduct.setStrokeNumber(product.getStrokeNumber());
+		fullProduct.setHierarchyLevel8(product.getHierarchyLevel8());
+		fullProduct.setColourCode(product.getColourCode());
+		fullProduct.setBarcodeIndicator(product.isBarcodeIndicator());
+		fullProduct.setColourDesc(product.getColourDesc());
+		fullProduct.setCustoms(product.getCustoms());
+		fullProduct.setProductDescriptions(product.getProductDescriptions());
+		fullProduct.setConsumerInformation(product.getConsumerInformation());
+		fullProduct.setProductRestrictions(product.getProductRestrictions());
+		fullProduct.setSize(product.getSize());
+		fullProduct.setLegacySize(product.getLegacySize());
+		fullProduct.setColours(product.getColours());
+		fullProduct.setSeason(product.getSeason());
+		fullProduct.setEcomExclusive(product.isEcomExclusive());
+		fullProduct.setProductLife(product.getProductLife());
+		fullProduct.setBaseTradeItemFormat(product.getBaseTradeItemFormat());
+		fullProduct.setDemandPlanning(product.getDemandPlanning());
+		fullProduct.setVersion(product.getVersion());
+		fullProduct.setGroups(product.getGroups());
+		fullProduct.setTax(product.getTax());
+		fullProduct.setStrokeDesc(product.getStrokeDesc());
+		fullProduct.setStoreDisplaySales(product.getStoreDisplaySales());
+		fullProduct.setSuspendedDate(product.getSuspendedDate());
+		fullProduct.setSuppliers(product.getSuppliers());
+		fullProduct.setPack(product.getPack());
+		fullProduct.setProperties(product.getProperties());
+		fullProduct.setProperties(product.getProperties());
+		fullProduct.setHierarchies(product.getHierarchies());
+		fullProduct.setBoms(product.getBoms());
+		fullProduct.setProductHierarchies(product.getProductHierarchies());
+		return fullProduct;
+	}
 
 
 }

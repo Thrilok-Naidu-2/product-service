@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.constants.DataIntegrityConstants;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
-import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.processor.DataIntegrityProcessor;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 import com.marksandspencer.utils.xstream.CommonUtils;

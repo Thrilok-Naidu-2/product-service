@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.kafka;
 
-import com.marksandspencer.extractor.domain.event.Event;
 import com.marksandspencer.extractor.domain.event.ProductEvent;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerRecord;
