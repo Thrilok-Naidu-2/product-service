@@ -92,6 +92,22 @@
                             <BSTAT>05</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934222</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070300</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060000122</ARTICLE>
+                            <BSTAT>05</BSTAT>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934223</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070300</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060000123</ARTICLE>
+                            <BSTAT>08</BSTAT>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934286</IDOC_NO>
                             <CREDAT>20180122</CREDAT>
                             <CRETIM>070300</CRETIM>
@@ -319,6 +335,14 @@
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020031060005</VARIANT>
                                 <VAR_BSTAT>05</VAR_BSTAT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020031060006</VARIANT>
+                                <VAR_BSTAT>05</VAR_BSTAT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020031060007</VARIANT>
+                                <VAR_BSTAT>08</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">

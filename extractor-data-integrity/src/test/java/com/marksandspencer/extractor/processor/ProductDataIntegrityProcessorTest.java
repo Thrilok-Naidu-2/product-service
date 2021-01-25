@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.processor;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.factory.DataIntegrityResultFactory;
+import com.marksandspencer.extractor.repository.DeletedProductRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
@@ -44,6 +45,9 @@ public class ProductDataIntegrityProcessorTest {
 	private ProductRepository productRepository;
 
 	@Autowired
+	private DeletedProductRepository deletedProductRepository;
+
+	@Autowired
 	public EmbeddedKafkaBroker embeddedKafka;
 
 	public static I0882Message productMessage;
@@ -59,12 +63,14 @@ public class ProductDataIntegrityProcessorTest {
 	@AfterEach
 	public void tearUp() {
 		productRepository.deleteAll();
+		deletedProductRepository.deleteAll();
 	}
 
 	@Test
 	public void testDataIntegrityResult() {
 
 		productRepository.saveAll(DataIntegrityResultFactory.createProductData());
+		deletedProductRepository.saveAll(DataIntegrityResultFactory.createDeletedProductData());
 		productMessage = I0882MessageCreator.createBareMinimumI0882MessageForI0016();
 		mdInterface = I0882MessageCreator.getMdInterface(productMessage, 0);
 
@@ -72,14 +78,17 @@ public class ProductDataIntegrityProcessorTest {
 
 		Assertions.assertEquals(5, dataIntegrityResult.getiDocCountInMongo());
 		Assertions.assertEquals(9371, dataIntegrityResult.getiDocCountInSap());
-		Assertions.assertEquals(32, dataIntegrityResult.getAdditionalIDocsInSap().size());
+		Assertions.assertEquals(33, dataIntegrityResult.getAdditionalIDocsInSap().size());
 
-		Assertions.assertEquals(16, dataIntegrityResult.getVarArticleCountInSap());
+		Assertions.assertEquals(17, dataIntegrityResult.getVarArticleCountInSap());
 		Assertions.assertEquals(5, dataIntegrityResult.getVarArticleCountInMongo());
 		Assertions.assertEquals(11, dataIntegrityResult.getAdditionalVarArticlesInSap().size());
 
-		Assertions.assertEquals(35, dataIntegrityResult.getSingleOrSSArticleCountInSap());
+		Assertions.assertEquals(36, dataIntegrityResult.getSingleOrSSArticleCountInSap());
 		Assertions.assertEquals(5, dataIntegrityResult.getSingleOrSSArticleCountInMongo());
 		Assertions.assertEquals(30, dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().size());
+
+		Assertions.assertEquals(1, dataIntegrityResult.getDeletedSingleOrSSArticles().size());
+		Assertions.assertEquals(1, dataIntegrityResult.getDeletedVarArticles().size());
 	}
 }

@@ -65,6 +65,12 @@ public class DataIntegrityResult {
 	private List<String> additionalVarArticlesInSap;
 
 	@JsonProperty
+	private List<DeletedProduct> deletedSingleOrSSArticles;
+
+	@JsonProperty
+	private List<DeletedProduct> deletedVarArticles;
+
+	@JsonProperty
 	@Indexed(name = "lastUpdated_1", background = true)
 	@LastModifiedDate
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -115,6 +121,22 @@ public class DataIntegrityResult {
 
 	public void setAdditionalVarArticlesInSap(final List<String> additionalVarArticlesInSap) {
 		this.additionalVarArticlesInSap = additionalVarArticlesInSap;
+	}
+
+	public List<DeletedProduct> getDeletedSingleOrSSArticles() {
+		return deletedSingleOrSSArticles;
+	}
+
+	public void setDeletedSingleOrSSArticles(List<DeletedProduct> deletedSingleOrSSArticles) {
+		this.deletedSingleOrSSArticles = deletedSingleOrSSArticles;
+	}
+
+	public List<DeletedProduct> getDeletedVarArticles() {
+		return deletedVarArticles;
+	}
+
+	public void setDeletedVarArticles(List<DeletedProduct> deletedVarArticles) {
+		this.deletedVarArticles = deletedVarArticles;
 	}
 
 	public Instant getLastUpdated() {
@@ -212,8 +234,44 @@ public class DataIntegrityResult {
 				+ ", iDocCountInSap='" + iDocCountInSap + '\''
 				+ ", additionalIDocsInSap=" + additionalIDocsInSap
 				+ ", additionalVarArticlesInSap=" + additionalVarArticlesInSap
+				+ ", deletedSingleOrSSArticles=" + deletedSingleOrSSArticles
+				+ ", deletedVarArticles=" + deletedVarArticles
 				+ ", lastUpdated=" + lastUpdated
 				+ ", lastUpdatedSource=" + lastUpdatedSource
 				+ '}';
+	}
+
+	public static class DeletedProduct {
+
+		@JsonProperty
+		private String productId;
+
+		@JsonProperty
+		private String status;
+
+		public String getProductId() {
+			return productId;
+		}
+
+		public void setProductId(String productId) {
+			this.productId = productId;
+		}
+
+		public String getStatus() {
+			return status;
+		}
+
+		public void setStatus(String status) {
+			this.status = status;
+		}
+
+		@Override
+		public String toString() {
+			return "{"
+					+ "productId=" + productId
+					+ ", status=" + status
+					+ '}';
+		}
+
 	}
 }

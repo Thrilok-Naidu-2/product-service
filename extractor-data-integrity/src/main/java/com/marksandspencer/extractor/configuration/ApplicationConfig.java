@@ -42,6 +42,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.productCollectionName}")
 	private String productCollectionName;
 
+	@Value("${spring.data.mongodb.deletedProductCollectionName}")
+	private String deletedProductCollectionName;
+
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
@@ -72,6 +75,14 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	public void setProductCollectionName(final String productCollectionName) {
 		this.productCollectionName = productCollectionName;
+	}
+
+	public String getDeletedProductCollectionName() {
+		return deletedProductCollectionName;
+	}
+
+	public void setDeletedProductCollectionName(String deletedProductCollectionName) {
+		this.deletedProductCollectionName = deletedProductCollectionName;
 	}
 
 	@Bean

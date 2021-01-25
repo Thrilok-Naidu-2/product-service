@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.enums.ProductCategory;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.domain.persistence.DeletedProduct;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.projection.SourceTransactionIdCount;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
@@ -96,6 +97,18 @@ public class DataIntegrityResultFactory {
 		return productList;
 	}
 
+	public static List<DeletedProduct> createDeletedProductData() {
+		List<DeletedProduct> deletedProductList = new ArrayList<>();
+
+		DeletedProduct product11 = createDeletedProduct("000000000060000122");
+		DeletedProduct product12 = createDeletedProduct("000000020031060006");
+
+		deletedProductList.add(product11);
+		deletedProductList.add(product12);
+
+		return deletedProductList;
+	}
+
 	private static Product createVariantProduct(String idoc, String productId) {
 		Product product = new Product();
 		product.setProductId(productId);
@@ -120,5 +133,12 @@ public class DataIntegrityResultFactory {
 	private static Instant retrieveTimeStamp(String createdTimeStamp) {
 		LocalDateTime localDateTime = DateTimeFormatter.ofPattern("yyyyMMddHHmmss").parse(createdTimeStamp, LocalDateTime::from);
 		return localDateTime.toInstant(ZoneOffset.UTC);
+	}
+
+	private static DeletedProduct createDeletedProduct(String productId) {
+		DeletedProduct product = new DeletedProduct();
+		product.setProductId(productId);
+		product.setStatus("08");
+		return product;
 	}
 }
