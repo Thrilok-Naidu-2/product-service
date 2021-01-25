@@ -9,7 +9,6 @@ import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.springframework.data.mongodb.core.index.Indexed;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -267,23 +266,18 @@ public class Version implements Cloneable {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public static class Barcodes implements Cloneable {
 
-        @Indexed(name = "shortCode_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> shortCode;
 
-        @Indexed(name = "ean13_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> ean13;
 
-        @Indexed(name = "ean8_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> ean8;
 
-        @Indexed(name = "upc_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> upc;
 
-        @Indexed(name = "upcA_1", background = true)
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> upcA;
 

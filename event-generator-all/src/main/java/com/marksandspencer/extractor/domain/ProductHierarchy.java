@@ -5,12 +5,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.springframework.data.mongodb.core.index.Indexed;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class ProductHierarchy {
 
-    @Indexed(name = "nodeId_1", background = true)
     @JsonProperty
     private String nodeId;
 

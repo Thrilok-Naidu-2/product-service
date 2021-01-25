@@ -37,7 +37,8 @@ public class EventHandler {
 	public void process(final RawProductEvent rawProductEvent) {
 
 		Product product = rawProductEvent.getFulldocument();
-		product.getAssortmentListType()
+
+		if(product.getAssortmentListType().equals("Foods")) {
 
 			final ProductEvent productEvent = buildEvent(rawProductEvent);
 			try {
@@ -46,6 +47,11 @@ public class EventHandler {
 			} catch (Exception e) {
 				logger.error("Error occurred while sending Product Status Event.");
 			}
+		}
+		else {
+			logger.info("Not generating event as it is not a foods product");
+
+		}
 
 	}
 

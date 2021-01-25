@@ -18,11 +18,7 @@ import java.util.UUID;
 @Component
 public class KafkaMessageParser {
 
-    @Autowired
-    @Qualifier("i0882XStream")
-    private XStream xStream;
-
-    ObjectMapper objectMapper;
+   ObjectMapper objectMapper;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 

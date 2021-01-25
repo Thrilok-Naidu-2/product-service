@@ -30,10 +30,12 @@ logging:
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  raw-event-topic: i0016_event
-  all-event-topic: es_events_products_all_v1x00
-  group: local_i0016eventextractor_1
+  raw-event-topic: es_raw_events_product_all_v1x00
+  all-event-topic: es_events_product_all_v1x00
+  group: local_i0016eventextractor_0
   concurrency: 2
+  acks: all
+  maxrequest-size: "25000000"
   handler:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
 
@@ -71,10 +73,7 @@ spring:
   profiles: acceptanceTest
   artemis:
     mode: embedded
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 4.0.2
+
 
 ---
 
