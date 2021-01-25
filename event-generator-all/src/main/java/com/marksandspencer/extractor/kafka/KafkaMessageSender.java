@@ -17,7 +17,7 @@ public class KafkaMessageSender {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${kafka.all-event-topic}")
+	@Value("${kafka.i0016.all-event-topic}")
 	private String topic;
 
 	private final KafkaProducer kafkaProducer;

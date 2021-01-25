@@ -16,7 +16,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class RawProductEvent {
 
-	private String _data;
+	private IdData _id;
 
 	private Product fulldocument;
 
@@ -24,12 +24,12 @@ public class RawProductEvent {
 
 	private DocumentKey documentKey;
 
-	public String get_data() {
-		return _data;
+	public IdData get_id() {
+		return _id;
 	}
 
-	public void set_data(final String _data) {
-		this._data = _data;
+	public void set_id(final IdData _id) {
+		this._id = _id;
 	}
 
 	public Product getFulldocument() {
@@ -66,7 +66,7 @@ public class RawProductEvent {
 		}
 		RawProductEvent that = (RawProductEvent) o;
 		return new EqualsBuilder()
-				.append(_data, that._data)
+				.append(_id, that._id)
 				.append(fulldocument, that.fulldocument)
 				.append(operationType, that.operationType)
 				.append(documentKey, that.documentKey)
@@ -76,7 +76,7 @@ public class RawProductEvent {
 	@Override
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
-				.append(_data)
+				.append(_id)
 				.append(fulldocument)
 				.append(operationType)
 				.append(documentKey)
@@ -86,7 +86,7 @@ public class RawProductEvent {
 	@Override
 	public String toString() {
 		return new ToStringBuilder(this)
-				.append("_data", _data)
+				.append("_id", _id)
 				.append("fulldocument", fulldocument)
 				.append("operationType", operationType)
 				.append("documentKey", documentKey)
@@ -130,6 +130,47 @@ public class RawProductEvent {
 		public String toString() {
 			return new ToStringBuilder(this)
 					.append("_id", _id)
+					.toString();
+		}
+	}
+
+	@JsonInclude(JsonInclude.Include.NON_EMPTY)
+	public static class IdData {
+		private String _data;
+
+		public String get_data() {
+			return _data;
+		}
+
+		public void set_data(final String _data) {
+			this._data = _data;
+		}
+
+		@Override
+		public boolean equals(Object o) {
+			if (this == o) {
+				return true;
+			}
+			if (o == null || getClass() != o.getClass()) {
+				return false;
+			}
+			IdData that = (IdData) o;
+			return new EqualsBuilder()
+					.append(_data, that._data)
+					.isEquals();
+		}
+
+		@Override
+		public int hashCode() {
+			return new HashCodeBuilder(17, 37)
+					.append(_data)
+					.toHashCode();
+		}
+
+		@Override
+		public String toString() {
+			return new ToStringBuilder(this)
+					.append("_id", _data)
 					.toString();
 		}
 	}

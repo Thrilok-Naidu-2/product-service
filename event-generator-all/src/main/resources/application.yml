@@ -33,11 +33,24 @@ kafka:
   raw-event-topic: es_raw_events_product_all_v1x00
   all-event-topic: es_events_product_all_v1x00
   group: local_i0016eventextractor_0
+  i0016:
+    topic: I0016
+    all-event-topic: XXX
+    group: local_prodex_03
   concurrency: 2
   acks: all
   maxrequest-size: "25000000"
   handler:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
+  referenceDataDeltaEvent:
+    topic: ProductRefDataDeltaEvent
+    enabled: true
+    group: local_refdata_delta_event_product_group_1
+scheduler:
+  delay:
+    failedReferenceDataDeltaEventReprocessor: 3600000
+  cron:
+    currentVersionUpdater: "0 0 0 * * ?" #Runs every day at 00:00
 
 server:
   port: 8080
