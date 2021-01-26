@@ -3,12 +3,14 @@ package com.marksandspencer.extractor.enums;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
-import com.marksandspencer.utils.enumconverters.EnumMapping;
+import com.marksandspencer.extractor.domain.enums.ProductEnums;
+
+import java.util.HashMap;
+import java.util.Map;
 
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public enum HazardousMaterialDescriptionEnum implements EnumCustomConvertable {
+public enum HazardousMaterialDescriptionEnum {
 
     NAIL_POLISH("Nail Polish Class 3"),
     PERFUME("Perfume Class 3"),
@@ -22,6 +24,13 @@ public enum HazardousMaterialDescriptionEnum implements EnumCustomConvertable {
 
     private String value;
 
+    private static final Map<String, HazardousMaterialDescriptionEnum> CONSTANTS = new HashMap<>();
+
+    static {
+        for (HazardousMaterialDescriptionEnum c : values()) {
+            CONSTANTS.put(c.value, c);
+        }
+    }
 
     HazardousMaterialDescriptionEnum(final String value) {
         this.value = value;
@@ -35,9 +44,15 @@ public enum HazardousMaterialDescriptionEnum implements EnumCustomConvertable {
      * @return HazardousMaterialNumberDescription enum matching the HazardousMaterialNumber type
      */
     @JsonCreator
-    public static HazardousMaterialDescriptionEnum fromValue(final String value) {
-        return EnumMapping.getEnum(HazardousMaterialDescriptionEnum.class, value);
+    public static HazardousMaterialDescriptionEnum fromValue(String value) {
+        HazardousMaterialDescriptionEnum constant = CONSTANTS.get(value);
+        if (constant == null) {
+            throw new IllegalArgumentException(value);
+        } else {
+            return constant;
+        }
     }
+
 
     @JsonValue
     public String value() {

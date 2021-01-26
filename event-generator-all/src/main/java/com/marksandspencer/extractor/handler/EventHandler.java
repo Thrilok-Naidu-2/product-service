@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.handler;
 
+import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.extractor.domain.event.ProductEvent;
 import com.marksandspencer.extractor.domain.kafka.Product;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
@@ -36,9 +37,9 @@ public class EventHandler {
 
 	public void process(final RawProductEvent rawProductEvent) {
 
-		Product product = rawProductEvent.getFulldocument();
+		Product product = rawProductEvent.getFullDocument();
 
-		if(product.getAssortmentListType().equals("Foods")) {
+		if(product.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
 
 			final ProductEvent productEvent = buildEvent(rawProductEvent);
 			try {
@@ -60,12 +61,15 @@ public class EventHandler {
 		RawProductEvent.DocumentKey documentKey = rawProductEvent.getDocumentKey();
 
 		if(documentKey != null) {
-			productEvent.setId(documentKey.get_id());
+			String articleId = documentKey.get_id();
+			productEvent.setSubject(SUBJECT + articleId);
 		}
 		productEvent.setDatacontenttype(CONTENT_TYPE);
 		productEvent.setSource(SOURCE);
 		productEvent.setSpecversion(SPEC_VERSION);
-		productEvent.setSubject(SUBJECT + rawProductEvent.get_data());
+		RawProductEvent.IdData _id = rawProductEvent.get_id();
+		String id = _id.get_data();
+		productEvent.setId(id);
 		productEvent.setType(TYPE);
 		productEvent.setTime(Instant.now());
 		com.marksandspencer.extractor.domain.event.Product fullProduct = mapProduct(rawProductEvent, productEvent);
@@ -78,7 +82,7 @@ public class EventHandler {
 	}
 
 	private com.marksandspencer.extractor.domain.event.Product mapProduct(final RawProductEvent rawProductEvent, final ProductEvent productEvent) {
-		Product product = rawProductEvent.getFulldocument();
+		Product product = rawProductEvent.getFullDocument();
 		productEvent.setIdoc(product.getSourceTransactionId());
 		com.marksandspencer.extractor.domain.event.Product fullProduct = new com.marksandspencer.extractor.domain.event.Product();
 		fullProduct.setProductId(product.get_id());

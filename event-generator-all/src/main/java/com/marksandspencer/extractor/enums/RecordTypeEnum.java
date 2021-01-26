@@ -3,11 +3,13 @@ package com.marksandspencer.extractor.enums;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
-import com.marksandspencer.utils.enumconverters.EnumMapping;
+
+import java.util.HashMap;
+import java.util.Map;
+
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public enum RecordTypeEnum implements EnumCustomConvertable {
+public enum RecordTypeEnum {
 
     TARIFF_01("TARIFF01"),
     TARIFF_02("TARIFF02"),
@@ -16,15 +18,28 @@ public enum RecordTypeEnum implements EnumCustomConvertable {
 
     private final String value;
 
+    private static final Map<String, RecordTypeEnum> CONSTANTS = new HashMap<>();
+
+    static {
+        for (RecordTypeEnum c : values()) {
+            CONSTANTS.put(c.value, c);
+        }
+    }
 
     RecordTypeEnum(String value) {
         this.value = value;
     }
 
     @JsonCreator
-    public static RecordTypeEnum fromValue(final String value) {
-        return EnumMapping.getEnum(RecordTypeEnum.class, value);
+    public static RecordTypeEnum fromValue(String value) {
+        RecordTypeEnum constant = CONSTANTS.get(value);
+        if (constant == null) {
+            throw new IllegalArgumentException(value);
+        } else {
+            return constant;
+        }
     }
+
 
     @JsonValue
     public String value() {

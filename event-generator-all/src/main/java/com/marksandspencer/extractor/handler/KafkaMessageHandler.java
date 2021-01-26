@@ -34,7 +34,7 @@ public class KafkaMessageHandler {
 	}
 
 	public void process(final RawProductEvent message) {
-		Product product = message.getFulldocument();
+		Product product = message.getFullDocument();
 		logWithMessageId(product);
 		logWithIDocNumber(product);
 		logger.info("Processing message.");

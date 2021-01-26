@@ -3,11 +3,13 @@ package com.marksandspencer.extractor.enums;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
-import com.marksandspencer.utils.enumconverters.EnumMapping;
+
+import java.util.HashMap;
+import java.util.Map;
+
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public enum RecordTypeDescriptionEnum implements EnumCustomConvertable {
+public enum RecordTypeDescriptionEnum  {
 
     COMMODITY_CODE("CommodityCode"),
     MEURSING_CODE("MeursingCode"),
@@ -20,9 +22,22 @@ public enum RecordTypeDescriptionEnum implements EnumCustomConvertable {
         this.value = value;
     }
 
+    private static final Map<String, RecordTypeDescriptionEnum> CONSTANTS = new HashMap<>();
+
+    static {
+        for (RecordTypeDescriptionEnum c : values()) {
+            CONSTANTS.put(c.value, c);
+        }
+    }
+
     @JsonCreator
-    public static RecordTypeDescriptionEnum fromValue(final String value) {
-        return EnumMapping.getEnum(RecordTypeDescriptionEnum.class, value);
+    public static RecordTypeDescriptionEnum fromValue(String value) {
+        RecordTypeDescriptionEnum constant = CONSTANTS.get(value);
+        if (constant == null) {
+            throw new IllegalArgumentException(value);
+        } else {
+            return constant;
+        }
     }
 
     @JsonValue

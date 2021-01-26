@@ -22,6 +22,11 @@ public class KafkaMessageParser {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+    @Autowired
+    public KafkaMessageParser(final ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
+
     public RawProductEvent unmarshalProductMessage(final ConsumerRecord<?, ?> record) {
         RawProductEvent rawProductEvent = null;
         try {

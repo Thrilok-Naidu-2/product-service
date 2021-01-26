@@ -18,7 +18,7 @@ public class RawProductEvent {
 
 	private IdData _id;
 
-	private Product fulldocument;
+	private Product fullDocument;
 
 	private String operationType;
 
@@ -32,12 +32,12 @@ public class RawProductEvent {
 		this._id = _id;
 	}
 
-	public Product getFulldocument() {
-		return fulldocument;
+	public Product getFullDocument() {
+		return fullDocument;
 	}
 
-	public void setFulldocument(final Product fulldocument) {
-		this.fulldocument = fulldocument;
+	public void setFullDocument(final Product fullDocument) {
+		this.fullDocument = fullDocument;
 	}
 
 	public String getOperationType() {
@@ -67,7 +67,7 @@ public class RawProductEvent {
 		RawProductEvent that = (RawProductEvent) o;
 		return new EqualsBuilder()
 				.append(_id, that._id)
-				.append(fulldocument, that.fulldocument)
+				.append(fullDocument, that.fullDocument)
 				.append(operationType, that.operationType)
 				.append(documentKey, that.documentKey)
 				.isEquals();
@@ -77,7 +77,7 @@ public class RawProductEvent {
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
 				.append(_id)
-				.append(fulldocument)
+				.append(fullDocument)
 				.append(operationType)
 				.append(documentKey)
 				.toHashCode();
@@ -87,7 +87,7 @@ public class RawProductEvent {
 	public String toString() {
 		return new ToStringBuilder(this)
 				.append("_id", _id)
-				.append("fulldocument", fulldocument)
+				.append("fullDocument", fullDocument)
 				.append("operationType", operationType)
 				.append("documentKey", documentKey)
 				.toString();

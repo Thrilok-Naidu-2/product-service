@@ -29,6 +29,9 @@ public class ProductSeason {
 		this.year = year;
 	}
 
+	public ProductSeason(){
+
+	}
 	public ProductSeason(final String season, final String year) {
 		this.season = season;
 		this.year = year;

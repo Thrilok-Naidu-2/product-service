@@ -29,18 +29,15 @@ import com.marksandspencer.extractor.domain.StrokeDescription;
 import com.marksandspencer.extractor.domain.Supplier;
 import com.marksandspencer.extractor.domain.Tax;
 import com.marksandspencer.extractor.domain.Version;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import com.marksandspencer.extractor.domain.enums.ProductEnums;
-import java.time.Instant;
+
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Map;
 
 // This annotation says to save these variables only if the are not empty
 // This means not empty string and not null
@@ -114,18 +111,12 @@ public class Product {
 
     //todo
     @JsonProperty
-    @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    private Instant lastUpdated;
+    private String lastUpdated;
 
     @JsonProperty
-    @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    private Instant lastUpdatedSource;
+    private String lastUpdatedSource;
 
     @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate createdOn;
 
     @JsonProperty
@@ -213,7 +204,6 @@ public class Product {
     private Boolean isEcomExclusive;
 
     @JsonProperty
-    @JsonDeserialize(as = ProductSeason.class)
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private ProductSeason season;
 
@@ -310,19 +300,19 @@ public class Product {
         this.createdOn = createdOn;
     }
 
-    public Instant getLastUpdated() {
+    public String getLastUpdated() {
         return lastUpdated;
     }
 
-    public void setLastUpdated(final Instant lastUpdated) {
+    public void setLastUpdated(final String lastUpdated) {
         this.lastUpdated = lastUpdated;
     }
 
-    public Instant getLastUpdatedSource() {
+    public String getLastUpdatedSource() {
         return lastUpdatedSource;
     }
 
-    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+    public void setLastUpdatedSource(final String lastUpdatedSource) {
         this.lastUpdatedSource = lastUpdatedSource;
     }
 

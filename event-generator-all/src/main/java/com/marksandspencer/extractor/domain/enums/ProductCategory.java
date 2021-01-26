@@ -4,12 +4,13 @@ package com.marksandspencer.extractor.domain.enums;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
-import com.marksandspencer.utils.enumconverters.EnumMapping;
 import com.marksandspencer.utils.logging.LoggingConstants;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-public enum ProductCategory implements EnumCustomConvertable {
+public enum ProductCategory {
 	SINGLE_ART("SingleArticle"),
 	SALES_SET("SalesSet"),
 	VARIANT_ART("VariantArticle"),
@@ -22,6 +23,14 @@ public enum ProductCategory implements EnumCustomConvertable {
 		this.value = value;
 	}
 
+	private static final Map<String, ProductCategory> CONSTANTS = new HashMap<>();
+
+	static {
+		for (ProductCategory c : values()) {
+			CONSTANTS.put(c.value, c);
+		}
+	}
+
 	/**
 	 * Map the string values of ProductType types to the enum.
 	 *
@@ -30,8 +39,13 @@ public enum ProductCategory implements EnumCustomConvertable {
 	 * @return State enum matching the ProductType type
 	 */
 	@JsonCreator
-	public static ProductCategory fromValue(final String value) {
-		return EnumMapping.getEnum(ProductCategory.class, value);
+	public static ProductCategory fromValue(String value) {
+		ProductCategory constant = CONSTANTS.get(value);
+		if (constant == null) {
+			throw new IllegalArgumentException(value);
+		} else {
+			return constant;
+		}
 	}
 
 
