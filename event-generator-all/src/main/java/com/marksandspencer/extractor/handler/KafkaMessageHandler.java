@@ -16,7 +16,7 @@ public class KafkaMessageHandler {
 	private KafkaMessageParser kafkaMessageParser;
 
 	@Autowired
-	private EventHandler eventHandler;
+	private EventCreationHandler eventCreationHandler;
 
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -38,7 +38,7 @@ public class KafkaMessageHandler {
 		logWithMessageId(product);
 		logWithIDocNumber(product);
 		logger.info("Processing message.");
-		eventHandler.process(message);
+		eventCreationHandler.process(message);
 	}
 
 	private void logWithMessageId(final Product product) {

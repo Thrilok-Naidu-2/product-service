@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 
 @Component
-public class EventHandler {
+public class EventCreationHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -31,7 +31,7 @@ public class EventHandler {
 	private static final String TYPE = "enterpriseservices.product.all";
 
 	@Autowired
-	public EventHandler(final KafkaMessageSender kafkaMessageSender) {
+	public EventCreationHandler(final KafkaMessageSender kafkaMessageSender) {
 		this.kafkaMessageSender = kafkaMessageSender;
 	}
 
@@ -71,6 +71,7 @@ public class EventHandler {
 		String id = _id.get_data();
 		productEvent.setId(id);
 		productEvent.setType(TYPE);
+		//TODO
 		productEvent.setTime(Instant.now());
 		com.marksandspencer.extractor.domain.event.Product fullProduct = mapProduct(rawProductEvent, productEvent);
 

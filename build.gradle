@@ -112,7 +112,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         compile "org.aspectj:aspectjweaver:1.9.2"
 
         compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
+
         compile "commons-lang:commons-lang:2.6"
         compile "commons-collections:commons-collections:3.2"
         compile "org.apache.commons:commons-lang3:3.5"
@@ -182,7 +182,12 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     }
 }
 
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
 
+    dependencies {
+        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}" 
+        }
+    }
 configure(subprojects.findAll {it.name in ["webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
     apply plugin: "com.moowork.node"
 

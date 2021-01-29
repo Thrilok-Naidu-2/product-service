@@ -30,7 +30,7 @@ public class KafkaConfig {
     @Value("${kafka.bootstrap-server}")
     private String bootstrapServers;
 
-    @Value("${kafka.i0016.group}")
+    @Value("${kafka.group}")
     private String groupId;
 
     @Value("${kafka.concurrency}")

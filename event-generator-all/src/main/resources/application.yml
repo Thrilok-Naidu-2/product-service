@@ -21,14 +21,7 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 
-  data:
-    mongodb:
-      host: localhost:27017
-      database: regDB
-      collectionName: Product
-      productDeletedCollectionName: ProductDeleted
-      kafkaEventHistoryCollectionName: KafkaEventHistory
-      maxConnectionIdleTimeInMs: 1740000
+
 logging:
   level:
     root: ERROR
@@ -38,10 +31,9 @@ logging:
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  i0016:
-    topic: es_raw_events_product_all_v1x00
-    group: local_prodex_04
-    all-event-topic: es_events_product_all_v1x00
+  source-event-topic: es_raw_events_product_all_v1x00
+  group: local_prodex_04
+  dest-event-topic: es_events_product_all_v1x00
   concurrency: 2
   acks: all
   maxrequest-size: "25000000"

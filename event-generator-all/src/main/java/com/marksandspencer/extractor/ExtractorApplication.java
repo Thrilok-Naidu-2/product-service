@@ -9,7 +9,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 @SpringBootApplication
 @EnableConfigurationProperties
 @EnableAutoConfiguration(exclude = KafkaAutoConfiguration.class)
-
 public class ExtractorApplication {
 
 	public static void main(final String[] args) {
