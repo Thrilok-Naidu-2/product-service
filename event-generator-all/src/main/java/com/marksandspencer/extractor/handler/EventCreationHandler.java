@@ -60,14 +60,14 @@ public class EventCreationHandler {
 		RawProductEvent.DocumentKey documentKey = rawProductEvent.getDocumentKey();
 
 		if (documentKey != null) {
-			String articleId = documentKey.get_id();
+			String articleId = documentKey.getId();
 			productEvent.setSubject(SUBJECT + articleId);
 		}
 		productEvent.setDatacontenttype(CONTENT_TYPE);
 		productEvent.setSource(SOURCE);
 		productEvent.setSpecversion(SPEC_VERSION);
-		RawProductEvent.IdData _id = rawProductEvent.get_id();
-		String id = _id.get_data();
+		RawProductEvent.IdData idData = rawProductEvent.getId();
+		String id = idData.getData();
 		productEvent.setId(id);
 		productEvent.setType(TYPE);
 		RawProductEvent.ClusterTime clusterTime = rawProductEvent.getClusterTime();
@@ -86,7 +86,7 @@ public class EventCreationHandler {
 		Product product = rawProductEvent.getFullDocument();
 		productEvent.setIdoc(product.getSourceTransactionId());
 		com.marksandspencer.extractor.domain.event.Product fullProduct = new com.marksandspencer.extractor.domain.event.Product();
-		fullProduct.setProductId(product.get_id());
+		fullProduct.setProductId(product.getId());
 		fullProduct.setParentProductId(product.getParentProductId());
 		fullProduct.setLegacyProductId(product.getLegacyProductId());
 		fullProduct.setProductType(product.getProductType());
