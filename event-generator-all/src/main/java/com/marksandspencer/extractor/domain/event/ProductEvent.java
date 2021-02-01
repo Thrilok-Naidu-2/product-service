@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.domain.event;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -16,9 +15,13 @@ import java.time.Instant;
 public class ProductEvent {
 
 	private String id;
+
 	private String datacontenttype;
+
 	private String source;
+
 	private String specversion;
+
 	private String subject;
 
 	@JsonSerialize(using = CustomInstantIsoSerializer.class)
@@ -26,7 +29,9 @@ public class ProductEvent {
 	private Instant time;
 
 	private String type;
+
 	private Data data;
+
 	private String idoc;
 
 	public String getId() {
@@ -144,10 +149,10 @@ public class ProductEvent {
 				.append("id", id)
 				.append("data", data)
 				.append("datacontenttype", datacontenttype)
-				.append("source",source)
-				.append("specversion",specversion)
+				.append("source", source)
+				.append("specversion", specversion)
 				.append("subject", subject)
-				.append("time",time)
+				.append("time", time)
 				.append("type", type)
 				.append("idoc", idoc)
 				.toString();
@@ -193,7 +198,6 @@ public class ProductEvent {
 					.append("product", product)
 					.toString();
 		}
-
 
 
 	}

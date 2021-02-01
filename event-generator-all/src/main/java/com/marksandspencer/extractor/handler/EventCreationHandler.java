@@ -39,7 +39,7 @@ public class EventCreationHandler {
 
 		Product product = rawProductEvent.getFullDocument();
 
-		if(product.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
+		if (product.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
 
 			final ProductEvent productEvent = buildEvent(rawProductEvent);
 			try {
@@ -48,8 +48,7 @@ public class EventCreationHandler {
 			} catch (Exception e) {
 				logger.error("Error occurred while sending Product Status Event.");
 			}
-		}
-		else {
+		} else {
 			logger.info("Not generating event as it is not a foods product");
 
 		}
@@ -60,7 +59,7 @@ public class EventCreationHandler {
 		ProductEvent productEvent = new ProductEvent();
 		RawProductEvent.DocumentKey documentKey = rawProductEvent.getDocumentKey();
 
-		if(documentKey != null) {
+		if (documentKey != null) {
 			String articleId = documentKey.get_id();
 			productEvent.setSubject(SUBJECT + articleId);
 		}
