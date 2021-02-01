@@ -71,8 +71,9 @@ public class EventCreationHandler {
 		String id = _id.get_data();
 		productEvent.setId(id);
 		productEvent.setType(TYPE);
-		//TODO
-		productEvent.setTime(Instant.now());
+		RawProductEvent.ClusterTime clusterTime = rawProductEvent.getClusterTime();
+		Instant time = Instant.ofEpochMilli(clusterTime.getValue());
+		productEvent.setTime(time);
 		com.marksandspencer.extractor.domain.event.Product fullProduct = mapProduct(rawProductEvent, productEvent);
 
 		ProductEvent.Data data = new ProductEvent.Data();

@@ -24,6 +24,16 @@ public class RawProductEvent {
 
 	private DocumentKey documentKey;
 
+	private ClusterTime clusterTime;
+
+	public ClusterTime getClusterTime() {
+		return clusterTime;
+	}
+
+	public void setClusterTime(final ClusterTime clusterTime) {
+		this.clusterTime = clusterTime;
+	}
+
 	public IdData get_id() {
 		return _id;
 	}
@@ -174,6 +184,48 @@ public class RawProductEvent {
 					.toString();
 		}
 	}
+
+	@JsonInclude(JsonInclude.Include.NON_EMPTY)
+	public static class ClusterTime {
+		private long value;
+
+		public long getValue() {
+			return value;
+		}
+
+		public void setValue(final long value) {
+			this.value = value;
+		}
+
+		@Override
+		public boolean equals(Object o) {
+			if (this == o) {
+				return true;
+			}
+			if (o == null || getClass() != o.getClass()) {
+				return false;
+			}
+			ClusterTime that = (ClusterTime) o;
+			return new EqualsBuilder()
+					.append(value, that.value)
+					.isEquals();
+		}
+
+		@Override
+		public int hashCode() {
+			return new HashCodeBuilder(17, 37)
+					.append(value)
+					.toHashCode();
+		}
+
+		@Override
+		public String toString() {
+			return new ToStringBuilder(this)
+					.append("value", value)
+					.toString();
+		}
+	}
+
 
 }
 
