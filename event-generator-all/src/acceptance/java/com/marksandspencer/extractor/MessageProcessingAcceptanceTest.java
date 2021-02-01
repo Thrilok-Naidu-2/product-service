@@ -1,18 +1,15 @@
 package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.marksandspencer.extensions.KafkaContainerExtension;
-import com.marksandspencer.extensions.MongoContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extractor.domain.event.ProductEvent;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
-import com.marksandspencer.extractor.domain.kafka.Product;
-import com.marksandspencer.extractor.factory.events.ProductPackOutputEventFactory;
+import com.marksandspencer.extractor.factory.ProductEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
-
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
 import org.json.JSONException;
@@ -21,7 +18,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
@@ -29,11 +25,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-
 
 import java.io.IOException;
 import java.time.Duration;
@@ -45,7 +38,8 @@ import java.util.concurrent.TimeUnit;
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.junit.Assert.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
@@ -54,7 +48,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ExtendWith(SpringExtension.class)
 public class MessageProcessingAcceptanceTest  {
 
-	private static final String SAMPLE_INPUT_EVENT = "input-event-sample.json";
+	private static final String SAMPLE_INPUT_EVENT = "raw-event-sample.json";
 
 	private static final String ID = "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004";
 
@@ -66,7 +60,7 @@ public class MessageProcessingAcceptanceTest  {
 
 	private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
 
-	private static final String OUTPUT_EVENT_SAMPLE = "output-event-sample.json";
+	private static final String PRODUCT_EVENT_SAMPLE = "product-event-sample.json";
 
 	@RegisterExtension
 	public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
@@ -85,9 +79,6 @@ public class MessageProcessingAcceptanceTest  {
 
 	@Autowired
 	private Listener listener;
-
-	@Autowired
-	private KafkaMessageParser kafkaMessageParser;
 
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -108,7 +99,7 @@ public class MessageProcessingAcceptanceTest  {
 	}
 
 	@Test
-	public void shouldSendProductPackEvent() throws Exception {
+	public void shouldSendProductEvent() throws Exception {
 
 		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 		consumer.subscribe(Collections.singletonList(productEventTopic));
@@ -153,8 +144,8 @@ public class MessageProcessingAcceptanceTest  {
 	private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductEvent) throws InterruptedException, IOException {
 		//Assert event is sent when the new message is received
 		assertNotNull(receivedProductEvent.records(new TopicPartition(productEventTopic, 0)).get(0), "Productpack Status Event not sent");
-		Product product = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productEventTopic, 0)).get(0).value(), Product.class);
-		assertStatusEventData(product);
+		ProductEvent productEvent = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productEventTopic, 0)).get(0).value(), ProductEvent.class);
+		assertStatusEventData(productEvent);
 
 	}
 
@@ -174,7 +165,7 @@ public class MessageProcessingAcceptanceTest  {
 
 		final JsonNode eventOutputJson = getJsonNodeFromObject(eventOutput);
 
-		ProductEvent expectedEventOutput = ProductPackOutputEventFactory.buildOutputEvent();
+		ProductEvent expectedEventOutput = ProductEventFactory.buildProductEvent();
 		expectedEventOutput.setTime(eventOutput.getTime());
 		final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedEventOutput);
 

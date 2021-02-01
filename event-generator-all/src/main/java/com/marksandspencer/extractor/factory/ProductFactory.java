@@ -1,9 +1,38 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.Barcodes;
+import com.marksandspencer.extractor.domain.BillOfMaterial;
+import com.marksandspencer.extractor.domain.Colour;
+import com.marksandspencer.extractor.domain.ColourDescription;
+import com.marksandspencer.extractor.domain.ConsumerInformation;
 import com.marksandspencer.extractor.domain.Customs;
+import com.marksandspencer.extractor.domain.DemandPlanning;
 import com.marksandspencer.extractor.domain.Description;
+import com.marksandspencer.extractor.domain.FreshChilled;
+import com.marksandspencer.extractor.domain.Hierarchies;
+import com.marksandspencer.extractor.domain.LegacySize;
+import com.marksandspencer.extractor.domain.Pack;
+import com.marksandspencer.extractor.domain.ProductGroups;
+import com.marksandspencer.extractor.domain.ProductHierarchy;
+import com.marksandspencer.extractor.domain.ProductLife;
+import com.marksandspencer.extractor.domain.ProductProperties;
+import com.marksandspencer.extractor.domain.ProductRestrictions;
+import com.marksandspencer.extractor.domain.ProductSeason;
+import com.marksandspencer.extractor.domain.Size;
+import com.marksandspencer.extractor.domain.StoreDisplaySales;
+import com.marksandspencer.extractor.domain.StrokeDescription;
+import com.marksandspencer.extractor.domain.Supplier;
+import com.marksandspencer.extractor.domain.Tariff;
+import com.marksandspencer.extractor.domain.Tariffs;
+import com.marksandspencer.extractor.domain.Tax;
+import com.marksandspencer.extractor.domain.Version;
+import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.extractor.domain.event.Product;
+import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
+import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
+import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 
+import javax.mail.Store;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
@@ -17,7 +46,7 @@ public class ProductFactory {
 
 	private static final String DEFAULT_PRODUCT_ID = "1234";
 
-	private static final List<Description> PRODUCT_DESCRIPTION_LIST = new ArrayList<Product.Description>();
+	private static final List<Description> PRODUCT_DESCRIPTION_LIST = new ArrayList<Description>();
 
 	private static final Customs CUSTOMS = new Customs();
 
@@ -40,9 +69,9 @@ public class ProductFactory {
 
 	private static final String MERCHANDISE_CAT = "Womenswear";
 
-	private static final Product.Barcodes BARCODE = new Product.Barcodes();
+	private static final Barcodes BARCODE = new Barcodes();
 
-	private static final Product.Size SIZE = new Product.Size();
+	private static final Size SIZE = new Size();
 
 	private static final String STATUS = "05";
 
@@ -50,7 +79,6 @@ public class ProductFactory {
 
 	private static final String BRAND_DESC = "adored";
 
-	private static final String RECORD_TYPE_DESCRIPTION = "ExciseDutyCode";
 
 	private static final ProductEnums.ProductType PRODUCT_TYPE = ProductEnums.ProductType.FASHION;
 
@@ -109,11 +137,10 @@ public class ProductFactory {
 		product.setHierarchyLevel8(HIERARCHY_LEVEL_8);
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
-		product.setLastUpdatedSource(Instant.parse("2019-03-01T07:18:04Z"));
-		final Product.DemandPlanning demandPlanning = new Product.DemandPlanning();
+		final DemandPlanning demandPlanning = new DemandPlanning();
 		demandPlanning.setActivationDate(ACTIVATION_DATE);
 		demandPlanning.setCountry("GB");
-		demandPlanning.setStatus(ProductEnums.Status.ACTIVE);
+		demandPlanning.setDemandPlanningStatus(ProductEnums.DemandPlanningStatus.ACTIVE);
 		demandPlanning.setSalesProfile("2590");
 		demandPlanning.setSalesProfileDesc("MEALS");
 		demandPlanning.setActiveForOrderingStart(LocalDate.of(2017, 12, 22));
@@ -121,7 +148,7 @@ public class ProductFactory {
 
 		product.setDemandPlanning(Collections.singletonList(demandPlanning));
 
-		final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
+		final ConsumerInformation consumerInformation = new ConsumerInformation();
 		consumerInformation.setAlcoholPercentage(ALCOHOL_PERCENTAGE);
 		consumerInformation.setNumberOfServings(0.25);
 		product.setConsumerInformation(consumerInformation);
@@ -156,17 +183,17 @@ public class ProductFactory {
 		SIZE.setSecondarySizeDesc("secondary");
 		SIZE.setSecondarySizePosition(1);
 		product.setEcomExclusive(false);
-		Season season = new Season("Spring", "2017");
+		ProductSeason season = new ProductSeason("Spring", "2017");
 		product.setSeason(season);
-		final Product.ProductLife productLife = new Product.ProductLife();
+		final ProductLife productLife = new ProductLife();
 		productLife.setTotalShelfLife("0");
 		productLife.setPeriodIndicator(ProductEnums.PeriodIndicatorEnum.M);
 		product.setProductLife(productLife);
 		product.setSize(SIZE);
 		product.setColourDesc("RED");
 		product.setBaseTradeItemFormat(ProductEnums.BaseTradeItemFormat.EA);
-		final List<Product.Pack> pack = new ArrayList<>();
-		Product.Pack productPack = new Product.Pack();
+		final List<Pack> pack = new ArrayList<>();
+		Pack productPack = new Pack();
 		productPack.setPackID("000000000060084998DIS");
 		pack.add(productPack);
 		product.setPack(pack);
@@ -242,7 +269,7 @@ public class ProductFactory {
 		productProperties.setCustomMade(false);
 		productProperties.setSupplyChainType("F02");
 		productProperties.setHazardousMaterialNumber("1263");
-		productProperties.setHazardousMaterialDescription(ProductEnums.HazardousMaterialDescription.NAIL_POLISH_CLASS_3);
+		productProperties.setHazardousMaterialDescription(HazardousMaterialDescriptionEnum.NAIL_POLISH);
 		product.setProperties(productProperties);
 
 		final ProductGroups groups = new ProductGroups();
@@ -265,9 +292,7 @@ public class ProductFactory {
 		freshChilled.setTillcard(true);
 		freshChilled.setTypeCode(false);
 		freshChilled.setCatchweightType(ProductEnums.CatchweightType.CATCHWEIGHT);
-		product.setFreshChilled(freshChilled);
-		product.setSuspendedDate(SUSPENDED_DATE);
-		final LegacySize legacySize = new LegacySize();
+		LegacySize legacySize = new LegacySize();
 		legacySize.setPrimarySizeIndex(3);
 		legacySize.setPrimarySizeRange("P2");
 		legacySize.setSecondarySizeIndex(4);
@@ -384,8 +409,9 @@ public class ProductFactory {
 
 		tariffs.setCountryCode("GB");
 		tariffs.setFunction("005");
-		tariffs.setRecordTypeDescription(RECORD_TYPE_DESCRIPTION);
+		tariffs.setRecordTypeDescription(RecordTypeDescriptionEnum.EXCISE_DUTY);
 		tariffs.setTariff(tariffList);
 		tariffsList.add(tariffs);
 		return tariffsList;
 	}
+}

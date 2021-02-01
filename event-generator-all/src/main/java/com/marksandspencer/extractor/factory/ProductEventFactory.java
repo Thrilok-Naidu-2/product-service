@@ -2,22 +2,18 @@ package com.marksandspencer.extractor.factory;
 
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
 
-import com.marksandspencer.extractor.domain.ProductPack;
+
 import com.marksandspencer.extractor.domain.event.Product;
 import com.marksandspencer.extractor.domain.event.ProductEvent;
-import com.marksandspencer.extractor.domain.kafka.EventOutput;
-import com.marksandspencer.extractor.factory.PackFactory;
 
-import java.time.Instant;
 
 public class ProductEventFactory {
 
 	private static final String SOURCE_PATH = "/api/products/v1";
 
 	private static final String GET_PACK_PATH = "/api/products/v1/id/";
+
 	private static final String CONTENT_TYPE = "application/json";
 
 	private static final String IDOC = "0000001973169098";
@@ -26,17 +22,20 @@ public class ProductEventFactory {
 
 	public static ProductEvent buildProductEvent() {
 
-		Product product = ProductFactory.getProduct();
+		Product product = ProductFactory.getDefaultProduct();
+		ProductEvent.Data data = new ProductEvent.Data();
+		data.setProduct(product);
 		ProductEvent productEvent = new ProductEvent();
-		productEvent.setData(productPack);
-		eventOutput.setDataContentType(CONTENT_TYPE);
-		eventOutput.setId(ID);
-		eventOutput.setIdoc(IDOC);
-		eventOutput.setSource(SOURCE_PATH);
-		eventOutput.setSpecVersion("1.0");
-		eventOutput.setSubject(GET_PACK_PATH + productPack.getPackID());
+		productEvent.setData(data);
+		productEvent.setDatacontenttype(CONTENT_TYPE);
+		productEvent.setId(ID);
+		productEvent.setIdoc(IDOC);
+		productEvent.setSource(SOURCE_PATH);
+		productEvent.setSpecversion("1.0");
+		productEvent.setSubject(GET_PACK_PATH + product.getProductId());
 		final Instant instant = Instant.parse("2021-01-08T19:32:41Z");
-		eventOutput.setTime(instant);
-		eventOutput.setType("enterpriseservices.productpack.all");
-		return eventOutput;
+		productEvent.setTime(instant);
+		productEvent.setType("enterpriseservices.productpack.all");
+		return productEvent;
 	}
+}
