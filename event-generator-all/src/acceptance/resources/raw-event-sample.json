@@ -4,7 +4,7 @@
   },
   "operationType": "replace",
   "fullDocument": {
-    "_id": "000000060194664021",
+    "_id": "000000020026058001",
     "messageId": "052c07a7f9a611e9947600001a80b5bf",
     "sourceTransactionId": "0000001972249061",
     "offset": "021",

@@ -52,9 +52,9 @@ public class MessageProcessingAcceptanceTest  {
 
 	private static final String ID = "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004";
 
-	private static final String EXPECTED_PRODUCT_ID = "000000020026058002";
+	private static final String EXPECTED_PRODUCT_ID = "000000020026058001";
 
-	private static final String EXPECTED_IDOC_NO = "0000001973169098";
+	private static final String EXPECTED_IDOC_NO = "0000001972249061";
 
 	private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
