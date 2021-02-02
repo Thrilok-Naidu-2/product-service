@@ -1,22 +1,16 @@
 package com.marksandspencer.extractor.domain.kafka;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-import java.time.Instant;
-import java.util.List;
-
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class RawProductEvent {
 
-	private IdData _id;
+	@JsonProperty("_id")
+	private IdData id;
 
 	private Product fullDocument;
 
@@ -24,12 +18,22 @@ public class RawProductEvent {
 
 	private DocumentKey documentKey;
 
-	public IdData get_id() {
-		return _id;
+	private ClusterTime clusterTime;
+
+	public ClusterTime getClusterTime() {
+		return clusterTime;
 	}
 
-	public void set_id(final IdData _id) {
-		this._id = _id;
+	public void setClusterTime(final ClusterTime clusterTime) {
+		this.clusterTime = clusterTime;
+	}
+
+	public IdData getId() {
+		return id;
+	}
+
+	public void setId(final IdData id) {
+		this.id = id;
 	}
 
 	public Product getFullDocument() {
@@ -66,7 +70,7 @@ public class RawProductEvent {
 		}
 		RawProductEvent that = (RawProductEvent) o;
 		return new EqualsBuilder()
-				.append(_id, that._id)
+				.append(id, that.id)
 				.append(fullDocument, that.fullDocument)
 				.append(operationType, that.operationType)
 				.append(documentKey, that.documentKey)
@@ -76,7 +80,7 @@ public class RawProductEvent {
 	@Override
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
-				.append(_id)
+				.append(id)
 				.append(fullDocument)
 				.append(operationType)
 				.append(documentKey)
@@ -86,7 +90,7 @@ public class RawProductEvent {
 	@Override
 	public String toString() {
 		return new ToStringBuilder(this)
-				.append("_id", _id)
+				.append("id", id)
 				.append("fullDocument", fullDocument)
 				.append("operationType", operationType)
 				.append("documentKey", documentKey)
@@ -95,14 +99,15 @@ public class RawProductEvent {
 
 	@JsonInclude(JsonInclude.Include.NON_EMPTY)
 	public static class DocumentKey {
-		private String _id;
+		@JsonProperty("id")
+		private String id;
 
-		public String get_id() {
-			return _id;
+		public String getId() {
+			return id;
 		}
 
-		public void set_id(final String _id) {
-			this._id = _id;
+		public void setId(final String id) {
+			this.id = id;
 		}
 
 		@Override
@@ -115,35 +120,37 @@ public class RawProductEvent {
 			}
 			DocumentKey that = (DocumentKey) o;
 			return new EqualsBuilder()
-					.append(_id, that._id)
+					.append(id, that.id)
 					.isEquals();
 		}
 
 		@Override
 		public int hashCode() {
 			return new HashCodeBuilder(17, 37)
-					.append(_id)
+					.append(id)
 					.toHashCode();
 		}
 
 		@Override
 		public String toString() {
 			return new ToStringBuilder(this)
-					.append("_id", _id)
+					.append("id", id)
 					.toString();
 		}
 	}
 
 	@JsonInclude(JsonInclude.Include.NON_EMPTY)
 	public static class IdData {
-		private String _data;
 
-		public String get_data() {
-			return _data;
+		@JsonProperty("_data")
+		private String data;
+
+		public String getData() {
+			return data;
 		}
 
-		public void set_data(final String _data) {
-			this._data = _data;
+		public void setData(final String data) {
+			this.data = data;
 		}
 
 		@Override
@@ -156,21 +163,104 @@ public class RawProductEvent {
 			}
 			IdData that = (IdData) o;
 			return new EqualsBuilder()
-					.append(_data, that._data)
+					.append(data, that.data)
 					.isEquals();
 		}
 
 		@Override
 		public int hashCode() {
 			return new HashCodeBuilder(17, 37)
-					.append(_data)
+					.append(data)
 					.toHashCode();
 		}
 
 		@Override
 		public String toString() {
 			return new ToStringBuilder(this)
-					.append("_id", _data)
+					.append("id", data)
+					.toString();
+		}
+	}
+
+	@JsonInclude(JsonInclude.Include.NON_EMPTY)
+	public static class ClusterTime {
+		@JsonProperty("$timestamp")
+		private ClusterTimeStamp clusterTimeStamp;
+
+		public ClusterTimeStamp getClusterTimeStamp() {
+			return clusterTimeStamp;
+		}
+
+		public void setClusterTimeStamp(ClusterTimeStamp clusterTimeStamp) {
+			this.clusterTimeStamp = clusterTimeStamp;
+		}
+
+		@Override
+		public boolean equals(Object o) {
+			if (this == o) {
+				return true;
+			}
+			if (o == null || getClass() != o.getClass()) {
+				return false;
+			}
+			ClusterTime that = (ClusterTime) o;
+			return new EqualsBuilder()
+					.append(clusterTimeStamp, that.clusterTimeStamp)
+					.isEquals();
+		}
+
+		@Override
+		public int hashCode() {
+			return new HashCodeBuilder(17, 37)
+					.append(clusterTimeStamp)
+					.toHashCode();
+		}
+
+		@Override
+		public String toString() {
+			return new ToStringBuilder(this)
+					.append("clusterTimeStamp", clusterTimeStamp)
+					.toString();
+		}
+	}
+
+	@JsonInclude(JsonInclude.Include.NON_EMPTY)
+	public static class ClusterTimeStamp {
+		private long t;
+
+		public long getT() {
+			return t;
+		}
+
+		public void setT(long t) {
+			this.t = t;
+		}
+
+		@Override
+		public boolean equals(Object o) {
+			if (this == o) {
+				return true;
+			}
+			if (o == null || getClass() != o.getClass()) {
+				return false;
+			}
+			ClusterTimeStamp that = (ClusterTimeStamp) o;
+			return new EqualsBuilder()
+					.append(t, that.t)
+					.isEquals();
+		}
+
+		@Override
+		public int hashCode() {
+			return new HashCodeBuilder(17, 37)
+					.append(t)
+					.toHashCode();
+		}
+
+		@Override
+		public String toString() {
+			return new ToStringBuilder(this)
+					.append("t", t)
 					.toString();
 		}
 	}

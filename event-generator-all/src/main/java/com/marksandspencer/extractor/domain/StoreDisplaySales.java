@@ -18,88 +18,88 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class StoreDisplaySales {
 
-    @JsonProperty
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private DisplayMethod displayMethod;
+	@JsonProperty
+	@JsonInclude(JsonInclude.Include.NON_EMPTY)
+	private DisplayMethod displayMethod;
 
-    @JsonProperty
-    private Boolean couponAccepted;
+	@JsonProperty
+	private Boolean couponAccepted;
 
-    @JsonProperty
-    private Boolean serviceWarranty;
+	@JsonProperty
+	private Boolean serviceWarranty;
 
-    @JsonProperty
-    private HospStkMoveType hospStkMovementType;
+	@JsonProperty
+	private HospStkMoveType hospStkMovementType;
 
-    public DisplayMethod getDisplayMethod() {
-        return displayMethod;
-    }
+	public DisplayMethod getDisplayMethod() {
+		return displayMethod;
+	}
 
-    public void setDisplayMethod(DisplayMethod displayMethod) {
-        this.displayMethod = displayMethod;
-    }
+	public void setDisplayMethod(DisplayMethod displayMethod) {
+		this.displayMethod = displayMethod;
+	}
 
-    public Boolean isCouponAccepted() {
-        return couponAccepted;
-    }
+	public Boolean isCouponAccepted() {
+		return couponAccepted;
+	}
 
-    public void setCouponAccepted(Boolean couponAccepted) {
-        this.couponAccepted = couponAccepted;
-    }
+	public void setCouponAccepted(Boolean couponAccepted) {
+		this.couponAccepted = couponAccepted;
+	}
 
-    public Boolean isServiceWarranty() {
-        return serviceWarranty;
-    }
+	public Boolean isServiceWarranty() {
+		return serviceWarranty;
+	}
 
-    public void setServiceWarranty(Boolean serviceWarranty) {
-        this.serviceWarranty = serviceWarranty;
-    }
+	public void setServiceWarranty(Boolean serviceWarranty) {
+		this.serviceWarranty = serviceWarranty;
+	}
 
-    public HospStkMoveType getHospStkMovementType() {
-        return hospStkMovementType;
-    }
+	public HospStkMoveType getHospStkMovementType() {
+		return hospStkMovementType;
+	}
 
-    public void setHospStkMovementType(final HospStkMoveType hospStkMovementType) {
-        this.hospStkMovementType = hospStkMovementType;
-    }
+	public void setHospStkMovementType(final HospStkMoveType hospStkMovementType) {
+		this.hospStkMovementType = hospStkMovementType;
+	}
 
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
 
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
 
-        final StoreDisplaySales storeDisplaySales = (StoreDisplaySales) o;
+		final StoreDisplaySales storeDisplaySales = (StoreDisplaySales) o;
 
-        return new EqualsBuilder()
-                .append(displayMethod, storeDisplaySales.displayMethod)
-                .append(couponAccepted, storeDisplaySales.couponAccepted)
-                .append(serviceWarranty, storeDisplaySales.serviceWarranty)
-                .append(hospStkMovementType, hospStkMovementType)
-                .isEquals();
-    }
+		return new EqualsBuilder()
+				.append(displayMethod, storeDisplaySales.displayMethod)
+				.append(couponAccepted, storeDisplaySales.couponAccepted)
+				.append(serviceWarranty, storeDisplaySales.serviceWarranty)
+				.append(hospStkMovementType, hospStkMovementType)
+				.isEquals();
+	}
 
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(displayMethod)
-                .append(couponAccepted)
-                .append(serviceWarranty)
-                .append(hospStkMovementType)
-                .toHashCode();
-    }
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(displayMethod)
+				.append(couponAccepted)
+				.append(serviceWarranty)
+				.append(hospStkMovementType)
+				.toHashCode();
+	}
 
-    @Override
-    public String toString() {
-        return "StoreDisplaySales{"
-                + "displayMethod='" + displayMethod + '\''
-                + "couponAccepted='" + couponAccepted + '\''
-                + "serviceWarranty='" + serviceWarranty + '\''
-                + "hospStkMovementType='" + hospStkMovementType + '\''
+	@Override
+	public String toString() {
+		return "StoreDisplaySales{"
+				+ "displayMethod='" + displayMethod + '\''
+				+ "couponAccepted='" + couponAccepted + '\''
+				+ "serviceWarranty='" + serviceWarranty + '\''
+				+ "hospStkMovementType='" + hospStkMovementType + '\''
 				+ '}';
 	}
 
@@ -138,6 +138,7 @@ public class StoreDisplaySales {
 				return constant;
 			}
 		}
+
 		@Override
 		public String toString() {
 			return this.value;
@@ -184,6 +185,7 @@ public class StoreDisplaySales {
 				return constant;
 			}
 		}
+
 		@Override
 		public String toString() {
 			return this.value;
