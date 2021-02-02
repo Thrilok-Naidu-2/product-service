@@ -16,76 +16,80 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Colour {
 
-    private ProductEnums.ColourChart chart;
+	private ProductEnums.ColourChart chart;
 
-    private String code;
+	private String code;
 
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private List<ColourDescription> descriptions;
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+	private List<ColourDescription> descriptions;
 
-    public Colour() {
-    }
+	public Colour() {
+	}
 
-    public Colour(final ProductEnums.ColourChart chart, final String code, final List<ColourDescription> descriptions) {
-        this.chart = chart;
-        this.code = code;
-        this.descriptions = descriptions;
-    }
+	public Colour(final ProductEnums.ColourChart chart, final String code, final List<ColourDescription> descriptions) {
+		this.chart = chart;
+		this.code = code;
+		this.descriptions = descriptions;
+	}
 
-    public ProductEnums.ColourChart getChart() {
-        return chart;
-    }
+	public ProductEnums.ColourChart getChart() {
+		return chart;
+	}
 
-    public void setChart(ProductEnums.ColourChart chart) {
-        this.chart = chart;
-    }
+	public void setChart(ProductEnums.ColourChart chart) {
+		this.chart = chart;
+	}
 
-    public String getCode() {
-        return code;
-    }
+	public String getCode() {
+		return code;
+	}
 
-    public void setCode(String code) {
-        this.code = code;
-    }
+	public void setCode(String code) {
+		this.code = code;
+	}
 
-    public List<ColourDescription> getDescriptions() {
-        return descriptions;
-    }
+	public List<ColourDescription> getDescriptions() {
+		return descriptions;
+	}
 
-    public void setDescriptions(List<ColourDescription> descriptions) {
-        this.descriptions = descriptions;
-    }
+	public void setDescriptions(List<ColourDescription> descriptions) {
+		this.descriptions = descriptions;
+	}
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) {
+			return true;
+		}
 
-        if (o == null || getClass() != o.getClass()) return false;
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
 
-        Colour colour = (Colour) o;
+		Colour colour = (Colour) o;
 
-        return new EqualsBuilder()
-                .append(chart, colour.chart)
-                .append(code, colour.code)
-                .append(descriptions, colour.descriptions)
-                .isEquals();
-    }
+		return new EqualsBuilder()
+				.append(chart, colour.chart)
+				.append(code, colour.code)
+				.append(descriptions, colour.descriptions)
+				.isEquals();
+	}
 
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(chart)
-                .append(code)
-                .append(descriptions)
-                .toHashCode();
-    }
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(chart)
+				.append(code)
+				.append(descriptions)
+				.toHashCode();
+	}
 
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this)
-                .append("chart", chart)
-                .append("code", code)
-                .append("descriptions", descriptions)
-                .toString();
-    }
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("chart", chart)
+				.append("code", code)
+				.append("descriptions", descriptions)
+				.toString();
+	}
 }

@@ -145,8 +145,7 @@ public class RawProductEvent {
 		@JsonProperty("_data")
 		private String data;
 
-		public String getData()
-			{
+		public String getData() {
 			return data;
 		}
 
