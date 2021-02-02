@@ -11,6 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 
 @Component
 public class EventCreationHandler {
@@ -72,7 +74,8 @@ public class EventCreationHandler {
 		productEvent.setId(id);
 		productEvent.setType(TYPE);
 		//TODO
-		productEvent.setTime(Instant.now());
+		rawProductEvent.getC
+		productEvent.setTime;
 		com.marksandspencer.extractor.domain.event.Product fullProduct = mapProduct(rawProductEvent, productEvent);
 
 		ProductEvent.Data data = new ProductEvent.Data();
@@ -118,7 +121,8 @@ public class EventCreationHandler {
 		fullProduct.setTax(product.getTax());
 		fullProduct.setStrokeDesc(product.getStrokeDesc());
 		fullProduct.setStoreDisplaySales(product.getStoreDisplaySales());
-		fullProduct.setSuspendedDate(product.getSuspendedDate());
+		LocalDate suspendedDate = Instant.ofEpochMilli(product.getSuspendedDate()).atZone(ZoneOffset.UTC).toLocalDate();
+		fullProduct.setSuspendedDate(suspendedDate);
 		fullProduct.setSuppliers(product.getSuppliers());
 		fullProduct.setPack(product.getPack());
 		fullProduct.setProperties(product.getProperties());

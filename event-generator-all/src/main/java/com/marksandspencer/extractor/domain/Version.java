@@ -2,15 +2,10 @@ package com.marksandspencer.extractor.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,14 +39,10 @@ public class Version implements Cloneable {
     private ComparativePricing comparativePricing;
 
     @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-    private LocalDate repStartDate;
+    private long repStartDate;
 
     @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-    private LocalDate repEndDate;
+    private long repEndDate;
 
     public Version() {
     }
@@ -178,20 +169,20 @@ public class Version implements Cloneable {
         this.comparativePricing = comparativePricing;
     }
 
-    public LocalDate getRepStartDate() {
-        return repStartDate;
-    }
-
-    public void setRepStartDate(LocalDate repStartDate) {
-        this.repStartDate = repStartDate;
-    }
-
-    public LocalDate getRepEndDate() {
+    public long getRepEndDate() {
         return repEndDate;
     }
 
-    public void setRepEndDate(LocalDate repEndDate) {
+    public void setRepEndDate(long repEndDate) {
         this.repEndDate = repEndDate;
+    }
+
+    public long getRepStartDate() {
+        return repStartDate;
+    }
+
+    public void setRepStartDate(long repStartDate) {
+        this.repStartDate = repStartDate;
     }
 
     @Override

@@ -1,39 +1,12 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.domain.Barcodes;
-import com.marksandspencer.extractor.domain.BillOfMaterial;
-import com.marksandspencer.extractor.domain.Colour;
-import com.marksandspencer.extractor.domain.ColourDescription;
-import com.marksandspencer.extractor.domain.ConsumerInformation;
-import com.marksandspencer.extractor.domain.Customs;
-import com.marksandspencer.extractor.domain.DemandPlanning;
-import com.marksandspencer.extractor.domain.Description;
-import com.marksandspencer.extractor.domain.FreshChilled;
-import com.marksandspencer.extractor.domain.Hierarchies;
-import com.marksandspencer.extractor.domain.LegacySize;
-import com.marksandspencer.extractor.domain.Pack;
-import com.marksandspencer.extractor.domain.ProductGroups;
-import com.marksandspencer.extractor.domain.ProductHierarchy;
-import com.marksandspencer.extractor.domain.ProductLife;
-import com.marksandspencer.extractor.domain.ProductProperties;
-import com.marksandspencer.extractor.domain.ProductRestrictions;
-import com.marksandspencer.extractor.domain.ProductSeason;
-import com.marksandspencer.extractor.domain.Size;
-import com.marksandspencer.extractor.domain.StoreDisplaySales;
-import com.marksandspencer.extractor.domain.StrokeDescription;
-import com.marksandspencer.extractor.domain.Supplier;
-import com.marksandspencer.extractor.domain.Tariff;
-import com.marksandspencer.extractor.domain.Tariffs;
-import com.marksandspencer.extractor.domain.Tax;
-import com.marksandspencer.extractor.domain.Version;
+import com.marksandspencer.extractor.domain.*;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.extractor.domain.event.Product;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 
-import javax.mail.Store;
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
@@ -138,13 +111,13 @@ public class ProductFactory {
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
 		final DemandPlanning demandPlanning = new DemandPlanning();
-		demandPlanning.setActivationDate(ACTIVATION_DATE);
+//		demandPlanning.setActivationDate(ACTIVATION_DATE);
 		demandPlanning.setCountry("GB");
 		demandPlanning.setDemandPlanningStatus(ProductEnums.DemandPlanningStatus.ACTIVE);
 		demandPlanning.setSalesProfile("2590");
 		demandPlanning.setSalesProfileDesc("MEALS");
-		demandPlanning.setActiveForOrderingStart(LocalDate.of(2017, 12, 22));
-		demandPlanning.setActiveForOrderingEnd(LocalDate.of(9999, 12, 23));
+//		demandPlanning.setActiveForOrderingStart(LocalDate.of(2017, 12, 22));
+//		demandPlanning.setActiveForOrderingEnd(LocalDate.of(9999, 12, 23));
 
 		product.setDemandPlanning(Collections.singletonList(demandPlanning));
 
@@ -402,7 +375,7 @@ public class ProductFactory {
 		LocalDate endDate = LocalDate.of(2020, 9, 9);
 
 
-		tariff.setStartDate(startDate);
+//		tariff.setStartDate(startDate);
 		tariff.setEndDate(endDate);
 		tariff.setTariffCode("TARIFF01");
 		tariffList.add(tariff);

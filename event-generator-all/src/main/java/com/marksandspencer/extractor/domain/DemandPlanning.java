@@ -8,7 +8,9 @@ import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class DemandPlanning {
@@ -21,19 +23,13 @@ public class DemandPlanning {
 		private ProductEnums.DemandPlanningStatus demandPlanningStatus;
 
 		@JsonProperty
-		@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-		@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-		private LocalDate activationDate;
+		private long activationDate;
 
 		@JsonProperty
-		@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-		@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-		private LocalDate activeForOrderingStart;
+		private long activeForOrderingStart;
 
 		@JsonProperty
-		@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-		@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-		private LocalDate activeForOrderingEnd;
+		private long activeForOrderingEnd;
 
 		@JsonProperty
 		private String salesProfile;
@@ -41,23 +37,31 @@ public class DemandPlanning {
 		@JsonProperty
 		private String salesProfileDesc;
 
-		public LocalDate getActiveForOrderingStart() {
-			return activeForOrderingStart;
-		}
+	public long getActiveForOrderingEnd() {
+		return activeForOrderingEnd;
+	}
 
-		public void setActiveForOrderingStart(final LocalDate activeForOrderingStart) {
-			this.activeForOrderingStart = activeForOrderingStart;
-		}
+	public void setActiveForOrderingEnd(long activeForOrderingEnd) {
+		this.activeForOrderingEnd = activeForOrderingEnd;
+	}
 
-		public LocalDate getActiveForOrderingEnd() {
-			return activeForOrderingEnd;
-		}
+	public long getActiveForOrderingStart() {
+		return activeForOrderingStart;
+	}
 
-		public void setActiveForOrderingEnd(final LocalDate activeForOrderingEnd) {
-			this.activeForOrderingEnd = activeForOrderingEnd;
-		}
+	public void setActiveForOrderingStart(long activeForOrderingStart) {
+		this.activeForOrderingStart = activeForOrderingStart;
+	}
 
-		public String getCountry() {
+	public long getActivationDate() {
+		return activationDate;
+	}
+
+	public void setActivationDate(long activationDate) {
+		this.activationDate = activationDate;
+	}
+
+	public String getCountry() {
 			return country;
 		}
 
@@ -73,13 +77,6 @@ public class DemandPlanning {
 			this.demandPlanningStatus = demandPlanningStatus;
 		}
 
-		public LocalDate getActivationDate() {
-			return activationDate;
-		}
-
-		public void setActivationDate(LocalDate activationDate) {
-			this.activationDate = activationDate;
-		}
 
 		public String getSalesProfile() {
 			return salesProfile; }

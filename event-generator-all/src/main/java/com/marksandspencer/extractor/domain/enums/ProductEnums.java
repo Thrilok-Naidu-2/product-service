@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.domain.enums;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.marksandspencer.extractor.domain.Colour;
 import com.marksandspencer.utils.logging.LoggingConstants;
 
 import java.util.HashMap;

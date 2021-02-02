@@ -3,40 +3,12 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.domain.Barcodes;
-import com.marksandspencer.extractor.domain.BillOfMaterial;
-import com.marksandspencer.extractor.domain.Colour;
-import com.marksandspencer.extractor.domain.ConsumerInformation;
-import com.marksandspencer.extractor.domain.Customs;
-import com.marksandspencer.extractor.domain.DeliveryData;
-import com.marksandspencer.extractor.domain.DemandPlanning;
-import com.marksandspencer.extractor.domain.Description;
-import com.marksandspencer.extractor.domain.FreshChilled;
-import com.marksandspencer.extractor.domain.Hierarchies;
-import com.marksandspencer.extractor.domain.LegacySize;
-import com.marksandspencer.extractor.domain.Pack;
-import com.marksandspencer.extractor.domain.ProductGroups;
-import com.marksandspencer.extractor.domain.ProductHierarchy;
-import com.marksandspencer.extractor.domain.ProductLife;
-import com.marksandspencer.extractor.domain.ProductProperties;
-import com.marksandspencer.extractor.domain.ProductRestrictions;
-import com.marksandspencer.extractor.domain.ProductSeason;
-import com.marksandspencer.extractor.domain.Size;
-import com.marksandspencer.extractor.domain.StoreDisplaySales;
-import com.marksandspencer.extractor.domain.StrokeDescription;
-import com.marksandspencer.extractor.domain.Supplier;
-import com.marksandspencer.extractor.domain.Tax;
-import com.marksandspencer.extractor.domain.Version;
+import com.marksandspencer.extractor.domain.*;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-import java.time.LocalDate;
 import java.util.List;
 
 // This annotation says to save these variables only if the are not empty
@@ -111,13 +83,13 @@ public class Product {
 
     //todo
     @JsonProperty
-    private String lastUpdated;
+    private long lastUpdated;
 
     @JsonProperty
-    private String lastUpdatedSource;
+    private long lastUpdatedSource;
 
     @JsonProperty
-    private LocalDate createdOn;
+    private long createdOn;
 
     @JsonProperty
     private String parentProductId;
@@ -165,9 +137,7 @@ public class Product {
     private String colourCode;
 
     @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-    private LocalDate suspendedDate;
+    private long suspendedDate;
 
     /**
      * Will set the default as 'N', aka products are not outlet unless they have any value in this SAP field.
@@ -292,27 +262,27 @@ public class Product {
         this._id = _id;
     }
 
-    public LocalDate getCreatedOn() {
+    public long getCreatedOn() {
         return createdOn;
     }
 
-    public void setCreatedOn(final LocalDate createdOn) {
+    public void setCreatedOn(final long createdOn) {
         this.createdOn = createdOn;
     }
 
-    public String getLastUpdated() {
+    public long getLastUpdated() {
         return lastUpdated;
     }
 
-    public void setLastUpdated(final String lastUpdated) {
+    public void setLastUpdated(long lastUpdated) {
         this.lastUpdated = lastUpdated;
     }
 
-    public String getLastUpdatedSource() {
+    public long getLastUpdatedSource() {
         return lastUpdatedSource;
     }
 
-    public void setLastUpdatedSource(final String lastUpdatedSource) {
+    public void setLastUpdatedSource(long lastUpdatedSource) {
         this.lastUpdatedSource = lastUpdatedSource;
     }
 
@@ -572,11 +542,11 @@ public class Product {
         this.freshChilled = freshChilled;
     }
 
-    public LocalDate getSuspendedDate() {
+    public long getSuspendedDate() {
         return suspendedDate;
     }
 
-    public void setSuspendedDate(final LocalDate suspendedDate) {
+    public void setSuspendedDate(final long suspendedDate) {
         this.suspendedDate = suspendedDate;
     }
 
