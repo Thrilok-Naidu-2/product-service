@@ -86,7 +86,7 @@ import java.util.List;
 		"productHierarchies",
 		"hazardousMaterialNumber",
 		"hazardousMaterialDescription"
-})
+		})
 
 public class Product {
 
