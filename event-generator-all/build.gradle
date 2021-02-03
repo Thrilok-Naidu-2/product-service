@@ -35,13 +35,13 @@ dependencies {
         compile "org.springframework.kafka:spring-kafka:2.2.2.RELEASE"
         compile "org.springframework.kafka:spring-kafka-test:2.2.2.RELEASE"
         compile ("com.marksandspencer:common-utils:1.0.63") {
-            exclude module: 'org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}'
+            exclude group: 'org.springframework.boot', module: 'spring-boot-starter-data-mongodb'
         }
         compile group: 'com.internetitem', name: 'logback-elasticsearch-appender', version: '1.6'
 
 
         testCompile ("com.marksandspencer:junit-container-extension:1.0.5") {
-            exclude module: 'org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}'
+            exclude group: 'org.springframework.boot', module: 'spring-boot-starter-data-mongodb'
 
         }
 
