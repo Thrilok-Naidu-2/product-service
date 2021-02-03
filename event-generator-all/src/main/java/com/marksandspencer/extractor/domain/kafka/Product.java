@@ -81,7 +81,6 @@ public class Product {
     @JsonProperty
     private String partition;
 
-    //todo
     @JsonProperty
     private long lastUpdated;
 

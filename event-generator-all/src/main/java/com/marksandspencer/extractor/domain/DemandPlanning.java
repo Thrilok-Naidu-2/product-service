@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
+import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 
@@ -16,26 +17,28 @@ import java.time.ZoneOffset;
 public class DemandPlanning {
 
 
-		@JsonProperty
-		private String country;
+	@JsonProperty
+	private String country;
 
-		@JsonProperty
-		private ProductEnums.DemandPlanningStatus demandPlanningStatus;
+	@JsonProperty
+	private ProductEnums.DemandPlanningStatus demandPlanningStatus;
 
-		@JsonProperty
-		private long activationDate;
+	@JsonProperty
+	@JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	private LocalDate activationDate;
 
-		@JsonProperty
-		private long activeForOrderingStart;
+	@JsonProperty
+	private long activeForOrderingStart;
 
-		@JsonProperty
-		private long activeForOrderingEnd;
+	@JsonProperty
+	private long activeForOrderingEnd;
 
-		@JsonProperty
-		private String salesProfile;
+	@JsonProperty
+	private String salesProfile;
 
-		@JsonProperty
-		private String salesProfileDesc;
+	@JsonProperty
+	private String salesProfileDesc;
 
 	public long getActiveForOrderingEnd() {
 		return activeForOrderingEnd;
@@ -53,56 +56,60 @@ public class DemandPlanning {
 		this.activeForOrderingStart = activeForOrderingStart;
 	}
 
-	public long getActivationDate() {
+	public LocalDate getActivationDate() {
 		return activationDate;
 	}
 
-	public void setActivationDate(long activationDate) {
+	public void setActivationDate(final LocalDate activationDate) {
 		this.activationDate = activationDate;
 	}
 
 	public String getCountry() {
-			return country;
-		}
-
-		public void setCountry(String country) {
-			this.country = country;
-		}
-
-		public ProductEnums.DemandPlanningStatus getDemandPlanningStatus() {
-			return demandPlanningStatus;
-		}
-
-		public void setDemandPlanningStatus(ProductEnums.DemandPlanningStatus demandPlanningStatus) {
-			this.demandPlanningStatus = demandPlanningStatus;
-		}
-
-
-		public String getSalesProfile() {
-			return salesProfile; }
-
-		public void setSalesProfile(String salesProfile) {
-			this.salesProfile = salesProfile; }
-
-		public String getSalesProfileDesc() {
-			return salesProfileDesc; }
-
-		public void setSalesProfileDesc(String salesProfileDesc) {
-			this.salesProfileDesc = salesProfileDesc; }
-
-		@Override
-		public String toString() {
-			final StringBuffer sb = new StringBuffer("DemandPlanning{");
-			sb.append("country='").append(country).append('\'');
-			sb.append(", demandPlanningStatus=").append(demandPlanningStatus);
-			sb.append(", activationDate=").append(activationDate);
-			sb.append(", salesProfile='").append(salesProfile).append('\'');
-			sb.append(", salesProfileDesc='").append(salesProfileDesc).append('\'');
-			sb.append(", activeForOrderingStart='").append(activeForOrderingStart).append('\'');
-			sb.append(", activeForOrderingEnd='").append(activeForOrderingEnd).append('\'');
-
-			sb.append('}');
-			return sb.toString();
-		}
+		return country;
 	}
+
+	public void setCountry(String country) {
+		this.country = country;
+	}
+
+	public ProductEnums.DemandPlanningStatus getDemandPlanningStatus() {
+		return demandPlanningStatus;
+	}
+
+	public void setDemandPlanningStatus(ProductEnums.DemandPlanningStatus demandPlanningStatus) {
+		this.demandPlanningStatus = demandPlanningStatus;
+	}
+
+
+	public String getSalesProfile() {
+		return salesProfile;
+	}
+
+	public void setSalesProfile(String salesProfile) {
+		this.salesProfile = salesProfile;
+	}
+
+	public String getSalesProfileDesc() {
+		return salesProfileDesc;
+	}
+
+	public void setSalesProfileDesc(String salesProfileDesc) {
+		this.salesProfileDesc = salesProfileDesc;
+	}
+
+	@Override
+	public String toString() {
+		final StringBuffer sb = new StringBuffer("DemandPlanning{");
+		sb.append("country='").append(country).append('\'');
+		sb.append(", demandPlanningStatus=").append(demandPlanningStatus);
+		sb.append(", activationDate=").append(activationDate);
+		sb.append(", salesProfile='").append(salesProfile).append('\'');
+		sb.append(", salesProfileDesc='").append(salesProfileDesc).append('\'');
+		sb.append(", activeForOrderingStart='").append(activeForOrderingStart).append('\'');
+		sb.append(", activeForOrderingEnd='").append(activeForOrderingEnd).append('\'');
+
+		sb.append('}');
+		return sb.toString();
+	}
+}
 

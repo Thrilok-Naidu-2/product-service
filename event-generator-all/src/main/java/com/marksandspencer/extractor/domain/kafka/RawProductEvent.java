@@ -226,6 +226,8 @@ public class RawProductEvent {
 
 	@JsonInclude(JsonInclude.Include.NON_EMPTY)
 	public static class ClusterTimeStamp {
+
+		@JsonProperty("t")
 		private long t;
 
 		public long getT() {

@@ -14,7 +14,9 @@ import java.time.LocalDate;
 public class Tariff {
 
     @JsonProperty
-    private long startDate;
+    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate startDate;
 
     @JsonProperty
     @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
@@ -32,11 +34,11 @@ public class Tariff {
         this.endDate = endDate;
     }
 
-    public long getStartDate() {
+    public LocalDate getStartDate() {
         return startDate;
     }
 
-    public void setStartDate(long startDate) {
+    public void setStartDate(final LocalDate startDate) {
         this.startDate = startDate;
     }
 
