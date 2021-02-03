@@ -9,8 +9,6 @@ spring:
     user:
       name: mfs
       roles: USER
-  profiles:
-    include: credentials
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
