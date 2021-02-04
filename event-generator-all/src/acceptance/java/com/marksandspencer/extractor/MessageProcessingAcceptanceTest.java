@@ -26,6 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
@@ -46,134 +47,134 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
 @ExtendWith(SpringExtension.class)
-public class MessageProcessingAcceptanceTest  {
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 
-	private static final String SAMPLE_INPUT_EVENT = "raw-event-sample.json";
+public class MessageProcessingAcceptanceTest {
 
-	private static final String ID = "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004";
+    private static final String SAMPLE_INPUT_EVENT = "raw-event-sample.json";
 
-	private static final String EXPECTED_PRODUCT_ID = "000000020026058001";
+    private static final String ID = "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004";
 
-	private static final String EXPECTED_IDOC_NO = "0000001972249061";
+    private static final String EXPECTED_PRODUCT_ID = "000000020026058001";
 
-	private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
+    private static final String EXPECTED_IDOC_NO = "0000001972249061";
 
-	private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
+    private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
-	private static final String PRODUCT_EVENT_SAMPLE = "product-event-sample.json";
+    private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
 
-	@RegisterExtension
-	public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
+    private static final String PRODUCT_EVENT_SAMPLE = "product-event-sample.json";
 
-	@Value("${kafka.source-event-topic}")
-	private String topic;
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
-	@Value("${kafka.timeout}")
-	private int kafkaTimeout;
+    @Value("${kafka.source-event-topic}")
+    private String topic;
 
-	@Value("${kafka.dest-event-topic}")
-	private String productEventTopic;
+    @Value("${kafka.timeout}")
+    private int kafkaTimeout;
 
-	@Autowired
-	private KafkaMessageParser kafkaMessageParser;
+    @Value("${kafka.dest-event-topic}")
+    private String productEventTopic;
 
-	@Autowired
-	private Listener listener;
+    @Autowired
+    private KafkaMessageParser kafkaMessageParser;
 
-
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-	private final List<RawProductEvent> messages = new ArrayList<>();
+    @Autowired
+    private Listener listener;
 
 
-	@BeforeAll
-	public static void doFirst() {
-		System.setProperty("appender", "logstashConsoleAppender");
-		System.setProperty("elasticSearchUrl", "");
-		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
-	}
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@BeforeEach
-	public void setUp() {
-		KAFKA_CONTAINER_EXTENSION.createProducer();
-	}
-
-	@Test
-	public void shouldSendProductEvent() throws Exception {
-
-		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-		consumer.subscribe(Collections.singletonList(productEventTopic));
-
-		final String packInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-		putMessageOnKafka(topic, packInputEvent);
-		listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-		Thread.sleep(1000);
+    private final List<RawProductEvent> messages = new ArrayList<>();
 
 
+    @BeforeAll
+    public static void doFirst() {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+    }
 
-		final int giveUp = 1;
-		int noRecordsCount = 0;
-		while (true) {
-			final ConsumerRecords<String, String> receivedProductEvent = consumer.poll(Duration.ofMillis(1000));
+    @BeforeEach
+    public void setUp() {
+        KAFKA_CONTAINER_EXTENSION.createProducer();
+    }
 
-			if (receivedProductEvent.count() == 0) {
-				noRecordsCount++;
-				if (noRecordsCount > giveUp) {
-					break;
-				} else {
-					continue;
-				}
-			}
+    @Test
+    public void shouldSendProductEvent() throws Exception {
 
-			assertEquals(receivedProductEvent.isEmpty() , false);
-			pollKafkaTopicAndAssertEventData(receivedProductEvent);
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(productEventTopic));
 
-			consumer.commitAsync();
-
-		}
-
-		consumer.close();
-	}
-
-	private void putMessageOnKafka(final String topic, final String message) throws Exception {
-		Thread.sleep(5000);
-		KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
-	}
+        final String packInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+        putMessageOnKafka(topic, packInputEvent);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(1000);
 
 
-	private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductEvent) throws InterruptedException, IOException {
-		//Assert event is sent when the new message is received
-		assertNotNull(receivedProductEvent.records(new TopicPartition(productEventTopic, 0)).get(0), "Productpack Status Event not sent");
-		ProductEvent productEvent = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productEventTopic, 0)).get(0).value(), ProductEvent.class);
-		assertStatusEventData(productEvent);
+        final int giveUp = 1;
+        int noRecordsCount = 0;
+        while (true) {
+            final ConsumerRecords<String, String> receivedProductEvent = consumer.poll(Duration.ofMillis(1000));
 
-	}
+            if (receivedProductEvent.count() == 0) {
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    break;
+                } else {
+                    continue;
+                }
+            }
+
+            assertEquals(receivedProductEvent.isEmpty(), false);
+            pollKafkaTopicAndAssertEventData(receivedProductEvent);
+
+            consumer.commitAsync();
+
+        }
+
+        consumer.close();
+    }
+
+    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+        Thread.sleep(5000);
+        KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
+    }
 
 
-	private void assertStatusEventData(ProductEvent eventOutput) {
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductEvent) throws InterruptedException, IOException {
+        //Assert event is sent when the new message is received
+        assertNotNull(receivedProductEvent.records(new TopicPartition(productEventTopic, 0)).get(0), "Productpack Status Event not sent");
+        ProductEvent productEvent = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productEventTopic, 0)).get(0).value(), ProductEvent.class);
+        assertStatusEventData(productEvent);
 
-		testOutputEventSchema(eventOutput);
-		assertEquals(ID, eventOutput.getId());
-		assertNotNull(eventOutput.getData());
-		assertEquals(EXPECTED_PRODUCT_ID, eventOutput.getData().getProduct().getProductId());
-		assertEquals(EXPECTED_IDOC_NO, eventOutput.getIdoc());
-	}
-
+    }
 
 
-	private void testOutputEventSchema(ProductEvent eventOutput) {
+    private void assertStatusEventData(ProductEvent eventOutput) {
 
-		final JsonNode eventOutputJson = getJsonNodeFromObject(eventOutput);
+        testOutputEventSchema(eventOutput);
+        assertEquals(ID, eventOutput.getId());
+        assertNotNull(eventOutput.getData());
+        assertEquals(EXPECTED_PRODUCT_ID, eventOutput.getData().getProduct().getProductId());
+        assertEquals(EXPECTED_IDOC_NO, eventOutput.getIdoc());
+    }
 
-		ProductEvent expectedEventOutput = ProductEventFactory.buildProductEvent();
-		expectedEventOutput.setTime(eventOutput.getTime());
-		final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedEventOutput);
 
-		try {
-			assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
-			JSONAssert.assertEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
-		} catch (JSONException e) {
-			e.printStackTrace();
-		}
-	}
+    private void testOutputEventSchema(ProductEvent eventOutput) {
+
+        final JsonNode eventOutputJson = getJsonNodeFromObject(eventOutput);
+
+        ProductEvent expectedEventOutput = ProductEventFactory.buildProductEvent();
+        expectedEventOutput.setTime(eventOutput.getTime());
+        final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedEventOutput);
+
+        try {
+            assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
+            JSONAssert.assertEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
 }
