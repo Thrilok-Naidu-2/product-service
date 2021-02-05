@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import factory.ProductFactory;
 import org.junit.Test;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -35,7 +36,7 @@ public class EventCreationHandlerTest {
         eventCreationHandler.process(RAW_PRODUCT_EVENT);
 
 
-        verify(kafkaMessageSender, times(1)).sendMessage(PRODUCT_EVENT);
+        verify(kafkaMessageSender, times(1)).sendMessage(any());
     }
 
     @Test
