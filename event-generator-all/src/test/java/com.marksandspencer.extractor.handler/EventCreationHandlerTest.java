@@ -9,6 +9,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
@@ -19,11 +20,10 @@ public class EventCreationHandlerTest {
     private static final ProductEvent PRODUCT_EVENT = ProductFactory.buildProductEvent();
 
 
-    @InjectMocks
-    private EventCreationHandler eventCreationHandler;
+    private final KafkaMessageSender kafkaMessageSender = mock(KafkaMessageSender.class);
 
-    @Mock
-    private KafkaMessageSender kafkaMessageSender;
+
+    private final EventCreationHandler eventCreationHandler = new EventCreationHandler(kafkaMessageSender);
 
     @Test
     public void testIfProductEventIsBuiltFromRawEvent() throws Exception {
@@ -33,10 +33,7 @@ public class EventCreationHandlerTest {
         verify(kafkaMessageSender, times(1)).sendMessage(PRODUCT_EVENT);
     }
 
-    @Autowired
-    public EventCreationHandlerTest(final KafkaMessageSender kafkaMessageSender) {
-        this.kafkaMessageSender = kafkaMessageSender;
-    }
+   
 
 
 }
