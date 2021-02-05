@@ -30,7 +30,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	@Bean
 	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:data-integrity.schema.json");
+		return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
 	}
 
 
