@@ -2,19 +2,16 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.event.ProductEvent;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
-import factory.ProductFactory;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
+import factory.ProductFactory;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
-@RunWith(MockitoJUnitRunner.Silent.class)
 public class EventCreationHandlerTest {
 
     private static final RawProductEvent RAW_PRODUCT_EVENT = ProductFactory.buildRawProductEvent();
