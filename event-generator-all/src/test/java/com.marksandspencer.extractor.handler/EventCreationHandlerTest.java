@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.event.ProductEvent;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
-import com.marksandspencer.extractor.factory.ProductFactory;
+import factory.ProductFactory;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -10,7 +10,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;

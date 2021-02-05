@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.factory;
+package factory;
 
 import com.marksandspencer.extractor.domain.Barcodes;
 import com.marksandspencer.extractor.domain.Colour;
@@ -18,20 +18,24 @@ import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import static java.util.Arrays.asList;
 
 public class ProductFactory {
 
     private static final String DATA = "82601BFF15000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303030303630313934393136000004";
+
     private static final String OPERATION_TYPE = "replace";
+
     private static final String DEFAULT_PRODUCT_ID = "000000000060194916";
+
     private static final String RANGE_CODE = "Z0";
+
     public static final String LANGUAGE = "EN";
+
     public static final String IDOC_NO = "0000001973424154";
+
     private static final String CONTENT_TYPE = "application/json";
 
     private static final String SOURCE = "/api/products/v1";
@@ -48,7 +52,7 @@ public class ProductFactory {
         RawProductEvent rawProductEvent = new RawProductEvent();
         RawProductEvent.ClusterTime clusterTime = new RawProductEvent.ClusterTime();
         RawProductEvent.ClusterTimeStamp clusterTimeStamp = new RawProductEvent.ClusterTimeStamp();
-        clusterTimeStamp.setT(1612447509l);
+        clusterTimeStamp.setT(1612447509L);
         clusterTime.setClusterTimeStamp(clusterTimeStamp);
         rawProductEvent.setClusterTime(clusterTime);
         RawProductEvent.DocumentKey documentKey = new RawProductEvent.DocumentKey();
@@ -111,7 +115,7 @@ public class ProductFactory {
         storeDisplaySales.setHospStkMovementType(StoreDisplaySales.HospStkMoveType.AUTOMATIC);
         product.setStoreDisplaySales(storeDisplaySales);
         product.setSourceTransactionId(IDOC_NO);
-        product.setLastUpdatedSource(1572282625000l);
+        product.setLastUpdatedSource(1572282625000L);
         return product;
     }
 
