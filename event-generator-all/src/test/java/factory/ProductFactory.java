@@ -84,7 +84,7 @@ public class ProductFactory {
         product.setLegacySize(legacySize(RANGE_CODE, 1, RANGE_CODE, 02));
         product.setOutletProduct("N");
         product.setOffset("50");
-        product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        product.setAssortmentListType(ProductEnums.AssortmentListType.FOODS);
         Barcodes barcodes = new Barcodes();
         barcodes.setUpc("09294639");
         product.setBarcodes(barcodes);
@@ -156,7 +156,7 @@ public class ProductFactory {
         product.setColours(Arrays.asList(colour("BU", colourDescription("SILVER GREY", LANGUAGE))));
         product.setSize(size("", 1, "", 2));
         product.setLegacySize(legacySize(RANGE_CODE, 1, RANGE_CODE, 02));
-        product.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        product.setAssortmentListType(ProductEnums.AssortmentListType.FOODS);
         Barcodes barcodes = new Barcodes();
         barcodes.setUpc("09294639");
         product.setBarcodes(barcodes);
