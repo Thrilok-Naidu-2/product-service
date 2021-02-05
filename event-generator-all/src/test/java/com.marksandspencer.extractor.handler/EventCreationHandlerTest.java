@@ -5,9 +5,6 @@ import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import factory.ProductFactory;
 import org.junit.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -32,8 +29,6 @@ public class EventCreationHandlerTest {
 
         verify(kafkaMessageSender, times(1)).sendMessage(PRODUCT_EVENT);
     }
-
-   
 
 
 }
