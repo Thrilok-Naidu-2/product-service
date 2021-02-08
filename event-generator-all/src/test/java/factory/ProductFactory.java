@@ -42,7 +42,6 @@ public class ProductFactory {
 
     private static final String SUBJECT = "/api/products/v1/id/";
 
-
     private static final String SPEC_VERSION = "1.0";
 
     private static final String TYPE = "enterpriseservices.product.all";
@@ -137,14 +136,15 @@ public class ProductFactory {
 
     public static ProductEvent buildProductEvent() {
         ProductEvent productEvent = new ProductEvent();
-        productEvent.setDatacontenttype("application/json");
+        productEvent.setDatacontenttype(CONTENT_TYPE);
         productEvent.setId(DATA);
         productEvent.setIdoc(IDOC_NO);
-        productEvent.setSource("/api/products/v1");
-        productEvent.setSpecversion("1.0");
+        productEvent.setSource(SOURCE);
+        productEvent.setSpecversion(SPEC_VERSION);
         final Instant instant = Instant.parse("2021-02-05T17:40:36Z");
         productEvent.setTime(instant);
-        productEvent.setType("enterservices.product.all");
+        productEvent.setType(TYPE);
+        productEvent.setSubject(SUBJECT);
         com.marksandspencer.extractor.domain.event.Product product = new com.marksandspencer.extractor.domain.event.Product();
         product.setParentProductId("000000000021200085");
         product.setLegacyProductId("06478636");
@@ -167,7 +167,7 @@ public class ProductFactory {
         version.setBarcodes(versionBarcodes);
         versions.add(version);
         product.setVersion(versions);
-        product.setTax(new ArrayList<Tax>());
+        product.setTax(new ArrayList<>());
 
         final List<Description> productDescriptions = new ArrayList<>();
         final Description description = new Description();

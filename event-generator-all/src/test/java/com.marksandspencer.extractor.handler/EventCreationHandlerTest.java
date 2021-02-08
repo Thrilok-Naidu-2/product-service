@@ -34,8 +34,6 @@ public class EventCreationHandlerTest {
     @Test
     public void testIfProductEventIsBuiltFromRawEvent() throws Exception {
         eventCreationHandler.process(RAW_PRODUCT_EVENT);
-
-
         verify(kafkaMessageSender, times(1)).sendMessage(any());
     }
 
