@@ -19,7 +19,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-
+import static org.hamcrest.Matchers.not;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
@@ -66,7 +66,7 @@ public class MessageProcessingAcceptanceTest  {
 
     private static final String OUTPUT_EVENT_SCHEMA = "product-event-schema.json";
 
-    private static final String OUTPUT_EVENT_SAMPLE = "product-event-sample.json";
+    private static final String INVALID_PRODUCT_EVENT_SAMPLE = "product-event-sample-invalid.json";
 
 
     @RegisterExtension
@@ -185,4 +185,11 @@ public class MessageProcessingAcceptanceTest  {
             e.printStackTrace();
         }
     }
+
+    @Test
+    public void shouldFailSchemaValidationForInvalidEvent() {
+        final JsonNode invalidEventOutputJson = FileUtils.getJsonFromFile(INVALID_PRODUCT_EVENT_SAMPLE);  // output event without idoc and ID
+        assertThat(invalidEventOutputJson.toString(), not(matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA)));
+    }
+
 }
