@@ -43,7 +43,7 @@ subprojects {
 
 
 // These are all java code applications
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive","stackTest"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","event-generator-all","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive","stackTest"]}){
     // all java
     apply plugin: "application"
     apply plugin: "java"
@@ -94,7 +94,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 // These are all exposed java modules now
 // we use allprojects because we are already in a loop, they are no longer subprojects but each actual project
 //configure(allprojects.findAll {it.name != "stackTest"}) {
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","event-generator-all","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}){
     // not stack
     apply plugin: "com.bmuschko.docker-remote-api"
     apply plugin: "com.bmuschko.docker-java-application"
@@ -112,7 +112,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         compile "org.aspectj:aspectjweaver:1.9.2"
 
         compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
+
         compile "commons-lang:commons-lang:2.6"
         compile "commons-collections:commons-collections:3.2"
         compile "org.apache.commons:commons-lang3:3.5"
@@ -131,8 +131,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
         testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
         testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
-        testCompile "com.marksandspencer:junit-container-extension:1.0.5"
-        
+
 
         testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
         testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
@@ -182,7 +181,14 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     }
 }
 
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
 
+    dependencies {
+        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
+        testCompile "com.marksandspencer:junit-container-extension:1.0.5"
+
+    }
+    }
 configure(subprojects.findAll {it.name in ["webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
     apply plugin: "com.moowork.node"
 
