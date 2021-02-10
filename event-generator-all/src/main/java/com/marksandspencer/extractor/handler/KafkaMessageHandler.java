@@ -12,44 +12,48 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class KafkaMessageHandler {
-	@Autowired
-	private KafkaMessageParser kafkaMessageParser;
+    private KafkaMessageParser kafkaMessageParser;
 
-	@Autowired
-	private EventCreationHandler eventCreationHandler;
+    private EventCreationHandler eventCreationHandler;
 
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	public void process(final ConsumerRecord<?, ?> record) {
-		try {
-			RawProductEvent rawProductEvent = kafkaMessageParser.unmarshalProductMessage(record);
-			logger.info("Message Parsed successfully.");
-			process(rawProductEvent);
-		} catch (Exception e) {
-			logger.error("Processing message failed.", e);
-		} finally {
-			MDC.clear();
-		}
-	}
+    @Autowired
+    public KafkaMessageHandler(final KafkaMessageParser kafkaMessageParser, EventCreationHandler eventCreationHandler) {
+        this.kafkaMessageParser = kafkaMessageParser;
+        this.eventCreationHandler = eventCreationHandler;
+    }
 
-	public void process(final RawProductEvent message) {
-		Product product = message.getFullDocument();
-		logWithMessageId(product);
-		logWithIDocNumber(product);
-		logger.info("Processing message.");
-		eventCreationHandler.process(message);
-	}
+    public void process(final ConsumerRecord<?, ?> record) {
+        try {
+            RawProductEvent rawProductEvent = kafkaMessageParser.unmarshalProductMessage(record);
+            logger.info("Message Parsed successfully.");
+            process(rawProductEvent);
+        } catch (Exception e) {
+            logger.error("Processing message failed.", e);
+        } finally {
+            MDC.clear();
+        }
+    }
 
-	private void logWithMessageId(final Product product) {
-		String messageId = product.getMessageId();
-		MDC.put("messageId", messageId);
+    public void process(final RawProductEvent message) {
+        Product product = message.getFullDocument();
+        logWithMessageId(product);
+        logWithIDocNumber(product);
+        logger.info("Processing message.");
+        eventCreationHandler.process(message);
+    }
 
-	}
+    private void logWithMessageId(final Product product) {
+        String messageId = product.getMessageId();
+        MDC.put("messageId", messageId);
 
-	private void logWithIDocNumber(final Product product) {
-		String iDocNum = product.getSourceTransactionId();
-		MDC.put("idocNumber", iDocNum);
+    }
 
-	}
+    private void logWithIDocNumber(final Product product) {
+        String iDocNum = product.getSourceTransactionId();
+        MDC.put("idocNumber", iDocNum);
+
+    }
 }

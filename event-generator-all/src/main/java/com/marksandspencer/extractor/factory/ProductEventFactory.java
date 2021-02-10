@@ -12,7 +12,7 @@ public class ProductEventFactory {
 
 	private static final String SOURCE_PATH = "/api/products/v1";
 
-	private static final String GET_PACK_PATH = "/api/products/v1/id/";
+	private static final String GET_PRODUCT_PATH = "/api/products/v1/id/";
 
 	private static final String CONTENT_TYPE = "application/json";
 
@@ -32,10 +32,10 @@ public class ProductEventFactory {
 		productEvent.setIdoc(IDOC);
 		productEvent.setSource(SOURCE_PATH);
 		productEvent.setSpecversion("1.0");
-		productEvent.setSubject(GET_PACK_PATH + product.getProductId());
+		productEvent.setSubject(GET_PRODUCT_PATH + product.getProductId());
 		final Instant instant = Instant.parse("2021-01-08T19:32:41Z");
 		productEvent.setTime(instant);
-		productEvent.setType("enterpriseservices.productpack.all");
+		productEvent.setType("enterpriseservices.product.all");
 		return productEvent;
 	}
 }

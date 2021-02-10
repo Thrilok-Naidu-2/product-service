@@ -6,7 +6,6 @@ import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.FilterType;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -14,7 +13,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @EnableWebMvc
 @EnableCaching
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
+@ComponentScan(value = {"com.marksandspencer.extractor"})
 public class ApplicationConfig implements WebMvcConfigurer {
 
 
@@ -31,7 +30,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	@Bean
 	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:data-integrity.schema.json");
+		return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
 	}
 
 
