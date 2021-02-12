@@ -34,7 +34,7 @@ public class KafkaMessageParser {
             //logger.info("Message successfully read from Kafka");
             return i0016Message;
         } catch (Exception e) {
-            logger.error("Message unsuccessfully read from Kafka due to invalid XML.",e);
+            logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
             throw e;
         }
     }
