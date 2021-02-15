@@ -692,26 +692,16 @@ public class I0016UpdateParser {
 
         if (notEmptyCollection(article.getArticleDescription())) {
 
-            I0016Message.ArticleDescription articleDescription = article.getArticleDescription()
-                    .stream()
-                    .filter(articleDesc -> articleDesc.getArticleDesc() != null && LANGUAGE_EN.equals(articleDesc.getLangKeyIso()))
-                    .findFirst()
-                    .orElse(null);
+            Product.Description description = null;
 
-            if (articleDescription == null) {
-                articleDescription = article.getArticleDescription()
-                        .stream()
-                        .filter(articleDesc -> articleDesc.getArticleDesc() != null)
-                        .findFirst()
-                        .orElse(null);
-            }
-
-            if (articleDescription != null) {
-                Product.Description description = new Product.Description();
-                description.setTextDescType(ProductEnums.TextDescType.LONG);
-                description.setTextDesc((String) commonUtils.requiredFieldConversion(articleDescription.getArticleDesc(), "UoMArticleDesc"));
-                description.setTextLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : LANGUAGE_EN);
-                productDescriptions.add(description);
+            for (I0016Message.ArticleDescription articleDescription : article.getArticleDescription()) {
+                if (articleDescription.getArticleDesc() != null) {
+                    description = new Product.Description();
+                    description.setTextDescType(ProductEnums.TextDescType.LONG);
+                    description.setTextDesc((String) commonUtils.requiredFieldConversion(articleDescription.getArticleDesc(), "UoMArticleDesc"));
+                    description.setTextLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : LANGUAGE_EN);
+                    productDescriptions.add(description);
+                }
             }
         }
 
@@ -1221,19 +1211,6 @@ public class I0016UpdateParser {
     private List<StrokeDescription> createStrokeDescriptions(final I0016Message.Article article) {
         final List<StrokeDescription> strokeDescriptions = new ArrayList<>();
         if (isNotBlank(article.getBaseUoM()) && notEmptyCollection(article.getUomList())) {
-            I0016Message.ArticleDescription articleDescription = article.getArticleDescription()
-                    .stream()
-                    .filter(articleDesc -> articleDesc.getArticleDesc() != null && LANGUAGE_EN.equals(articleDesc.getLangKeyIso()))
-                    .findFirst()
-                    .orElse(null);
-            if (articleDescription == null) {
-                articleDescription = article.getArticleDescription()
-                        .stream()
-                        .filter(articleDesc -> articleDesc.getArticleDesc() != null)
-                        .findFirst()
-                        .orElse(null);
-            }
-            I0016Message.ArticleDescription finalArticleDescription = articleDescription;
             article.getUomList().forEach(uom -> {
                 if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
                         && uom.getUoMArtTextList() != null) {
@@ -1246,18 +1223,17 @@ public class I0016UpdateParser {
                         uomArtText = uom.getUoMArtTextList()
                                 .stream()
                                 .filter(uomArtTxt -> uomArtTxt.getUoMArticleDesc() != null )
-                                .findFirst()
+                                .findAny()
                                 .orElse(null);
                     }
                     if (uomArtText != null && uomArtText.getUoMArticleDesc() != null && notEmptyCollection(article.getArticleDescription())) {
                         I0016Message.UoMArtText finalUomArtText = uomArtText;
-
-                        if (finalArticleDescription != null) {
+                        article.getArticleDescription().forEach(articleDescription -> {
                             StrokeDescription strokeDescription = new StrokeDescription();
-                            strokeDescription.setLanguage(finalArticleDescription.getLangKeyIso() != null ? finalArticleDescription.getLangKeyIso() : LANGUAGE_EN);
+                            strokeDescription.setLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : LANGUAGE_EN);
                             strokeDescription.setDescription((String) commonUtils.requiredFieldConversion(finalUomArtText.getUoMArticleDesc(), "UoMArticleDesc"));
                             strokeDescriptions.add(strokeDescription);
-                        }
+                        });
                     }
                 }
             });
