@@ -1223,7 +1223,7 @@ public class I0016UpdateParser {
                         uomArtText = uom.getUoMArtTextList()
                                 .stream()
                                 .filter(uomArtTxt -> uomArtTxt.getUoMArticleDesc() != null )
-                                .findAny()
+                                .findFirst()
                                 .orElse(null);
                     }
                     if (uomArtText != null && uomArtText.getUoMArticleDesc() != null && notEmptyCollection(article.getArticleDescription())) {
