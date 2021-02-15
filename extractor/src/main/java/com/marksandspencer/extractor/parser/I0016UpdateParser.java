@@ -719,8 +719,8 @@ public class I0016UpdateParser {
         // if so then will match it. if not then skip
         if (notEmptyCollection(article.getUomList())) {
             article.getUomList().forEach(uom -> {
-                if (notEmptyCollection(uom.getUoMArtText())) {
-                    I0016Message.UoMArtText uomArtText = uom.getUoMArtText()
+                if (notEmptyCollection(uom.getUoMArtTextList())) {
+                    I0016Message.UoMArtText uomArtText = uom.getUoMArtTextList()
                             .stream()
                             .filter(uomArtTxt -> uomArtTxt != null && uomArtTxt.getUoMArticleDesc() != null
                                     && StringUtils.equals(uomArtTxt.getTextId(), TEXT_ID) && LANGUAGE_EN.equals(uomArtTxt.getLangKeyIso()))
@@ -728,7 +728,7 @@ public class I0016UpdateParser {
                             .orElse(null);
 
                     if (uomArtText == null) {
-                        uomArtText = uom.getUoMArtText()
+                        uomArtText = uom.getUoMArtTextList()
                                 .stream()
                                 .filter(uomArtTxt -> uomArtTxt != null && uomArtTxt.getUoMArticleDesc() != null
                                         && StringUtils.equals(uomArtTxt.getTextId(), TEXT_ID))
@@ -1221,29 +1221,43 @@ public class I0016UpdateParser {
     private List<StrokeDescription> createStrokeDescriptions(final I0016Message.Article article) {
         final List<StrokeDescription> strokeDescriptions = new ArrayList<>();
         if (isNotBlank(article.getBaseUoM()) && notEmptyCollection(article.getUomList())) {
+            I0016Message.ArticleDescription articleDescription = article.getArticleDescription()
+                    .stream()
+                    .filter(articleDesc -> articleDesc.getArticleDesc() != null && LANGUAGE_EN.equals(articleDesc.getLangKeyIso()))
+                    .findFirst()
+                    .orElse(null);
+            if (articleDescription == null) {
+                articleDescription = article.getArticleDescription()
+                        .stream()
+                        .filter(articleDesc -> articleDesc.getArticleDesc() != null)
+                        .findFirst()
+                        .orElse(null);
+            }
+            I0016Message.ArticleDescription finalArticleDescription = articleDescription;
             article.getUomList().forEach(uom -> {
                 if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())
-                        && uom.getUoMArtText() != null) {
-                    I0016Message.UoMArtText uomArtText = uom.getUoMArtText()
+                        && uom.getUoMArtTextList() != null) {
+                    I0016Message.UoMArtText uomArtText = uom.getUoMArtTextList()
                             .stream()
                             .filter(uomArtTxt -> uomArtTxt.getUoMArticleDesc() != null && LANGUAGE_EN.equals(uomArtTxt.getLangKeyIso()))
                             .findFirst()
                             .orElse(null);
                     if (uomArtText == null) {
-                        uomArtText = uom.getUoMArtText()
+                        uomArtText = uom.getUoMArtTextList()
                                 .stream()
                                 .filter(uomArtTxt -> uomArtTxt.getUoMArticleDesc() != null )
-                                .findAny()
+                                .findFirst()
                                 .orElse(null);
                     }
                     if (uomArtText != null && uomArtText.getUoMArticleDesc() != null && notEmptyCollection(article.getArticleDescription())) {
                         I0016Message.UoMArtText finalUomArtText = uomArtText;
-                        article.getArticleDescription().forEach(articleDescription -> { //No language logic applied to this loop, kept same as previous implementation
+
+                        if (finalArticleDescription != null) {
                             StrokeDescription strokeDescription = new StrokeDescription();
-                            strokeDescription.setLanguage(articleDescription.getLangKeyIso() != null ? articleDescription.getLangKeyIso() : LANGUAGE_EN); //should the uomArtText be selected based on this language key?
+                            strokeDescription.setLanguage(finalArticleDescription.getLangKeyIso() != null ? finalArticleDescription.getLangKeyIso() : LANGUAGE_EN);
                             strokeDescription.setDescription((String) commonUtils.requiredFieldConversion(finalUomArtText.getUoMArticleDesc(), "UoMArticleDesc"));
                             strokeDescriptions.add(strokeDescription);
-                        });
+                        }
                     }
                 }
             });

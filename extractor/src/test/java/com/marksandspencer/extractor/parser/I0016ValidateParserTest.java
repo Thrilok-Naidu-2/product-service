@@ -166,7 +166,7 @@ public class I0016ValidateParserTest {
         uomArtText.setTextId("02");
 		final List<I0016Message.UoMArtText> uomArtTextList = new ArrayList<>();
 		uomArtTextList.add(uomArtText);
-        uom.setUoMArtText(uomArtTextList);
+        uom.setUoMArtTextList(uomArtTextList);
         sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(Collections.singletonList(uom));
 
         final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -326,7 +326,7 @@ public class I0016ValidateParserTest {
 		uomArtText.setTextId("02");
 		final List<I0016Message.UoMArtText> uomArtTextList = new ArrayList<>();
 		uomArtTextList.add(uomArtText);
-		uom.setUoMArtText(uomArtTextList);
+		uom.setUoMArtTextList(uomArtTextList);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(Collections.singletonList(uom));
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
