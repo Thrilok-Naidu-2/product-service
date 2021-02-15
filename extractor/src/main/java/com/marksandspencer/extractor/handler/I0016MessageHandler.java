@@ -40,8 +40,6 @@ public class I0016MessageHandler {
         } catch (Exception e) {
             logger.error("Processing message failed.");
             throw e;
-        } finally {
-            MDC.clear();
         }
     }
 

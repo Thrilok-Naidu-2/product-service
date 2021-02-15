@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -163,7 +164,9 @@ public class I0016ValidateParserTest {
         // Has to be non null to be processed
         uomArtText.setUoMArticleDesc("");
         uomArtText.setTextId("02");
-        uom.setUoMArtText(uomArtText);
+		final List<I0016Message.UoMArtText> uomArtTextList = new ArrayList<>();
+		uomArtTextList.add(uomArtText);
+        uom.setUoMArtText(uomArtTextList);
         sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(Collections.singletonList(uom));
 
         final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -321,7 +324,9 @@ public class I0016ValidateParserTest {
 		// Has to be non null to be processed
 		uomArtText.setUoMArticleDesc("");
 		uomArtText.setTextId("02");
-		uom.setUoMArtText(uomArtText);
+		final List<I0016Message.UoMArtText> uomArtTextList = new ArrayList<>();
+		uomArtTextList.add(uomArtText);
+		uom.setUoMArtText(uomArtTextList);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(Collections.singletonList(uom));
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);

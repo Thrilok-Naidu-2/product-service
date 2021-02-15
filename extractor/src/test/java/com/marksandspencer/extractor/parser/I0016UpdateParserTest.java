@@ -517,7 +517,9 @@ public class I0016UpdateParserTest {
 		uoMArtText.setUoMArticleDesc("This is Till Desc");
 		uoMArtText.setLangKeyIso(LANGUAGE_FR);
 		uoMArtText.setTextId("02");
-		uom.setUoMArtText(uoMArtText);
+		final List<I0016Message.UoMArtText> uoMArtTextList = new ArrayList<>();
+		uoMArtTextList.add(uoMArtText);
+		uom.setUoMArtText(uoMArtTextList);
 
 		I0016Message.Ean ean = new I0016Message.Ean();
 		ean.setIntlArticleNo(ARTICLE_NUMBER);
@@ -1770,7 +1772,9 @@ public class I0016UpdateParserTest {
 		final I0016Message.UoMArtText uoMArtTextDIS = new I0016Message.UoMArtText();
 		uoMArtTextDIS.setUoMArticleDesc(uomArticleDesctiption);
 		uoMArtTextDIS.setLangKeyIso(articleLanguage);
-		uomDIS.setUoMArtText(uoMArtTextDIS);
+		final List<I0016Message.UoMArtText> uoMArtTextDISList = new ArrayList<>();
+		uoMArtTextDISList.add(uoMArtTextDIS);
+		uomDIS.setUoMArtText(uoMArtTextDISList);
 		uomDIS.setEan(eanList);
 		uomList.add(uomDIS);
 
