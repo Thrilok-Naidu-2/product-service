@@ -806,8 +806,8 @@ public class I0016Message {
         @XStreamAlias("UoM")
         private String uomName;
 
-        @XStreamAlias("UoMArtText")
-        private UoMArtText uoMArtText;
+        @XStreamImplicit(itemFieldName = "UoMArtText")
+        private List<UoMArtText> uoMArtTextList;
 
         @XStreamAlias("Length")
         private String length;
@@ -861,12 +861,12 @@ public class I0016Message {
             this.uomName = uomName;
         }
 
-        public UoMArtText getUoMArtText() {
-            return uoMArtText;
+        public List<UoMArtText> getUoMArtTextList() {
+            return uoMArtTextList;
         }
 
-        public void setUoMArtText(final UoMArtText uoMArtText) {
-            this.uoMArtText = uoMArtText;
+        public void setUoMArtTextList(final List<UoMArtText> uoMArtTextList) {
+            this.uoMArtTextList = uoMArtTextList;
         }
 
         public String getLength() {

@@ -52,7 +52,7 @@ public class Listener {
             i0016MessageHandler.process(record);
             i0016Latch.countDown();
         } catch (Exception e) {
-            logger.error("Listener could not process i0016 message.", e);
+            logger.error("Listener could not process i0016 message.");
         } finally {
             MDC.clear();
             acknowledgment.acknowledge();
