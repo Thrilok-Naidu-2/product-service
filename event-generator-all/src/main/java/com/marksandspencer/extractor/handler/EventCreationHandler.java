@@ -47,7 +47,7 @@ public class EventCreationHandler {
             try {
                 kafkaMessageSender.sendMessage(productEvent);
             } catch (Exception e) {
-                logger.error("Error occurred while sending Product Event",productEvent.toString());
+                logger.error("Error occurred while sending Product Event", productEvent.toString());
             }
         } else {
             logger.info("Not generating event as it is not a foods product");
