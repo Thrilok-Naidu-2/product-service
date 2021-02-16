@@ -546,48 +546,6 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void multipleUomDescriptions() {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		final List<I0016Message.Uom> uomList = new ArrayList<>();
-		final I0016Message.Uom uom = new I0016Message.Uom();
-		final I0016Message.UoMArtText uoMArtText = new I0016Message.UoMArtText();
-		uoMArtText.setUoMArticleDesc("This is French Till Desc");
-		uoMArtText.setLangKeyIso(LANGUAGE_FR);
-		uoMArtText.setTextId("02");
-		final I0016Message.UoMArtText uoMArtTextEn = new I0016Message.UoMArtText();
-		uoMArtText.setUoMArticleDesc("This is English Till Desc");
-		uoMArtText.setLangKeyIso(LANGUAGE_EN);
-		uoMArtText.setTextId("02");
-		final List<I0016Message.UoMArtText> uoMArtTextList = new ArrayList<>();
-		uoMArtTextList.add(uoMArtText);
-		uoMArtTextList.add(uoMArtTextEn);
-		uom.setUoMArtTextList(uoMArtTextList);
-
-		I0016Message.Ean ean = new I0016Message.Ean();
-		ean.setIntlArticleNo(ARTICLE_NUMBER);
-		ean.setIntlArticleNoCat(Z1);
-		List<I0016Message.Ean> eanList = new ArrayList<>();
-		eanList.add(ean);
-		uom.setEan(eanList);
-
-		uomList.add(uom);
-		final I0016Message.ArticleDescription articleDescription = new I0016Message.ArticleDescription();
-		articleDescription.setArticleDesc("This is Long Desc");
-		final List<I0016Message.ArticleDescription> articleDescriptions = new ArrayList<>();
-		articleDescriptions.add(articleDescription);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleDescription(articleDescriptions);
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(uomList);
-
-		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertTrue("This is Long Desc".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDesc()));
-		assertTrue("LONG".equals(resultProductList.get(0).getProductDescriptions().get(0).getTextDescType().toString()));
-		assertTrue(LANGUAGE_EN.equals(resultProductList.get(0).getProductDescriptions().get(0).getTextLanguage()));
-		assertTrue("This is English Till Desc".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDesc()));
-		assertTrue("TILL".equals(resultProductList.get(0).getProductDescriptions().get(1).getTextDescType().toString()));
-		assertTrue(LANGUAGE_EN.equals(resultProductList.get(0).getProductDescriptions().get(1).getTextLanguage()));
-	}
-
-	@Test
 	public void shouldFetchLegacyProductId() {
 
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
