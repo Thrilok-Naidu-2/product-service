@@ -29,7 +29,7 @@ public class KafkaMessageSender {
 
 	public ProductEvent sendMessage(final ProductEvent productEvent) throws Exception {
 		try {
-			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", productEvent, topic);
+			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", productEvent.getId());
 			Future<RecordMetadata> record = kafkaProducer.send(new ProducerRecord(topic, productEvent));
 			RecordMetadata messageMetaData = record.get();
 			logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());

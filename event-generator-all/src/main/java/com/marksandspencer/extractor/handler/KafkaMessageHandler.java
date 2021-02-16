@@ -39,9 +39,10 @@ public class KafkaMessageHandler {
 
     public void process(final RawProductEvent message) {
         Product product = message.getFullDocument();
+
         logWithMessageId(product);
-        logWithIDocNumber(product);
-        logger.info("Processing message.");
+        logWithEventId(message);
+        logWithIDocNumberAndProductId(product);
         eventCreationHandler.process(message);
     }
 
@@ -51,9 +52,17 @@ public class KafkaMessageHandler {
 
     }
 
-    private void logWithIDocNumber(final Product product) {
-        String iDocNum = product.getSourceTransactionId();
-        MDC.put("idocNumber", iDocNum);
+    private void logWithEventId(final RawProductEvent message) {
+        RawProductEvent.IdData idData = message.getId();
+        String data = idData.getData();
+        MDC.put("eventId", data);
 
+    }
+
+    private void logWithIDocNumberAndProductId(final Product product) {
+        String iDocNum = product.getSourceTransactionId();
+        String productId = product.getId();
+        MDC.put("idocNumber", iDocNum);
+        MDC.put("productId", productId);
     }
 }
