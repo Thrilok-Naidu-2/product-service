@@ -123,6 +123,10 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT_SINGLE_ARTICLE_DUPLICATE_TIMESTAMP = "sample-product-duplicate-single-article.xml";
 
+    private static final String FILE_NAME_PRODUCT_SINGLE_UOMARTTEXT_FR = "sample-product-single-uomarttext-fr.xml";
+
+    private static final String FILE_NAME_PRODUCT_MULTIPLE_UOMARTTEXT = "sample-product-multiple-uomarttext.xml";
+
     private static final String DEFAULT_MESSAGE_ID = "58C5FE66B1B62510E10080000A9020E8";
 
     private static final String DEFAULT_SOURCE_TRANSACTION_ID = "0000000011600593";
@@ -296,6 +300,10 @@ public class MessageProcessingAcceptanceTest {
     private static final String LANGUAGE_EN = "EN";
 
     private static final String LANGUAGE_FR = "FR";
+
+    private static final String DESC_TYPE_LONG = "LONG";
+
+    private static final String DESC_TYPE_TILL = "TILL";
 
     @BeforeAll
     public static void setUpBeforeClass() {
@@ -777,6 +785,30 @@ public class MessageProcessingAcceptanceTest {
         assertNotNull(product);
 
 
+    }
+
+    @Test
+    public void shouldPersistEnTillDescriptionIfPresent() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_PRODUCT_MULTIPLE_UOMARTTEXT);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertThat(DESC_TYPE_LONG.equals(product.getProductDescriptions().get(0).getTextDescType().toString()));
+        assertThat(DESC_TYPE_TILL.equals(product.getProductDescriptions().get(1).getTextDescType().toString()));
+        assertThat(LANGUAGE_EN.equals(product.getProductDescriptions().get(1).getTextLanguage()));
+    }
+
+    @Test
+    public void shouldPersistOtherTillDescriptionIfEnNotPresent() throws InterruptedException {
+
+        addMessageFromFile(FILE_NAME_PRODUCT_SINGLE_UOMARTTEXT_FR);
+
+        processMessagesIntoProducts();
+        Product product = products.get(0);
+        assertThat(DESC_TYPE_LONG.equals(product.getProductDescriptions().get(0).getTextDescType().toString()));
+        assertThat(DESC_TYPE_TILL.equals(product.getProductDescriptions().get(1).getTextDescType().toString()));
+        assertThat(LANGUAGE_FR.equals(product.getProductDescriptions().get(1).getTextLanguage()));
     }
 
     @Test
