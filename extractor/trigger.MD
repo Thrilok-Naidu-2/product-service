@@ -42,3 +42,4 @@
 * trigger new build for non-privileged-user test
 * ESS-1354 Verifying dev deployment
 * triggering new build
+* triggering new build in concourse V2
