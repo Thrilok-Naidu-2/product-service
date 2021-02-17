@@ -231,6 +231,16 @@ public class ProductFactory {
         return product;
     }
 
+    public static Product getProductToDelete() {
+        final Product productDeleted = new Product();
+        productDeleted.setProductId(DEFAULT_PRODUCT_ID);
+        productDeleted.setStatus("08");
+        productDeleted.setOffset("49");
+        productDeleted.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
+        productDeleted.setLastUpdatedSource(Instant.parse("2018-03-14T13:23:03Z"));
+        return productDeleted;
+    }
+
     public static List<Product> getProductsWithExpiredVersion0() {
         return getProductsWithVersionAs(versionsWithExpiredVersion0());
     }

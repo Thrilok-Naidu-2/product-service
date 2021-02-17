@@ -70,7 +70,9 @@ public class I0016UpdateParserTest {
 
 	private static final String NON_EMPTY_STRING = "Description here";
 
-	private static final String CREATION_STATUS_NOT_TO_SAVE = "08";
+	private static final String CREATION_STATUS_NOT_TO_SAVE = "00";
+
+	private static final String CREATION_STATUS_08 = "08";
 
 	private static final String OUTLET_PRODUCT_SHOULD_BE_N_INSTEAD_OF_Y = "Outlet product should be N instead of Y.";
 
@@ -807,6 +809,14 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCreationStatus(CREATION_STATUS_NOT_TO_SAVE);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(0, resultProductList.size());
+	}
+
+	@Test
+	public void shouldParseProductWithCreationStatus08() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCreationStatus(CREATION_STATUS_08);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(1, resultProductList.size());
 	}
 
 

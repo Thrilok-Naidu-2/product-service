@@ -19,6 +19,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static org.codehaus.groovy.runtime.InvokerHelper.asList;
 import static org.mockito.ArgumentMatchers.any;
@@ -62,6 +63,8 @@ public class ProductDeleteHandlerTest {
 
 	private static final EventHistory EVENT_HISTORY = EventHistoryFactory.buildEventHistory();
 
+	List<Product> existingProducts = new ArrayList<>();
+
 	@BeforeEach
 	public void before() {
 		productDeletionHandler.setProductRepository(productRepository);
@@ -83,10 +86,12 @@ public class ProductDeleteHandlerTest {
 		when(i0016DeletionParser.parseMessageForUpcRemovedProducts(any())).thenReturn(asList(new ArrayList<>()));
 		eventsAreValid(true);
 
-		productDeletionHandler.processMessage(new I0016Message());
+		existingProducts.add(PRODUCT);
+
+		productDeletionHandler.processMessage(new I0016Message(), existingProducts);
 
 		verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
-		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
+		verify(productRepository, never()).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, times(1)).save(any(ProductDeleted.class));
 		verify(productRepository, times(1)).deleteById(PRODUCT.getProductId());
 	}
@@ -99,7 +104,9 @@ public class ProductDeleteHandlerTest {
 		when(i0016DeletionParser.parseMessageForUpcRemovedProducts(any())).thenReturn(asList(new ArrayList<>()));
 		eventsAreValid(false);
 
-		productDeletionHandler.processMessage(new I0016Message());
+		existingProducts.add(PRODUCT);
+
+		productDeletionHandler.processMessage(new I0016Message(), existingProducts);
 
 		verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
 	}
@@ -112,12 +119,12 @@ public class ProductDeleteHandlerTest {
 		when(i0016DeletionParser.parseMessageForUpcRemovedProducts(any())).thenReturn(asList(new ArrayList<>()));
 		eventsAreValid(true);
 
-		productDeletionHandler.processMessage(new I0016Message());
+		productDeletionHandler.processMessage(new I0016Message(), existingProducts);
 
 		verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
-		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
+		verify(productRepository, never()).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, times(1)).save(any(ProductDeleted.class));
-		verify(productRepository, never()).deleteById(PRODUCT.getProductId());
+		verify(productRepository, times(1)).deleteById(PRODUCT.getProductId());
 	}
 
 	@Test
@@ -128,9 +135,11 @@ public class ProductDeleteHandlerTest {
 		when(i0016DeletionParser.parseMessageForUpcRemovedProducts(any())).thenReturn(asList(PRODUCT_UPC_REMOVED));
 		eventsAreValid(true);
 
-		productDeletionHandler.processMessage(new I0016Message());
+		existingProducts.add(PRODUCT);
+
+		productDeletionHandler.processMessage(new I0016Message(), existingProducts);
 		verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
-		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
+		verify(productRepository, never()).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, never()).save(any(ProductDeleted.class));
 		verify(productRepository, never()).deleteById(PRODUCT.getProductId());
 	}
@@ -143,9 +152,11 @@ public class ProductDeleteHandlerTest {
 		when(i0016DeletionParser.parseMessageForUpcRemovedProducts(any())).thenReturn(asList(PRODUCT_UPC_REMOVED));
 		eventsAreValid(true);
 
-		productDeletionHandler.processMessage(new I0016Message());
+		existingProducts.add(PRODUCT_UPC_REMOVED);
+
+		productDeletionHandler.processMessage(new I0016Message(), existingProducts);
 		verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
-		verify(productRepository, times(1)).findByProductId(PRODUCT.getProductId());
+		verify(productRepository, never()).findByProductId(PRODUCT.getProductId());
 		verify(productDeletedRepository, never()).save(any(ProductDeleted.class));
 		verify(productRepository, never()).deleteById(PRODUCT.getProductId());
 	}

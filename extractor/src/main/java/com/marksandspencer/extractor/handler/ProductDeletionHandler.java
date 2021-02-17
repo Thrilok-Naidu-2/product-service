@@ -48,7 +48,7 @@ public class ProductDeletionHandler {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public void processMessage(final I0016Message message) {
+    public void processMessage(final I0016Message message, final List<Product> existingProductsToBeDeleted) {
 
         try {
 
@@ -63,7 +63,11 @@ public class ProductDeletionHandler {
                 MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
                 logger.info("Successfully parsed records for deletion with Status 08, found {} to delete", deletionIds.size());
                 MDC.remove(LOGGING_FIELD_DELETIONIDS);
-                deletedProducts.forEach(product -> processProductDeletedStatus(product));
+                for (Product deletedProduct : deletedProducts) {
+                    Product existingProduct = existingProductsToBeDeleted.stream().filter(product -> product.getProductId().equals(deletedProduct.getProductId())).findFirst().orElse(null);
+                    processProductDeletedStatus(deletedProduct, existingProduct);
+                }
+                existingProductsToBeDeleted.removeAll(deletionIds);
             }
 
             deletionIds = upcDeletedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList());
@@ -72,7 +76,10 @@ public class ProductDeletionHandler {
                 MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
                 logger.info("Successfully parsed records with removed UPC for deletion, found {} to delete", deletionIds.size());
                 MDC.remove(LOGGING_FIELD_DELETIONIDS);
-                upcDeletedProducts.forEach(product -> processProductForUPCRemoved(product));
+                for (Product upcDeletedProduct : upcDeletedProducts) {
+                    Product existingProduct = existingProductsToBeDeleted.stream().filter(product -> product.getProductId().equals(upcDeletedProduct.getProductId())).findFirst().orElse(null);
+                    processProductForUPCRemoved(upcDeletedProduct, existingProduct);
+                }
             }
 
         } catch (Exception e) {
@@ -102,9 +109,8 @@ public class ProductDeletionHandler {
         }
     }
 
-    private void processProductDeletedStatus(final Product product) {
+    private void processProductDeletedStatus(final Product product, final Product existingProduct) {
 
-        Product existingProduct = getExistingProduct(product.getProductId());
         if (existingProduct == null) {
 
             logger.warn("Existing Product with ID: " + product.getProductId() + " is not found for deletion");
@@ -129,9 +135,8 @@ public class ProductDeletionHandler {
     }
 
 
-    private void processProductForUPCRemoved(final Product product) {
+    private void processProductForUPCRemoved(final Product product, final Product existingProduct) {
         if (sendEvents) {
-            Product existingProduct = getExistingProduct(product.getProductId());
             if (existingProduct != null && isProductHaveBarcodeUpc(existingProduct) && isProductValidToBeProcessed(product, existingProduct)) {
                 productDeleteEventHandler.process(product, existingProduct, EventEnums.PRODUCT_UPC_DELETE_EVENT);
             }
@@ -147,6 +152,7 @@ public class ProductDeletionHandler {
         versions.add(version);
         productDeleted.setVersion(versions);
         saveProductDeleted(productDeleted);
+        deleteExistingProduct(product.getProductId());
 
     }
 
