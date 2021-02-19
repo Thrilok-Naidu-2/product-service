@@ -48,11 +48,13 @@ public class I0016MessageHandler {
         logWithIDocNum(message);
         logger.info("Processing message.");
         final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(message);
+        List<String> articlesToBeDeleted = articles.stream().filter( article -> ParserUtils.articleShouldBeDeletedByStatus(article) || !ParserUtils.articleHasUpcBarcode(article)).map(article -> article.getArticleNo()).collect(Collectors.toList());
+        List<Product> existingProductsToBeDeleted = productRepository.findAllByProductIdIn(articlesToBeDeleted);
         if (shouldProcessMessage(articles, message)) {
-            if (shouldProcessDeletion(articles)) {
-                productDeletionHandler.processMessage(message);
-            }
             productUpdateHandler.processMessage(message);
+            if (shouldProcessDeletion(articles)) {
+                productDeletionHandler.processMessage(message, existingProductsToBeDeleted);
+            }
         } else {
             logger.info("Message not most recent Ignoring");
         }

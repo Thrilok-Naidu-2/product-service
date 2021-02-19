@@ -48,6 +48,8 @@ public class ProductUpdateHandlerTest {
 
 	private static final Product PRODUCT_UPDATED = ProductFactory.getProduct_001_Changed();
 
+	private static final Product PRODUCT_TO_DELETE = ProductFactory.getProductToDelete();
+
 	private final ProductRepository productRepository = mock(ProductRepository.class);
 
 	private final ProductDeletedRepository productDeletedRepository = mock(ProductDeletedRepository.class);
@@ -155,6 +157,21 @@ public class ProductUpdateHandlerTest {
 		productUpdateHandler.processProduct(PRODUCT_OUTDATED);
 
 		verify(productRepository , never()).save(PRODUCT);
+	}
+
+	@Test
+	public void testHandlerIfProductIsUpdatedBeforeDelete() throws Exception {
+		when(productDeletedRepository.findByProductId(PRODUCT_TO_DELETE.getProductId())).thenReturn(null);
+		when(productRepository.findByProductId(PRODUCT_TO_DELETE.getProductId())).thenReturn(PRODUCT);
+		eventsAreValid(true);
+		setField(productUpdateEventHandler, EVENT_TRIGGER_ATTRIBUTES, EVENT_TRIGGER_VALUES);
+
+		productUpdateHandler.processProduct(PRODUCT_TO_DELETE);
+
+		verify(productDeletedRepository , times(1)).findByProductId(PRODUCT_TO_DELETE.getProductId());
+		verify(productRepository , times(1)).findByProductId(PRODUCT_TO_DELETE.getProductId());
+		verify(productRepository , times(1)).save(PRODUCT_TO_DELETE);
+		verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(PRODUCT_CLOTHING_AND_HOME), eq(ChangeTypeEnums.UPDATE));
 	}
 
 	private void eventsAreValid(final boolean areEventsValid) {

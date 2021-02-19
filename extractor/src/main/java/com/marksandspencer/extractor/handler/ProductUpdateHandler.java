@@ -68,7 +68,11 @@ public class ProductUpdateHandler {
 			final ProductDeleted productDeleted = findDeletedProduct(product.getProductId());
 
 			if (productDeleted != null) {
-				logger.warn("Product: " + product.getProductId() + " and its status is changed from 08 to " + product.getStatus() + " which is not valid to be processed since it is already part of Deleted Product");
+				if (product.getStatus().equals("08")) {
+					logger.info("Product: " + product.getProductId() + " is already part of Deleted Product");
+				} else {
+					logger.warn("Product: " + product.getProductId() + " and its status is changed from 08 to " + product.getStatus() + " which is not valid to be processed since it is already part of Deleted Product");
+				}
 			} else {
 				final Product existingProduct = productRepository.findByProductId(product.getProductId());
 				if (productIsMoreRecentOrSameAsProduct(product, existingProduct)) {

@@ -50,7 +50,7 @@ public class ParserUtils {
     }
 
     public static boolean articleShouldBeSaved(final I0016Message.Article article) {
-        return articleShouldBeSavedByCreationStatus(article) && articleWithValidArticleNoShouldBeSaved(article);
+        return (articleShouldBeSavedByCreationStatus(article) || articleShouldBeDeletedByStatus(article)) && articleWithValidArticleNoShouldBeSaved(article);
     }
 
     private static boolean articleWithValidArticleNoShouldBeSaved(final I0016Message.Article article) {
