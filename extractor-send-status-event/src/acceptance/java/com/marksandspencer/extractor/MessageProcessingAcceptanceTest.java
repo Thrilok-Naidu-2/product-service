@@ -167,8 +167,8 @@ public class MessageProcessingAcceptanceTest  {
     private void processMessagesIntoProducts() throws InterruptedException {
         for (final ProductMessage message : messages) {
             KAFKA_CONTAINER_EXTENSION.runProducer(topic, message.getMessage());
-            productExtractor.getI0016Latch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-            productExtractor.resetI0016Latch();
+            productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            productExtractor.resetLatch();
         }
     }
 
