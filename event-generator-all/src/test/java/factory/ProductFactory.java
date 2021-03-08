@@ -69,6 +69,7 @@ public class ProductFactory {
     }
 
     private static Product buildFullDocument() {
+        
         final Product product = new Product();
         product.setId(DEFAULT_PRODUCT_ID);
         product.setParentProductId("000000000021200085");
