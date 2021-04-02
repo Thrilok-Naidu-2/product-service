@@ -1072,13 +1072,13 @@
             "tax",
             "hierarchies"
          ],
-         "additionalProperties":false
-      },
-      "required":[
-         "id",
-         "source",
-         "specversion",
-         "type"
-      ]
-   }
+		 "additionalProperties":false
+      }
+   },
+   "required":[
+      "id",
+      "source",
+      "specversion",
+      "type"
+   ]
 }
