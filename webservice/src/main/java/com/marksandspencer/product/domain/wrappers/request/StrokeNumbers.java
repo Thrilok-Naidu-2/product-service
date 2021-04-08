@@ -8,6 +8,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.util.Collections;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -25,7 +26,7 @@ public class StrokeNumbers implements SearchableValues {
     private List<String> strokeNumber;
 
     public List<String> getStrokeNumber() {
-        return strokeNumber;
+        return strokeNumber != null ? strokeNumber : Collections.emptyList();
     }
 
     public void setStrokeNumber(final List<String> strokeNumber) {
