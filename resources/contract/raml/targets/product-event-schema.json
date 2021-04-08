@@ -25,7 +25,7 @@
       },
       "time":{
          "description":"Timestamp of when the occurrence happened.",
-	 "type":"string",
+	     "type":"string",
          "format":"date-time"
       },
       "type":{
