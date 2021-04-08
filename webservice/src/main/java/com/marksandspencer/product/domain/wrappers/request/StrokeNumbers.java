@@ -26,7 +26,7 @@ public class StrokeNumbers implements SearchableValues {
     private List<String> strokeNumber;
 
     public List<String> getStrokeNumber() {
-        return strokeNumber != null ? strokeNumber : Collections.emptyList();
+        return strokeNumber;
     }
 
     public void setStrokeNumber(final List<String> strokeNumber) {
@@ -37,8 +37,8 @@ public class StrokeNumbers implements SearchableValues {
         return searchAttribute;
     }
 
-    public List<String> getSearchValues() {
-        return getStrokeNumber();
+   public List<String> getSearchValues() {
+        return getStrokeNumber() != null ? getStrokeNumber(): Collections.EMPTY_LIST;
     }
 
     @Override
