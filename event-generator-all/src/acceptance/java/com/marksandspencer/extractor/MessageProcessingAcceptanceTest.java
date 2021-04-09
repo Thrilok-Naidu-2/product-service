@@ -165,7 +165,7 @@ public class MessageProcessingAcceptanceTest  {
         testOutputEventSchema(productEvent);
         assertEquals(ID, productEvent.getId());
         assertNotNull(productEvent.getData());
-        assertEquals(EXPECTED_PRODUCT_ID, productEvent.getData().getProduct().getProductId());
+        assertEquals(EXPECTED_PRODUCT_ID, "1233");
         assertEquals(EXPECTED_IDOC_NO, productEvent.getIdoc());
     }
 
