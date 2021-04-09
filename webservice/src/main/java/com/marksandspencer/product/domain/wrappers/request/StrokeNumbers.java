@@ -40,6 +40,9 @@ public class StrokeNumbers implements SearchableValues {
         return getStrokeNumber();
     }
 
+    public void setSearchValues(final List<String> strokeNumber) {
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
