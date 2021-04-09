@@ -41,7 +41,6 @@ public class StrokeNumbers implements SearchableValues {
     }
 
     public void setSearchValues(final List<String> strokeNumber) {
-        this.strokeNumber = strokeNumber;
     }
 
     @Override
