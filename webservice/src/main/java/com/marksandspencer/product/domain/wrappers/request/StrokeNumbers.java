@@ -24,8 +24,6 @@ public class StrokeNumbers implements SearchableValues {
     @JsonProperty("strokeNumber")
     private List<String> strokeNumber;
 
-    private List<String> searchValues;
-
     public List<String> getStrokeNumber() {
         return strokeNumber;
     }
@@ -42,8 +40,8 @@ public class StrokeNumbers implements SearchableValues {
         return getStrokeNumber();
     }
 
-    public void setSearchValues(List<String> searchValues) {
-        this.searchValues = searchValues;
+    public void setSearchValues(final List<String> strokeNumber) {
+        this.strokeNumber = strokeNumber;
     }
 
     @Override
