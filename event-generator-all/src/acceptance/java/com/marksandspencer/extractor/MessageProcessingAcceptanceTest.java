@@ -58,7 +58,7 @@ public class MessageProcessingAcceptanceTest  {
 
 	private static final String ID = "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004";
 
-	private static final String EXPECTED_PRODUCT_ID = "000000020026058002";
+	private static final String EXPECTED_PRODUCT_ID = "1234";
 
 	private static final String EXPECTED_IDOC_NO = "0000001972249061";
 
@@ -164,7 +164,7 @@ public class MessageProcessingAcceptanceTest  {
 		System.out.println("after----------------------------------: ");
 		assertEquals(ID, productEvent.getId());
 		assertNotNull(productEvent.getData());
-		assertEquals(EXPECTED_PRODUCT_ID, "1234");
+		assertEquals(EXPECTED_PRODUCT_ID, productEvent.getData().getProduct().getProductId());
 		assertEquals(EXPECTED_IDOC_NO, productEvent.getIdoc());
 	}
 
