@@ -54,13 +54,13 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class MessageProcessingAcceptanceTest  {
 
-	private static final String SAMPLE_INPUT_EVENT = "input-event-sample.json";
+	private static final String SAMPLE_INPUT_EVENT = "product-event-sample.json";
 
 	private static final String ID = "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004";
 
-	private static final String EXPECTED_PACK_ID = "000000020026058002DIS";
+	private static final String EXPECTED_PRODUCT_ID = "000000020026058002";
 
-	private static final String EXPECTED_IDOC_NO = "0000001973169098";
+	private static final String EXPECTED_IDOC_NO = "0000001972249061";
 
 	private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
@@ -79,13 +79,13 @@ public class MessageProcessingAcceptanceTest  {
 	private int kafkaTimeout;
 
 	@Value("${kafka.dest-event-topic}")
-	private String productPackOutputEventTopic;
+	private String productOutputEventTopic;
 
 	@Autowired
 	private KafkaMessageParser kafkaMessageParser;
 
 	@Autowired
-	private Listener productPackListener;
+	private Listener productListener;
 
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -109,11 +109,11 @@ public class MessageProcessingAcceptanceTest  {
 	public void shouldSendProductEvent() throws Exception {
 
 		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-		consumer.subscribe(Collections.singletonList(productPackOutputEventTopic));
+		consumer.subscribe(Collections.singletonList(productOutputEventTopic));
 
 		final String productInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
 		putMessageOnKafka(topic, productInputEvent);
-		productPackListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+		productListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 		Thread.sleep(1000);
 
 
@@ -150,8 +150,8 @@ public class MessageProcessingAcceptanceTest  {
 
 	private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductEvent) throws InterruptedException, IOException {
 		//Assert event is sent when the new message is received
-		assertNotNull(receivedProductEvent.records(new TopicPartition(productPackOutputEventTopic, 0)).get(0), "Product Event not sent");
-		ProductEvent productEvent = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productPackOutputEventTopic, 0)).get(0).value(), ProductEvent.class);
+		assertNotNull(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0), "Product Event not sent");
+		ProductEvent productEvent = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).value(), ProductEvent.class);
 		assertEventData(productEvent);
 
 	}
@@ -164,7 +164,7 @@ public class MessageProcessingAcceptanceTest  {
 		System.out.println("after----------------------------------: ");
 		assertEquals(ID, productEvent.getId());
 		assertNotNull(productEvent.getData());
-		assertEquals(EXPECTED_PACK_ID, "1234");
+		assertEquals(EXPECTED_PRODUCT_ID, "1234");
 		assertEquals(EXPECTED_IDOC_NO, productEvent.getIdoc());
 	}
 
