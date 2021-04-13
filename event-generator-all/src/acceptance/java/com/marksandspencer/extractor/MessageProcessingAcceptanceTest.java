@@ -106,6 +106,11 @@ public class MessageProcessingAcceptanceTest  {
 	}
 
 	@Test
+	public void shouldCheckFailure() {
+		assertEquals("1", "0");
+	}
+
+	@Test
 	public void shouldSendProductEvent() throws Exception {
 
 		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
