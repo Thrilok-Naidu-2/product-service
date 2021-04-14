@@ -14,9 +14,9 @@ import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
 import org.json.JSONException;
+import org.junit.Test;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
@@ -144,7 +144,7 @@ public class MessageProcessingAcceptanceTest  {
 		consumer.close();
 	}
 
-	@Test
+	@org.junit.Test
 	public void shouldCheckFailure() {
 		assertEquals("1", "0");
 	}
