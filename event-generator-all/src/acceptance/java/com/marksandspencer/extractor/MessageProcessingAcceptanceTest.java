@@ -109,7 +109,7 @@ public class MessageProcessingAcceptanceTest  {
 
 	@Test
 	public void shouldSendProductPackEvent() throws Exception {
-		System.out.println("KAFKA_CONTAINER_EXTENSION"+KAFKA_CONTAINER_EXTENSION);
+		System.out.println("KAFKA_CONTAINER_EXTENSION"+KAFKA_CONTAINER_EXTENSION.getHost());
 		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 		consumer.subscribe(Collections.singletonList(productPackOutputEventTopic));
 
