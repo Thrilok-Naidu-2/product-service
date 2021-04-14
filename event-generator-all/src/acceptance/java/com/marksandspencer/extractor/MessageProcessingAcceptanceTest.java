@@ -105,6 +105,11 @@ public class MessageProcessingAcceptanceTest  {
 		KAFKA_CONTAINER_EXTENSION.createProducer();
 	}
 
+	@org.junit.Test
+	public void shouldCheckFailure() {
+		assertEquals("1", "0");
+	}
+
 	@Test
 	public void shouldSendProductPackEvent() throws Exception {
 
