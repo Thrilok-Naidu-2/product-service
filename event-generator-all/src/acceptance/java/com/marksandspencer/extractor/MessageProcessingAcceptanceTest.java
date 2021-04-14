@@ -144,7 +144,7 @@ public class MessageProcessingAcceptanceTest  {
 		consumer.close();
 	}
 
-	@org.junit.Test
+	@Test
 	public void shouldCheckFailure() {
 		assertEquals("1", "0");
 	}
