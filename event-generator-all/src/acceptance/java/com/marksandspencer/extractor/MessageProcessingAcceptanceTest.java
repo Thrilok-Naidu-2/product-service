@@ -148,7 +148,8 @@ public class MessageProcessingAcceptanceTest  {
 		//Assert event is sent when the new message is received
 		assertNotNull(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0), "Product Event not sent");
 		ProductEvent productEvent = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).value(), ProductEvent.class);
-		assertEventData(productEvent);
+//		assertEventData(productEvent);
+		assertEquals("1", "2");
 
 	}
 
