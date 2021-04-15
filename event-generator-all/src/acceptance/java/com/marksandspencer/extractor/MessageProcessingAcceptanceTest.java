@@ -1,25 +1,27 @@
 package com.marksandspencer.extractor;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+//import com.fasterxml.jackson.databind.JsonNode;
+//import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extensions.KafkaContainerExtension;
-import com.marksandspencer.extractor.domain.event.ProductEvent;
+//import com.marksandspencer.extractor.domain.event.ProductEvent;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
-import com.marksandspencer.extractor.factory.ProductEventFactory;
+//import com.marksandspencer.extractor.factory.ProductEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
-import com.marksandspencer.utils.files.FileUtils;
-import org.apache.kafka.clients.consumer.Consumer;
-import org.apache.kafka.clients.consumer.ConsumerRecords;
-import org.apache.kafka.common.TopicPartition;
-import org.json.JSONException;
-import org.junit.Before;
-import org.junit.BeforeClass;
+//import com.marksandspencer.utils.files.FileUtils;
+//import org.apache.kafka.clients.consumer.Consumer;
+//import org.apache.kafka.clients.consumer.ConsumerRecords;
+//import org.apache.kafka.common.TopicPartition;
+//import org.json.JSONException;
+//import org.junit.Before;
+//import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import org.skyscreamer.jsonassert.JSONAssert;
-import org.skyscreamer.jsonassert.JSONCompareMode;
+//import org.skyscreamer.jsonassert.JSONAssert;
+//import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,19 +31,19 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.io.IOException;
-import java.time.Duration;
+//import java.io.IOException;
+//import java.time.Duration;
 import java.util.ArrayList;
-import java.util.Collections;
+//import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
+//import java.util.concurrent.TimeUnit;
 
-import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.hamcrest.Matchers.not;
-import static org.junit.Assert.assertThat;
+//import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
+//import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+//import static org.hamcrest.Matchers.not;
+//import static org.junit.Assert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+//import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
@@ -90,14 +92,14 @@ public class MessageProcessingAcceptanceTest  {
 	private final List<RawProductEvent> messages = new ArrayList<>();
 
 
-	@BeforeClass
+	@BeforeAll
 	public static void doFirst() {
 		System.setProperty("appender", "logstashConsoleAppender");
 		System.setProperty("elasticSearchUrl", "");
 		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		KAFKA_CONTAINER_EXTENSION.createProducer();
 	}
