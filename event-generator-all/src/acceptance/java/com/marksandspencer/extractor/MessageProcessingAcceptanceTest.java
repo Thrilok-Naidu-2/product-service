@@ -15,7 +15,7 @@ import org.apache.kafka.common.TopicPartition;
 import org.json.JSONException;
 import org.junit.Before;
 import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.skyscreamer.jsonassert.JSONAssert;
@@ -143,7 +143,7 @@ public class MessageProcessingAcceptanceTest  {
 		consumer.close();
 	}
 
-	@org.junit.Test
+	@Test
 	public void shouldCheckFailure() {
 		assertEquals("1", "0");
 	}
