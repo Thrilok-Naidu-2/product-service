@@ -80,11 +80,11 @@ public class MessageProcessingAcceptanceTest  {
 	@Value("${kafka.dest-event-topic}")
 	private String productPackOutputEventTopic;
 
-	@Autowired
-	private KafkaMessageParser kafkaMessageParser;
-
-	@Autowired
-	private Listener productPackListener;
+//	@Autowired
+//	private KafkaMessageParser kafkaMessageParser;
+//
+//	@Autowired
+//	private Listener productPackListener;
 
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
