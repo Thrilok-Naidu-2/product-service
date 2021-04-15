@@ -1,6 +1,6 @@
 {
   "_id": {
-    "_data": "BsonString{value='826012B32B000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303630313934363634303231000004'}"
+    "_data": "826012B32B000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303630313934363634303231000004}"
   },
   "operationType": "replace",
   "fullDocument": {
@@ -737,7 +737,9 @@
     "db": "dev-es-0001",
     "coll": "Product_13"
   },
-  "documentKey": null,
+  "documentKey":{
+    "_id":"000000020026058001"
+  },
   "clusterTime": {
     "$timestamp": {
       "t": 1611838251,

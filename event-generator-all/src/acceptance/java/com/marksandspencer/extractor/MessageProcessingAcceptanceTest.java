@@ -103,7 +103,7 @@ public class MessageProcessingAcceptanceTest  {
 	}
 
 	@Test
-	public void shouldSendProductPackEvent() throws Exception {
+	public void shouldSendProductEvent() throws Exception {
 
 		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 		consumer.subscribe(Collections.singletonList(productPackOutputEventTopic));
