@@ -148,19 +148,18 @@ public class MessageProcessingAcceptanceTest  {
 		//Assert event is sent when the new message is received
 		assertNotNull(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0), "Product Event not sent");
 		ProductEvent productEvent = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).value(), ProductEvent.class);
-		Assert.assertNotNull(productEvent);
-		//		assertEventData(productEvent);
+		assertEventData(productEvent);
 
 	}
 
 
 	private void assertEventData(ProductEvent productEvent) {
-
-		testOutputEventSchema(productEvent);
-		assertEquals(ID, productEvent.getId());
-		assertNotNull(productEvent.getData());
-		assertEquals(EXPECTED_PRODUCT_ID, "1234");
-		assertEquals(EXPECTED_IDOC_NO, productEvent.getIdoc());
+		assertEquals("1", "2");
+//		testOutputEventSchema(productEvent);
+//		assertEquals(ID, productEvent.getId());
+//		assertNotNull(productEvent.getData());
+//		assertEquals(EXPECTED_PRODUCT_ID, "1234");
+//		assertEquals(EXPECTED_IDOC_NO, productEvent.getIdoc());
 	}
 
 
