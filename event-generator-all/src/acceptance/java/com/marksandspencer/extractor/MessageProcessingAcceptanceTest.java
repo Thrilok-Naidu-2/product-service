@@ -110,35 +110,33 @@ public class MessageProcessingAcceptanceTest  {
 		consumer.subscribe(Collections.singletonList(productOutputEventTopic));
 
 		final String productInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-		assertTrue(productInputEvent.isEmpty());
-//		putMessageOnKafka(topic, productInputEvent);
-//		productListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-//		Thread.sleep(1000);
-//
-//
-//
-//		final int giveUp = 1;
-//		int noRecordsCount = 0;
-//		while (true) {
-//			final ConsumerRecords<String, String> receivedProductEvent = consumer.poll(Duration.ofMillis(1000));
-//
-//			if (receivedProductEvent.count() == 0) {
-//				noRecordsCount++;
-//				if (noRecordsCount > giveUp) {
-//					break;
-//				} else {
-//					continue;
-//					}
-//			}
-//
+		putMessageOnKafka(topic, productInputEvent);
+		productListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+		Thread.sleep(1000);
+
+		final int giveUp = 1;
+		int noRecordsCount = 0;
+		while (true) {
+			final ConsumerRecords<String, String> receivedProductEvent = consumer.poll(Duration.ofMillis(1000));
+			assertTrue(receivedProductEvent.isEmpty());
+			if (receivedProductEvent.count() == 0) {
+				noRecordsCount++;
+				if (noRecordsCount > giveUp) {
+					break;
+				} else {
+					continue;
+					}
+			}
+			assertTrue(receivedProductEvent.isEmpty());
+
 //			assertEquals(receivedProductEvent.isEmpty() , false);
 //			pollKafkaTopicAndAssertEventData(receivedProductEvent);
-//
-//			consumer.commitAsync();
-//
-//		}
-//
-//		consumer.close();
+
+			consumer.commitAsync();
+
+		}
+
+		consumer.close();
 	}
 
 	private void putMessageOnKafka(final String topic, final String message) throws Exception {
