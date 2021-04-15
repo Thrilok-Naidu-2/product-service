@@ -136,9 +136,9 @@ public class MessageProcessingAcceptanceTest  {
 					continue;
 				}
 			}
-
-			assertEquals(receivedProductPackEvent.isEmpty() , false);
-			pollKafkaTopicAndAssertEventData(receivedProductPackEvent);
+			assertEquals("1", "0");
+//			assertEquals(receivedProductPackEvent.isEmpty() , false);
+//			pollKafkaTopicAndAssertEventData(receivedProductPackEvent);
 
 			consumer.commitAsync();
 
