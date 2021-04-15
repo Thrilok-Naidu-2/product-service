@@ -129,7 +129,8 @@ public class MessageProcessingAcceptanceTest  {
 			}
 
 //			assertEquals(receivedProductEvent.isEmpty() , false);
-			pollKafkaTopicAndAssertEventData(receivedProductEvent);
+			assertEquals("1","0");
+//			pollKafkaTopicAndAssertEventData(receivedProductEvent);
 
 			consumer.commitAsync();
 
