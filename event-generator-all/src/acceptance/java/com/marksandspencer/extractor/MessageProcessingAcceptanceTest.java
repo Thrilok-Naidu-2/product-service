@@ -54,7 +54,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class MessageProcessingAcceptanceTest  {
 
-	private static final String SAMPLE_INPUT_EVENT = "input-event-sample.json";
+	private static final String SAMPLE_INPUT_EVENT = "product-event-sample.json";
 
 	private static final String ID = "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004";
 
@@ -64,9 +64,9 @@ public class MessageProcessingAcceptanceTest  {
 
 	private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
-	private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
+	private static final String OUTPUT_EVENT_SCHEMA = "product-event-schema.json";
 
-	private static final String INVALID_OUTPUT_EVENT_SAMPLE = "output-event-sample-invalid.json";
+	private static final String INVALID_OUTPUT_EVENT_SAMPLE = "product-event-sample-invalid.json";
 
 
 	@RegisterExtension
