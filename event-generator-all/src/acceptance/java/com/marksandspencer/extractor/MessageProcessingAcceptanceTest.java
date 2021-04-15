@@ -160,12 +160,12 @@ public class MessageProcessingAcceptanceTest  {
 	private void assertEventData(ProductEvent productPackEvent) {
 
 		System.out.println("productPackEvent----------------------------------: " + productPackEvent.toString());
-		testOutputEventSchema(productPackEvent);
+//		testOutputEventSchema(productPackEvent);
 		System.out.println("after----------------------------------: ");
-		assertEquals(ID, productPackEvent.getId());
-		assertNotNull(productPackEvent.getData());
-		assertEquals(EXPECTED_PACK_ID, "1234");
-		assertEquals(EXPECTED_IDOC_NO, productPackEvent.getIdoc());
+//		assertEquals(ID, productPackEvent.getId());
+//		assertNotNull(productPackEvent.getData());
+		assertEquals("1", "1234");
+//		assertEquals(EXPECTED_IDOC_NO, productPackEvent.getIdoc());
 	}
 
 
