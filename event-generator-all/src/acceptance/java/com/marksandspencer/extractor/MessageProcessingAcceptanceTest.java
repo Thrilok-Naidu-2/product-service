@@ -118,6 +118,7 @@ public class MessageProcessingAcceptanceTest  {
 		final int giveUp = 1;
 		int noRecordsCount = 0;
 		while (true) {
+			System.out.println("In while loop");
 			final ConsumerRecords<String, String> receivedProductEvent = consumer.poll(Duration.ofMillis(1000));
 			if (receivedProductEvent.count() == 0) {
 				noRecordsCount++;
@@ -127,7 +128,7 @@ public class MessageProcessingAcceptanceTest  {
 					continue;
 					}
 			}
-
+			System.out.println("receivedProductEvent"+ receivedProductEvent);
 //			assertEquals(receivedProductEvent.isEmpty() , false);
 			assertEquals("1","0");
 //			pollKafkaTopicAndAssertEventData(receivedProductEvent);
@@ -142,6 +143,7 @@ public class MessageProcessingAcceptanceTest  {
 	private void putMessageOnKafka(final String topic, final String message) throws Exception {
 		Thread.sleep(5000);
 		KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
+		System.out.println("Inside putMessageOnKafka");
 	}
 
 
