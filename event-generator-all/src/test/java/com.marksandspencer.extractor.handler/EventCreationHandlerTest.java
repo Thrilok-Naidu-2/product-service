@@ -43,7 +43,7 @@ public class EventCreationHandlerTest {
         final ProductEvent productEvent = eventCreationHandler.buildEvent(RAW_PRODUCT_EVENT);
         assertEquals(ID, productEvent.getId());
         assertNotNull(productEvent.getData());
-        assertEquals(DEFAULT_PRODUCT_ID, productEvent.getData().getProduct().getProductId());
+        assertEquals(DEFAULT_PRODUCT_ID, productEvent.getData().getProductId());
         assertEquals(IDOC_NO, productEvent.getIdoc());
     }
 
