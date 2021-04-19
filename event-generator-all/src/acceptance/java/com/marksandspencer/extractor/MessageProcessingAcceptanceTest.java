@@ -129,9 +129,8 @@ public class MessageProcessingAcceptanceTest  {
 					}
 			}
 			System.out.println("receivedProductEvent"+ receivedProductEvent);
-//			assertEquals(receivedProductEvent.isEmpty() , false);
-			assertEquals("1","0");
-//			pollKafkaTopicAndAssertEventData(receivedProductEvent);
+			assertEquals(receivedProductEvent.isEmpty() , false);
+			pollKafkaTopicAndAssertEventData(receivedProductEvent);
 
 			consumer.commitAsync();
 
@@ -149,21 +148,19 @@ public class MessageProcessingAcceptanceTest  {
 
 	private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductEvent) throws InterruptedException, IOException {
 		//Assert event is sent when the new message is received
-//		assertNotNull(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0), "Product Event not sent");
-//		ProductEvent productEvent = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).value(), ProductEvent.class);
-//		assertEventData(productEvent);
-		assertEquals("1", "2");
+		assertNotNull(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0), "Product Event not sent");
+		ProductEvent productEvent = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).value(), ProductEvent.class);
+		assertEventData(productEvent);
 
 	}
 
 
 	private void assertEventData(ProductEvent productEvent) {
-		assertEquals("1", "2");
-//		testOutputEventSchema(productEvent);
-//		assertEquals(ID, productEvent.getId());
-//		assertNotNull(productEvent.getData());
-//		assertEquals(EXPECTED_PRODUCT_ID, "1234");
-//		assertEquals(EXPECTED_IDOC_NO, productEvent.getIdoc());
+		testOutputEventSchema(productEvent);
+		assertEquals(ID, productEvent.getId());
+		assertNotNull(productEvent.getData());
+		assertEquals(EXPECTED_PRODUCT_ID, "1234");
+		assertEquals(EXPECTED_IDOC_NO, productEvent.getIdoc());
 	}
 
 
