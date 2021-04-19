@@ -28,19 +28,7 @@
     "colourCode": "EY",
     "outletProduct": "N",
     "customs": {
-      "commodityCode": "6104620000",
-      "tariffs":
-        [
-          {
-            "tariff": [
-              {
-                "startDate":1604880000000,
-                "endDate":253402214400000
-              }
-            ]
-          }
-        ]
-
+      "commodityCode": "6104620000"
     },
     "productDescriptions": [
       {
