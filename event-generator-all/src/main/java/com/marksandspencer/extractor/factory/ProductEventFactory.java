@@ -23,10 +23,8 @@ public class ProductEventFactory {
 	public static ProductEvent buildProductEvent() {
 
 		Product product = ProductFactory.getDefaultProduct();
-		ProductEvent.Data data = new ProductEvent.Data();
-		data.setProduct(product);
 		ProductEvent productEvent = new ProductEvent();
-		productEvent.setData(data);
+		productEvent.setData(product);
 		productEvent.setDatacontenttype(CONTENT_TYPE);
 		productEvent.setId(ID);
 		productEvent.setIdoc(IDOC);

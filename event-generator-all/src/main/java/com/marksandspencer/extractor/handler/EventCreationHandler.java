@@ -76,9 +76,7 @@ public class EventCreationHandler {
         productEvent.setTime(time);
         com.marksandspencer.extractor.domain.event.Product fullProduct = mapProduct(rawProductEvent, productEvent);
 
-        ProductEvent.Data data = new ProductEvent.Data();
-        data.setProduct(fullProduct);
-        productEvent.setData(data);
+        productEvent.setData(fullProduct);
 
         return productEvent;
     }

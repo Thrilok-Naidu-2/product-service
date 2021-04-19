@@ -8,6 +8,7 @@ import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import scala.annotation.meta.getter;
 
 import java.time.Instant;
 
@@ -30,7 +31,7 @@ public class ProductEvent {
 
 	private String type;
 
-	private Data data;
+	private Product data;
 
 	private String idoc;
 
@@ -74,11 +75,11 @@ public class ProductEvent {
 		this.subject = subject;
 	}
 
-	public Data getData() {
+	public Product getData() {
 		return data;
 	}
 
-	public void setData(final Data data) {
+	public void setData(final Product data) {
 		this.data = data;
 	}
 
@@ -158,49 +159,6 @@ public class ProductEvent {
 				.toString();
 	}
 
-
-	@JsonInclude(JsonInclude.Include.NON_EMPTY)
-	public static class Data {
-		private Product product;
-
-		public Product getProduct() {
-			return product;
-		}
-
-		public void setProduct(final Product product) {
-			this.product = product;
-		}
-
-		@Override
-		public boolean equals(Object o) {
-			if (this == o) {
-				return true;
-			}
-			if (o == null || getClass() != o.getClass()) {
-				return false;
-			}
-			Data that = (Data) o;
-			return new EqualsBuilder()
-					.append(product, that.product)
-					.isEquals();
-		}
-
-		@Override
-		public int hashCode() {
-			return new HashCodeBuilder(17, 37)
-					.append(product)
-					.toHashCode();
-		}
-
-		@Override
-		public String toString() {
-			return new ToStringBuilder(this)
-					.append("product", product)
-					.toString();
-		}
-
-
-	}
 
 
 }
