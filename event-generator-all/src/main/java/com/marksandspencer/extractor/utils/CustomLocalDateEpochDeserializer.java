@@ -19,7 +19,9 @@ public class CustomLocalDateEpochDeserializer extends JsonDeserializer<LocalDate
     public LocalDate deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JsonProcessingException {
         JsonNode node = (JsonNode) p.getCodec().readTree(p);
         String text = node.asText();
+        System.out.println("text" + text);
         LocalDate ld = Instant.ofEpochMilli(Long.parseLong(text)).atZone(ZoneOffset.UTC).toLocalDate();
+        System.out.println("ld" + ld);
         return ld;
     }
 }
