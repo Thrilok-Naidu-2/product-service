@@ -117,8 +117,11 @@ public class EventCreationHandler {
         fullProduct.setTax(product.getTax());
         fullProduct.setStrokeDesc(product.getStrokeDesc());
         fullProduct.setStoreDisplaySales(product.getStoreDisplaySales());
-        LocalDate suspendedDate = Instant.ofEpochMilli(product.getSuspendedDate()).atZone(ZoneOffset.UTC).toLocalDate();
-        fullProduct.setSuspendedDate(suspendedDate);
+        long suspendedDate  = product.getSuspendedDate();
+        if (suspendedDate != 0L ) {
+            LocalDate suspendedLocalDate = Instant.ofEpochMilli(product.getSuspendedDate()).atZone(ZoneOffset.UTC).toLocalDate();
+            fullProduct.setSuspendedDate(suspendedLocalDate);
+        }
         fullProduct.setSuppliers(product.getSuppliers());
         fullProduct.setPack(product.getPack());
         fullProduct.setProperties(product.getProperties());
