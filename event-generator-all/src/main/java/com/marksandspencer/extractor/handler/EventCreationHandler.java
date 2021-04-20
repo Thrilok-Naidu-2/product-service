@@ -118,7 +118,7 @@ public class EventCreationHandler {
         fullProduct.setStrokeDesc(product.getStrokeDesc());
         fullProduct.setStoreDisplaySales(product.getStoreDisplaySales());
         long suspendedDate  = product.getSuspendedDate();
-        if (suspendedDate != 0L ){
+        if (suspendedDate != 0L ) {
             LocalDate suspendedLocalDate = Instant.ofEpochMilli(product.getSuspendedDate()).atZone(ZoneOffset.UTC).toLocalDate();
             fullProduct.setSuspendedDate(suspendedLocalDate);
         }
