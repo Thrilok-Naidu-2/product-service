@@ -1,12 +1,12 @@
 {
   "_id": {
-    "_data": "BsonString{value='826012B32B000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303630313934363634303231000004'}"
+    "_data": "826012B32B000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303630313934363634303231000004"
   },
   "operationType": "replace",
   "fullDocument": {
     "_id": "000000020026058001",
     "messageId": "052c07a7f9a611e9947600001a80b5bf",
-    "sourceTransactionId": "0000001972249061",
+    "sourceTransactionId": "0000001973169098",
     "offset": "021",
     "lastUpdated": 1585046029170,
     "lastUpdatedSource": 1572282612000,
@@ -20,7 +20,7 @@
       "UPC": "06250904"
     },
     "status": "05",
-    "assortmentListType": "ClothingAndHome",
+    "assortmentListType": "Foods",
     "barcodeIndicator": false,
     "strokeNumber": "8375T",
     "hierarchyLevel8": "G8-T5775C",
@@ -28,18 +28,7 @@
     "colourCode": "EY",
     "outletProduct": "N",
     "customs": {
-      "commodityCode": "6104620000",
-      "tariffs":
-        [
-          {
-            "tariff": [
-              {
-                "endDate" : 1585046028425
-              }
-            ]
-          }
-        ]
-
+      "commodityCode": "6104620000"
     },
     "productDescriptions": [
       {
@@ -737,7 +726,9 @@
     "db": "dev-es-0001",
     "coll": "Product_13"
   },
-  "documentKey": null,
+  "documentKey":{
+    "_id":"000000020026058001"
+  },
   "clusterTime": {
     "$timestamp": {
       "t": 1611838251,

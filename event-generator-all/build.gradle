@@ -63,3 +63,7 @@ bootJar {
 test {
     useJUnitPlatform()
 }
+
+acceptanceTest {
+    useJUnitPlatform()
+}

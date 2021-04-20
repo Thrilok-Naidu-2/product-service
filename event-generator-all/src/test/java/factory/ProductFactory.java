@@ -186,9 +186,7 @@ public class ProductFactory {
         storeDisplaySales.setServiceWarranty(false);
         storeDisplaySales.setHospStkMovementType(StoreDisplaySales.HospStkMoveType.AUTOMATIC);
         product.setStoreDisplaySales(storeDisplaySales);
-        ProductEvent.Data data = new ProductEvent.Data();
-        data.setProduct(product);
-        productEvent.setData(data);
+        productEvent.setData(product);
         return productEvent;
     }
 }
