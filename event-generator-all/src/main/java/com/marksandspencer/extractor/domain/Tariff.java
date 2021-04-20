@@ -4,8 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
-import com.marksandspencer.extractor.utils.CustomLocalDateIso1Serializer;
-//import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -16,12 +15,12 @@ public class Tariff {
 
     @JsonProperty
     @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
-    @JsonSerialize(using = CustomLocalDateIso1Serializer.class)
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate startDate;
 
     @JsonProperty
     @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
-    @JsonSerialize(using = CustomLocalDateIso1Serializer.class)
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate endDate;
 
     @JsonProperty

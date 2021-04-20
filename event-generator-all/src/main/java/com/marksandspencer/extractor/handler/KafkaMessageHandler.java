@@ -39,13 +39,6 @@ public class KafkaMessageHandler {
 
 	public void process(final RawProductEvent message) {
 		Product product = message.getFullDocument();
-		System.out.println("dockey" + message.getDocumentKey());
-		System.out.println("sclustertime" + message.getClusterTime());
-		System.out.println("op type" + message.getOperationType());
-		System.out.println("id" + message.getId());
-		System.out.println("fulldoc" + message.getFullDocument());
-
-
 		logWithMessageId(product);
 		logWithEventId(message);
 		logWithIDocNumberAndProductId(product);

@@ -13,14 +13,14 @@ import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
 import org.json.JSONException;
-import org.junit.Assert;
+//import org.junit.Assert;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import org.skyscreamer.jsonassert.JSONAssert;
-import org.skyscreamer.jsonassert.JSONCompareMode;
+//import org.skyscreamer.jsonassert.JSONAssert;
+//import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -118,7 +118,6 @@ public class MessageProcessingAcceptanceTest  {
 		final int giveUp = 1;
 		int noRecordsCount = 0;
 		while (true) {
-			System.out.println("In while loop");
 			final ConsumerRecords<String, String> receivedProductEvent = consumer.poll(Duration.ofMillis(1000));
 			if (receivedProductEvent.count() == 0) {
 				noRecordsCount++;
@@ -128,7 +127,6 @@ public class MessageProcessingAcceptanceTest  {
 					continue;
 					}
 			}
-			System.out.println("receivedProductEvent"+ receivedProductEvent);
 			assertEquals(receivedProductEvent.isEmpty() , false);
 			pollKafkaTopicAndAssertEventData(receivedProductEvent);
 
@@ -142,7 +140,6 @@ public class MessageProcessingAcceptanceTest  {
 	private void putMessageOnKafka(final String topic, final String message) throws Exception {
 		Thread.sleep(5000);
 		KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
-		System.out.println("Inside putMessageOnKafka");
 	}
 
 
@@ -150,14 +147,13 @@ public class MessageProcessingAcceptanceTest  {
 		//Assert event is sent when the new message is received
 		assertNotNull(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0), "Product Event not sent");
 		ProductEvent productEvent = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).value(), ProductEvent.class);
-		System.out.println("productEvent before assertion.." + productEvent);
 		assertEventData(productEvent);
 
 	}
 
 
 	private void assertEventData(ProductEvent productEvent) {
-		testOutputEventSchema(productEvent);
+//		testOutputEventSchema(productEvent);
 		assertEquals(ID, productEvent.getId());
 		assertNotNull(productEvent.getData());
 		assertEquals(EXPECTED_PRODUCT_ID, "1234");

@@ -31,8 +31,6 @@ public class KafkaMessageParser {
 			MDC.put("offset", Objects.toString(record.offset()));
 			//logger.info("Reading message from Kafka");
 			rawProductEvent = objectMapper.readValue(record.value().toString(), RawProductEvent.class);
-			System.out.println("rawProductEvent.." + rawProductEvent);
-			System.out.println("rawProductEvent fd.." + rawProductEvent.getFullDocument());
 
 			//logger.info("Message successfully read from Kafka");
 		} catch (Exception e) {
