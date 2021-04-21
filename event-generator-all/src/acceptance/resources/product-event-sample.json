@@ -7,563 +7,561 @@
   "time": "2021-04-12T10:58:22Z",
   "type": "enterpriseservices.product.all",
   "data": {
-    "product": {
-      "productId": "000000000060072600",
-      "parentProductId": "000000000060072600",
-      "legacyProductId": "00054324",
-      "productType": "Perishables",
-      "merchandiseCat": "A12020101",
-      "barcodes": {
-        "UPC": "00054324",
-        "EAN13": null,
-        "EAN8": null,
-        "SHORTCODE": null,
-        "UPCA": null
+    "productId": "000000000060072600",
+    "parentProductId": "000000000060072600",
+    "legacyProductId": "00054324",
+    "productType": "Perishables",
+    "merchandiseCat": "A12020101",
+    "barcodes": {
+      "UPC": "00054324",
+      "EAN13": null,
+      "EAN8": null,
+      "SHORTCODE": null,
+      "UPCA": null
+    },
+    "status": "05",
+    "assortmentListType": "Foods",
+    "hierarchyLevel8": "F8-F01766",
+    "barcodeIndicator": true,
+    "customs": {
+      "commodityCode": "1602323000"
+    },
+    "productDescriptions": [
+      {
+        "textDescType": "LONG",
+        "textDesc": "EU CAJUN CHICKEN TENDERS",
+        "textLanguage": "EN"
       },
-      "status": "05",
-      "assortmentListType": "Foods",
-      "hierarchyLevel8": "F8-F01766",
-      "barcodeIndicator": true,
-      "customs": {
-        "commodityCode": "1602323000"
+      {
+        "textDescType": "TILL",
+        "textDesc": "EU CAJUN TENDER",
+        "textLanguage": "EN"
+      }
+    ],
+    "consumerInformation": {
+      "alcoholPercentage": 0.0
+    },
+    "ecomExclusive": false,
+    "productLife": {
+      "periodIndicator": "Day",
+      "totalShelfLife": "10"
+    },
+    "baseTradeItemFormat": "EA",
+    "demandPlanning": [
+      {
+        "country": "GB",
+        "demandPlanningStatus": "NotPlanned",
+        "activeForOrderingStart": 0,
+        "activeForOrderingEnd": 0,
+        "salesProfile": "2517",
+        "salesProfileDesc": "STANDARD TRADE"
       },
-      "productDescriptions": [
-        {
-          "textDescType": "LONG",
-          "textDesc": "EU CAJUN CHICKEN TENDERS",
-          "textLanguage": "EN"
-        },
-        {
-          "textDescType": "TILL",
-          "textDesc": "EU CAJUN TENDER",
-          "textLanguage": "EN"
-        }
-      ],
-      "consumerInformation": {
-        "alcoholPercentage": 0.0
+      {
+        "country": "IE",
+        "demandPlanningStatus": "NotPlanned",
+        "activeForOrderingStart": 0,
+        "activeForOrderingEnd": 0
       },
-      "ecomExclusive": false,
-      "productLife": {
-        "periodIndicator": "Day",
-        "totalShelfLife": "10"
+      {
+        "country": "FR",
+        "demandPlanningStatus": "Active",
+        "activationDate": "2015-07-17",
+        "activeForOrderingStart": 1437177600000,
+        "activeForOrderingEnd": 253402214400000
       },
-      "baseTradeItemFormat": "EA",
-      "demandPlanning": [
-        {
-          "country": "GB",
-          "demandPlanningStatus": "NotPlanned",
-          "activeForOrderingStart": 0,
-          "activeForOrderingEnd": 0,
-          "salesProfile": "2517",
-          "salesProfileDesc": "STANDARD TRADE"
+      {
+        "country": "NL",
+        "demandPlanningStatus": "Active",
+        "activationDate": "2015-07-17",
+        "activeForOrderingStart": 1437177600000,
+        "activeForOrderingEnd": 253402214400000
+      },
+      {
+        "country": "BE",
+        "demandPlanningStatus": "Active",
+        "activationDate": "2015-07-17",
+        "activeForOrderingStart": 1437177600000,
+        "activeForOrderingEnd": 253402214400000
+      }
+    ],
+    "version": [
+      {
+        "version": 0,
+        "depth": "145.000",
+        "height": "45.000",
+        "width": "195.000",
+        "unitsOfDimension": "MMT",
+        "volume": "1.272",
+        "unitsOfVolume": "DMQ",
+        "grossWeight": "0.000",
+        "unitNetWeight": 300,
+        "drainedWeight": 300,
+        "unitsOfWeight": "KGM",
+        "barcodes": {
+          "upc": [
+            "00054324"
+          ]
         },
-        {
-          "country": "IE",
-          "demandPlanningStatus": "NotPlanned",
-          "activeForOrderingStart": 0,
-          "activeForOrderingEnd": 0
+        "comparativePricing": {
+          "value": 100.0,
+          "unitsOfComparison": "GRM"
         },
-        {
-          "country": "FR",
-          "demandPlanningStatus": "Active",
-          "activationDate": "2015-07-17",
-          "activeForOrderingStart": 1437177600000,
-          "activeForOrderingEnd": 253402214400000
+        "repStartDate": "2015-07-08",
+        "repEndDate": "9999-12-31"
+      },
+      {
+        "version": 20150708,
+        "depth": "145.000",
+        "height": "45.000",
+        "width": "195.000",
+        "unitsOfDimension": "MMT",
+        "volume": "1.272",
+        "unitsOfVolume": "DMQ",
+        "grossWeight": "0.000",
+        "unitNetWeight": 300,
+        "drainedWeight": 300,
+        "unitsOfWeight": "KGM",
+        "barcodes": {
+          "upc": [
+            "00054324"
+          ]
         },
-        {
-          "country": "NL",
-          "demandPlanningStatus": "Active",
-          "activationDate": "2015-07-17",
-          "activeForOrderingStart": 1437177600000,
-          "activeForOrderingEnd": 253402214400000
+        "comparativePricing": {
+          "value": 100.0,
+          "unitsOfComparison": "GRM"
         },
-        {
-          "country": "BE",
-          "demandPlanningStatus": "Active",
-          "activationDate": "2015-07-17",
-          "activeForOrderingStart": 1437177600000,
-          "activeForOrderingEnd": 253402214400000
-        }
-      ],
-      "version": [
-        {
-          "version": 0,
-          "depth": "145.000",
-          "height": "45.000",
-          "width": "195.000",
-          "unitsOfDimension": "MMT",
-          "volume": "1.272",
-          "unitsOfVolume": "DMQ",
-          "grossWeight": "0.000",
-          "unitNetWeight": 300,
-          "drainedWeight": 300,
-          "unitsOfWeight": "KGM",
-          "barcodes": {
-            "upc": [
-              "00054324"
-            ]
+        "repStartDate": "2015-07-08",
+        "repEndDate": "9999-12-31"
+      }
+    ],
+    "groups": {
+      "hospOrderingGrpID": ""
+    },
+    "tax": [
+      {
+        "country": "BE",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "2"
+          }
+        ],
+        "inputTaxIndicator": "2"
+      },
+      {
+        "country": "BG",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "CN",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "CS",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "CZ",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "DE",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "ES",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "FI",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "FR",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "2"
+          }
+        ],
+        "inputTaxIndicator": "2"
+      },
+      {
+        "country": "GB",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ],
+        "inputTaxIndicator": "0"
+      },
+      {
+        "country": "GG",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "GI",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "HK",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "HR",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "HU",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "IE",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ],
+        "inputTaxIndicator": "0"
+      },
+      {
+        "country": "IN",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "JTX1",
+            "classification": "0"
           },
-          "comparativePricing": {
-            "value": 100.0,
-            "unitsOfComparison": "GRM"
+          {
+            "outputTaxType": 2,
+            "category": "JTX2",
+            "classification": "0"
           },
-          "repStartDate": "2015-07-08",
-          "repEndDate": "9999-12-31"
-        },
-        {
-          "version": 20150708,
-          "depth": "145.000",
-          "height": "45.000",
-          "width": "195.000",
-          "unitsOfDimension": "MMT",
-          "volume": "1.272",
-          "unitsOfVolume": "DMQ",
-          "grossWeight": "0.000",
-          "unitNetWeight": 300,
-          "drainedWeight": 300,
-          "unitsOfWeight": "KGM",
-          "barcodes": {
-            "upc": [
-              "00054324"
-            ]
+          {
+            "outputTaxType": 3,
+            "category": "JTX3",
+            "classification": "0"
           },
-          "comparativePricing": {
-            "value": 100.0,
-            "unitsOfComparison": "GRM"
-          },
-          "repStartDate": "2015-07-08",
-          "repEndDate": "9999-12-31"
-        }
-      ],
-      "groups": {
-        "hospOrderingGrpID": ""
+          {
+            "outputTaxType": 4,
+            "category": "JTX4",
+            "classification": "0"
+          }
+        ]
       },
-      "tax": [
-        {
-          "country": "BE",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "2"
-            }
-          ],
-          "inputTaxIndicator": "2"
-        },
-        {
-          "country": "BG",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "CN",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "CS",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "CZ",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "DE",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "ES",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "FI",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "FR",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "2"
-            }
-          ],
-          "inputTaxIndicator": "2"
-        },
-        {
-          "country": "GB",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ],
-          "inputTaxIndicator": "0"
-        },
-        {
-          "country": "GG",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "GI",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "HK",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "HR",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "HU",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "IE",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ],
-          "inputTaxIndicator": "0"
-        },
-        {
-          "country": "IN",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "JTX1",
-              "classification": "0"
-            },
-            {
-              "outputTaxType": 2,
-              "category": "JTX2",
-              "classification": "0"
-            },
-            {
-              "outputTaxType": 3,
-              "category": "JTX3",
-              "classification": "0"
-            },
-            {
-              "outputTaxType": 4,
-              "category": "JTX4",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "JE",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "LK",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "LT",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "LV",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "MY",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "NL",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "2"
-            }
-          ],
-          "inputTaxIndicator": "2"
-        },
-        {
-          "country": "NO",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "PL",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "RO",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "SG",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "SI",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "SK",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "TR",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "VN",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        },
-        {
-          "country": "ZA",
-          "outputTax": [
-            {
-              "outputTaxType": 1,
-              "category": "MWST",
-              "classification": "0"
-            }
-          ]
-        }
-      ],
-      "strokeDesc": [
-        {
-          "language": "EN",
-          "description": "EU CAJUN TENDER"
-        }
-      ],
-      "storeDisplaySales": {
-        "displayMethod": "Unit",
-        "couponAccepted": false,
-        "serviceWarranty": false
+      {
+        "country": "JE",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
       },
-      "suspendedDate": "1970-01-01",
-      "suppliers": [
-        {
-          "supplierID": "F07399",
-          "factories": [
-            {
-              "factoryID": "F07399",
-              "primaryFactory": false
-            }
-          ]
-        }
-      ],
-      "pack": [
-        {
-          "packID": "000000000060072600DIS"
-        },
-        {
-          "packID": "000000000060072600O01"
-        }
-      ],
-      "properties": {
-        "customMade": false,
-        "supplyChainType": "F01",
-        "hazardousMaterialNumber": "NotDefined",
-        "hazardousMaterialDescription": "NotDefined"
+      {
+        "country": "LK",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
       },
-      "hierarchies": {
-        "product": "F8-F01766",
-        "merchandising": "A12020101"
+      {
+        "country": "LT",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
       },
-      "productHierarchies": [
-        {
-          "nodeId": "F8-F01766",
-          "nodeDescription": "Coated Snacks",
-          "level": "08"
-        },
-        {
-          "nodeId": "F7-F011102",
-          "nodeDescription": "Coated Poultry",
-          "level": "07"
-        },
-        {
-          "nodeId": "F6-F01C",
-          "nodeDescription": "Poultry",
-          "level": "06"
-        },
-        {
-          "nodeId": "F5-F01",
-          "nodeDescription": "Poultry",
-          "level": "05"
-        },
-        {
-          "nodeId": "F4-MM01",
-          "nodeDescription": "Protein",
-          "level": "04"
-        },
-        {
-          "nodeId": "F3-EX01",
-          "nodeDescription": "Protein, Deli & Bakery",
-          "level": "03"
-        },
-        {
-          "nodeId": "F2-FD",
-          "nodeDescription": "Food",
-          "level": "02"
-        },
-        {
-          "nodeId": "MS",
-          "nodeDescription": "Marks and Spencer",
-          "level": "01"
-        }
-      ]
-    }
+      {
+        "country": "LV",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "MY",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "NL",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "2"
+          }
+        ],
+        "inputTaxIndicator": "2"
+      },
+      {
+        "country": "NO",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "PL",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "RO",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "SG",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "SI",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "SK",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "TR",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "VN",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      },
+      {
+        "country": "ZA",
+        "outputTax": [
+          {
+            "outputTaxType": 1,
+            "category": "MWST",
+            "classification": "0"
+          }
+        ]
+      }
+    ],
+    "strokeDesc": [
+      {
+        "language": "EN",
+        "description": "EU CAJUN TENDER"
+      }
+    ],
+    "storeDisplaySales": {
+      "displayMethod": "Unit",
+      "couponAccepted": false,
+      "serviceWarranty": false
+    },
+    "suspendedDate": "1970-01-01",
+    "suppliers": [
+      {
+        "supplierID": "F07399",
+        "factories": [
+          {
+            "factoryID": "F07399",
+            "primaryFactory": false
+          }
+        ]
+      }
+    ],
+    "pack": [
+      {
+        "packID": "000000000060072600DIS"
+      },
+      {
+        "packID": "000000000060072600O01"
+      }
+    ],
+    "properties": {
+      "customMade": false,
+      "supplyChainType": "F01",
+      "hazardousMaterialNumber": "NotDefined",
+      "hazardousMaterialDescription": "NotDefined"
+    },
+    "hierarchies": {
+      "product": "F8-F01766",
+      "merchandising": "A12020101"
+    },
+    "productHierarchies": [
+      {
+        "nodeId": "F8-F01766",
+        "nodeDescription": "Coated Snacks",
+        "level": "08"
+      },
+      {
+        "nodeId": "F7-F011102",
+        "nodeDescription": "Coated Poultry",
+        "level": "07"
+      },
+      {
+        "nodeId": "F6-F01C",
+        "nodeDescription": "Poultry",
+        "level": "06"
+      },
+      {
+        "nodeId": "F5-F01",
+        "nodeDescription": "Poultry",
+        "level": "05"
+      },
+      {
+        "nodeId": "F4-MM01",
+        "nodeDescription": "Protein",
+        "level": "04"
+      },
+      {
+        "nodeId": "F3-EX01",
+        "nodeDescription": "Protein, Deli & Bakery",
+        "level": "03"
+      },
+      {
+        "nodeId": "F2-FD",
+        "nodeDescription": "Food",
+        "level": "02"
+      },
+      {
+        "nodeId": "MS",
+        "nodeDescription": "Marks and Spencer",
+        "level": "01"
+      }
+    ]
   },
   "idoc": "0000001974108580"
 }
