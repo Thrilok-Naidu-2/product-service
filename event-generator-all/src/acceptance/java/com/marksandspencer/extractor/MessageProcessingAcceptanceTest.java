@@ -13,14 +13,11 @@ import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
 import org.json.JSONException;
-//import org.junit.Assert;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-//import org.skyscreamer.jsonassert.JSONAssert;
-//import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,7 +38,6 @@ import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertThat;
-import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -153,10 +149,10 @@ public class MessageProcessingAcceptanceTest  {
 
 
 	private void assertEventData(ProductEvent productEvent) {
-//		testOutputEventSchema(productEvent);
+		testOutputEventSchema(productEvent);
 		assertEquals(ID, productEvent.getId());
 		assertNotNull(productEvent.getData());
-//		assertEquals(EXPECTED_PRODUCT_ID, "1234");
+		assertEquals(EXPECTED_PRODUCT_ID, productEvent.getData().getProductId());
 		assertEquals(EXPECTED_IDOC_NO, productEvent.getIdoc());
 	}
 
