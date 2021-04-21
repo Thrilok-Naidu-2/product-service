@@ -27,12 +27,12 @@ public class DemandPlanning {
 	private LocalDate activationDate;
 
 	@JsonProperty
-	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate activeForOrderingStart;
 
 	@JsonProperty
-	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate activeForOrderingEnd;
 
