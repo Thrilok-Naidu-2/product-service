@@ -188,6 +188,10 @@ public class Product {
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant lastUpdated;
 
+    @JsonProperty
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    private long lastUpdatedSource;
+
     public Instant getLastUpdated() {
         return lastUpdated;
     }
@@ -500,7 +504,15 @@ public class Product {
         this.strokeDesc = strokeDesc;
     }
 
-    @Override
+	public long getLastUpdatedSource() {
+		return lastUpdatedSource;
+	}
+
+	public void setLastUpdatedSource(final long lastUpdatedSource) {
+		this.lastUpdatedSource = lastUpdatedSource;
+	}
+
+	@Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;

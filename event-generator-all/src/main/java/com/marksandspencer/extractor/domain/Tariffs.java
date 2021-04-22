@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
@@ -18,6 +19,7 @@ public class Tariffs {
 	private String countryCode;
 
 	@JsonProperty
+	@JsonIgnore
 	private RecordTypeEnum recordType;
 
 	@JsonProperty
