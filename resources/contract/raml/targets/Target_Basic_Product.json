@@ -149,7 +149,6 @@
 			"description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
 			"type": "object",
 			"properties": {
-
 				"shortCode": {
 					"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
 					"type": "array",
@@ -179,7 +178,6 @@
 						"maxLength": 8
 					}
 				},
-
 				"upc": {
 					"description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.",
 					"type": "array",
@@ -1084,113 +1082,6 @@
 					]
 				}
 			}
-		},
-		"bom": {
-			"type": "object",
-			"properties": {
-				"bomProductId": {
-					"description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
-					"type": "string",
-					"maxLength": 18
-				},
-				"quantity": {
-					"description": "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty",
-					"type": "number"
-				},
-				"unitQuantity": {
-					"description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM",
-					"type": "string",
-					"maxLength": 3,
-					"enum": [
-						"P1",
-						"EA",
-						"GR",
-						"ML",
-						"POR",
-						"ND"
-					],
-					"default": "EA"
-				}
-			},
-			"required": [
-				"bomProductId",
-				"quantity",
-				"unitQuantity"
-			]
-		},
-		"bomProductId": {
-			"description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
-			"type": "string",
-			"maxLength": 18
-		},
-		"quantity": {
-			"description": "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty",
-			"type": "number"
-		},
-		"unitQuantity": {
-			"description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM",
-			"type": "string",
-			"maxLength": 3,
-			"enum": [
-				"P1",
-				"EA",
-				"GR",
-				"ML",
-				"POR",
-				"ND"
-			],
-			"default": "EA"
-		},
-		"bomView": {
-			"type": "object",
-			"properties": {
-				"productId": {
-					"type": "string",
-					"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
-					"maxLength": 18
-				},
-				"boms": {
-					"type": "array",
-					"minItems": 1,
-					"items": {
-						"type": "object",
-						"properties": {
-							"bomProductId": {
-								"description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
-								"type": "string",
-								"maxLength": 18
-							},
-							"quantity": {
-								"description": "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty",
-								"type": "number"
-							},
-							"unitQuantity": {
-								"description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM",
-								"type": "string",
-								"maxLength": 3,
-								"enum": [
-									"P1",
-									"EA",
-									"GR",
-									"ML",
-									"POR",
-									"ND"
-								],
-								"default": "EA"
-							}
-						},
-						"required": [
-							"bomProductId",
-							"quantity",
-							"unitQuantity"
-						]
-					}
-				}
-			},
-			"required": [
-				"productId",
-				"boms"
-			]
 		},
 		"pack": {
 			"description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs LITRE, KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted",
