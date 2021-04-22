@@ -38,7 +38,8 @@
     },
     "schemaref": {
       "description": "link to web service schema (raml)",
-      "type": "string"
+      "type": "string",
+      "format": "uri"
     },
     "data": {
       "type": "object",
@@ -81,7 +82,8 @@
             "properties": {
               "href": {
                 "description": "Reference to the changed field within the web service schema(schemaRef)",
-                "type": "string"
+                "type": "string",
+                "format": "uri-reference"
               },
               "oldValue": {
                 "description": "Old value of the changed field.",
