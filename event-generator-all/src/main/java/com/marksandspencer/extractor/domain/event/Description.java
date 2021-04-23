@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.domain.event;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
