@@ -17,8 +17,8 @@ public class DemandPlanning {
 	@JsonProperty
 	private String country;
 
-	@JsonProperty
-	private ProductEnums.DemandPlanningStatus demandPlanningStatus;
+	@JsonProperty("demandPlanningStatus")
+	private ProductEnums.DemandPlanningStatus status;
 
 	@JsonProperty
 	@JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
@@ -73,14 +73,13 @@ public class DemandPlanning {
 		this.country = country;
 	}
 
-	public ProductEnums.DemandPlanningStatus getDemandPlanningStatus() {
-		return demandPlanningStatus;
+	public ProductEnums.DemandPlanningStatus getStatus() {
+		return status;
 	}
 
-	public void setDemandPlanningStatus(ProductEnums.DemandPlanningStatus demandPlanningStatus) {
-		this.demandPlanningStatus = demandPlanningStatus;
+	public void setStatus(final ProductEnums.DemandPlanningStatus status) {
+		this.status = status;
 	}
-
 
 	public String getSalesProfile() {
 		return salesProfile;
@@ -102,7 +101,7 @@ public class DemandPlanning {
 	public String toString() {
 		final StringBuffer sb = new StringBuffer("DemandPlanning{");
 		sb.append("country='").append(country).append('\'');
-		sb.append(", demandPlanningStatus=").append(demandPlanningStatus);
+		sb.append(", status=").append(status);
 		sb.append(", activationDate=").append(activationDate);
 		sb.append(", salesProfile='").append(salesProfile).append('\'');
 		sb.append(", salesProfileDesc='").append(salesProfileDesc).append('\'');

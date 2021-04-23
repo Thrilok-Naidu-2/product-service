@@ -7,40 +7,40 @@ import com.marksandspencer.extractor.domain.enums.ProductEnums;
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class Description {
 
-	@JsonProperty
+	@JsonProperty("textDescType")
 	@JsonInclude(JsonInclude.Include.NON_EMPTY)
-	private ProductEnums.TextDescType textDescType;
+	private ProductEnums.TextDescType type;
 
-	@JsonProperty
-	private String textDesc;
+	@JsonProperty("textDesc")
+	private String description;
 
-	@JsonProperty
-	private String textLanguage;
+	@JsonProperty("textLanguage")
+	private String language;
 
-	public ProductEnums.TextDescType getTextDescType() {
-		return textDescType;
+
+	public ProductEnums.TextDescType getType() {
+		return type;
 	}
 
-	public void setTextDescType(final ProductEnums.TextDescType textDescType) {
-		this.textDescType = textDescType;
+	public void setType(ProductEnums.TextDescType type) {
+		this.type = type;
 	}
 
-	public String getTextDesc() {
-		return textDesc;
+	public String getDescription() {
+		return description;
 	}
 
-	public void setTextDesc(final String textDesc) {
-		this.textDesc = textDesc;
+	public void setDescription(String description) {
+		this.description = description;
 	}
 
-	public String getTextLanguage() {
-		return textLanguage;
+	public String getLanguage() {
+		return language;
 	}
 
-	public void setTextLanguage(final String textLanguage) {
-		this.textLanguage = textLanguage;
+	public void setLanguage(String language) {
+		this.language = language;
 	}
-
 
 	@Override
 	public boolean equals(final Object o) {
@@ -53,30 +53,31 @@ public class Description {
 
 		final Description that = (Description) o;
 
-		if (getTextDescType() != that.getTextDescType()) {
+		if (getType() != that.getType()) {
 			return false;
 		}
-		if (!getTextDesc().equals(that.getTextDesc())) {
+		if (!getDescription().equals(that.getDescription())) {
 			return false;
 		}
-		return getTextLanguage().equals(that.getTextLanguage());
+		return getLanguage().equals(that.getLanguage());
 	}
 
 	@Override
 	public int hashCode() {
-		int result = getTextDescType().hashCode();
-		result = 31 * result + getTextDesc().hashCode();
-		result = 31 * result + getTextLanguage().hashCode();
+		int result = getType().hashCode();
+		result = 31 * result + getDescription().hashCode();
+		result = 31 * result + getLanguage().hashCode();
 		return result;
 	}
 
 	@Override
 	public String toString() {
 		return "Description{"
-				+ "textDescType="
-				+ textDescType
-				+ ", textDesc='" + textDesc + '\''
-				+ ", textLanguage='" + textLanguage + '\''
+				+ "type="
+				+ type
+				+ ", description='" + description + '\''
+				+ ", language='" + language + '\''
 				+ '}';
 	}
+
 }

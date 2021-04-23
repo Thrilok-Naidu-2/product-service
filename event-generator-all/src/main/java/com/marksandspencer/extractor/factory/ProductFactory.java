@@ -50,9 +50,9 @@ public class ProductFactory {
 
 	static {
 		Description description = new Description();
-		description.setTextDescType(ProductEnums.TextDescType.LONG);
-		description.setTextDesc("1136 PANA PTX60 H/THEA Y0, 1SIZE");
-		description.setTextLanguage("FR");
+		description.setType(ProductEnums.TextDescType.LONG);
+		description.setDescription("1136 PANA PTX60 H/THEA Y0, 1SIZE");
+		description.setLanguage("FR");
 
 		PRODUCT_DESCRIPTION_LIST.add(description);
 		CUSTOMS.setCommodityCode("1904101000");
@@ -138,7 +138,7 @@ public class ProductFactory {
 		final DemandPlanning demandPlanning = new DemandPlanning();
 //		demandPlanning.setActivationDate(ACTIVATION_DATE);
 		demandPlanning.setCountry("GB");
-		demandPlanning.setDemandPlanningStatus(ProductEnums.DemandPlanningStatus.ACTIVE);
+		demandPlanning.setStatus(ProductEnums.DemandPlanningStatus.ACTIVE);
 		demandPlanning.setSalesProfile("2590");
 		demandPlanning.setSalesProfileDesc("MEALS");
 //		demandPlanning.setActiveForOrderingStart(LocalDate.of(2017, 12, 22));

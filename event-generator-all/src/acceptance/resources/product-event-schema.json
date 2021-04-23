@@ -182,6 +182,61 @@
           "description": "Brand Id related to the product where 201 is M&S Foods Brand , 202 - Foods Branded goods. Mapping should be done to ArticleHeader.Article.BrandID field from the Source IDOC XML. Thisfield would help to filter the Branded products(Foods) from the catalogue",
           "type": "string"
         },
+        "barcodes": {
+          "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
+          "type": "object",
+          "properties": {
+            "shortCode": {
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
+                "type": "string"
+              }
+            },
+            "ean13": {
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 13,
+                "maxLength": 13
+              }
+            },
+            "ean8": {
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZB, ZC are EAN 8",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 8
+              }
+            },
+            "upc": {
+              "description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 8
+              }
+            },
+            "upcA": {
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 12,
+                "maxLength": 12
+              }
+            }
+          }
+        },
         "brandDesc": {
           "description": "Brand description of the product . Mapping I0016/ArticleHeader/Article/BrandDesc",
           "type": "string"
@@ -295,10 +350,6 @@
               "description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1', ELSEIF  I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
               "type": "integer"
             },
-            "primaryRangeCode": {
-              "description": "the code used to define which range group. Used for sizing - future proof ",
-              "type": "string"
-            },
             "secondarySizeDesc": {
               "description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME  = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
               "type": "string"
@@ -306,10 +357,6 @@
             "secondarySizePosition": {
               "description": "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
               "type": "integer"
-            },
-            "secondaryRangeCode": {
-              "description": "the code used to define which range group. Used for sizing - future proof",
-              "type": "string"
             }
           },
           "required": [
@@ -529,11 +576,6 @@
                 "description": "Date at which the planned status is expected to take effect. Mapped from I0016/ArticleHeader/Article/Site/EstimationDate. If the date provided is 0, then do not populate the field.",
                 "type": "string",
                 "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
-              },
-              "followOnProduct": {
-                "description": "Defines the product that this product is suceeding for the country. Mapped from I0016/ArticleHeader/Article/Site/FollowUpArticle. ",
-                "type": "string",
-                "maxLength": 18
               },
               "salesProfile": {
                 "description": "Defines the sales profile the product is assigned to in the country.  Mapped from I0016/ArticleHeader/Article/Site/SalesProfile",
@@ -1064,90 +1106,6 @@
               ]
             }
           }
-        },
-        "bom": {
-          "type": "object",
-          "properties": {
-            "bomProductId": {
-              "description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
-              "type": "string",
-              "maxLength": 18
-            },
-            "quantity": {
-              "description": "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty",
-              "type": "number"
-            },
-            "unitQuantity": {
-              "description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM",
-              "type": "string",
-              "maxLength": 3,
-              "enum": [
-                "P1",
-                "EA",
-                "GR",
-                "ML",
-                "POR",
-                "ND"
-              ],
-              "default": "EA"
-            }
-          },
-          "required": [
-            "bomProductId",
-            "quantity",
-            "unitQuantity"
-          ]
-        },
-        "bomView": {
-          "type": "object",
-          "properties": {
-            "productId": {
-              "type": "string",
-              "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
-              "maxLength": 18
-            },
-            "boms": {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "type": "object",
-                "properties": {
-                  "bomProductId": {
-                    "description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
-                    "type": "string",
-                    "maxLength": 18
-                  },
-                  "quantity": {
-                    "description": "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty",
-                    "type": "number"
-                  },
-                  "unitQuantity": {
-                    "description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM",
-                    "type": "string",
-                    "maxLength": 3,
-                    "enum": [
-                      "P1",
-                      "EA",
-                      "GR",
-                      "ML",
-                      "POR",
-                      "ND"
-                    ],
-                    "default": "EA"
-                  }
-                },
-                "required": [
-                  "bomProductId",
-                  "quantity",
-                  "unitQuantity"
-                ]
-              }
-            }
-          },
-          "required": [
-            "productId",
-            "boms"
-          ]
         },
         "pack": {
           "description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs LITRE, KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted",

@@ -98,9 +98,9 @@ public class ProductFactory {
 
         final List<Description> productDescriptions = new ArrayList<>();
         final Description description = new Description();
-        description.setTextDesc("Chocolate Cake");
-        description.setTextLanguage(LANGUAGE);
-        description.setTextDescType(ProductEnums.TextDescType.LONG);
+        description.setDescription("Chocolate Cake");
+        description.setLanguage(LANGUAGE);
+        description.setType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
         final ProductGroups productGroups = new ProductGroups();
@@ -171,9 +171,9 @@ public class ProductFactory {
 
         final List<Description> productDescriptions = new ArrayList<>();
         final Description description = new Description();
-        description.setTextDesc("Chocolate Cake");
-        description.setTextLanguage(LANGUAGE);
-        description.setTextDescType(ProductEnums.TextDescType.LONG);
+        description.setDescription("Chocolate Cake");
+        description.setLanguage(LANGUAGE);
+        description.setType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
         final ProductGroups productGroups = new ProductGroups();
