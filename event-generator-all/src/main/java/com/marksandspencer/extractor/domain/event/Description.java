@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.domain;
+package com.marksandspencer.extractor.domain.event;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -7,24 +7,13 @@ import com.marksandspencer.extractor.domain.enums.ProductEnums;
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class Description {
 
-	@JsonProperty("textDescType")
 	@JsonInclude(JsonInclude.Include.NON_EMPTY)
 	private ProductEnums.TextDescType type;
 
-	@JsonProperty("textDesc")
 	private String description;
 
-	@JsonProperty("textLanguage")
 	private String language;
 
-
-	public ProductEnums.TextDescType getType() {
-		return type;
-	}
-
-	public void setType(ProductEnums.TextDescType type) {
-		this.type = type;
-	}
 
 	public String getDescription() {
 		return description;
@@ -32,6 +21,14 @@ public class Description {
 
 	public void setDescription(String description) {
 		this.description = description;
+	}
+
+	public ProductEnums.TextDescType getType() {
+		return type;
+	}
+
+	public void setType(ProductEnums.TextDescType type) {
+		this.type = type;
 	}
 
 	public String getLanguage() {

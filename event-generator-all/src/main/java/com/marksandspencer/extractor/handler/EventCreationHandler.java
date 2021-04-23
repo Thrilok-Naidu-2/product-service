@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.extractor.domain.event.ProductEvent;
+import com.marksandspencer.extractor.domain.kafka.Description;
 import com.marksandspencer.extractor.domain.kafka.Product;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
@@ -13,6 +14,8 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.List;
 
 @Component
 public class EventCreationHandler {
@@ -108,7 +111,17 @@ public class EventCreationHandler {
         fullProduct.setBarcodeIndicator(product.isBarcodeIndicator());
         fullProduct.setColourDesc(product.getColourDesc());
         fullProduct.setCustoms(product.getCustoms());
-        fullProduct.setProductDescriptions(product.getProductDescriptions());
+        List<Description> descriptionList = product.getProductDescriptions();
+        List<com.marksandspencer.extractor.domain.event.Description> descriptionsTargetList = new ArrayList<>();
+        for (Description description : descriptionList) {
+            com.marksandspencer.extractor.domain.event.Description descriptionTarget = new com.marksandspencer.extractor.domain.event.Description();
+            descriptionTarget.setType(description.getTextDescType());
+            descriptionTarget.setLanguage(description.getTextLanguage());
+            descriptionTarget.setDescription(description.getTextDesc());
+            descriptionsTargetList.add(descriptionTarget);
+        }
+
+        fullProduct.setProductDescriptions(descriptionsTargetList);
         fullProduct.setConsumerInformation(product.getConsumerInformation());
         fullProduct.setProductRestrictions(product.getProductRestrictions());
         fullProduct.setSize(product.getSize());
