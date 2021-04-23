@@ -190,6 +190,7 @@ public class Product {
 
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant lastUpdatedSource;
 
     public Instant getLastUpdated() {
