@@ -190,7 +190,7 @@ public class Product {
 
     @JsonProperty
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    private long lastUpdatedSource;
+    private Instant lastUpdatedSource;
 
     public Instant getLastUpdated() {
         return lastUpdated;
@@ -504,11 +504,11 @@ public class Product {
         this.strokeDesc = strokeDesc;
     }
 
-	public long getLastUpdatedSource() {
+	public Instant getLastUpdatedSource() {
 		return lastUpdatedSource;
 	}
 
-	public void setLastUpdatedSource(final long lastUpdatedSource) {
+	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
 		this.lastUpdatedSource = lastUpdatedSource;
 	}
 

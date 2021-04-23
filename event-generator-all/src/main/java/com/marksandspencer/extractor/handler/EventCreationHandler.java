@@ -88,7 +88,11 @@ public class EventCreationHandler {
         fullProduct.setProductId(product.getId());
         fullProduct.setParentProductId(product.getParentProductId());
         fullProduct.setLegacyProductId(product.getLegacyProductId());
-        fullProduct.setLastUpdatedSource(product.getLastUpdatedSource());
+        long lastUpdatedSource = product.getLastUpdatedSource();
+        if (lastUpdatedSource != 0L ) {
+            Instant lastUpdatedSourceInstant = Instant.ofEpochMilli(product.getLastUpdatedSource());
+            fullProduct.setLastUpdatedSource(lastUpdatedSourceInstant);
+        }
         fullProduct.setProductCategory(product.getProductCategory());
         fullProduct.setProductType(product.getProductType());
         fullProduct.setMerchandiseCat(product.getMerchandiseCat());
