@@ -95,7 +95,8 @@
           "upcA": []
         },
         "comparativePricing": {
-          "value": 0.0
+          "value": 1.0,
+          "unitsOfComparison": "EA"
         }
       }
     ],
@@ -726,8 +727,8 @@
     "db": "dev-es-0001",
     "coll": "Product_13"
   },
-  "documentKey":{
-    "_id":"000000020026058001"
+  "documentKey": {
+    "_id": "000000020026058001"
   },
   "clusterTime": {
     "$timestamp": {
