@@ -329,7 +329,7 @@
             },
             "year": {
               "description": "The planning year (or contract year). Also used for vintage year of product. Mapping  I0016/ArticleHeader/Article/SeasonYear",
-              "type": "integer",
+              "type": "string",
               "maxLength": 4
             }
           },
