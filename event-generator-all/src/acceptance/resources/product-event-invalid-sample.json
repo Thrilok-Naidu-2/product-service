@@ -1,12 +1,10 @@
 {
-  "id": "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004",
   "datacontenttype": "application/json",
   "source": "/api/products/v1",
   "specversion": "1.0",
   "subject": "/api/products/v1/id/000000020026058001",
   "time": "2021-01-24T07:30:13.735728Z",
   "data": {
-    "product": {
       "productId": "000000020026058002",
       "parentProductId": "000000000020026058",
       "legacyProductId": "08521859",
@@ -599,7 +597,6 @@
         "product": "NotDefined",
         "merchandising": "A23010101"
       }
-    }
-  },
-  "idoc": "0000001972249061"
+
+  }
 }

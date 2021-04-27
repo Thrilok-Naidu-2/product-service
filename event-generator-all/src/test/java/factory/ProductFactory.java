@@ -3,7 +3,6 @@ package factory;
 import com.marksandspencer.extractor.domain.Barcodes;
 import com.marksandspencer.extractor.domain.Colour;
 import com.marksandspencer.extractor.domain.ColourDescription;
-import com.marksandspencer.extractor.domain.Description;
 import com.marksandspencer.extractor.domain.LegacySize;
 import com.marksandspencer.extractor.domain.ProductGroups;
 import com.marksandspencer.extractor.domain.Size;
@@ -12,6 +11,7 @@ import com.marksandspencer.extractor.domain.Tax;
 import com.marksandspencer.extractor.domain.Version;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.extractor.domain.event.ProductEvent;
+import com.marksandspencer.extractor.domain.kafka.Description;
 import com.marksandspencer.extractor.domain.kafka.Product;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
 
@@ -169,11 +169,11 @@ public class ProductFactory {
         product.setVersion(versions);
         product.setTax(new ArrayList<>());
 
-        final List<Description> productDescriptions = new ArrayList<>();
-        final Description description = new Description();
-        description.setTextDesc("Chocolate Cake");
-        description.setTextLanguage(LANGUAGE);
-        description.setTextDescType(ProductEnums.TextDescType.LONG);
+        final List<com.marksandspencer.extractor.domain.event.Description> productDescriptions = new ArrayList<>();
+        final com.marksandspencer.extractor.domain.event.Description description = new com.marksandspencer.extractor.domain.event.Description();
+        description.setDescription("Chocolate Cake");
+        description.setLanguage(LANGUAGE);
+        description.setType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
         final ProductGroups productGroups = new ProductGroups();
@@ -186,9 +186,7 @@ public class ProductFactory {
         storeDisplaySales.setServiceWarranty(false);
         storeDisplaySales.setHospStkMovementType(StoreDisplaySales.HospStkMoveType.AUTOMATIC);
         product.setStoreDisplaySales(storeDisplaySales);
-        ProductEvent.Data data = new ProductEvent.Data();
-        data.setProduct(product);
-        productEvent.setData(data);
+        productEvent.setData(product);
         return productEvent;
     }
 }

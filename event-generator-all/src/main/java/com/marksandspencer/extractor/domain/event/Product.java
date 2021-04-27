@@ -11,7 +11,6 @@ import com.marksandspencer.extractor.domain.Colour;
 import com.marksandspencer.extractor.domain.ConsumerInformation;
 import com.marksandspencer.extractor.domain.Customs;
 import com.marksandspencer.extractor.domain.DemandPlanning;
-import com.marksandspencer.extractor.domain.Description;
 import com.marksandspencer.extractor.domain.FreshChilled;
 import com.marksandspencer.extractor.domain.Hierarchies;
 import com.marksandspencer.extractor.domain.LegacySize;
@@ -187,6 +186,11 @@ public class Product {
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant lastUpdated;
+
+    @JsonProperty
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant lastUpdatedSource;
 
     public Instant getLastUpdated() {
         return lastUpdated;
@@ -500,7 +504,15 @@ public class Product {
         this.strokeDesc = strokeDesc;
     }
 
-    @Override
+	public Instant getLastUpdatedSource() {
+		return lastUpdatedSource;
+	}
+
+	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+		this.lastUpdatedSource = lastUpdatedSource;
+	}
+
+	@Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;

@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.extractor.domain.event.ProductEvent;
+import com.marksandspencer.extractor.domain.kafka.Description;
 import com.marksandspencer.extractor.domain.kafka.Product;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
@@ -13,6 +14,8 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.List;
 
 @Component
 public class EventCreationHandler {
@@ -76,9 +79,7 @@ public class EventCreationHandler {
         productEvent.setTime(time);
         com.marksandspencer.extractor.domain.event.Product fullProduct = mapProduct(rawProductEvent, productEvent);
 
-        ProductEvent.Data data = new ProductEvent.Data();
-        data.setProduct(fullProduct);
-        productEvent.setData(data);
+        productEvent.setData(fullProduct);
 
         return productEvent;
     }
@@ -90,10 +91,17 @@ public class EventCreationHandler {
         fullProduct.setProductId(product.getId());
         fullProduct.setParentProductId(product.getParentProductId());
         fullProduct.setLegacyProductId(product.getLegacyProductId());
+        long lastUpdatedSource = product.getLastUpdatedSource();
+        if (lastUpdatedSource != 0L ) {
+            Instant lastUpdatedSourceInstant = Instant.ofEpochMilli(product.getLastUpdatedSource());
+            fullProduct.setLastUpdatedSource(lastUpdatedSourceInstant);
+        }
+        fullProduct.setProductCategory(product.getProductCategory());
         fullProduct.setProductType(product.getProductType());
         fullProduct.setMerchandiseCat(product.getMerchandiseCat());
         fullProduct.setBarcodes(product.getBarcodes());
         fullProduct.setStatus(product.getStatus());
+        fullProduct.setFreshChilled(product.getFreshChilled());
         fullProduct.setBrandId(product.getBrandId());
         fullProduct.setBrandDesc(product.getBrandDesc());
         fullProduct.setAssortmentListType(product.getAssortmentListType());
@@ -103,12 +111,23 @@ public class EventCreationHandler {
         fullProduct.setBarcodeIndicator(product.isBarcodeIndicator());
         fullProduct.setColourDesc(product.getColourDesc());
         fullProduct.setCustoms(product.getCustoms());
-        fullProduct.setProductDescriptions(product.getProductDescriptions());
+        List<Description> descriptionList = product.getProductDescriptions();
+        List<com.marksandspencer.extractor.domain.event.Description> descriptionsTargetList = new ArrayList<>();
+        for (Description description : descriptionList) {
+            com.marksandspencer.extractor.domain.event.Description descriptionTarget = new com.marksandspencer.extractor.domain.event.Description();
+            descriptionTarget.setType(description.getTextDescType());
+            descriptionTarget.setLanguage(description.getTextLanguage());
+            descriptionTarget.setDescription(description.getTextDesc());
+            descriptionsTargetList.add(descriptionTarget);
+        }
+
+        fullProduct.setProductDescriptions(descriptionsTargetList);
         fullProduct.setConsumerInformation(product.getConsumerInformation());
         fullProduct.setProductRestrictions(product.getProductRestrictions());
         fullProduct.setSize(product.getSize());
         fullProduct.setLegacySize(product.getLegacySize());
         fullProduct.setColours(product.getColours());
+        //TODO
         fullProduct.setSeason(product.getSeason());
         fullProduct.setEcomExclusive(product.isEcomExclusive());
         fullProduct.setProductLife(product.getProductLife());
@@ -119,11 +138,13 @@ public class EventCreationHandler {
         fullProduct.setTax(product.getTax());
         fullProduct.setStrokeDesc(product.getStrokeDesc());
         fullProduct.setStoreDisplaySales(product.getStoreDisplaySales());
-        LocalDate suspendedDate = Instant.ofEpochMilli(product.getSuspendedDate()).atZone(ZoneOffset.UTC).toLocalDate();
-        fullProduct.setSuspendedDate(suspendedDate);
+        long suspendedDate  = product.getSuspendedDate();
+        if (suspendedDate != 0L ) {
+            LocalDate suspendedLocalDate = Instant.ofEpochMilli(product.getSuspendedDate()).atZone(ZoneOffset.UTC).toLocalDate();
+            fullProduct.setSuspendedDate(suspendedLocalDate);
+        }
         fullProduct.setSuppliers(product.getSuppliers());
         fullProduct.setPack(product.getPack());
-        fullProduct.setProperties(product.getProperties());
         fullProduct.setProperties(product.getProperties());
         fullProduct.setHierarchies(product.getHierarchies());
         fullProduct.setBoms(product.getBoms());
