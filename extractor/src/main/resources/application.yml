@@ -57,6 +57,8 @@ kafkaeventhub:
   cloudevent:
     kafka:
       topic: eventhub
+      bomsEventTopic: es_events_product_boms
+      changeEventTopic: es_events_product_change
   kafka:
     topic: eventhub
   scheduler:
@@ -65,6 +67,8 @@ kafkaeventhub:
   statusChangeUpdateEvents: true
   attributeChangeUpdateEvents: false
   deleteEvents: true
+  bomsEvents: true
+  changeEvents: true
   # comma separated attribute names of Product (JSON) domain object
   # (ie fields of com.marksandspencer.extractor.domain.persistence.Product)
   # for which events has to be emitted upon value change
