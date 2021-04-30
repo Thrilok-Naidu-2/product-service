@@ -112,12 +112,4 @@ public class ProductVersionUpdaterService {
 	private boolean isNotVersion0(Version version) {
 		return version.getVersion() != 0;
 	}
-
-	public void setSendEvents(boolean sendEvents) {
-		this.sendEvents = sendEvents;
-	}
-
-	public void setSendProductChangeEvents(boolean sendProductChangeEvents) {
-		this.sendProductChangeEvents = sendProductChangeEvents;
-	}
 }

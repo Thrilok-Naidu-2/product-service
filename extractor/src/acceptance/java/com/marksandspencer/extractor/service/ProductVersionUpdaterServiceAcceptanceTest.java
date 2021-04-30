@@ -4,7 +4,6 @@ package com.marksandspencer.extractor.service;
 import com.marksandspencer.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.service.impl.ProductVersionUpdaterService;
 import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
@@ -52,9 +51,6 @@ public class ProductVersionUpdaterServiceAcceptanceTest {
 
 	@Autowired
 	private ProductRepository productRepository;
-
-	@Autowired
-	private ProductUpdateEventHandler productUpdateEventHandler;
 
 	@MockBean
 	private KafkaCloudEventService kafkaCloudEventService;
@@ -137,9 +133,6 @@ public class ProductVersionUpdaterServiceAcceptanceTest {
 
 	@Test
 	public void shouldSendKafkaCloudEventForVersionUpdate() throws InterruptedException {
-		productVersionUpdaterService.setSendEvents(true);
-		productVersionUpdaterService.setSendProductChangeEvents(true);
-		productUpdateEventHandler.setSendProductChangeEvents(true);
 		List<Product> productsWithNoCurrentVersion = getProductsWithNoCurrentVersion();
 		productRepository.saveAll(productsWithNoCurrentVersion);
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
