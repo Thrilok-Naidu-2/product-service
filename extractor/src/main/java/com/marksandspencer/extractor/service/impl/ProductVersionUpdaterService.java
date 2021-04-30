@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.service.impl;
 import com.google.common.collect.Iterables;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.repository.ProductVersionUpdater;
@@ -11,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -27,10 +29,19 @@ public class ProductVersionUpdaterService {
 
 	private ProductVersionUpdater productVersionUpdater;
 
+	private ProductUpdateEventHandler productUpdateEventHandler;
+
+	@Value("${kafkaeventhub.sendEvents}")
+	private boolean sendEvents;
+
+	@Value("${kafkaeventhub.productChangeEvents}")
+	private boolean sendProductChangeEvents;
+
 	@Autowired
-	public ProductVersionUpdaterService(final ProductRepository productRepository, ProductVersionUpdater productVersionUpdater) {
+	public ProductVersionUpdaterService(final ProductRepository productRepository, ProductVersionUpdater productVersionUpdater, ProductUpdateEventHandler productUpdateEventHandler) {
 		this.productRepository = productRepository;
 		this.productVersionUpdater = productVersionUpdater;
+		this.productUpdateEventHandler = productUpdateEventHandler;
 	}
 
 	public void updateCurrentVersionForFoodProducts() {
@@ -45,6 +56,9 @@ public class ProductVersionUpdaterService {
 
 	private void updateCurrentVersion(Product product) {
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
+
+		Product existingProduct = productRepository.findByProductId(product.getProductId());
+
 		Optional<Version> currentVersion0 = findCurrentVersion0(product.getVersion());
 		List<Version> updatedVersions = removeExistingVersion0(product.getVersion());
 		Version newVersion0;
@@ -64,6 +78,11 @@ public class ProductVersionUpdaterService {
 			product.setVersion(updatedVersions);
 			productVersionUpdater.update(product);
 			logger.info("Product version updated successfully");
+
+			if (sendEvents && sendProductChangeEvents) {
+				Product updatedProduct = productRepository.findByProductId(product.getProductId());
+				productUpdateEventHandler.processEvent(updatedProduct, existingProduct);
+			}
 		} catch (Exception e) {
 			logger.error("Error while setting version 0 : ", e.getMessage());
 		} finally {
@@ -92,5 +111,13 @@ public class ProductVersionUpdaterService {
 
 	private boolean isNotVersion0(Version version) {
 		return version.getVersion() != 0;
+	}
+
+	public void setSendEvents(boolean sendEvents) {
+		this.sendEvents = sendEvents;
+	}
+
+	public void setSendProductChangeEvents(boolean sendProductChangeEvents) {
+		this.sendProductChangeEvents = sendProductChangeEvents;
 	}
 }

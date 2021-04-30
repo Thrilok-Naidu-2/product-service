@@ -1,10 +1,13 @@
 package com.marksandspencer.extractor.handler.event;
 
+import com.marksandspencer.extractor.domain.event.ProductChangeEventData;
+import com.marksandspencer.extractor.domain.event.ProductCloudEventType;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.factory.ProductFactory;
+import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
 import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
 import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
-import com.marksandspencer.kafkaeventhub.kafka.KafkaCloudEventSender;
 import com.marksandspencer.kafkaeventhub.service.KafkaCloudEventService;
 import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import org.junit.jupiter.api.Test;
@@ -20,6 +23,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.any;
 
 
 public class ProductUpdateEventHandlerTest {
@@ -43,15 +49,17 @@ public class ProductUpdateEventHandlerTest {
 
     private static final Product PRODUCT_UPDATED = ProductFactory.getProduct_001_Changed();
 
+    private static final Product EXISTING_PRODUCT = ProductFactory.getExistingProduct();
+
+    private static final Product PRODUCT = ProductFactory.getNewProduct();
+
     private final KafkaEventHubService kafkaEventHubService = mock(KafkaEventHubService.class);
 
     private final KafkaEventIntegrityService eventIntegrityService = mock(KafkaEventIntegrityService.class);
 
     private final KafkaCloudEventService kafkaCloudEventService = mock(KafkaCloudEventService.class);
 
-    private final KafkaCloudEventSender kafkaCloudEventSender = mock(KafkaCloudEventSender.class);
-
-    private final ProductUpdateEventHandler productUpdateEventHandler = new ProductUpdateEventHandler(URL, eventIntegrityService, kafkaEventHubService, kafkaCloudEventService, kafkaCloudEventSender);
+    private final ProductUpdateEventHandler productUpdateEventHandler = new ProductUpdateEventHandler(URL, eventIntegrityService, kafkaEventHubService, kafkaCloudEventService);
 
     static {
         EVENT_TRIGGER_VALUES = new ArrayList<String>(1);
@@ -82,6 +90,51 @@ public class ProductUpdateEventHandlerTest {
         assertTrue(eventMetaData.getChangedAttributes().get("status").equals("05"), "EventTrigger should be SAP");
         assertEquals(eventMetaData.getEventTrigger().getSourceTriggerId(), PRODUCT_UPDATED.getMessageId());
         assertEquals(eventMetaData.getEventTrigger().getTriggerTimestamp().toString(), PRODUCT_UPDATED.getLastUpdatedSource().toString());
+    }
+
+    @Test
+    public void shouldSendBomsChangeCloudEvent() throws Exception {
+        productUpdateEventHandler.setSendBomsChangeEvents(true);
+        productUpdateEventHandler.processEvent(PRODUCT, EXISTING_PRODUCT);
+
+        verify(kafkaCloudEventService).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
+    }
+
+    @Test
+    public void shouldSendProductChangeCloudEvent() throws Exception {
+        productUpdateEventHandler.setSendProductChangeEvents(true);
+        productUpdateEventHandler.processEvent(PRODUCT, EXISTING_PRODUCT);
+
+        verify(kafkaCloudEventService).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
+    }
+
+    @Test
+    public void testDataFieldsForBomsEvent() {
+        productUpdateEventHandler.setSendBomsChangeEvents(true);
+        CloudEvent cloudEvent = productUpdateEventHandler.buildBomsChangeCloudEvent(PRODUCT, EXISTING_PRODUCT, ProductCloudEventType.CHANGE_EVENT);
+
+        ProductChangeEventData data = (ProductChangeEventData) cloudEvent.getData();
+        assertEquals(data.getProductId(), PRODUCT.getProductId());
+        assertEquals(data.getAssortmentListType(), PRODUCT.getAssortmentListType());
+        assertTrue(data.getChangedFields().contains(ProductEnums.ChangedField.BOMS));
+        assertEquals("#/boms", data.getChanges().get(0).getHref());
+    }
+
+    @Test
+    public void testDataFieldsForProductChangeCloudEvent() {
+        productUpdateEventHandler.setSendProductChangeEvents(true);
+        List<ProductEnums.ChangedField> changedField = productUpdateEventHandler.findChangedFields(PRODUCT, EXISTING_PRODUCT);
+        CloudEvent cloudEvent = productUpdateEventHandler.buildProductChangeCloudEvent(PRODUCT, EXISTING_PRODUCT, ProductCloudEventType.CHANGE_EVENT, changedField);
+
+        ProductChangeEventData data = (ProductChangeEventData) cloudEvent.getData();
+        assertEquals(data.getProductId(), PRODUCT.getProductId());
+        assertEquals(data.getAssortmentListType(), PRODUCT.getAssortmentListType());
+        assertEquals(data.getChangedFields().size(), 4);
+        assertEquals(data.getChanges().size(), 4);
+        assertEquals("#/customs/commodityCode", data.getChanges().get(0).getHref());
+        assertEquals("#/version", data.getChanges().get(1).getHref());
+        assertEquals("#/suppliers", data.getChanges().get(2).getHref());
+        assertEquals("#/status", data.getChanges().get(3).getHref());
     }
 
     Product buildProduct() {

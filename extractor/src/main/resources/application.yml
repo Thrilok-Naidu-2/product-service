@@ -67,8 +67,8 @@ kafkaeventhub:
   statusChangeUpdateEvents: true
   attributeChangeUpdateEvents: false
   deleteEvents: true
-  bomsEvents: true
-  changeEvents: true
+  bomsChangeEvents: true
+  productChangeEvents: true
   # comma separated attribute names of Product (JSON) domain object
   # (ie fields of com.marksandspencer.extractor.domain.persistence.Product)
   # for which events has to be emitted upon value change

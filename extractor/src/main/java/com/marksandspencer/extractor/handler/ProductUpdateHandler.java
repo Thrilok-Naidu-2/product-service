@@ -110,7 +110,9 @@ public class ProductUpdateHandler {
 				productUpdateEventHandler.processEvent(product, existingProduct);
 			}
 		} else {
-			productUpdateEventHandler.processEventForNewProduct(product);
+			if (sendEvents) {
+				productUpdateEventHandler.processEventForNewProduct(product);
+			}
 		}
 	}
 

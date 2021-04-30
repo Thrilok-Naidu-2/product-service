@@ -10,7 +10,11 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
+import com.marksandspencer.extractor.domain.persistence.Customs;
+import com.marksandspencer.extractor.domain.persistence.BillOfMaterial;
+import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
+import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.utils.files.FileUtils;
 import org.springframework.stereotype.Component;
 
@@ -239,6 +243,48 @@ public class ProductFactory {
         productDeleted.setAssortmentListType(ProductEnums.AssortmentListType.C_AND_H);
         productDeleted.setLastUpdatedSource(Instant.parse("2018-03-14T13:23:03Z"));
         return productDeleted;
+    }
+
+    public static Product getExistingProduct() {
+        final Product product = getProduct_001();
+
+        List<BillOfMaterial> boms = new ArrayList<>();
+        BillOfMaterial bom1 = new BillOfMaterial();
+        bom1.setBomProductId("00000000006000122");
+        bom1.setUnitQuantity(BomUnitQuantityEnum.EA);
+        bom1.setQuantity(2.00);
+        boms.add(bom1);
+        product.setBoms(boms);
+
+        Customs customs = new Customs();
+        customs.setCommodityCode("1905909010");
+        product.setCustoms(customs);
+
+        List<Supplier> suppliers = new ArrayList<>();
+        Supplier supplier = new Supplier();
+        supplier.setSupplierID("F07204");
+        List<Supplier.Factory> factories = new ArrayList<>();
+        Supplier.Factory factory = new Supplier.Factory();
+        factory.setFactoryID("F07204");
+        factory.setPrimaryFactory(false);
+        factories.add(factory);
+        supplier.setFactories(factories);
+        suppliers.add(supplier);
+        product.setSuppliers(suppliers);
+
+        return product;
+    }
+
+    public static Product getNewProduct() {
+        final Product product = getExistingProduct();
+
+        product.getBoms().get(0).setUnitQuantity(BomUnitQuantityEnum.POR);
+        product.getBoms().get(0).setQuantity(7.00);
+        product.setStatus("06");
+        product.getVersion().get(0).getBarcodes().getUpc().set(0, "456");
+        product.getCustoms().setCommodityCode("1905909011");
+        product.getSuppliers().get(0).setSupplierID("F07578");
+        return product;
     }
 
     public static List<Product> getProductsWithExpiredVersion0() {

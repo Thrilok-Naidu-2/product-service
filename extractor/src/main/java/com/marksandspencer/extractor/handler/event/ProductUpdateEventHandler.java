@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.domain.event.ProductAttributeChangeEventDat
 import com.marksandspencer.extractor.domain.event.ProductChange.Customs;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.domain.persistence.ProductEnums.ChangedField;
 import com.marksandspencer.helper.product.Utils;
 import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
 import com.marksandspencer.kafkaeventhub.domain.enums.CloudEventSpecVersion;
@@ -19,7 +20,6 @@ import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
 import com.marksandspencer.kafkaeventhub.domain.event.EventTrigger;
 import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
 import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
-import com.marksandspencer.kafkaeventhub.kafka.KafkaCloudEventSender;
 import com.marksandspencer.kafkaeventhub.service.KafkaCloudEventService;
 import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import org.javers.core.Javers;
@@ -42,6 +42,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 @Component
 public class ProductUpdateEventHandler {
@@ -73,14 +74,17 @@ public class ProductUpdateEventHandler {
     @Value("${kafkaeventhub.statusChangeUpdateEvents}")
     private boolean sendStatusChangeEvents;
 
-    @Value("${kafkaeventhub.bomsEvents}")
-    private boolean sendBomsEvents;
+    @Value("${kafkaeventhub.bomsChangeEvents}")
+    private boolean sendBomsChangeEvents;
 
-    @Value("${kafkaeventhub.changeEvents}")
-    private boolean sendIntlEvents;
+    @Value("${kafkaeventhub.productChangeEvents}")
+    private boolean sendProductChangeEvents;
 
     @Value("${kafkaeventhub.attributeChangeUpdateEvents}")
     private boolean sendAttributeChangeEvents;
+
+    @Value("${kafkaeventhub.cloudevent.kafka.topic}")
+    private String statusChangeEventTopic;
 
     @Value("${kafkaeventhub.cloudevent.kafka.bomsEventTopic}")
     private String bomsEventTopic;
@@ -94,21 +98,17 @@ public class ProductUpdateEventHandler {
 
     private final KafkaCloudEventService kafkaCloudEventService;
 
-    private final KafkaCloudEventSender kafkaCloudEventSender;
-
 
     public ProductUpdateEventHandler(@Value("${kafka.handler.baseProductUrl}") String baseUri,
                                      @Autowired KafkaEventIntegrityService eventIntegrityService,
                                      @Autowired KafkaEventHubService kafkaEventHubService,
-                                     @Autowired KafkaCloudEventService kafkaCloudEventService,
-                                     @Autowired KafkaCloudEventSender kafkaCloudEventSender
+                                     @Autowired KafkaCloudEventService kafkaCloudEventService
                                      ) {
         cloudEventSoureUri = URI.create(URI_PART_FOR_CLOUD_EVENT_SOURCE);
         eventUriPart = baseUri + URI_PART_FOR_CLOUD_EVENT_SUBJECT;
         this.eventIntegrityService = eventIntegrityService;
         this.kafkaEventHubService = kafkaEventHubService;
         this.kafkaCloudEventService = kafkaCloudEventService;
-        this.kafkaCloudEventSender = kafkaCloudEventSender;
     }
 
     public void process(final Product product, final Product existingProduct) {
@@ -120,7 +120,7 @@ public class ProductUpdateEventHandler {
                     statusChangeMap.put(STATUS, changedAttributesMap.get(STATUS));
                     changedAttributesMap.remove(STATUS);
                     CloudEvent cloudEvent = buildCloudEvent(product, existingProduct, ProductCloudEventType.getForAttibuteName(STATUS));
-                    this.kafkaCloudEventService.emitCloudEvent(cloudEvent, false);
+                    this.kafkaCloudEventService.emitCloudEvent(cloudEvent, statusChangeEventTopic, false);
                     logger.info("Emitted status change event with id {}", cloudEvent.getCloudEventId());
                     emitUpdateEvent(product, buildUpdateEvent(product, statusChangeMap));
                 }
@@ -132,65 +132,49 @@ public class ProductUpdateEventHandler {
     }
 
     public void processEvent(final Product product, final Product existingProduct) {
-        ObjectMapper oMapper = new ObjectMapper();
-        List<String> changedFields = new ArrayList<>();
-        if (sendBomsEvents || sendIntlEvents) {
-            Map<String, Object> existingProductFlatten = Utils.flatten(oMapper.convertValue(existingProduct, Map.class));
-            Map<String, Object> productFlatten = Utils.flatten(oMapper.convertValue(product, Map.class));
-            final Javers javers = JaversBuilder.javers().build();
-            final Diff diff = javers.compare(existingProductFlatten, productFlatten);
-            for (Change change : diff.getChanges()) {
-                final MapChange mapChange = (MapChange) change;
-                for (EntryChange entryChange : mapChange.getEntryChanges()) {
-                    if (entryChange.getKey().toString().startsWith("/boms/")) {
-                        changedFields.add("boms");
-                    } else if (entryChange.getKey().toString().startsWith("/status")) {
-                        changedFields.add("status");
-                    } else if (entryChange.getKey().toString().startsWith("/customs/commodityCode")) {
-                        changedFields.add("customs/commodityCode");
-                    } else if (entryChange.getKey().toString().startsWith("/version/")) {
-                        changedFields.add("version");
-                    } else if (entryChange.getKey().toString().startsWith("/suppliers/")) {
-                        changedFields.add("suppliers");
-                    }
-                }
+        if (sendBomsChangeEvents || sendProductChangeEvents) {
+            List<ChangedField> changedFields = findChangedFields(product, existingProduct);
+
+            if (sendBomsChangeEvents && changedFields.contains(ChangedField.BOMS)) {
+                CloudEvent cloudEvent = buildBomsChangeCloudEvent(product, existingProduct, ProductCloudEventType.getForAttibuteName(CHANGE));
+                this.kafkaCloudEventService.emitCloudEvent(cloudEvent, bomsEventTopic, false);
+                logger.info("Emitted boms change event with id {}", cloudEvent.getCloudEventId());
+                changedFields.remove(ChangedField.BOMS);
             }
 
-            if (sendBomsEvents && changedFields.contains("boms")) {
-                CloudEvent cloudEvent = buildBomsChangeCloudEvent(product, existingProduct, ProductCloudEventType.getForAttibuteName(CHANGE));
-                this.kafkaCloudEventService.emitCloudEvent(cloudEvent, false);
-                logger.info("Emitted boms change event with id {}", cloudEvent.getCloudEventId());
-                changedFields.remove("boms");
-            }
-            if (sendIntlEvents && !changedFields.isEmpty()) {
+            if (sendProductChangeEvents && !changedFields.isEmpty()) {
                 CloudEvent cloudEvent = buildProductChangeCloudEvent(product, existingProduct, ProductCloudEventType.getForAttibuteName(CHANGE), changedFields);
-                this.kafkaCloudEventService.emitCloudEvent(cloudEvent, false);
+                this.kafkaCloudEventService.emitCloudEvent(cloudEvent, changeEventTopic, false);
                 logger.info("Emitted product change event with id {}", cloudEvent.getCloudEventId());
             }
         }
     }
 
     public void processEventForNewProduct(final Product product) {
-        if (product.getBoms() != null) {
-            CloudEvent cloudEvent = buildBomsChangeCloudEvent(product, null, ProductCloudEventType.getForAttibuteName(CHANGE));
-            this.kafkaCloudEventService.emitCloudEvent(cloudEvent, false);
-            logger.info("Emitted boms change event with id {}", cloudEvent.getCloudEventId());
-        }
+        if (sendBomsChangeEvents || sendProductChangeEvents) {
+            if (sendBomsChangeEvents && product.getBoms() != null) {
+                CloudEvent cloudEvent = buildBomsChangeCloudEvent(product, null, ProductCloudEventType.getForAttibuteName(CHANGE));
+                this.kafkaCloudEventService.emitCloudEvent(cloudEvent, bomsEventTopic, false);
+                logger.info("Emitted boms change event with id {}", cloudEvent.getCloudEventId());
+            }
 
-        List<String> changedFields = new ArrayList<>();
-        changedFields.add("status");
-        if (product.getCustoms() != null) {
-            changedFields.add("customs/commodityCode");
+            if (sendProductChangeEvents) {
+                List<ChangedField> changedFields = new ArrayList<>();
+                changedFields.add(ChangedField.STATUS);
+                if (product.getCustoms() != null) {
+                    changedFields.add(ChangedField.COMMODITY_CODE);
+                }
+                if (product.getVersion() != null) {
+                    changedFields.add(ChangedField.VERSION);
+                }
+                if (product.getSuppliers() != null) {
+                    changedFields.add(ChangedField.SUPPLIERS);
+                }
+                CloudEvent cloudEvent = buildProductChangeCloudEvent(product, null, ProductCloudEventType.getForAttibuteName(CHANGE), changedFields);
+                this.kafkaCloudEventService.emitCloudEvent(cloudEvent, changeEventTopic, false);
+                logger.info("Emitted product change event with id {}", cloudEvent.getCloudEventId());
+            }
         }
-        if (product.getVersion() != null) {
-            changedFields.add("version");
-        }
-        if (product.getSuppliers() != null) {
-            changedFields.add("suppliers");
-        }
-        CloudEvent cloudEvent = buildProductChangeCloudEvent(product, null, ProductCloudEventType.getForAttibuteName(CHANGE), changedFields);
-        this.kafkaCloudEventService.emitCloudEvent(cloudEvent, false);
-        logger.info("Emitted product change event with id {}", cloudEvent.getCloudEventId());
 
     }
 
@@ -209,11 +193,11 @@ public class ProductUpdateEventHandler {
         return cloudEvent;
     }
 
-    private CloudEvent buildBomsChangeCloudEvent(Product product, Product existingProduct, ProductCloudEventType cloudEventType) {
+    public CloudEvent buildBomsChangeCloudEvent(Product product, Product existingProduct, ProductCloudEventType cloudEventType) {
         ObjectMapper oMapper = new ObjectMapper();
         ProductChange newValue = new ProductChange();
         ProductChange oldValue = new ProductChange();
-        List<String> changedFields = new ArrayList<>();
+        List<ChangedField> changedFields = new ArrayList<>();
         List<ProductChangeEventData.Change> changes = new ArrayList<>();
 
         CloudEvent cloudEvent = new CloudEvent(CloudEventSpecVersion.VERSION_1,
@@ -221,14 +205,13 @@ public class ProductUpdateEventHandler {
         cloudEvent.setSubject(URI_PART_FOR_CLOUD_EVENT_SUBJECT + product.getProductId());
         cloudEvent.setTime(OffsetDateTime.now());
         cloudEvent.setDataContentType(DataContentType.APPLICATION_JSON_TYPE);
-        kafkaCloudEventSender.setTopic(bomsEventTopic);
         ProductChangeEventData productChangeEventData = new ProductChangeEventData(
                 product.getProductId(), product.getAssortmentListType());
 
-        changedFields.add("boms");
-        productChangeEventData.setChangedfield(changedFields);
+        changedFields.add(ChangedField.BOMS);
+        productChangeEventData.setChangedFields(changedFields);
         ProductChangeEventData.Change change = new ProductChangeEventData.Change();
-        change.setHref("#/boms");
+        change.setHref("#/" + ChangedField.BOMS);
         if (existingProduct != null) {
             oldValue.setBoms(existingProduct.getBoms());
             change.setOldValue(Utils.flatten(oMapper.convertValue(oldValue, Map.class)).toString());
@@ -243,7 +226,7 @@ public class ProductUpdateEventHandler {
         return cloudEvent;
     }
 
-    private CloudEvent buildProductChangeCloudEvent(Product product, Product existingProduct, ProductCloudEventType cloudEventType, List<String> changedFields) {
+    public CloudEvent buildProductChangeCloudEvent(Product product, Product existingProduct, ProductCloudEventType cloudEventType, List<ChangedField> changedFields) {
         ObjectMapper oMapper = new ObjectMapper();
         List<ProductChangeEventData.Change> changes = new ArrayList<>();
         CloudEvent cloudEvent = new CloudEvent(CloudEventSpecVersion.VERSION_1,
@@ -251,17 +234,16 @@ public class ProductUpdateEventHandler {
         cloudEvent.setSubject(URI_PART_FOR_CLOUD_EVENT_SUBJECT + product.getProductId());
         cloudEvent.setTime(OffsetDateTime.now());
         cloudEvent.setDataContentType(DataContentType.APPLICATION_JSON_TYPE);
-        kafkaCloudEventSender.setTopic(changeEventTopic);
         ProductChangeEventData productChangeEventData = new ProductChangeEventData(
                 product.getProductId(), product.getAssortmentListType());
-        productChangeEventData.setChangedfield(changedFields);
+        productChangeEventData.setChangedFields(changedFields);
 
-        for (String changeField : changedFields) {
+        for (ChangedField changeField : changedFields) {
             ProductChangeEventData.Change change = new ProductChangeEventData.Change();
             ProductChange newValue = new ProductChange();
             ProductChange oldValue = new ProductChange();
             change.setHref("#/" + changeField);
-            if (changeField.equals("status")) {
+            if (changeField.equals(ChangedField.STATUS)) {
                 if (existingProduct != null) {
                     oldValue.setStatus(existingProduct.getStatus());
                     change.setOldValue(Utils.flatten(oMapper.convertValue(oldValue, Map.class)).toString());
@@ -271,7 +253,7 @@ public class ProductUpdateEventHandler {
                 newValue.setStatus(product.getStatus());
                 change.setNewValue(Utils.flatten(oMapper.convertValue(newValue, Map.class)).toString());
                 changes.add(change);
-            } else if (changeField.equals("customs/commodityCode")) {
+            } else if (changeField.equals(ChangedField.COMMODITY_CODE)) {
                 Customs customs = new Customs();
                 if (existingProduct != null && existingProduct.getCustoms() != null) {
                     customs.setCommodityCode(existingProduct.getCustoms().getCommodityCode());
@@ -288,7 +270,7 @@ public class ProductUpdateEventHandler {
                     change.setNewValue(null);
                 }
                 changes.add(change);
-            } else if (changeField.equals("version")) {
+            } else if (changeField.equals(ChangedField.VERSION)) {
                 if (existingProduct != null) {
                     oldValue.setVersion(existingProduct.getVersion());
                     change.setOldValue(Utils.flatten(oMapper.convertValue(oldValue, Map.class)).toString());
@@ -298,7 +280,7 @@ public class ProductUpdateEventHandler {
                 newValue.setVersion(product.getVersion());
                 change.setNewValue(Utils.flatten(oMapper.convertValue(newValue, Map.class)).toString());
                 changes.add(change);
-            } else if (changeField.equals("suppliers")) {
+            } else if (changeField.equals(ChangedField.SUPPLIERS)) {
                 if (existingProduct != null) {
                     oldValue.setSuppliers(existingProduct.getSuppliers());
                     change.setOldValue(Utils.flatten(oMapper.convertValue(oldValue, Map.class)).toString());
@@ -314,6 +296,33 @@ public class ProductUpdateEventHandler {
         cloudEvent.setData(productChangeEventData);
 
         return cloudEvent;
+    }
+
+    public List<ChangedField> findChangedFields(final Product product, final Product existingProduct) {
+        ObjectMapper oMapper = new ObjectMapper();
+        List<ChangedField> changedFields = new ArrayList<>();
+        Map<String, Object> existingProductFlatten = Utils.flatten(oMapper.convertValue(existingProduct, Map.class));
+        Map<String, Object> productFlatten = Utils.flatten(oMapper.convertValue(product, Map.class));
+        final Javers javers = JaversBuilder.javers().build();
+        final Diff diff = javers.compare(existingProductFlatten, productFlatten);
+        for (Change change : diff.getChanges()) {
+            final MapChange mapChange = (MapChange) change;
+            for (EntryChange entryChange : mapChange.getEntryChanges()) {
+                if (sendBomsChangeEvents && entryChange.getKey().toString().startsWith("/boms/")) {
+                    changedFields.add(ChangedField.BOMS);
+                } else if (entryChange.getKey().toString().startsWith("/status")) {
+                    changedFields.add(ChangedField.STATUS);
+                } else if (entryChange.getKey().toString().startsWith("/customs/commodityCode")) {
+                    changedFields.add(ChangedField.COMMODITY_CODE);
+                } else if (entryChange.getKey().toString().startsWith("/version/")) {
+                    changedFields.add(ChangedField.VERSION);
+                } else if (entryChange.getKey().toString().startsWith("/suppliers/")) {
+                    changedFields.add(ChangedField.SUPPLIERS);
+                }
+            }
+        }
+        List<ChangedField> changedFieldsList = changedFields.stream().distinct().collect(Collectors.toList());
+        return changedFieldsList;
     }
 
     private Diff findDelta(final Product product, final Product existingProduct) {
@@ -384,5 +393,17 @@ public class ProductUpdateEventHandler {
             }
         }
         return changedAttributes;
+    }
+
+    public void setSendBomsChangeEvents(boolean sendBomsChangeEvents) {
+        this.sendBomsChangeEvents = sendBomsChangeEvents;
+    }
+
+    public void setSendProductChangeEvents(boolean sendProductChangeEvents) {
+        this.sendProductChangeEvents = sendProductChangeEvents;
+    }
+
+    public void setSendStatusChangeEvents(boolean sendStatusChangeEvents) {
+        this.sendStatusChangeEvents = sendStatusChangeEvents;
     }
 }

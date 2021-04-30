@@ -468,4 +468,35 @@ public class ProductEnums {
 		}
 	}
 
+	public enum ChangedField implements EnumCustomConvertable {
+		STATUS("status"),
+		COMMODITY_CODE("customs/commodityCode"),
+		VERSION("version"),
+		SUPPLIERS("suppliers"),
+		BOMS("boms"),
+		NOT_DEFINED(ProductEnums.NOT_DEFINED);
+
+		private String value;
+
+		ChangedField(final String value) {
+			this.value = value;
+		}
+
+
+		@JsonCreator
+		public static ChangedField fromValue(final String value) {
+			return EnumMapping.getEnum(ChangedField.class, value);
+		}
+
+		@Override
+		public String toString() {
+			return this.value;
+		}
+
+		@JsonValue
+		public String value() {
+			return this.value;
+		}
+	}
+
 }

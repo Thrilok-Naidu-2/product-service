@@ -13,7 +13,6 @@ import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
 import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
 import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
 import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
-import com.marksandspencer.kafkaeventhub.kafka.KafkaCloudEventSender;
 import com.marksandspencer.kafkaeventhub.service.KafkaCloudEventService;
 import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import org.junit.jupiter.api.BeforeEach;
@@ -61,9 +60,7 @@ public class ProductUpdateHandlerTest {
 
 	private final KafkaCloudEventService kafkaCloudEventService = mock(KafkaCloudEventService.class);
 
-	private final KafkaCloudEventSender kafkaCloudEventSender = mock(KafkaCloudEventSender.class);
-
-	private final ProductUpdateEventHandler productUpdateEventHandler = new ProductUpdateEventHandler(URL, eventIntegrityService, kafkaEventHubService, kafkaCloudEventService, kafkaCloudEventSender);
+	private final ProductUpdateEventHandler productUpdateEventHandler = new ProductUpdateEventHandler(URL, eventIntegrityService, kafkaEventHubService, kafkaCloudEventService);
 
 
 	private final I0016UpdateParser i0016UpdateParser = mock(I0016UpdateParser.class);
@@ -105,7 +102,7 @@ public class ProductUpdateHandlerTest {
 		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
 		verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(PRODUCT_CLOTHING_AND_HOME), eq(ChangeTypeEnums.UPDATE));
-		verify(kafkaCloudEventService, times(1)).emitCloudEvent(any(CloudEvent.class), anyBoolean());
+		verify(kafkaCloudEventService, times(1)).emitCloudEvent(any(CloudEvent.class), any(), anyBoolean());
 		verify(productRepository, times(1)).save(PRODUCT_UPDATED);
 	}
 

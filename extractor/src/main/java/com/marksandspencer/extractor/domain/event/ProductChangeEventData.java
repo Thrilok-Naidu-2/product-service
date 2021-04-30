@@ -6,11 +6,11 @@ import java.util.List;
 
 public class ProductChangeEventData {
 
-    private String productid;
+    private String productId;
 
-    private String assortmentlisttype;
+    private ProductEnums.AssortmentListType assortmentListType;
 
-    private List<String> changedfields;
+    private List<ProductEnums.ChangedField> changedFields;
 
     private List<Change> changes;
 
@@ -48,28 +48,28 @@ public class ProductChangeEventData {
 
     }
 
-    public String getProductid() {
-        return productid;
+    public String getProductId() {
+        return productId;
     }
 
-    public void setProductid(String productid) {
-        this.productid = productid;
+    public void setProductId(String productId) {
+        this.productId = productId;
     }
 
-    public String getAssortmentlisttype() {
-        return assortmentlisttype;
+    public ProductEnums.AssortmentListType getAssortmentListType() {
+        return assortmentListType;
     }
 
-    public void setAssortmentlisttype(String assortmentlisttype) {
-        this.assortmentlisttype = assortmentlisttype;
+    public void setAssortmentListType(final ProductEnums.AssortmentListType assortmentListType) {
+        this.assortmentListType = assortmentListType;
     }
 
-    public List<String> getChangedfield() {
-        return changedfields;
+    public List<ProductEnums.ChangedField> getChangedFields() {
+        return changedFields;
     }
 
-    public void setChangedfield(List<String> changedfields) {
-        this.changedfields = changedfields;
+    public void setChangedFields(List<ProductEnums.ChangedField> changedFields) {
+        this.changedFields = changedFields;
     }
 
     public List<Change> getChanges() {
@@ -80,9 +80,9 @@ public class ProductChangeEventData {
         this.changes = changes;
     }
 
-    public ProductChangeEventData(String productid, ProductEnums.AssortmentListType assortmentlisttype) {
-        this.productid = productid;
-        this.assortmentlisttype = assortmentlisttype.value();
+    public ProductChangeEventData(String productId, ProductEnums.AssortmentListType assortmentListType) {
+        this.productId = productId;
+        this.assortmentListType = assortmentListType;
     }
 
     // TODO: Add schemaref and idoc
