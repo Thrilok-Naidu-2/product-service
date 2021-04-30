@@ -22,6 +22,7 @@ import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.factory.events.EventHistoryFactory;
+import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductDeletedRepository;
@@ -30,9 +31,12 @@ import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
+import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
 import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
 import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
 import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
+import com.marksandspencer.kafkaeventhub.repository.FailedKafkaCloudEventRepository;
+import com.marksandspencer.kafkaeventhub.service.KafkaCloudEventService;
 import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -78,6 +82,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.times;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
@@ -114,6 +119,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String FILE_NAME_COLOUR = "sample-product-colour.xml";
 
     private static final String FILE_NAME_PRODUCT_BOM = "sample-product-bom.xml";
+
+    private static final String FILE_NAME_PRODUCT_UPDATED_FOR_EVENT = "sample-product-updated-for-event.xml";
 
     private static final String FILE_NAME_PRODUCT_MINIMAL = "sample-product-minimal.xml";
 
@@ -278,6 +285,9 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     SecondarySizeRepository secondarySizeRepository;
 
+    @Autowired
+    private ProductUpdateEventHandler productUpdateEventHandler;
+
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
@@ -289,6 +299,12 @@ public class MessageProcessingAcceptanceTest {
 
     @MockBean(name = "eventIntegrityService")
     KafkaEventIntegrityService eventIntegrityService;
+
+    @MockBean
+    private KafkaCloudEventService kafkaCloudEventService;
+
+    @MockBean
+    FailedKafkaCloudEventRepository failedKafkaCloudEventRepository;
 
 
     private final List<ProductMessage> messages = new ArrayList<>();
@@ -1004,6 +1020,43 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(RecordTypeDescriptionEnum.NOT_DEFINED, tariffs.get(3).getRecordTypeDescription());
 
     }
+
+    @Test
+    public void shouldSendBomsChangeCloudEvent() throws Exception {
+        productUpdateEventHandler.setSendProductChangeEvents(false);
+        productUpdateEventHandler.setSendBomsChangeEvents(true);
+        productUpdateEventHandler.setSendStatusChangeEvents(false);
+
+        addMessageFromFile(FILE_NAME_PRODUCT_BOM);
+        processMessagesIntoProducts();
+        addMessageFromFile(FILE_NAME_PRODUCT_UPDATED_FOR_EVENT);
+        processMessagesIntoProducts();
+
+        try {
+            verify(kafkaCloudEventService, times(2)).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
+        } catch (Exception e) {
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
+        }
+    }
+
+    @Test
+    public void shouldSendProductChangeCloudEvent() throws Exception {
+        productUpdateEventHandler.setSendProductChangeEvents(true);
+        productUpdateEventHandler.setSendBomsChangeEvents(false);
+        productUpdateEventHandler.setSendStatusChangeEvents(false);
+
+        addMessageFromFile(FILE_NAME_PRODUCT_BOM);
+        processMessagesIntoProducts();
+        addMessageFromFile(FILE_NAME_PRODUCT_UPDATED_FOR_EVENT);
+        processMessagesIntoProducts();
+
+        try {
+            verify(kafkaCloudEventService, times(2)).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
+        } catch (Exception e) {
+            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
+        }
+    }
+
 
     private void assertProductHierarchyValues(ProductHierarchy productHierarchy, String nodeId, String level, String nodeDescription) {
         assertEquals(productHierarchy.getNodeId(), nodeId);
