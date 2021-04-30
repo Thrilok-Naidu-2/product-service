@@ -8,7 +8,6 @@ import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.service.impl.ProductVersionUpdaterService;
 import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
-import com.marksandspencer.kafkaeventhub.repository.FailedKafkaCloudEventRepository;
 import com.marksandspencer.kafkaeventhub.service.KafkaCloudEventService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -59,9 +58,6 @@ public class ProductVersionUpdaterServiceAcceptanceTest {
 
 	@MockBean
 	private KafkaCloudEventService kafkaCloudEventService;
-
-	@MockBean
-	FailedKafkaCloudEventRepository failedKafkaCloudEventRepository;
 
 	private static final String KAFKA_CLOUD_EVENT_EXCEPTION_MESSAGE = "Unexpected Exception thrown while calling kafka cloud event";
 

@@ -35,7 +35,6 @@ import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
 import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
 import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
 import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
-import com.marksandspencer.kafkaeventhub.repository.FailedKafkaCloudEventRepository;
 import com.marksandspencer.kafkaeventhub.service.KafkaCloudEventService;
 import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import com.marksandspencer.utils.files.FileUtils;
@@ -302,9 +301,6 @@ public class MessageProcessingAcceptanceTest {
 
     @MockBean
     private KafkaCloudEventService kafkaCloudEventService;
-
-    @MockBean
-    FailedKafkaCloudEventRepository failedKafkaCloudEventRepository;
 
 
     private final List<ProductMessage> messages = new ArrayList<>();
