@@ -249,6 +249,9 @@ public class Product {
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private DeliveryData deliveryData;
 
+    @JsonProperty
+    private Hierarchies hierarchies;
+
     public DeliveryData getDeliveryData() {
         return deliveryData;
     }
@@ -257,9 +260,6 @@ public class Product {
         this.deliveryData = deliveryData;
     }
 
-    @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private List<ProductHierarchy> productHierarchies;
 
     public List<Pack> getPack() {
         return pack;
@@ -613,12 +613,12 @@ public class Product {
         this.properties = properties;
     }
 
-    public List<ProductHierarchy> getProductHierarchies() {
-        return productHierarchies;
+    public Hierarchies getHierarchies() {
+        return hierarchies;
     }
 
-    public void setProductHierarchies(List<ProductHierarchy> productHierarchies) {
-        this.productHierarchies = productHierarchies;
+    public void setHierarchies(Hierarchies hierarchies) {
+        this.hierarchies = hierarchies;
     }
 
     public String getBrandId() {
@@ -692,8 +692,8 @@ public class Product {
                 .append(suppliers, product.suppliers)
                 .append(pack, product.pack)
                 .append(properties, product.properties)
+                .append(hierarchies, product.hierarchies)
                 .append(deliveryData, product.deliveryData)
-                .append(productHierarchies, product.productHierarchies)
                 .isEquals();
     }
 
@@ -745,8 +745,8 @@ public class Product {
                 .append(suppliers)
                 .append(pack)
                 .append(properties)
-                 .append(deliveryData)
-                .append(productHierarchies)
+                .append(hierarchies)
+                .append(deliveryData)
                 .toHashCode();
     }
 
@@ -798,8 +798,8 @@ public class Product {
                 .append("freshChilled", freshChilled)
                 .append("suppliers", suppliers)
                 .append("properties", properties)
+                .append("hierarchies", hierarchies)
                 .append("deliveryData", deliveryData)
-                .append("productHierarchies", productHierarchies)
                 .toString();
     }
 
