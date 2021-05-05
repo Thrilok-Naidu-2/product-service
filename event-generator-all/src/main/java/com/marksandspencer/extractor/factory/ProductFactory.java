@@ -1,18 +1,17 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.Barcodes;
-import com.marksandspencer.extractor.domain.BillOfMaterial;
 import com.marksandspencer.extractor.domain.Colour;
 import com.marksandspencer.extractor.domain.ColourDescription;
 import com.marksandspencer.extractor.domain.ConsumerInformation;
 import com.marksandspencer.extractor.domain.Customs;
 import com.marksandspencer.extractor.domain.DemandPlanning;
+import com.marksandspencer.extractor.domain.Description;
 import com.marksandspencer.extractor.domain.FreshChilled;
 import com.marksandspencer.extractor.domain.Hierarchies;
 import com.marksandspencer.extractor.domain.LegacySize;
 import com.marksandspencer.extractor.domain.Pack;
 import com.marksandspencer.extractor.domain.ProductGroups;
-import com.marksandspencer.extractor.domain.ProductHierarchy;
 import com.marksandspencer.extractor.domain.ProductLife;
 import com.marksandspencer.extractor.domain.ProductProperties;
 import com.marksandspencer.extractor.domain.ProductRestrictions;
@@ -26,9 +25,7 @@ import com.marksandspencer.extractor.domain.Tariffs;
 import com.marksandspencer.extractor.domain.Tax;
 import com.marksandspencer.extractor.domain.Version;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
-import com.marksandspencer.extractor.domain.event.Description;
 import com.marksandspencer.extractor.domain.event.Product;
-import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 
@@ -50,9 +47,9 @@ public class ProductFactory {
 
 	static {
 		Description description = new Description();
-		description.setType(ProductEnums.TextDescType.LONG);
-		description.setDescription("1136 PANA PTX60 H/THEA Y0, 1SIZE");
-		description.setLanguage("FR");
+		description.setTextDescType(ProductEnums.TextDescType.LONG);
+		description.setTextDesc("1136 PANA PTX60 H/THEA Y0, 1SIZE");
+		description.setTextLanguage("FR");
 
 		PRODUCT_DESCRIPTION_LIST.add(description);
 		CUSTOMS.setCommodityCode("1904101000");
@@ -320,74 +317,9 @@ public class ProductFactory {
 		hierarchies.setMerchandising("Womenswear");
 		hierarchies.setProduct("G10-1000T");
 		product.setHierarchies(hierarchies);
-		product.setBoms(getBomList());
-		product.setProductHierarchies(getDefaultProductHierarchies());
+
 
 		return product;
-	}
-
-	private static List<BillOfMaterial> getBomList() {
-		final BillOfMaterial billOfMaterial_1 = new BillOfMaterial();
-		billOfMaterial_1.setBomProductId("000000000060120486");
-		billOfMaterial_1.setQuantity(2.0);
-		billOfMaterial_1.setUnitQuantity(BomUnitQuantityEnum.P1);
-		final BillOfMaterial billOfMaterial_2 = new BillOfMaterial();
-		billOfMaterial_2.setBomProductId("000000000060120487");
-		billOfMaterial_2.setQuantity(3.0);
-		billOfMaterial_2.setUnitQuantity(BomUnitQuantityEnum.EA);
-		final List<BillOfMaterial> billOfMaterialList = new ArrayList<>(2);
-		billOfMaterialList.add(billOfMaterial_1);
-		billOfMaterialList.add(billOfMaterial_2);
-		return billOfMaterialList;
-	}
-
-	private static List<ProductHierarchy> getDefaultProductHierarchies() {
-
-		final List<ProductHierarchy> productHierarchies = new ArrayList<>();
-
-		ProductHierarchy productHierarchy8 = new ProductHierarchy();
-		productHierarchy8.setNodeId("G8-T0441V");
-		productHierarchy8.setNodeDescription("PANASONIC");
-		productHierarchy8.setLevel("08");
-
-		ProductHierarchy productHierarchy7 = new ProductHierarchy();
-		productHierarchy7.setNodeId("G7-T0456");
-		productHierarchy7.setNodeDescription("HOME THEATRE");
-		productHierarchy7.setLevel("07");
-
-		ProductHierarchy productHierarchy6 = new ProductHierarchy();
-		productHierarchy6.setNodeId("G6-T048");
-		productHierarchy6.setNodeDescription("HOME VIDEO");
-		productHierarchy6.setLevel("06");
-
-		ProductHierarchy productHierarchy5 = new ProductHierarchy();
-		productHierarchy5.setNodeId("G5-T04");
-		productHierarchy5.setNodeDescription("TECHNOLOGY");
-		productHierarchy5.setLevel("05");
-
-		ProductHierarchy productHierarchy4 = new ProductHierarchy();
-		productHierarchy4.setNodeId("G4-30");
-		productHierarchy4.setNodeDescription("Gifting");
-		productHierarchy4.setLevel("04");
-
-		ProductHierarchy productHierarchy3 = new ProductHierarchy();
-		productHierarchy3.setNodeId("G3-05");
-		productHierarchy3.setNodeDescription("HOME FURNISHINGS");
-		productHierarchy3.setLevel("03");
-
-		ProductHierarchy productHierarchy2 = new ProductHierarchy();
-		productHierarchy2.setNodeId("G2-GM");
-		productHierarchy2.setNodeDescription("GM1");
-		productHierarchy2.setLevel("02");
-
-		ProductHierarchy productHierarchy1 = new ProductHierarchy();
-		productHierarchy1.setNodeId("MS");
-		productHierarchy1.setNodeDescription("M&S Active Hierarchy");
-		productHierarchy1.setLevel("01");
-
-		productHierarchies.addAll(asList(productHierarchy8, productHierarchy7, productHierarchy6, productHierarchy5, productHierarchy4, productHierarchy3, productHierarchy2, productHierarchy1));
-
-		return productHierarchies;
 	}
 
 	private static List<Tariffs> getTariffList() {

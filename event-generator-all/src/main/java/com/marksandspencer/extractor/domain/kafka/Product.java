@@ -4,18 +4,17 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.extractor.domain.Barcodes;
-import com.marksandspencer.extractor.domain.BillOfMaterial;
 import com.marksandspencer.extractor.domain.Colour;
 import com.marksandspencer.extractor.domain.ConsumerInformation;
 import com.marksandspencer.extractor.domain.Customs;
 import com.marksandspencer.extractor.domain.DeliveryData;
 import com.marksandspencer.extractor.domain.DemandPlanning;
+import com.marksandspencer.extractor.domain.Description;
 import com.marksandspencer.extractor.domain.FreshChilled;
 import com.marksandspencer.extractor.domain.Hierarchies;
 import com.marksandspencer.extractor.domain.LegacySize;
 import com.marksandspencer.extractor.domain.Pack;
 import com.marksandspencer.extractor.domain.ProductGroups;
-import com.marksandspencer.extractor.domain.ProductHierarchy;
 import com.marksandspencer.extractor.domain.ProductLife;
 import com.marksandspencer.extractor.domain.ProductProperties;
 import com.marksandspencer.extractor.domain.ProductRestrictions;
@@ -249,10 +248,6 @@ public class Product {
     private DeliveryData deliveryData;
 
     @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private List<BillOfMaterial> boms;
-
-    @JsonProperty
     private Hierarchies hierarchies;
 
     public DeliveryData getDeliveryData() {
@@ -263,9 +258,6 @@ public class Product {
         this.deliveryData = deliveryData;
     }
 
-    @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private List<ProductHierarchy> productHierarchies;
 
     public List<Pack> getPack() {
         return pack;
@@ -619,28 +611,12 @@ public class Product {
         this.properties = properties;
     }
 
-    public List<BillOfMaterial> getBoms() {
-        return boms;
-    }
-
-    public void setBoms(final List<BillOfMaterial> boms) {
-        this.boms = boms;
-    }
-
     public Hierarchies getHierarchies() {
         return hierarchies;
     }
 
     public void setHierarchies(Hierarchies hierarchies) {
         this.hierarchies = hierarchies;
-    }
-
-    public List<ProductHierarchy> getProductHierarchies() {
-        return productHierarchies;
-    }
-
-    public void setProductHierarchies(List<ProductHierarchy> productHierarchies) {
-        this.productHierarchies = productHierarchies;
     }
 
     public String getBrandId() {
@@ -715,9 +691,7 @@ public class Product {
                 .append(pack, product.pack)
                 .append(properties, product.properties)
                 .append(hierarchies, product.hierarchies)
-                .append(boms, product.boms)
                 .append(deliveryData, product.deliveryData)
-                .append(productHierarchies, product.productHierarchies)
                 .isEquals();
     }
 
@@ -770,9 +744,7 @@ public class Product {
                 .append(pack)
                 .append(properties)
                 .append(hierarchies)
-                .append(boms)
                 .append(deliveryData)
-                .append(productHierarchies)
                 .toHashCode();
     }
 
@@ -825,9 +797,7 @@ public class Product {
                 .append("suppliers", suppliers)
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
-                .append("boms", boms)
                 .append("deliveryData", deliveryData)
-                .append("productHierarchies", productHierarchies)
                 .toString();
     }
 

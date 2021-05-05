@@ -6,17 +6,16 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.Barcodes;
-import com.marksandspencer.extractor.domain.BillOfMaterial;
 import com.marksandspencer.extractor.domain.Colour;
 import com.marksandspencer.extractor.domain.ConsumerInformation;
 import com.marksandspencer.extractor.domain.Customs;
 import com.marksandspencer.extractor.domain.DemandPlanning;
+import com.marksandspencer.extractor.domain.Description;
 import com.marksandspencer.extractor.domain.FreshChilled;
 import com.marksandspencer.extractor.domain.Hierarchies;
 import com.marksandspencer.extractor.domain.LegacySize;
 import com.marksandspencer.extractor.domain.Pack;
 import com.marksandspencer.extractor.domain.ProductGroups;
-import com.marksandspencer.extractor.domain.ProductHierarchy;
 import com.marksandspencer.extractor.domain.ProductLife;
 import com.marksandspencer.extractor.domain.ProductProperties;
 import com.marksandspencer.extractor.domain.ProductRestrictions;
@@ -173,14 +172,6 @@ public class Product {
 
     @JsonProperty
     private Hierarchies hierarchies;
-
-    @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private List<BillOfMaterial> boms;
-
-    @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private List<ProductHierarchy> productHierarchies;
 
     @JsonIgnore
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
@@ -480,22 +471,6 @@ public class Product {
         this.properties = properties;
     }
 
-    public List<BillOfMaterial> getBoms() {
-        return boms;
-    }
-
-    public void setBoms(final List<BillOfMaterial> boms) {
-        this.boms = boms;
-    }
-
-    public List<ProductHierarchy> getProductHierarchies() {
-        return productHierarchies;
-    }
-
-    public void setProductHierarchies(List<ProductHierarchy> productHierarchies) {
-        this.productHierarchies = productHierarchies;
-    }
-
     public List<StrokeDescription> getStrokeDesc() {
         return strokeDesc;
     }
@@ -564,8 +539,6 @@ public class Product {
                 .append(pack, product.pack)
                 .append(properties, product.properties)
                 .append(hierarchies, product.hierarchies)
-                .append(boms, product.boms)
-                .append(productHierarchies, product.productHierarchies)
                 .isEquals();
     }
 
@@ -611,8 +584,6 @@ public class Product {
                 .append(pack)
                 .append(properties)
                 .append(hierarchies)
-                .append(boms)
-                .append(productHierarchies)
                 .toHashCode();
     }
 
@@ -658,8 +629,6 @@ public class Product {
                 .append("pack", pack)
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
-                .append("boms", boms)
-                .append("productHierarchies", productHierarchies)
                 .toString();
     }
 
