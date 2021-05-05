@@ -12,25 +12,9 @@ public class ProductChange {
 
     private List<BillOfMaterial> boms;
 
-    private String status;
-
-    private Customs customs;
-
     private List<Version> version;
 
     private List<Supplier> suppliers;
-
-    public static class Customs {
-        private String commodityCode;
-
-        public String getCommodityCode() {
-            return commodityCode;
-        }
-
-        public void setCommodityCode(String commodityCode) {
-            this.commodityCode = commodityCode;
-        }
-    }
 
     public List<BillOfMaterial> getBoms() {
         return boms;
@@ -38,22 +22,6 @@ public class ProductChange {
 
     public void setBoms(List<BillOfMaterial> boms) {
         this.boms = boms;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public Customs getCustoms() {
-        return customs;
-    }
-
-    public void setCustoms(Customs customs) {
-        this.customs = customs;
     }
 
     public List<Version> getVersion() {

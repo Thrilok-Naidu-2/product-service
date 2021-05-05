@@ -1,10 +1,13 @@
 package com.marksandspencer.extractor.handler.event;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extractor.domain.event.ProductChange;
 import com.marksandspencer.extractor.domain.event.ProductChangeEventData;
 import com.marksandspencer.extractor.domain.event.ProductCloudEventType;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.factory.ProductFactory;
+import com.marksandspencer.helper.product.Utils;
 import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
 import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
 import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
@@ -110,6 +113,10 @@ public class ProductUpdateEventHandlerTest {
 
     @Test
     public void testDataFieldsForBomsEvent() {
+        ObjectMapper oMapper = new ObjectMapper();
+        ProductChange newValue = new ProductChange();
+        ProductChange oldValue = new ProductChange();
+
         productUpdateEventHandler.setSendBomsChangeEvents(true);
         CloudEvent cloudEvent = productUpdateEventHandler.buildBomsChangeCloudEvent(PRODUCT, EXISTING_PRODUCT, ProductCloudEventType.CHANGE_EVENT);
 
@@ -118,10 +125,20 @@ public class ProductUpdateEventHandlerTest {
         assertEquals(data.getAssortmentListType(), PRODUCT.getAssortmentListType());
         assertTrue(data.getChangedFields().contains(ProductEnums.ChangedField.BOMS));
         assertEquals("#/boms", data.getChanges().get(0).getHref());
+        oldValue.setBoms(EXISTING_PRODUCT.getBoms());
+        assertEquals(Utils.flatten(oMapper.convertValue(oldValue, Map.class)).toString(), data.getChanges().get(0).getOldValue());
+        newValue.setBoms(PRODUCT.getBoms());
+        assertEquals(Utils.flatten(oMapper.convertValue(newValue, Map.class)).toString(), data.getChanges().get(0).getNewValue());
     }
 
     @Test
     public void testDataFieldsForProductChangeCloudEvent() {
+        ObjectMapper oMapper = new ObjectMapper();
+        ProductChange newValue = new ProductChange();
+        ProductChange oldValue = new ProductChange();
+        ProductChange newValueSupplier = new ProductChange();
+        ProductChange oldValueSupplier = new ProductChange();
+
         productUpdateEventHandler.setSendProductChangeEvents(true);
         List<ProductEnums.ChangedField> changedField = productUpdateEventHandler.findChangedFields(PRODUCT, EXISTING_PRODUCT);
         CloudEvent cloudEvent = productUpdateEventHandler.buildProductChangeCloudEvent(PRODUCT, EXISTING_PRODUCT, ProductCloudEventType.CHANGE_EVENT, changedField);
@@ -132,9 +149,24 @@ public class ProductUpdateEventHandlerTest {
         assertEquals(data.getChangedFields().size(), 4);
         assertEquals(data.getChanges().size(), 4);
         assertEquals("#/customs/commodityCode", data.getChanges().get(0).getHref());
+        assertEquals(EXISTING_PRODUCT.getCustoms().getCommodityCode(), data.getChanges().get(0).getOldValue());
+        assertEquals(PRODUCT.getCustoms().getCommodityCode(), data.getChanges().get(0).getNewValue());
+
         assertEquals("#/version", data.getChanges().get(1).getHref());
+        oldValue.setVersion(EXISTING_PRODUCT.getVersion());
+        assertEquals(Utils.flatten(oMapper.convertValue(oldValue, Map.class)).toString(), data.getChanges().get(1).getOldValue());
+        newValue.setVersion(PRODUCT.getVersion());
+        assertEquals(Utils.flatten(oMapper.convertValue(newValue, Map.class)).toString(), data.getChanges().get(1).getNewValue());
+
         assertEquals("#/suppliers", data.getChanges().get(2).getHref());
+        oldValueSupplier.setSuppliers(EXISTING_PRODUCT.getSuppliers());
+        assertEquals(Utils.flatten(oMapper.convertValue(oldValueSupplier, Map.class)).toString(), data.getChanges().get(2).getOldValue());
+        newValueSupplier.setSuppliers(PRODUCT.getSuppliers());
+        assertEquals(Utils.flatten(oMapper.convertValue(newValueSupplier, Map.class)).toString(), data.getChanges().get(2).getNewValue());
+
         assertEquals("#/status", data.getChanges().get(3).getHref());
+        assertEquals(EXISTING_PRODUCT.getStatus(), data.getChanges().get(3).getOldValue());
+        assertEquals(PRODUCT.getStatus(), data.getChanges().get(3).getNewValue());
     }
 
     Product buildProduct() {
