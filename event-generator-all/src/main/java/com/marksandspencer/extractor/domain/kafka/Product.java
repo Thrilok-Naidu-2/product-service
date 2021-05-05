@@ -249,13 +249,6 @@ public class Product {
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private DeliveryData deliveryData;
 
-    @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private List<BillOfMaterial> boms;
-
-    @JsonProperty
-    private Hierarchies hierarchies;
-
     public DeliveryData getDeliveryData() {
         return deliveryData;
     }
@@ -620,22 +613,6 @@ public class Product {
         this.properties = properties;
     }
 
-    public List<BillOfMaterial> getBoms() {
-        return boms;
-    }
-
-    public void setBoms(final List<BillOfMaterial> boms) {
-        this.boms = boms;
-    }
-
-    public Hierarchies getHierarchies() {
-        return hierarchies;
-    }
-
-    public void setHierarchies(Hierarchies hierarchies) {
-        this.hierarchies = hierarchies;
-    }
-
     public List<ProductHierarchy> getProductHierarchies() {
         return productHierarchies;
     }
@@ -715,8 +692,6 @@ public class Product {
                 .append(suppliers, product.suppliers)
                 .append(pack, product.pack)
                 .append(properties, product.properties)
-                .append(hierarchies, product.hierarchies)
-                .append(boms, product.boms)
                 .append(deliveryData, product.deliveryData)
                 .append(productHierarchies, product.productHierarchies)
                 .isEquals();
@@ -770,9 +745,7 @@ public class Product {
                 .append(suppliers)
                 .append(pack)
                 .append(properties)
-                .append(hierarchies)
-                .append(boms)
-                .append(deliveryData)
+                 .append(deliveryData)
                 .append(productHierarchies)
                 .toHashCode();
     }
@@ -825,8 +798,6 @@ public class Product {
                 .append("freshChilled", freshChilled)
                 .append("suppliers", suppliers)
                 .append("properties", properties)
-                .append("hierarchies", hierarchies)
-                .append("boms", boms)
                 .append("deliveryData", deliveryData)
                 .append("productHierarchies", productHierarchies)
                 .toString();

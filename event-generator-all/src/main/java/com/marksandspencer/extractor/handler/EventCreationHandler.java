@@ -136,8 +136,6 @@ public class EventCreationHandler {
         fullProduct.setPack(product.getPack());
         fullProduct.setProperties(product.getProperties());
         fullProduct.setHierarchies(product.getHierarchies());
-        fullProduct.setBoms(product.getBoms());
-        fullProduct.setProductHierarchies(product.getProductHierarchies());
         return fullProduct;
     }
 
