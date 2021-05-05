@@ -115,7 +115,7 @@
           "items": {
             "type": "object",
             "properties": {
-              "type": {
+              "textDescType": {
                 "description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used",
                 "type": "string",
                 "enum": [
@@ -124,12 +124,12 @@
                   "NotDefined"
                 ]
               },
-              "description": {
+              "textDesc": {
                 "description": "Mapping Desc in appropriate segment",
                 "type": "string",
                 "maxLength": 500
               },
-              "language": {
+              "textLanguage": {
                 "description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
                 "type": "string",
                 "minLength": 2,
@@ -138,9 +138,9 @@
               }
             },
             "required": [
-              "type",
-              "description",
-              "language"
+             "textDescType",
+            "textDesc",
+            "textLanguage"
             ],
             "additionalProperties": false
           }
