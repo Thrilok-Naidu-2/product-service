@@ -873,7 +873,7 @@
               },
               "agencyCode": {
                 "description": "Identifies the agency responsible for the tax code list, for example 96 (CA, Revenue Canada, Customs and Excise). ",
-                "type": "string",
+                "type": "string"
               }
             },
             "required": [
