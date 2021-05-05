@@ -138,9 +138,9 @@
               }
             },
             "required": [
-             "textDescType",
-            "textDesc",
-            "textLanguage"
+              "textDescType",
+              "textDesc",
+              "textLanguage"
             ],
             "additionalProperties": false
           }
@@ -186,63 +186,63 @@
           "description": "Brand description of the product . Mapping I0016/ArticleHeader/Article/BrandDesc",
           "type": "string"
         },
-		"barcodes": {
-			"description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
-			"type": "object",
-			"properties": {
+        "barcodes": {
+          "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
+          "type": "object",
+          "properties": {
 
-				"shortCode": {
-					"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
-					"type": "array",
-					"minItems": 1,
-					"items": {
-						"description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
-						"type": "string"
-					}
-				},
-				"ean13": {
-					"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13",
-					"type": "array",
-					"minItems": 1,
-					"items": {
-						"type": "string",
-						"minLength": 13,
-						"maxLength": 13
-					}
-				},
-				"ean8": {
-					"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZB, ZC are EAN 8",
-					"type": "array",
-					"minItems": 1,
-					"items": {
-						"type": "string",
-						"minLength": 8,
-						"maxLength": 8
-					}
-				},
+            "shortCode": {
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
+                "type": "string"
+              }
+            },
+            "ean13": {
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 13,
+                "maxLength": 13
+              }
+            },
+            "ean8": {
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZB, ZC are EAN 8",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 8
+              }
+            },
 
-				"upc": {
-					"description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.",
-					"type": "array",
-					"minItems": 1,
-					"items": {
-						"type": "string",
-						"minLength": 8,
-						"maxLength": 8
-					}
-				},
-				"upcA": {
-					"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A",
-					"type": "array",
-					"minItems": 1,
-					"items": {
-						"type": "string",
-						"minLength": 12,
-						"maxLength": 12
-					}
-				}
-			}
-		},
+            "upc": {
+              "description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 8
+              }
+            },
+            "upcA": {
+              "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 12,
+                "maxLength": 12
+              }
+            }
+          }
+        },
         "suspendedDate": {
           "description": "Date when the product moved from status 5 (LIVE) to 6 (SUSPENDED). Mapping from I0016/ArticleHeader/Article/SuspendedDate",
           "type": "string",
@@ -360,7 +360,7 @@
               "description": "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex. Strategic Mapping I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = SecSizeIndex",
               "type": "integer"
             }
-           },
+          },
           "required": [
             "primarySizeDesc",
             "primarySizePosition"
@@ -788,7 +788,7 @@
               "description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are ‘manual’ / ‘automatic’. Mapping ‘S’ –Automatic, ‘G’ - Manual, else drop the field\r\nMapped from I0016/ArticleHeader/HospStkMovementType",
               "type": "string",
               "enum": [
-				"Manual",
+                "Manual",
                 "Automatic"
               ]
             }
@@ -873,7 +873,7 @@
               },
               "agencyCode": {
                 "description": "Identifies the agency responsible for the tax code list, for example 96 (CA, Revenue Canada, Customs and Excise). ",
-                "type": "string",
+                "type": "string"
               }
             },
             "required": [
@@ -1071,38 +1071,38 @@
             }
           }
         },
-     
 
-		"pack": {
-			"description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs LITRE, KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted",
-			"type": "array",
-			"items": {
-				"type": "object",
-				"properties": {
-					"packID": {
-						"description": "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UoM/UoM (e.g. 000000021200085001DIS) where UOM not equal to L, KG, EA or POR",
-						"type": "string",
-						"minLength": 18,
-						"maxLength": 128
-					}
-				}
-			}
-		}
-	},
-	"required": [
-		"productId",
-		"lastUpdatedSource",
-		"productCategory",
-		"parentProductId",
-		"productType",
-		"assortmentListType",
-		"productDescriptions",
-		"merchandiseCat",
-		"hierarchyLevel8",
-		"status",
-		"tax",
-		"hierarchies"
-	],
+
+        "pack": {
+          "description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs LITRE, KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "packID": {
+                "description": "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UoM/UoM (e.g. 000000021200085001DIS) where UOM not equal to L, KG, EA or POR",
+                "type": "string",
+                "minLength": 18,
+                "maxLength": 128
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "productId",
+        "lastUpdatedSource",
+        "productCategory",
+        "parentProductId",
+        "productType",
+        "assortmentListType",
+        "productDescriptions",
+        "merchandiseCat",
+        "hierarchyLevel8",
+        "status",
+        "tax",
+        "hierarchies"
+      ],
       "additionalProperties": false
     }
   },
