@@ -522,11 +522,6 @@
                 "type": "string",
                 "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
               },
-              "followOnProduct": {
-                "description": "Defines the product that this product is suceeding for the country. Mapped from I0016/ArticleHeader/Article/Site/FollowUpArticle. ",
-                "type": "string",
-                "maxLength": 18
-              },
               "salesProfile": {
                 "description": "Defines the sales profile the product is assigned to in the country.  Mapped from I0016/ArticleHeader/Article/Site/SalesProfile",
                 "type": "string",
