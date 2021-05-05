@@ -771,7 +771,7 @@
                     "classification": {
                       "description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
                       "type": "string",
-                      "maxLength": 1
+                      "maxLength": 2
                     }
                   },
                   "required": [
@@ -817,7 +817,6 @@
               "agencyCode": {
                 "description": "Identifies the agency responsible for the tax code list, for example 96 (CA, Revenue Canada, Customs and Excise). ",
                 "type": "string",
-                "maxLength": 5
               }
             },
             "required": [
