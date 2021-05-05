@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.domain.ConsumerInformation;
 import com.marksandspencer.extractor.domain.Customs;
 import com.marksandspencer.extractor.domain.DeliveryData;
 import com.marksandspencer.extractor.domain.DemandPlanning;
+import com.marksandspencer.extractor.domain.Description;
 import com.marksandspencer.extractor.domain.FreshChilled;
 import com.marksandspencer.extractor.domain.Hierarchies;
 import com.marksandspencer.extractor.domain.LegacySize;

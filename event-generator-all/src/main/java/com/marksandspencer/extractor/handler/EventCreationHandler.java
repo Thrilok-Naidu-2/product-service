@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.extractor.domain.event.ProductEvent;
-import com.marksandspencer.extractor.domain.kafka.Description;
 import com.marksandspencer.extractor.domain.kafka.Product;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
@@ -111,17 +110,7 @@ public class EventCreationHandler {
         fullProduct.setBarcodeIndicator(product.isBarcodeIndicator());
         fullProduct.setColourDesc(product.getColourDesc());
         fullProduct.setCustoms(product.getCustoms());
-        List<Description> descriptionList = product.getProductDescriptions();
-        List<com.marksandspencer.extractor.domain.event.Description> descriptionsTargetList = new ArrayList<>();
-        for (Description description : descriptionList) {
-            com.marksandspencer.extractor.domain.event.Description descriptionTarget = new com.marksandspencer.extractor.domain.event.Description();
-            descriptionTarget.setType(description.getTextDescType());
-            descriptionTarget.setLanguage(description.getTextLanguage());
-            descriptionTarget.setDescription(description.getTextDesc());
-            descriptionsTargetList.add(descriptionTarget);
-        }
-
-        fullProduct.setProductDescriptions(descriptionsTargetList);
+        fullProduct.setProductDescriptions(product.getProductDescriptions());
         fullProduct.setConsumerInformation(product.getConsumerInformation());
         fullProduct.setProductRestrictions(product.getProductRestrictions());
         fullProduct.setSize(product.getSize());
