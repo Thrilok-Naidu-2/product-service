@@ -32,15 +32,6 @@
       "description": "Describes the type of event",
       "type": "string"
     },
-    "idoc": {
-      "description": "SAP Idoc number which causes the event.",
-      "type": "string"
-    },
-    "schemaref": {
-      "description": "link to web service schema (raml)",
-      "type": "string",
-      "format": "uri"
-    },
     "data": {
       "type": "object",
       "description": "The change event payload.",
@@ -49,6 +40,11 @@
           "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG, L) Mapping I0016/ArticleHeader/Article/ArticleNo",
           "type": "string",
           "maxLength": 18
+        },
+        "schemaref": {
+          "description": "link to web service schema (raml)",
+          "type": "string",
+          "format": "uri"
         },
         "assortmentListType": {
           "description": "Defines whether the article is foods, ClothingAndHome or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = ClothingAndHome, B=Food, C=Outlet",
@@ -108,7 +104,7 @@
         "changedFields",
         "changes"
       ],
-      "additionalProperties": false
+      "additionalProperties": true
     }
   },
   "required": [
@@ -116,5 +112,6 @@
     "source",
     "specversion",
     "type"
-  ]
+  ],
+  "additionalProperties": true
 }
