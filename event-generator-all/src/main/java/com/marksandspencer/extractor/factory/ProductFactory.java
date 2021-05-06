@@ -12,6 +12,7 @@ import com.marksandspencer.extractor.domain.Hierarchies;
 import com.marksandspencer.extractor.domain.LegacySize;
 import com.marksandspencer.extractor.domain.Pack;
 import com.marksandspencer.extractor.domain.ProductGroups;
+import com.marksandspencer.extractor.domain.ProductHierarchy;
 import com.marksandspencer.extractor.domain.ProductLife;
 import com.marksandspencer.extractor.domain.ProductProperties;
 import com.marksandspencer.extractor.domain.ProductRestrictions;
@@ -317,10 +318,61 @@ public class ProductFactory {
 		hierarchies.setMerchandising("Womenswear");
 		hierarchies.setProduct("G10-1000T");
 		product.setHierarchies(hierarchies);
+		product.setProductHierarchies(getDefaultProductHierarchies());
 
 
 		return product;
 	}
+
+	private static List<ProductHierarchy> getDefaultProductHierarchies() {
+
+		final List<ProductHierarchy> productHierarchies = new ArrayList<>();
+
+		ProductHierarchy productHierarchy8 = new ProductHierarchy();
+		productHierarchy8.setNodeId("G8-T0441V");
+		productHierarchy8.setNodeDescription("PANASONIC");
+		productHierarchy8.setLevel("08");
+
+		ProductHierarchy productHierarchy7 = new ProductHierarchy();
+		productHierarchy7.setNodeId("G7-T0456");
+		productHierarchy7.setNodeDescription("HOME THEATRE");
+		productHierarchy7.setLevel("07");
+
+		ProductHierarchy productHierarchy6 = new ProductHierarchy();
+		productHierarchy6.setNodeId("G6-T048");
+		productHierarchy6.setNodeDescription("HOME VIDEO");
+		productHierarchy6.setLevel("06");
+
+		ProductHierarchy productHierarchy5 = new ProductHierarchy();
+		productHierarchy5.setNodeId("G5-T04");
+		productHierarchy5.setNodeDescription("TECHNOLOGY");
+		productHierarchy5.setLevel("05");
+
+		ProductHierarchy productHierarchy4 = new ProductHierarchy();
+		productHierarchy4.setNodeId("G4-30");
+		productHierarchy4.setNodeDescription("Gifting");
+		productHierarchy4.setLevel("04");
+
+		ProductHierarchy productHierarchy3 = new ProductHierarchy();
+		productHierarchy3.setNodeId("G3-05");
+		productHierarchy3.setNodeDescription("HOME FURNISHINGS");
+		productHierarchy3.setLevel("03");
+
+		ProductHierarchy productHierarchy2 = new ProductHierarchy();
+		productHierarchy2.setNodeId("G2-GM");
+		productHierarchy2.setNodeDescription("GM1");
+		productHierarchy2.setLevel("02");
+
+		ProductHierarchy productHierarchy1 = new ProductHierarchy();
+		productHierarchy1.setNodeId("MS");
+		productHierarchy1.setNodeDescription("M&S Active Hierarchy");
+		productHierarchy1.setLevel("01");
+
+		productHierarchies.addAll(asList(productHierarchy8, productHierarchy7, productHierarchy6, productHierarchy5, productHierarchy4, productHierarchy3, productHierarchy2, productHierarchy1));
+
+		return productHierarchies;
+	}
+
 
 	private static List<Tariffs> getTariffList() {
 		Tariffs tariffs = new Tariffs();
