@@ -219,15 +219,11 @@ public class ProductUpdateEventHandler {
         if (existingProduct != null && existingProduct.getBoms() != null) {
             oldValue.setBoms(existingProduct.getBoms());
             change.setOldValue(Utils.flatten(oMapper.convertValue(oldValue, Map.class)).toString());
-        } else {
-            change.setOldValue(null);
         }
 
         if (product.getBoms() != null) {
             newValue.setBoms(product.getBoms());
             change.setNewValue(Utils.flatten(oMapper.convertValue(newValue, Map.class)).toString());
-        } else {
-            change.setNewValue(null);
         }
         changes.add(change);
         productChangeEventData.setChanges(changes);
@@ -255,52 +251,38 @@ public class ProductUpdateEventHandler {
             if (changeField.equals(ChangedField.STATUS)) {
                 if (existingProduct != null) {
                     change.setOldValue(existingProduct.getStatus());
-                } else {
-                    change.setOldValue(null);
                 }
                 change.setNewValue(product.getStatus());
                 changes.add(change);
             } else if (changeField.equals(ChangedField.COMMODITY_CODE)) {
                 if (existingProduct != null && existingProduct.getCustoms() != null) {
                     change.setOldValue(existingProduct.getCustoms().getCommodityCode());
-                } else {
-                    change.setOldValue(null);
                 }
 
                 if (product.getCustoms() != null) {
                     change.setNewValue(product.getCustoms().getCommodityCode());
-                } else {
-                    change.setNewValue(null);
                 }
                 changes.add(change);
             } else if (changeField.equals(ChangedField.VERSION)) {
                 if (existingProduct != null && existingProduct.getVersion() != null) {
                     oldValue.setVersion(existingProduct.getVersion());
                     change.setOldValue(Utils.flatten(oMapper.convertValue(oldValue, Map.class)).toString());
-                } else {
-                    change.setOldValue(null);
                 }
 
                 if (product.getVersion() != null) {
                     newValue.setVersion(product.getVersion());
                     change.setNewValue(Utils.flatten(oMapper.convertValue(newValue, Map.class)).toString());
-                } else {
-                    change.setNewValue(null);
                 }
                 changes.add(change);
             } else if (changeField.equals(ChangedField.SUPPLIERS)) {
                 if (existingProduct != null && existingProduct.getSuppliers() != null) {
                     oldValue.setSuppliers(existingProduct.getSuppliers());
                     change.setOldValue(Utils.flatten(oMapper.convertValue(oldValue, Map.class)).toString());
-                } else {
-                    change.setOldValue(null);
                 }
 
                 if (product.getSuppliers() != null) {
                     newValue.setSuppliers(product.getSuppliers());
                     change.setNewValue(Utils.flatten(oMapper.convertValue(newValue, Map.class)).toString());
-                } else {
-                    change.setNewValue(null);
                 }
                 changes.add(change);
             }
