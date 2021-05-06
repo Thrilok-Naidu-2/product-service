@@ -16,6 +16,7 @@ import com.marksandspencer.extractor.domain.Hierarchies;
 import com.marksandspencer.extractor.domain.LegacySize;
 import com.marksandspencer.extractor.domain.Pack;
 import com.marksandspencer.extractor.domain.ProductGroups;
+import com.marksandspencer.extractor.domain.ProductHierarchy;
 import com.marksandspencer.extractor.domain.ProductLife;
 import com.marksandspencer.extractor.domain.ProductProperties;
 import com.marksandspencer.extractor.domain.ProductRestrictions;
@@ -172,6 +173,10 @@ public class Product {
 
     @JsonProperty
     private Hierarchies hierarchies;
+
+	@JsonProperty
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+	private List<ProductHierarchy> productHierarchies;
 
     @JsonIgnore
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
@@ -539,7 +544,8 @@ public class Product {
                 .append(pack, product.pack)
                 .append(properties, product.properties)
                 .append(hierarchies, product.hierarchies)
-                .isEquals();
+				.append(productHierarchies, product.productHierarchies)
+				.isEquals();
     }
 
     @Override
@@ -584,7 +590,8 @@ public class Product {
                 .append(pack)
                 .append(properties)
                 .append(hierarchies)
-                .toHashCode();
+				.append(productHierarchies)
+				.toHashCode();
     }
 
     @Override
@@ -629,7 +636,8 @@ public class Product {
                 .append("pack", pack)
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
-                .toString();
+				.append("productHierarchies", productHierarchies)
+				.toString();
     }
 
     public Boolean isEcomExclusive() {
@@ -647,6 +655,14 @@ public class Product {
     public void setSuppliers(final List<Supplier> suppliers) {
         this.suppliers = suppliers;
     }
+
+	public List<ProductHierarchy> getProductHierarchies() {
+		return productHierarchies;
+	}
+
+	public void setProductHierarchies(List<ProductHierarchy> productHierarchies) {
+		this.productHierarchies = productHierarchies;
+	}
 
 
 }

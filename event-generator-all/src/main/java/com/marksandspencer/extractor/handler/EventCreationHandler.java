@@ -114,7 +114,6 @@ public class EventCreationHandler {
         fullProduct.setSize(product.getSize());
         fullProduct.setLegacySize(product.getLegacySize());
         fullProduct.setColours(product.getColours());
-        //TODO
         fullProduct.setSeason(product.getSeason());
         fullProduct.setEcomExclusive(product.isEcomExclusive());
         fullProduct.setProductLife(product.getProductLife());
@@ -134,7 +133,8 @@ public class EventCreationHandler {
         fullProduct.setPack(product.getPack());
         fullProduct.setProperties(product.getProperties());
         fullProduct.setHierarchies(product.getHierarchies());
-        return fullProduct;
+		fullProduct.setProductHierarchies(product.getProductHierarchies());
+		return fullProduct;
     }
 
 
