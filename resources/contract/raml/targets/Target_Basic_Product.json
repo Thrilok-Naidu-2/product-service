@@ -108,37 +108,6 @@
 				"additionalProperties": false
 			}
 		},
-		"productDescription": {
-			"type": "object",
-			"properties": {
-				"textDescType": {
-					"type": "string",
-					"description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used",
-					"enum": [
-						"LONG",
-						"TILL",
-						"NotDefined"
-					]
-				},
-				"textDesc": {
-					"type": "string",
-					"description": "Mapping Desc in appropriate segment- LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where TextT ID = 02 (remove UoM from query as SAP Users do not follow it)",
-					"maxLength": 500
-				},
-				"textLanguage": {
-					"description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
-					"type": "string",
-					"minLength": 2,
-					"maxLength": 2,
-					"default": "EN"
-				}
-			},
-			"required": [
-				"textDescType",
-				"textDesc",
-				"textLanguage"
-			]
-		},
 		"baseTradeItemFormat": {
 			"description": "Only L, EA or KGM allowed. Defines the base units of the product. Mapping I0016/ArticleHeader/Article/BaseUoM",
 			"type": "string",
@@ -180,7 +149,6 @@
 			"description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
 			"type": "object",
 			"properties": {
-
 				"shortCode": {
 					"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
 					"type": "array",
@@ -210,7 +178,6 @@
 						"maxLength": 8
 					}
 				},
-
 				"upc": {
 					"description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.",
 					"type": "array",
@@ -334,22 +301,6 @@
 			],
 			"additionalProperties": false
 		},
-		"year": {
-			"description": "The planning year (or contract year). Also used for vintage year of product. Mapping I0016/ArticleHeader/Article/SeasonYear",
-			"type": "string",
-			"maxLength": 4
-		},
-		"seasonId": {
-			"description": "identifies the season in the GM Merchandising Planning calendar. Mapping I0016/ArticleHeader/Article/Season - first two chars and mapping to enum values i.e. SP = Spring",
-			"type": "string",
-			"enum": [
-				"Spring",
-				"Summer",
-				"Autumn",
-				"Winter",
-				"NotDefined"
-			]
-		},
 		"size": {
 			"description": "Size - used to define clothes product structure: Stroke, colour, size.  If no primary size exists drop this segment",
 			"type": "object",
@@ -383,22 +334,6 @@
 				"primarySizeDesc",
 				"primarySizePosition"
 			]
-		},
-		"primarySizeDesc": {
-			"description": "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
-			"type": "string"
-		},
-		"primarySizePosition": {
-			"description": "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1', ELSEIF  I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
-			"type": "integer"
-		},
-		"secondarySizePosition": {
-			"description": "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex",
-			"type": "integer"
-		},
-		"secondarySizeDesc": {
-			"description": "This is the secondary size description of the article. Tactical Mapping I0016/ArticleHeader/Article/SecSizeDesc",
-			"type": "string"
 		},
 		"legacySize": {
 			"description": "TECHNICAL DEBT. TO BE REMOVED LATER Legacy Sizs definitions",
@@ -531,23 +466,6 @@
 				"periodIndicator"
 			]
 		},
-		"totalShelfLife": {
-			"description": "Period for which the material will keep in total, that is, from the date of production to the shelf life expiration date. Mapping I0016/ArticleHeader/Article/TotalShelfLife",
-			"type": "string"
-		},
-		"periodIndicator": {
-			"description": "The period indicator specifies the unit of measurement for a period. Mapping I0016/ArticleHeader/Article/SLEDPeriodInd, where D=Day, W=Week, M=Month, Y=Year",
-			"type": "string",
-			"enum": [
-				"Hour",
-				"Day",
-				"Week",
-				"Month",
-				"Year",
-				"NotDefined"
-			],
-			"default": "Day"
-		},
 		"consumerInformation": {
 			"description": "consumer information that would usually go on labels or on the website",
 			"type": "object",
@@ -564,17 +482,6 @@
 					"type": "number"
 				}
 			}
-		},
-		"alcoholPercentage": {
-			"description": "Percentage of alcohol contained in the base unit trade item. Includes decimal point e.g. 12.5. Mapping I0016/ArticleHeader/Article/AlcoholPercentage",
-			"type": "number",
-			"minimum": -1,
-			"maximum": 100,
-			"multipleOf": 0.1
-		},
-		"numberOfServings": {
-			"description": "This is the number of portions that this consumable product contains. Where I0016/ArticleHeader/Article/UoM/UoM equals POR, map the value of (UoMToBaseUoMDenominator divided by UoMToBaseUoMNumerator within the same segment)",
-			"type": "number"
 		},
 		"productRestrictions": {
 			"description": "Defines any restrictions of the product",
@@ -671,59 +578,6 @@
 					"country"
 				]
 			}
-		},
-		"dp": {
-			"properties": {
-				"country": {
-					"type": "string",
-					"description": "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site where Z102 to GB, Z106 to IE, Z113 to FR, Z117 to NL, Z139 to BE. This is equivalent to M35, therefore any M35 chnages need to update this as well. Only sites starting with Z1xx should be defined as countries, any other sites  numbers should be ignored.",
-					"minLength": 2,
-					"maxLength": 2,
-					"enum": [
-						"GB",
-						"IE",
-						"FR",
-						"NL",
-						"BE",
-						"ND"
-					]
-				},
-				"status": {
-					"type": "string",
-					"enum": [
-						"Active",
-						"Inactive",
-						"NotPlanned",
-						"NotDefined"
-					],
-					"description": "Defines the planned status in the country.  Mapped from I0016/ArticleHeader/Article/Site/RPType. ND is Not Planned, Z1 is active, Z2 is inactive"
-				},
-				"activationDate": {
-					"type": "string",
-					"description": "Date at which the planned status is expected to take effect. Mapped from I0016/ArticleHeader/Article/Site/EstimationDate. If the date provided is 0, then do not populate the field."
-				},
-				"salesProfile": {
-					"type": "string",
-					"description": "Defines the sales profile the product is assigned to in the country.  Mapped from I0016/ArticleHeader/Article/Site/SalesProfile",
-					"maxLength": 4
-				},
-				"salesProfileDesc": {
-					"type": "string",
-					"description": "Defines the sales profile description in english only.  Mapped from I0016/ArticleHeader/Article/Site/salesProfileDesc",
-					"maxLength": 50
-				},
-				"activeForOrderingStart": {
-					"description": "Defines the first into store date, for the main store in the country, for which this product will be active for ordering or was last made active for ordering  Mapped from I0016/ArticleHeader/Article/Site/OrderStartDate when Article.Site.SiteSpecificArtStatus is Z7, else leave blank (SiteSpecificArtStatus Z7 implies that Foods product is active for ordering)",
-					"type": "string"
-				},
-				"activeForOrderingEnd": {
-					"description": "Defines the last into store date, for the main store in the country, for which this product will be active for ordering or was last made active for ordering  Mapped from I0016/ArticleHeader/Article/Site/OrderEndDate when Article.Site.SiteSpecificArtStatus is Z7, else leave blank  (SiteSpecificArtStatus Z7 implies that Foods product is active for ordering)",
-					"type": "string"
-				}
-			},
-			"required": [
-				"country"
-			]
 		},
 		"version": {
 			"description": "defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM. ",
@@ -882,151 +736,6 @@
 					"version"
 				]
 			}
-		},
-		"verObj": {
-			"type": "object",
-			"properties": {
-				"version": {
-					"description": "Defines version of the consumable product in case multiple versions are available. If a is record present without dates (foodsUnitWeight segment is not present) set this to Version 0, else  convert repStartDate to an integer and use this as the Version number. Foods also requires a Version 0 even when there is no non-date record, therefore if a non-dated record is not present then copy the record where repStartDate is less than or equal to current date, and repStartDate is the nearest to currentDate to be a Version 0 record.",
-					"type": "number",
-					"default": 0
-				},
-				"depth": {
-					"description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = Article.BaseUoM",
-					"type": "string",
-					"maxLength": 17
-				},
-				"height": {
-					"description": "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Height, where UOM.UoM = Article.BaseUoM",
-					"type": "string",
-					"maxLength": 17
-				},
-				"width": {
-					"description": "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Width, where UOM.UoM = Article.BaseUoM",
-					"type": "string",
-					"maxLength": 17
-				},
-				"unitsOfDimension": {
-					"description": "ISO 3 digit dimension code for height, width, depth ISO A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm Unit Of Measure 2 Code. Mapped from I0016/ArticleHeader/Article/UoM/UoDISO, where UOM.UoM = Article.BaseUoM",
-					"type": "string",
-					"maxLength": 3
-				},
-				"volume": {
-					"description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/volume, where UOM.UoM = Article.BaseUoM",
-					"type": "string",
-					"maxLength": 15
-				},
-				"unitsOfVolume": {
-					"description": "ISO 3 digit dimension code for volume (ISO A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UoM/VolumeUoMISO, where UOM.UoM = Article.BaseUoM",
-					"type": "string",
-					"maxLength": 3
-				},
-				"grossWeight": {
-					"description": "Used to identify the gross weight of the trade item. The gross weight includes all packaging materials of the trade item. Mapped from I0016/ArticleHeader/Article/UoM/GrossWeight, where UOM.UoM = Article.BaseUoM",
-					"type": "string",
-					"maxLength": 15
-				},
-				"unitNetWeight": {
-					"description": "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions. 0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the current date",
-					"type": "integer",
-					"minimum": 0,
-					"maximum": 99999
-				},
-				"drainedWeight": {
-					"description": "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar. Applies to defined bricks of GCI Global trade item Classification - Mainly food trade item. Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the current date",
-					"type": "integer",
-					"minimum": 0,
-					"maximum": 99999
-				},
-				"unitsOfWeight": {
-					"description": "ISO 3 digit dimension code for weight (ISO Unit Of Measure 2 Code A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm). Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM",
-					"type": "string",
-					"maxLength": 3
-				},
-				"repStartDate": {
-					"description": "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site is blank. As this is entered within SAP with no data entry validation, we can have data errors. Therefore following the approach of for now, we take the first record, and then the next record where the start date is greater than end date of first record. All records that fail this are logged and follow that process until all lines have been read.",
-					"type": "string",
-					"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
-				},
-				"repEndDate": {
-					"description": "End date until this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/EndDate with the date range where site is blank",
-					"type": "string",
-					"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
-				},
-				"barcodes": {
-					"description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
-					"type": "object",
-					"properties": {
-
-						"shortCode": {
-							"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
-							"type": "array",
-							"minItems": 1,
-							"items": {
-								"description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
-								"type": "string"
-							}
-						},
-						"ean13": {
-							"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13",
-							"type": "array",
-							"minItems": 1,
-							"items": {
-								"type": "string",
-								"minLength": 13,
-								"maxLength": 13
-							}
-						},
-						"ean8": {
-							"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZB, ZC are EAN 8",
-							"type": "array",
-							"minItems": 1,
-							"items": {
-								"type": "string",
-								"minLength": 8,
-								"maxLength": 8
-							}
-						},
-
-						"upc": {
-							"description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.",
-							"type": "array",
-							"minItems": 1,
-							"items": {
-								"type": "string",
-								"minLength": 8,
-								"maxLength": 8
-							}
-						},
-						"upcA": {
-							"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A",
-							"type": "array",
-							"minItems": 1,
-							"items": {
-								"type": "string",
-								"minLength": 12,
-								"maxLength": 12
-							}
-						}
-					}
-				},
-				"comparativePricing": {
-					"type": "object",
-					"properties": {
-						"value": {
-							"description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/CompPriceUnit",
-							"type": "number"
-						},
-						"unitsOfComparison": {
-							"description": "3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (ISO Unit Of Measure 2 Code A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
-							"type": "string"
-						}
-					}
-				}
-			},
-			"required": [
-				"version"
-			]
 		},
 		"storeDisplaySales": {
 			"description": "defines attributes for the store display or means of sale",
@@ -1373,113 +1082,6 @@
 					]
 				}
 			}
-		},
-		"bom": {
-			"type": "object",
-			"properties": {
-				"bomProductId": {
-					"description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
-					"type": "string",
-					"maxLength": 18
-				},
-				"quantity": {
-					"description": "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty",
-					"type": "number"
-				},
-				"unitQuantity": {
-					"description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM",
-					"type": "string",
-					"maxLength": 3,
-					"enum": [
-						"P1",
-						"EA",
-						"GR",
-						"ML",
-						"POR",
-						"ND"
-					],
-					"default": "EA"
-				}
-			},
-			"required": [
-				"bomProductId",
-				"quantity",
-				"unitQuantity"
-			]
-		},
-		"bomProductId": {
-			"description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
-			"type": "string",
-			"maxLength": 18
-		},
-		"quantity": {
-			"description": "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty",
-			"type": "number"
-		},
-		"unitQuantity": {
-			"description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM",
-			"type": "string",
-			"maxLength": 3,
-			"enum": [
-				"P1",
-				"EA",
-				"GR",
-				"ML",
-				"POR",
-				"ND"
-			],
-			"default": "EA"
-		},
-		"bomView": {
-			"type": "object",
-			"properties": {
-				"productId": {
-					"type": "string",
-					"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
-					"maxLength": 18
-				},
-				"boms": {
-					"type": "array",
-					"minItems": 1,
-					"items": {
-						"type": "object",
-						"properties": {
-							"bomProductId": {
-								"description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
-								"type": "string",
-								"maxLength": 18
-							},
-							"quantity": {
-								"description": "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty",
-								"type": "number"
-							},
-							"unitQuantity": {
-								"description": "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM",
-								"type": "string",
-								"maxLength": 3,
-								"enum": [
-									"P1",
-									"EA",
-									"GR",
-									"ML",
-									"POR",
-									"ND"
-								],
-								"default": "EA"
-							}
-						},
-						"required": [
-							"bomProductId",
-							"quantity",
-							"unitQuantity"
-						]
-					}
-				}
-			},
-			"required": [
-				"productId",
-				"boms"
-			]
 		},
 		"pack": {
 			"description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs LITRE, KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted",

@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.Barcodes;
-import com.marksandspencer.extractor.domain.BillOfMaterial;
 import com.marksandspencer.extractor.domain.Colour;
 import com.marksandspencer.extractor.domain.ConsumerInformation;
 import com.marksandspencer.extractor.domain.Customs;
@@ -175,18 +174,19 @@ public class Product {
     @JsonProperty
     private Hierarchies hierarchies;
 
-    @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private List<BillOfMaterial> boms;
-
-    @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-    private List<ProductHierarchy> productHierarchies;
+	@JsonProperty
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+	private List<ProductHierarchy> productHierarchies;
 
     @JsonIgnore
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant lastUpdated;
+
+    @JsonProperty
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant lastUpdatedSource;
 
     public Instant getLastUpdated() {
         return lastUpdated;
@@ -476,22 +476,6 @@ public class Product {
         this.properties = properties;
     }
 
-    public List<BillOfMaterial> getBoms() {
-        return boms;
-    }
-
-    public void setBoms(final List<BillOfMaterial> boms) {
-        this.boms = boms;
-    }
-
-    public List<ProductHierarchy> getProductHierarchies() {
-        return productHierarchies;
-    }
-
-    public void setProductHierarchies(List<ProductHierarchy> productHierarchies) {
-        this.productHierarchies = productHierarchies;
-    }
-
     public List<StrokeDescription> getStrokeDesc() {
         return strokeDesc;
     }
@@ -500,7 +484,15 @@ public class Product {
         this.strokeDesc = strokeDesc;
     }
 
-    @Override
+	public Instant getLastUpdatedSource() {
+		return lastUpdatedSource;
+	}
+
+	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+		this.lastUpdatedSource = lastUpdatedSource;
+	}
+
+	@Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;
@@ -552,9 +544,8 @@ public class Product {
                 .append(pack, product.pack)
                 .append(properties, product.properties)
                 .append(hierarchies, product.hierarchies)
-                .append(boms, product.boms)
-                .append(productHierarchies, product.productHierarchies)
-                .isEquals();
+				.append(productHierarchies, product.productHierarchies)
+				.isEquals();
     }
 
     @Override
@@ -599,9 +590,8 @@ public class Product {
                 .append(pack)
                 .append(properties)
                 .append(hierarchies)
-                .append(boms)
-                .append(productHierarchies)
-                .toHashCode();
+				.append(productHierarchies)
+				.toHashCode();
     }
 
     @Override
@@ -646,9 +636,8 @@ public class Product {
                 .append("pack", pack)
                 .append("properties", properties)
                 .append("hierarchies", hierarchies)
-                .append("boms", boms)
-                .append("productHierarchies", productHierarchies)
-                .toString();
+				.append("productHierarchies", productHierarchies)
+				.toString();
     }
 
     public Boolean isEcomExclusive() {
@@ -666,6 +655,14 @@ public class Product {
     public void setSuppliers(final List<Supplier> suppliers) {
         this.suppliers = suppliers;
     }
+
+	public List<ProductHierarchy> getProductHierarchies() {
+		return productHierarchies;
+	}
+
+	public void setProductHierarchies(List<ProductHierarchy> productHierarchies) {
+		this.productHierarchies = productHierarchies;
+	}
 
 
 }

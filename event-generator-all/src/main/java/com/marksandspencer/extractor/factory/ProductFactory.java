@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.Barcodes;
-import com.marksandspencer.extractor.domain.BillOfMaterial;
 import com.marksandspencer.extractor.domain.Colour;
 import com.marksandspencer.extractor.domain.ColourDescription;
 import com.marksandspencer.extractor.domain.ConsumerInformation;
@@ -28,7 +27,6 @@ import com.marksandspencer.extractor.domain.Tax;
 import com.marksandspencer.extractor.domain.Version;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.extractor.domain.event.Product;
-import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 
@@ -138,7 +136,7 @@ public class ProductFactory {
 		final DemandPlanning demandPlanning = new DemandPlanning();
 //		demandPlanning.setActivationDate(ACTIVATION_DATE);
 		demandPlanning.setCountry("GB");
-		demandPlanning.setDemandPlanningStatus(ProductEnums.DemandPlanningStatus.ACTIVE);
+		demandPlanning.setStatus(ProductEnums.DemandPlanningStatus.ACTIVE);
 		demandPlanning.setSalesProfile("2590");
 		demandPlanning.setSalesProfileDesc("MEALS");
 //		demandPlanning.setActiveForOrderingStart(LocalDate.of(2017, 12, 22));
@@ -320,25 +318,10 @@ public class ProductFactory {
 		hierarchies.setMerchandising("Womenswear");
 		hierarchies.setProduct("G10-1000T");
 		product.setHierarchies(hierarchies);
-		product.setBoms(getBomList());
 		product.setProductHierarchies(getDefaultProductHierarchies());
 
-		return product;
-	}
 
-	private static List<BillOfMaterial> getBomList() {
-		final BillOfMaterial billOfMaterial_1 = new BillOfMaterial();
-		billOfMaterial_1.setBomProductId("000000000060120486");
-		billOfMaterial_1.setQuantity(2.0);
-		billOfMaterial_1.setUnitQuantity(BomUnitQuantityEnum.P1);
-		final BillOfMaterial billOfMaterial_2 = new BillOfMaterial();
-		billOfMaterial_2.setBomProductId("000000000060120487");
-		billOfMaterial_2.setQuantity(3.0);
-		billOfMaterial_2.setUnitQuantity(BomUnitQuantityEnum.EA);
-		final List<BillOfMaterial> billOfMaterialList = new ArrayList<>(2);
-		billOfMaterialList.add(billOfMaterial_1);
-		billOfMaterialList.add(billOfMaterial_2);
-		return billOfMaterialList;
+		return product;
 	}
 
 	private static List<ProductHierarchy> getDefaultProductHierarchies() {
@@ -389,6 +372,7 @@ public class ProductFactory {
 
 		return productHierarchies;
 	}
+
 
 	private static List<Tariffs> getTariffList() {
 		Tariffs tariffs = new Tariffs();

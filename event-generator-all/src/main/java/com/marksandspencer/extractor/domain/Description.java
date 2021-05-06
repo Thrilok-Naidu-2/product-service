@@ -7,39 +7,15 @@ import com.marksandspencer.extractor.domain.enums.ProductEnums;
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class Description {
 
-	@JsonProperty
+	@JsonProperty("textDescType")
 	@JsonInclude(JsonInclude.Include.NON_EMPTY)
 	private ProductEnums.TextDescType textDescType;
 
-	@JsonProperty
+	@JsonProperty("textDesc")
 	private String textDesc;
 
-	@JsonProperty
+	@JsonProperty("textLanguage")
 	private String textLanguage;
-
-	public ProductEnums.TextDescType getTextDescType() {
-		return textDescType;
-	}
-
-	public void setTextDescType(final ProductEnums.TextDescType textDescType) {
-		this.textDescType = textDescType;
-	}
-
-	public String getTextDesc() {
-		return textDesc;
-	}
-
-	public void setTextDesc(final String textDesc) {
-		this.textDesc = textDesc;
-	}
-
-	public String getTextLanguage() {
-		return textLanguage;
-	}
-
-	public void setTextLanguage(final String textLanguage) {
-		this.textLanguage = textLanguage;
-	}
 
 
 	@Override
@@ -78,5 +54,29 @@ public class Description {
 				+ ", textDesc='" + textDesc + '\''
 				+ ", textLanguage='" + textLanguage + '\''
 				+ '}';
+	}
+
+	public ProductEnums.TextDescType getTextDescType() {
+		return textDescType;
+	}
+
+	public void setTextDescType(ProductEnums.TextDescType textDescType) {
+		this.textDescType = textDescType;
+	}
+
+	public String getTextDesc() {
+		return textDesc;
+	}
+
+	public void setTextDesc(String textDesc) {
+		this.textDesc = textDesc;
+	}
+
+	public String getTextLanguage() {
+		return textLanguage;
+	}
+
+	public void setTextLanguage(String textLanguage) {
+		this.textLanguage = textLanguage;
 	}
 }

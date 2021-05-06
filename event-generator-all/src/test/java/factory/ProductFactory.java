@@ -95,7 +95,6 @@ public class ProductFactory {
         versions.add(version);
         product.setVersion(versions);
         product.setTax(new ArrayList<Tax>());
-
         final List<Description> productDescriptions = new ArrayList<>();
         final Description description = new Description();
         description.setTextDesc("Chocolate Cake");
