@@ -124,6 +124,10 @@ management:
 
 security:
   azureConn: false
+
+schemaRef:
+  bomsSchema: https://product-service-console-stage.dev.platform.mnscorp.net/#docs/type/#744
+  productSchema: https://product-service-console-stage.dev.platform.mnscorp.net/#docs/type/#1721
 ---
 spring:
   profiles: test

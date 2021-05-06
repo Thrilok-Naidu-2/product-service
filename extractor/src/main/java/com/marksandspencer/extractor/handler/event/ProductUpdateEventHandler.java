@@ -91,6 +91,12 @@ public class ProductUpdateEventHandler {
     @Value("${kafkaeventhub.cloudevent.kafka.changeEventTopic}")
     private String changeEventTopic;
 
+    @Value("${schemaRef.bomsSchema}")
+    private String bomsSchema;
+
+    @Value("${schemaRef.productSchema}")
+    private String productSchema;
+
     private final KafkaEventIntegrityService eventIntegrityService;
 
     private final KafkaEventHubService kafkaEventHubService;
@@ -204,7 +210,7 @@ public class ProductUpdateEventHandler {
         cloudEvent.setTime(OffsetDateTime.now());
         cloudEvent.setDataContentType(DataContentType.APPLICATION_JSON_TYPE);
         ProductChangeEventData productChangeEventData = new ProductChangeEventData(
-                product.getProductId(), product.getAssortmentListType());
+                product.getProductId(), product.getAssortmentListType(), bomsSchema);
 
         changedFields.add(ChangedField.BOMS);
         productChangeEventData.setChangedFields(changedFields);
@@ -238,7 +244,7 @@ public class ProductUpdateEventHandler {
         cloudEvent.setTime(OffsetDateTime.now());
         cloudEvent.setDataContentType(DataContentType.APPLICATION_JSON_TYPE);
         ProductChangeEventData productChangeEventData = new ProductChangeEventData(
-                product.getProductId(), product.getAssortmentListType());
+                product.getProductId(), product.getAssortmentListType(), productSchema);
         productChangeEventData.setChangedFields(changedFields);
 
         for (ChangedField changeField : changedFields) {

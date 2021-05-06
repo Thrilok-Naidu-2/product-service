@@ -14,6 +14,8 @@ public class ProductChangeEventData {
 
     private List<Change> changes;
 
+    private String schemaRef;
+
     public static class Change {
 
         private String href;
@@ -80,10 +82,19 @@ public class ProductChangeEventData {
         this.changes = changes;
     }
 
-    public ProductChangeEventData(String productId, ProductEnums.AssortmentListType assortmentListType) {
-        this.productId = productId;
-        this.assortmentListType = assortmentListType;
+    public String getSchemaRef() {
+        return schemaRef;
     }
 
-    // TODO: Add schemaref and idoc
+    public void setSchemaRef(String schemaRef) {
+        this.schemaRef = schemaRef;
+    }
+
+    public ProductChangeEventData(String productId, ProductEnums.AssortmentListType assortmentListType, String schemaRef) {
+        this.productId = productId;
+        this.assortmentListType = assortmentListType;
+        this.schemaRef = schemaRef;
+    }
+
+    // TODO: Add idoc
 }
