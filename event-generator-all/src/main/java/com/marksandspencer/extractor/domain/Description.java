@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.domain.kafka;
+package com.marksandspencer.extractor.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -17,30 +17,6 @@ public class Description {
 	@JsonProperty("textLanguage")
 	private String textLanguage;
 
-
-	public ProductEnums.TextDescType getTextDescType() {
-		return textDescType;
-	}
-
-	public void setTextDescType(ProductEnums.TextDescType textDescType) {
-		this.textDescType = textDescType;
-	}
-
-	public String getTextDesc() {
-		return textDesc;
-	}
-
-	public void setTextDesc(String textDesc) {
-		this.textDesc = textDesc;
-	}
-
-	public String getTextLanguage() {
-		return textLanguage;
-	}
-
-	public void setTextLanguage(String textLanguage) {
-		this.textLanguage = textLanguage;
-	}
 
 	@Override
 	public boolean equals(final Object o) {
@@ -80,4 +56,27 @@ public class Description {
 				+ '}';
 	}
 
+	public ProductEnums.TextDescType getTextDescType() {
+		return textDescType;
+	}
+
+	public void setTextDescType(ProductEnums.TextDescType textDescType) {
+		this.textDescType = textDescType;
+	}
+
+	public String getTextDesc() {
+		return textDesc;
+	}
+
+	public void setTextDesc(String textDesc) {
+		this.textDesc = textDesc;
+	}
+
+	public String getTextLanguage() {
+		return textLanguage;
+	}
+
+	public void setTextLanguage(String textLanguage) {
+		this.textLanguage = textLanguage;
+	}
 }

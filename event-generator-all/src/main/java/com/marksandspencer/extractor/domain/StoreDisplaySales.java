@@ -150,7 +150,7 @@ public class StoreDisplaySales {
 		}
 	}
 
-	@JsonInclude(JsonInclude.Include.NON_DEFAULT)
+	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	public enum HospStkMoveType {
 		AUTOMATIC("Automatic"),
 		MANUAL("Manual");

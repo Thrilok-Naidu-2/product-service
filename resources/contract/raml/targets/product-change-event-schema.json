@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Universally unique id.",
+      "type": "string"
+    },
+    "datacontenttype": {
+      "description": "Content type of the data attribute.",
+      "type": "string",
+      "default": "application/json"
+    },
+    "source": {
+      "description": "Source API and its version",
+      "type": "string"
+    },
+    "specversion": {
+      "description": "The version of the CloudEvents specification which the event uses.",
+      "type": "string"
+    },
+    "subject": {
+      "description": "URI to the original data for which the event is generated.",
+      "type": "string"
+    },
+    "time": {
+      "description": "Timestamp of when the occurrence happened.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "type": {
+      "description": "Describes the type of event",
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "description": "The change event payload.",
+      "properties": {
+        "productId": {
+          "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG, L) Mapping I0016/ArticleHeader/Article/ArticleNo",
+          "type": "string",
+          "maxLength": 18
+        },
+        "schemaref": {
+          "description": "link to web service schema (raml)",
+          "type": "string",
+          "format": "uri"
+        },
+        "assortmentListType": {
+          "description": "Defines whether the article is foods, ClothingAndHome or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = ClothingAndHome, B=Food, C=Outlet",
+          "type": "string",
+          "enum": [
+            "ClothingAndHome",
+            "Foods",
+            "Outlet",
+            "NotDefined"
+          ]
+        },
+        "changedFields": {
+          "description": "Lists the attributes that have changed for the Product. Can be used to filter. boms will appear as a single element in the array",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "status",
+              "customs/commodityCode",
+              "version",
+              "suppliers",
+              "boms"
+            ]
+          }
+        },
+        "changes": {
+          "description": "Lists the changes for the fields listed in changedFields.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "href": {
+                "description": "Reference to the changed field within the web service schema(schemaRef)",
+                "type": "string",
+                "format": "uri-reference"
+              },
+              "oldValue": {
+                "description": "Old value of the changed field.",
+                "type": "string"
+              },
+              "newValue": {
+                "description": "New value of the changed field.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "href",
+              "newValue",
+              "oldValue"
+            ]
+          }
+        }
+      },
+      "required": [
+        "productId",
+        "assortmentListType",
+        "changedFields",
+        "changes"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "id",
+    "source",
+    "specversion",
+    "type"
+  ],
+  "additionalProperties": true
+}
