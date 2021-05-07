@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.stream.Collectors;
 
 @Component
@@ -291,8 +292,12 @@ public class ProductUpdateEventHandler {
     public List<ChangeEventTrigger> findChangedFields(final Product product, final Product existingProduct) {
         ObjectMapper oMapper = new ObjectMapper();
         List<ChangeEventTrigger> changedFields = new ArrayList<>();
-        Map<String, Object> existingProductFlatten = Utils.flatten(oMapper.convertValue(existingProduct, Map.class));
-        Map<String, Object> productFlatten = Utils.flatten(oMapper.convertValue(product, Map.class));
+
+        Product sortedProduct = sortArrayAttributes(product);
+        Product sortedExistingProduct = sortArrayAttributes(existingProduct);
+
+        Map<String, Object> existingProductFlatten = Utils.flatten(oMapper.convertValue(sortedExistingProduct, Map.class));
+        Map<String, Object> productFlatten = Utils.flatten(oMapper.convertValue(sortedProduct, Map.class));
         final Javers javers = JaversBuilder.javers().build();
         final Diff diff = javers.compare(existingProductFlatten, productFlatten);
         for (Change change : diff.getChanges()) {
@@ -318,6 +323,16 @@ public class ProductUpdateEventHandler {
         final Javers javers = JaversBuilder.javers().build();
         final Diff diff = javers.compare(existingProduct, product);
         return diff;
+    }
+
+    public Product sortArrayAttributes(Product product) {
+        if (product.getBoms() != null) {
+            Collections.sort(product.getBoms());
+        }
+        if (product.getSuppliers() != null) {
+            Collections.sort(product.getSuppliers());
+        }
+        return product;
     }
 
     public EventMetaData buildUpdateEvent(Product product, Map changedAttributes) {

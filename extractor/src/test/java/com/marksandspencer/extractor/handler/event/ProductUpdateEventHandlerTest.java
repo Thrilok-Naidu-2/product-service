@@ -56,6 +56,8 @@ public class ProductUpdateEventHandlerTest {
 
     private static final Product PRODUCT = ProductFactory.getNewProduct();
 
+    private static final Product PRODUCT_ORDER = ProductFactory.getProductWithDifferentOrder();
+
     private final KafkaEventHubService kafkaEventHubService = mock(KafkaEventHubService.class);
 
     private final KafkaEventIntegrityService eventIntegrityService = mock(KafkaEventIntegrityService.class);
@@ -167,6 +169,12 @@ public class ProductUpdateEventHandlerTest {
         assertEquals("#/status", data.getChanges().get(3).getHref());
         assertEquals(EXISTING_PRODUCT.getStatus(), data.getChanges().get(3).getOldValue());
         assertEquals(PRODUCT.getStatus(), data.getChanges().get(3).getNewValue());
+    }
+
+    @Test
+    public void testChangedFieldWhenOnlyOrderIsDifferent() {
+        List<ChangeEventTrigger> changedField = productUpdateEventHandler.findChangedFields(PRODUCT_ORDER, EXISTING_PRODUCT);
+        assertTrue(changedField.isEmpty());
     }
 
     Product buildProduct() {
