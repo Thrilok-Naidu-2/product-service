@@ -41,7 +41,7 @@
           "type": "string",
           "maxLength": 18
         },
-        "schemaref": {
+        "schemaRef": {
           "description": "link to web service schema (raml)",
           "type": "string",
           "format": "uri"
