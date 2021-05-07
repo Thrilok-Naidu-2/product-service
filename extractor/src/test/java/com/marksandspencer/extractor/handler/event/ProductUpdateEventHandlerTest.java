@@ -150,21 +150,22 @@ public class ProductUpdateEventHandlerTest {
         assertEquals(data.getAssortmentListType(), PRODUCT.getAssortmentListType());
         assertEquals(data.getChangedFields().size(), 4);
         assertEquals(data.getChanges().size(), 4);
-        assertEquals("#/customs/commodityCode", data.getChanges().get(0).getHref());
-        assertEquals(EXISTING_PRODUCT.getCustoms().getCommodityCode(), data.getChanges().get(0).getOldValue());
-        assertEquals(PRODUCT.getCustoms().getCommodityCode(), data.getChanges().get(0).getNewValue());
 
-        assertEquals("#/version", data.getChanges().get(1).getHref());
-        oldValue.setVersion(EXISTING_PRODUCT.getVersion());
-        assertEquals(Utils.flatten(oMapper.convertValue(oldValue, Map.class)).toString(), data.getChanges().get(1).getOldValue());
-        newValue.setVersion(PRODUCT.getVersion());
-        assertEquals(Utils.flatten(oMapper.convertValue(newValue, Map.class)).toString(), data.getChanges().get(1).getNewValue());
-
-        assertEquals("#/suppliers", data.getChanges().get(2).getHref());
+        assertEquals("#/suppliers", data.getChanges().get(0).getHref());
         oldValueSupplier.setSuppliers(EXISTING_PRODUCT.getSuppliers());
-        assertEquals(Utils.flatten(oMapper.convertValue(oldValueSupplier, Map.class)).toString(), data.getChanges().get(2).getOldValue());
+        assertEquals(Utils.flatten(oMapper.convertValue(oldValueSupplier, Map.class)).toString(), data.getChanges().get(0).getOldValue());
         newValueSupplier.setSuppliers(PRODUCT.getSuppliers());
-        assertEquals(Utils.flatten(oMapper.convertValue(newValueSupplier, Map.class)).toString(), data.getChanges().get(2).getNewValue());
+        assertEquals(Utils.flatten(oMapper.convertValue(newValueSupplier, Map.class)).toString(), data.getChanges().get(0).getNewValue());
+
+        assertEquals("#/customs/commodityCode", data.getChanges().get(1).getHref());
+        assertEquals(EXISTING_PRODUCT.getCustoms().getCommodityCode(), data.getChanges().get(1).getOldValue());
+        assertEquals(PRODUCT.getCustoms().getCommodityCode(), data.getChanges().get(1).getNewValue());
+
+        assertEquals("#/version", data.getChanges().get(2).getHref());
+        oldValue.setVersion(EXISTING_PRODUCT.getVersion());
+        assertEquals(Utils.flatten(oMapper.convertValue(oldValue, Map.class)).toString(), data.getChanges().get(2).getOldValue());
+        newValue.setVersion(PRODUCT.getVersion());
+        assertEquals(Utils.flatten(oMapper.convertValue(newValue, Map.class)).toString(), data.getChanges().get(2).getNewValue());
 
         assertEquals("#/status", data.getChanges().get(3).getHref());
         assertEquals(EXISTING_PRODUCT.getStatus(), data.getChanges().get(3).getOldValue());
