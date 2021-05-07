@@ -10,7 +10,7 @@ public class ProductChangeEventData {
 
     private ProductEnums.AssortmentListType assortmentListType;
 
-    private List<ProductEnums.ChangedField> changedFields;
+    private List<ChangeEventTrigger> changedFields;
 
     private List<Change> changes;
 
@@ -66,11 +66,11 @@ public class ProductChangeEventData {
         this.assortmentListType = assortmentListType;
     }
 
-    public List<ProductEnums.ChangedField> getChangedFields() {
+    public List<ChangeEventTrigger> getChangedFields() {
         return changedFields;
     }
 
-    public void setChangedFields(List<ProductEnums.ChangedField> changedFields) {
+    public void setChangedFields(List<ChangeEventTrigger> changedFields) {
         this.changedFields = changedFields;
     }
 

@@ -1,11 +1,11 @@
 package com.marksandspencer.extractor.handler.event;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extractor.domain.event.ChangeEventTrigger;
 import com.marksandspencer.extractor.domain.event.ProductChange;
 import com.marksandspencer.extractor.domain.event.ProductChangeEventData;
 import com.marksandspencer.extractor.domain.event.ProductCloudEventType;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.factory.ProductFactory;
 import com.marksandspencer.helper.product.Utils;
 import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
@@ -123,7 +123,7 @@ public class ProductUpdateEventHandlerTest {
         ProductChangeEventData data = (ProductChangeEventData) cloudEvent.getData();
         assertEquals(data.getProductId(), PRODUCT.getProductId());
         assertEquals(data.getAssortmentListType(), PRODUCT.getAssortmentListType());
-        assertTrue(data.getChangedFields().contains(ProductEnums.ChangedField.BOMS));
+        assertTrue(data.getChangedFields().contains(ChangeEventTrigger.BOMS));
         assertEquals("#/boms", data.getChanges().get(0).getHref());
         oldValue.setBoms(EXISTING_PRODUCT.getBoms());
         assertEquals(Utils.flatten(oMapper.convertValue(oldValue, Map.class)).toString(), data.getChanges().get(0).getOldValue());
@@ -140,7 +140,7 @@ public class ProductUpdateEventHandlerTest {
         ProductChange oldValueSupplier = new ProductChange();
 
         productUpdateEventHandler.setSendProductChangeEvents(true);
-        List<ProductEnums.ChangedField> changedField = productUpdateEventHandler.findChangedFields(PRODUCT, EXISTING_PRODUCT);
+        List<ChangeEventTrigger> changedField = productUpdateEventHandler.findChangedFields(PRODUCT, EXISTING_PRODUCT);
         CloudEvent cloudEvent = productUpdateEventHandler.buildProductChangeCloudEvent(PRODUCT, EXISTING_PRODUCT, ProductCloudEventType.CHANGE_EVENT, changedField);
 
         ProductChangeEventData data = (ProductChangeEventData) cloudEvent.getData();
