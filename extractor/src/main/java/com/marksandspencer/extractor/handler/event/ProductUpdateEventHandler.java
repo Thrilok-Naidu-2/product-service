@@ -303,15 +303,16 @@ public class ProductUpdateEventHandler {
         for (Change change : diff.getChanges()) {
             final MapChange mapChange = (MapChange) change;
             for (EntryChange entryChange : mapChange.getEntryChanges()) {
-                if (sendBomsChangeEvents && entryChange.getKey().toString().startsWith(ChangeEventTrigger.BOMS.getAttributeKey())) {
+                String entryChangeKey = entryChange.getKey().toString();
+                if (sendBomsChangeEvents && entryChangeKey.startsWith(ChangeEventTrigger.BOMS.getAttributeKey())) {
                     changedFields.add(ChangeEventTrigger.BOMS);
-                } else if (entryChange.getKey().toString().startsWith(ChangeEventTrigger.STATUS.getAttributeKey())) {
+                } else if (entryChangeKey.startsWith(ChangeEventTrigger.STATUS.getAttributeKey())) {
                     changedFields.add(ChangeEventTrigger.STATUS);
-                } else if (entryChange.getKey().toString().startsWith(ChangeEventTrigger.COMMODITY_CODE.getAttributeKey())) {
+                } else if (entryChangeKey.startsWith(ChangeEventTrigger.COMMODITY_CODE.getAttributeKey())) {
                     changedFields.add(ChangeEventTrigger.COMMODITY_CODE);
-                } else if (entryChange.getKey().toString().startsWith(ChangeEventTrigger.VERSION.getAttributeKey())) {
+                } else if (entryChangeKey.startsWith(ChangeEventTrigger.VERSION.getAttributeKey())) {
                     changedFields.add(ChangeEventTrigger.VERSION);
-                } else if (entryChange.getKey().toString().startsWith(ChangeEventTrigger.SUPPLIERS.getAttributeKey())) {
+                } else if (entryChangeKey.startsWith(ChangeEventTrigger.SUPPLIERS.getAttributeKey())) {
                     changedFields.add(ChangeEventTrigger.SUPPLIERS);
                 }
             }
