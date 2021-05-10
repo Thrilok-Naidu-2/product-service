@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services 05/10/2020 - V 1.1 Included 2 new fields Brand ID and Brand Description of Product V1.2 16/10/2020 Tariff Code segment is added as part of Brexit 19/10/2020 REMOVED ARTICLE from tariff segment, moved tariff segment within customs,changed recordtype and record description as enum fields, 21/10/2020 removed RecordType field as it doesnot carry relevant info, only recordTypeDescription is required ,02/11/2020 changed RecordTypeDescription's enum value as ExciseDutyCode instead of ExciseDuty 04/11/2020 V1.3 Tariff Start date and end date format is changed to string Pattern YYYY-MM-DD  ",
+	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services 05/10/2020 - V 1.1 Included 2 new fields Brand ID and Brand Description of Product V1.2 16/10/2020 Tariff Code segment is added as part of Brexit 19/10/2020 REMOVED ARTICLE from tariff segment, moved tariff segment within customs,changed recordtype and record description as enum fields, 21/10/2020 removed RecordType field as it doesnot carry relevant info, only recordTypeDescription is required ,02/11/2020 changed RecordTypeDescription's enum value as ExciseDutyCode instead of ExciseDuty 04/11/2020 V1.3 Tariff Start date and end date format is changed to string Pattern YYYY-MM-DD V1.31 10/05/2021 Added PriceBandCategory field ",
 	"type": "object",
 	"properties": {
 		"productId": {
@@ -28,8 +28,8 @@
 			"type": "string"
 		},
 		"merchandiseCat": {
-			"type": "string",
 			"description": "Defines the Merchandise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now",
+			"type": "string",
 			"maxLength": 12
 		},
 		"productType": {
@@ -219,17 +219,17 @@
 			"type": "boolean"
 		},
 		"hierarchyLevel8": {
-			"type": "string",
-			"description": "Link to the product hierarchy node at the product hierarchy level 8. Mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyID = MS and HierarchyLevel = 8"
+			"description": "Link to the product hierarchy node at the product hierarchy level 8. Mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyID = MS and HierarchyLevel = 8",
+			"type": "string"
 		},
 		"colourCode": {
-			"type": "string",
 			"description": "Colour code ID. Mapping I0016/ArticleHeader/Article/ColourCode",
+			"type": "string",
 			"maxLength": 18
 		},
 		"colourDesc": {
-			"type": "string",
 			"description": "Colour Definition. TACTICAL mapping Mapping I0016/ArticleHeader/Article/ColourDesc",
+			"type": "string",
 			"maxLength": 40
 		},
 		"ecomExclusive": {
@@ -300,6 +300,10 @@
 				"year"
 			],
 			"additionalProperties": false
+		},
+		"priceBandCategory": {
+			"description": "Price Band Category - the price band to which the article belongs to - eg Good,Better,Best Mapped from I0016/ArticleHeader/Article/Price_Band field",
+			"type": "string"
 		},
 		"size": {
 			"description": "Size - used to define clothes product structure: Stroke, colour, size.  If no primary size exists drop this segment",
@@ -1101,15 +1105,15 @@
 	},
 	"required": [
 		"productId",
-		"lastUpdatedSource",
 		"productCategory",
 		"parentProductId",
-		"productType",
-		"assortmentListType",
-		"productDescriptions",
 		"merchandiseCat",
-		"hierarchyLevel8",
+		"productType",
+		"productDescriptions",
+		"assortmentListType",
 		"status",
+		"hierarchyLevel8",
+		"lastUpdatedSource",
 		"tax",
 		"hierarchies"
 	]
