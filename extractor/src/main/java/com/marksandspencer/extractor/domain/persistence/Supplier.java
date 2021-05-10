@@ -10,7 +10,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class Supplier {
+public class Supplier implements Comparable<Supplier> {
 
 	@JsonProperty
 	private String supplierID;
@@ -66,6 +66,11 @@ public class Supplier {
 				.append("supplierID", supplierID)
 				.append("factories", factories)
 				.toString();
+	}
+
+	@Override
+	public int compareTo(Supplier o) {
+		return this.getSupplierID().compareTo(o.getSupplierID());
 	}
 
 	public static class Factory {

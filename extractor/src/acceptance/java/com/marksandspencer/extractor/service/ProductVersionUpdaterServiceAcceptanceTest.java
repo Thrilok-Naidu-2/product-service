@@ -6,6 +6,8 @@ import com.marksandspencer.extensions.services.containers.MongoContainerExtensio
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.service.impl.ProductVersionUpdaterService;
+import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
+import com.marksandspencer.kafkaeventhub.service.KafkaCloudEventService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -14,6 +16,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -29,6 +32,11 @@ import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWi
 import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithNoVersion0Weights;
 import static com.marksandspencer.extractor.factory.ProductFactory.getProductsWithVersion0WeightsRemoved;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.times;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
@@ -43,6 +51,11 @@ public class ProductVersionUpdaterServiceAcceptanceTest {
 
 	@Autowired
 	private ProductRepository productRepository;
+
+	@MockBean
+	private KafkaCloudEventService kafkaCloudEventService;
+
+	private static final String KAFKA_CLOUD_EVENT_EXCEPTION_MESSAGE = "Unexpected Exception thrown while calling kafka cloud event";
 
 	@RegisterExtension
 	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
@@ -116,5 +129,18 @@ public class ProductVersionUpdaterServiceAcceptanceTest {
 		Product productInDb = productRepository.findById(productsWithFutureVersionAndVersion0HavingEndDateToday.get(0).getProductId()).get();
 		Product expectedProduct = productsWithFutureVersionAndVersion0HavingEndDateToday.get(0);
 		assertEquals(expectedProduct, productInDb);
+	}
+
+	@Test
+	public void shouldSendKafkaCloudEventForVersionUpdate() throws InterruptedException {
+		List<Product> productsWithNoCurrentVersion = getProductsWithNoCurrentVersion();
+		productRepository.saveAll(productsWithNoCurrentVersion);
+		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
+
+		try {
+			verify(kafkaCloudEventService, times(1)).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
+		} catch (Exception e) {
+			fail(KAFKA_CLOUD_EVENT_EXCEPTION_MESSAGE);
+		}
 	}
 }

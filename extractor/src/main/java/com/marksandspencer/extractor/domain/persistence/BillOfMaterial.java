@@ -8,7 +8,7 @@ import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.lang.builder.ToStringBuilder;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public class BillOfMaterial {
+public class BillOfMaterial implements Comparable<BillOfMaterial> {
 
 	@JsonProperty
 	private String bomProductId;
@@ -78,5 +78,10 @@ public class BillOfMaterial {
 				.append("quantity", quantity)
 				.append("unitQuantity", unitQuantity)
 				.toString();
+	}
+
+	@Override
+	public int compareTo(BillOfMaterial o) {
+		return this.getBomProductId().compareTo(o.getBomProductId());
 	}
 }
