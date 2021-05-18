@@ -19,7 +19,7 @@
 			]
 		},
 		"parentProductId": {
-			"description": "ProductID of the generic. Expect to be the same as ProductID in the case of single and generic Articles. Mapping I0016/ArticleHeader/ParentArticle",
+			"description": "ProductID of generic. Expect to be the same as ProductID in case of single and generic Articles. Mapping I0016/ArticleHeader/ParentArticle",
 			"type": "string",
 			"maxLength": 18
 		},
@@ -302,7 +302,7 @@
 			"additionalProperties": false
 		},
 		"priceBandCategory": {
-			"description": "Price Band Category - the price band to which the article belongs to - eg Good,Better,Best Mapped from I0016/ArticleHeader/Article/Price_Band field",
+			"description": "Price Band Category - the price band/allocation tier to which the article belongs e.g. Z1-Good,Z2-Better,Z3-Best. Mapped from I0016/ArticleHeader/Article/Price_Band field",
 			"type": "string"
 		},
 		"size": {
