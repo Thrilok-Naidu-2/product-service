@@ -29,8 +29,9 @@ import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
-import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
+import com.marksandspencer.extractor.enums.ProductQuality;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
+import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
@@ -438,6 +439,7 @@ public class I0016UpdateParser {
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));
+        product.setPriceBandCat(parsePriceBandCat(articleHeader.getArticleCategory()));
         product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
         MDC.put(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE, product.getAssortmentListType().toString());
         product.setProductDescriptions(createProductDescriptions(article));
@@ -497,6 +499,13 @@ public class I0016UpdateParser {
         return ProductConstants.productCategoryMap.get(articleCategory);
     }
 
+    private ProductQuality parsePriceBandCat(final String articleCategory) {
+        if (StringUtils.isBlank(articleCategory) || ProductQuality.get(articleCategory) == null) {
+            LoggingConstants.logRequiredAttributeMsg("PriceBandCat");
+            return ProductQuality.NOT_DEFINED;
+        }
+        return ProductConstants.priceBandCatMap.get(articleCategory);
+    }
     /**
      * Product Type is a required attribute so we want to set a default value and log if it is missing.
      *
@@ -504,12 +513,12 @@ public class I0016UpdateParser {
      *         from the xml in a code form that we will map
      * @return an enum value
      */
+
     private ProductEnums.ProductType parseProductType(final String articleType) {
         if (StringUtils.isBlank(articleType) || ProductConstants.productTypeMap.get(articleType) == null) {
             LoggingConstants.logRequiredAttributeMsg("ArticleType");
             return ProductEnums.ProductType.NOT_DEFINED;
         }
-
         return ProductConstants.productTypeMap.get(articleType);
     }
 

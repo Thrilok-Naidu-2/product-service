@@ -180,6 +180,7 @@ public class I0016MessageCreator {
         article.setBarcodeIndicator("X");
         article.setArticleNo(articleNo);
         article.setAssortmentListType("A");
+        article.setPriceBandCategory("Z1");
         List<I0016Message.Tax> taxList = new ArrayList<>();
         I0016Message.Tax tax = new I0016Message.Tax();
         tax.setOutputTaxCat1("1");
@@ -208,6 +209,7 @@ public class I0016MessageCreator {
         article.setDeliveryMethod("B");
         article.setDeliveryMethodStartDate("99991231");
         article.setHazardousMaterialNo("000000000000003164");
+        article.setPriceBandCategory("Z1");
         return article;
     }
 

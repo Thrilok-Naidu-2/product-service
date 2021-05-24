@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
+import com.marksandspencer.extractor.enums.ProductQuality;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
@@ -43,6 +44,7 @@ import java.util.Map;
         "merchandiseCat",
         "barcodes",
         "status",
+        "priceBandCat",
         "assortmentListType",
         "productType",
         "strokeNumber",
@@ -148,6 +150,9 @@ public class Product {
 
     @JsonProperty
     private String brandDesc;
+
+    @JsonProperty
+    private ProductQuality priceBandCat;
 
     @JsonProperty
     @Indexed(name = "assortmentListType_1", background = true)
@@ -493,12 +498,22 @@ public class Product {
         this.colourDesc = colourDesc;
     }
 
+    public ProductQuality getPriceBandCat() {
+        return priceBandCat;
+    }
+
+    public void setPriceBandCat(ProductQuality priceBandCat) {
+        this.priceBandCat = priceBandCat;
+    }
+
     public ProductEnums.AssortmentListType getAssortmentListType() {
         return assortmentListType;
     }
 
     public void setAssortmentListType(final ProductEnums.AssortmentListType assortmentListType) {
+
         this.assortmentListType = assortmentListType;
+
     }
 
     public Boolean isEcomExclusive() {
@@ -704,6 +719,7 @@ public class Product {
                 .append(status, product.status)
                 .append(brandId, product.brandId)
                 .append(brandDesc, product.brandDesc)
+                .append(priceBandCat, product.priceBandCat)
                 .append(assortmentListType, product.assortmentListType)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
@@ -757,6 +773,7 @@ public class Product {
                 .append(status)
                 .append(brandId)
                 .append(brandDesc)
+                .append(priceBandCat)
                 .append(assortmentListType)
                 .append(barcodeIndicator)
                 .append(strokeNumber)
