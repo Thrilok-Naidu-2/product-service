@@ -1,4 +1,4 @@
-supplier-web-service = "ES Supplier Webservice Service"
-supplier-jms-service = "ES Supplier JMS Bridge Service"
-supplier-dex-service = "ES Supplier Dataextract Service"
-supplier-ext-service = "ES Supplier Extractor Service"
+product-web-service = "ES Product Webservice Service"
+product-jms-service = "ES Product JMS Bridge Service"
+product-dex-service = "ES Product Dataextract Service"
+product-ext-service = "ES Product Extractor Service"
