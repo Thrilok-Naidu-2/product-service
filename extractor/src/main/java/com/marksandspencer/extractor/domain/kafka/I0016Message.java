@@ -564,15 +564,11 @@ public class I0016Message {
         }
 
         public String getPriceBandCategory() {
-
             return priceBandCategory;
-
         }
 
         public void setPriceBandCategory(String priceBandCategory) {
-
             this.priceBandCategory = priceBandCategory;
-
         }
 
         public String getBarcodeIndicator() {

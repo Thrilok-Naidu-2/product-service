@@ -209,7 +209,6 @@ public class I0016MessageCreator {
         article.setDeliveryMethod("B");
         article.setDeliveryMethodStartDate("99991231");
         article.setHazardousMaterialNo("000000000000003164");
-        article.setPriceBandCategory("Z1");
         return article;
     }
 
