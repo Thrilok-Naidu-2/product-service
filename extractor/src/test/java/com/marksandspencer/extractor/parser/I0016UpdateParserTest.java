@@ -301,7 +301,7 @@ public class I0016UpdateParserTest {
 	public void getPriceBandCategoryZ1() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertEquals(ProductQuality.Z1, resultProductList.get(0).getPriceBandCat());
+		assertThat(resultProductList.get(0).getPriceBandCat(), is(ProductQuality.Z1));
 	}
 
 	@Test

@@ -439,7 +439,7 @@ public class I0016UpdateParser {
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));
-        product.setPriceBandCat(parsePriceBandCat(articleHeader.getArticleCategory()));
+        product.setPriceBandCat(parsePriceBandCat(article.getPriceBandCategory()));
         product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
         MDC.put(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE, product.getAssortmentListType().toString());
         product.setProductDescriptions(createProductDescriptions(article));
@@ -499,12 +499,11 @@ public class I0016UpdateParser {
         return ProductConstants.productCategoryMap.get(articleCategory);
     }
 
-    private ProductQuality parsePriceBandCat(final String articleCategory) {
-        if (StringUtils.isBlank(articleCategory) || ProductQuality.get(articleCategory) == null) {
-            LoggingConstants.logRequiredAttributeMsg("PriceBandCat");
+    private ProductQuality parsePriceBandCat(final String priceBandCategory) {
+        if (StringUtils.isBlank(priceBandCategory) || ProductConstants.priceBandCatMap.get(priceBandCategory) == null) {
             return ProductQuality.NOT_DEFINED;
         }
-        return ProductConstants.priceBandCatMap.get(articleCategory);
+        return ProductConstants.priceBandCatMap.get(priceBandCategory);
     }
     /**
      * Product Type is a required attribute so we want to set a default value and log if it is missing.

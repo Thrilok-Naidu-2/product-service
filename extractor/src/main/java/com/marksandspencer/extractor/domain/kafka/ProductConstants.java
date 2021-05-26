@@ -166,9 +166,9 @@ public class ProductConstants {
         assortmentListTypeMap = Collections.unmodifiableMap(assortmentListTypes);
 
         final Map<String, ProductQuality> productQualityMap = new HashMap<>();
-        productQualityMap.put("Good", ProductQuality.Z1);
-        productQualityMap.put("Better", ProductQuality.Z2);
-        productQualityMap.put("Best", ProductQuality.Z3);
+        productQualityMap.put("Z1", ProductQuality.Z1);
+        productQualityMap.put("Z2", ProductQuality.Z2);
+        productQualityMap.put("Z3", ProductQuality.Z3);
         priceBandCatMap = Collections.unmodifiableMap(productQualityMap);
 
         final Map<String, String> iso2DigitCountryCode = new HashMap<>();
