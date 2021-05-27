@@ -17,17 +17,15 @@ import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
-import com.marksandspencer.extractor.enums.ProductQuality;
-import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
-import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
-import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
-import com.marksandspencer.extractor.enums.RecordTypeEnum;
+import com.marksandspencer.extractor.enums.*;
+import com.marksandspencer.extractor.enums.PriceBandCategory;
 
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.hamcrest.collection.IsEmptyCollection;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -298,10 +296,10 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void getPriceBandCategoryZ1() {
+	public void getPriceBandCategory() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertThat(resultProductList.get(0).getPriceBandCat(), is(ProductQuality.Z1));
+		assertThat(resultProductList.get(0).getPriceBandCat(), is(PriceBandCategory.Z1));
 	}
 
 	@Test

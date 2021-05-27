@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.product.domain.ProductEnums.ProductType;
+import com.marksandspencer.product.enums.PriceBandCategory;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
@@ -39,6 +40,7 @@ import java.util.List;
         "brandId",
         "brandDesc",
         "assortmentListType",
+        "priceBandCategory",
         "productType",
         "lastUpdatedSource",
         "strokeNumber",
@@ -127,6 +129,9 @@ public class Product {
 
     @JsonProperty
     private ProductEnums.AssortmentListType assortmentListType;
+
+    @JsonProperty
+    private PriceBandCategory priceBandCategory;
 
     @JsonProperty
     private String strokeNumber;
@@ -423,6 +428,15 @@ public class Product {
         this.assortmentListType = assortmentListType;
     }
 
+    public PriceBandCategory getPriceBandCategory() { return priceBandCategory; }
+
+    public void setPriceBandCategory(final PriceBandCategory priceBandCategory) {
+        this.priceBandCategory = priceBandCategory;
+    }
+
+
+
+
     public Boolean isBarcodeIndicator() {
         return barcodeIndicator;
     }
@@ -588,6 +602,7 @@ public class Product {
                 .append(brandId, product.brandId)
                 .append(brandDesc, product.brandDesc)
                 .append(assortmentListType, product.assortmentListType)
+                .append(priceBandCategory, product.priceBandCategory)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
@@ -598,6 +613,7 @@ public class Product {
                 .append(colours, product.colours)
                 .append(season, product.season)
                 .append(productLife, product.productLife)
+                .append(priceBandCategory, product.priceBandCategory)
                 .append(demandPlanning, product.demandPlanning)
                 .append(version, product.version)
                 .append(groups, product.groups)
@@ -645,6 +661,7 @@ public class Product {
                 .append(ecomExclusive)
                 .append(season)
                 .append(productLife)
+                .append(priceBandCategory)
                 .append(demandPlanning)
                 .append(version)
                 .append(groups)
@@ -680,6 +697,7 @@ public class Product {
                 .append("brandId", brandId)
                 .append("brandDesc", brandDesc)
                 .append("assortmentListType", assortmentListType)
+                .append("priceBandCat", priceBandCategory)
                 .append("strokeNumber", strokeNumber)
                 .append("hierarchyLevel8", hierarchyLevel8)
                 .append("colourCode", colourCode)
@@ -692,6 +710,7 @@ public class Product {
                 .append("ecomExclusive", ecomExclusive)
                 .append("season", season)
                 .append("productLife", productLife)
+                .append("priceBandCat", priceBandCategory)
                 .append("demandPlanning", demandPlanning)
                 .append("version", version)
                 .append("groups", groups)

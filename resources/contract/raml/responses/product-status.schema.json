@@ -41,6 +41,9 @@
           "$ref": "../responses/product.schema.json#/definitions/product/definitions/assortmentListType"
         },
         "status": {
+          "$ref": "#/definitions/product/definitions/priceBandCategory"
+        },
+        "status": {
           "$ref": "../responses/product.schema.json#/definitions/product/definitions/status"
         },
         "version": {
@@ -51,6 +54,7 @@
         "productId",
         "statusActiveDate",
         "assortmentListType",
+        "priceBandCategory",
         "status"
       ]
     }

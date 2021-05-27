@@ -27,6 +27,7 @@
       "brandId": "009",
       "brandDesc": "adored",
       "assortmentListType" : "Outlet",
+      "priceBandCategory" : "Good",
       "parentProductId" : "12309",
       "legacyProductId": "06478636",
       "productType" : "Fashion",
@@ -385,6 +386,7 @@
         "upcA" : "182289010021"
       },
       "assortmentListType" : "Outlet",
+      "priceBandCategory" : "Good",
       "status": "05",
       "brandId": "009",
       "brandDesc": "adored",

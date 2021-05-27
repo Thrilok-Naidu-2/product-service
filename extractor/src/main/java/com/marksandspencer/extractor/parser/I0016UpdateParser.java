@@ -29,7 +29,7 @@ import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
-import com.marksandspencer.extractor.enums.ProductQuality;
+import com.marksandspencer.extractor.enums.PriceBandCategory;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
@@ -439,7 +439,7 @@ public class I0016UpdateParser {
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));
-        product.setPriceBandCat(parsePriceBandCat(article.getPriceBandCategory()));
+        product.setPriceBandCat(parsePriceBandCategory(article.getPriceBandCategory()));
         product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
         MDC.put(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE, product.getAssortmentListType().toString());
         product.setProductDescriptions(createProductDescriptions(article));
@@ -499,9 +499,9 @@ public class I0016UpdateParser {
         return ProductConstants.productCategoryMap.get(articleCategory);
     }
 
-    private ProductQuality parsePriceBandCat(final String priceBandCategory) {
+    private PriceBandCategory parsePriceBandCategory(final String priceBandCategory) {
         if (StringUtils.isBlank(priceBandCategory) || ProductConstants.priceBandCatMap.get(priceBandCategory) == null) {
-            return ProductQuality.NOT_DEFINED;
+            return PriceBandCategory.NOT_DEFINED;
         }
         return ProductConstants.priceBandCatMap.get(priceBandCategory);
     }

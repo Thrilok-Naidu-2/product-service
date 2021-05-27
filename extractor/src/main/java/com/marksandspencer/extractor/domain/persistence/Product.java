@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
-import com.marksandspencer.extractor.enums.ProductQuality;
+import com.marksandspencer.extractor.enums.PriceBandCategory;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
@@ -152,7 +152,7 @@ public class Product {
     private String brandDesc;
 
     @JsonProperty
-    private ProductQuality priceBandCat;
+    private PriceBandCategory priceBandCat;
 
     @JsonProperty
     @Indexed(name = "assortmentListType_1", background = true)
@@ -498,11 +498,11 @@ public class Product {
         this.colourDesc = colourDesc;
     }
 
-    public ProductQuality getPriceBandCat() {
+    public PriceBandCategory getPriceBandCat() {
         return priceBandCat;
     }
 
-    public void setPriceBandCat(ProductQuality priceBandCat) {
+    public void setPriceBandCat(PriceBandCategory priceBandCat) {
         this.priceBandCat = priceBandCat;
     }
 

@@ -26,6 +26,7 @@ import com.marksandspencer.extractor.domain.StrokeDescription;
 import com.marksandspencer.extractor.domain.Supplier;
 import com.marksandspencer.extractor.domain.Tax;
 import com.marksandspencer.extractor.domain.Version;
+import com.marksandspencer.extractor.domain.enums.PriceBandCategory;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -52,6 +53,7 @@ import java.util.List;
 		"barcodes",
 		"status",
 		"assortmentListType",
+		"priceBandCategory",
 		"productType",
 		"strokeNumber",
 		"hierarchyLevel8",
@@ -141,6 +143,9 @@ public class Product {
 
 	@JsonProperty
 	private ProductEnums.AssortmentListType assortmentListType;
+
+	@JsonProperty
+	private PriceBandCategory priceBandCategory;
 
 	@JsonProperty
 	private Boolean barcodeIndicator;
@@ -480,6 +485,12 @@ public class Product {
 		this.assortmentListType = assortmentListType;
 	}
 
+   public PriceBandCategory getPriceBandCategory() { return priceBandCategory; }
+
+	public void setPriceBandCategory(PriceBandCategory priceBandCategory) {
+		this.priceBandCategory = priceBandCategory;
+	}
+
 	public Boolean isEcomExclusive() {
 		return isEcomExclusive;
 	}
@@ -682,6 +693,7 @@ public class Product {
 				.append(brandId, product.brandId)
 				.append(brandDesc, product.brandDesc)
 				.append(assortmentListType, product.assortmentListType)
+				.append(priceBandCategory,product.priceBandCategory)
 				.append(strokeNumber, product.strokeNumber)
 				.append(hierarchyLevel8, product.hierarchyLevel8)
 				.append(colourDesc, product.colourDesc)
@@ -734,6 +746,7 @@ public class Product {
 				.append(brandId)
 				.append(brandDesc)
 				.append(assortmentListType)
+				.append(productCategory)
 				.append(barcodeIndicator)
 				.append(strokeNumber)
 				.append(hierarchyLevel8)
@@ -789,6 +802,7 @@ public class Product {
 				.append("brandId", brandId)
 				.append("brandDesc", brandDesc)
 				.append("assortmentListType", assortmentListType)
+				.append("priceBandCategory", priceBandCategory)
 				.append("barcodeIndicator", barcodeIndicator)
 				.append("strokeNumber", strokeNumber)
 				.append("hierarchyLevel8", hierarchyLevel8)

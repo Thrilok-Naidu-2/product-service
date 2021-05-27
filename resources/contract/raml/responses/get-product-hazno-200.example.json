@@ -23,6 +23,7 @@
   },
   "status" : "05",
   "assortmentListType" : "Outlet",
+  "priceBandCategory" : "Good",
   "parentProductId" : "12309",
   "legacyProductId": "06478636",
   "productType" : "Fashion",

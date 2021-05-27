@@ -1,4 +1,5 @@
-package com.marksandspencer.product.enums;
+package com.marksandspencer.extractor.enums;
+
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -6,7 +7,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public enum ProductQuality {
+public enum PriceBandCategory {
     Z1("Good"),
     Z2("Better"),
     Z3("Best"),
@@ -15,7 +16,7 @@ public enum ProductQuality {
     private String value;
 
 
-    ProductQuality(final String value) {
+    PriceBandCategory(final String value) {
         this.value = value;
     }
 
@@ -27,8 +28,12 @@ public enum ProductQuality {
      * @return HazardousMaterialNumberDescription enum matching the HazardousMaterialNumber type
      */
     @JsonCreator
-    public static HazardousMaterialDescriptionEnum fromValue(final String value) {
-        return EnumMapping.getEnum(HazardousMaterialDescriptionEnum.class, value);
+    public static PriceBandCategory fromValue(final String value) {
+        return EnumMapping.getEnum(PriceBandCategory.class, value);
+    }
+
+    public static Object get(String articleCategory) {
+        return null;
     }
 
     @JsonValue
