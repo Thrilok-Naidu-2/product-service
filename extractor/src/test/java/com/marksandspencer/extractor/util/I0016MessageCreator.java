@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.util;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
-import com.marksandspencer.extractor.enums.PriceBandCategory;
 
 import java.util.ArrayList;
 import java.util.Arrays;
