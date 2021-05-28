@@ -485,7 +485,9 @@ public class Product {
 		this.assortmentListType = assortmentListType;
 	}
 
-   public PriceBandCategory getPriceBandCategory() { return priceBandCategory; }
+    public PriceBandCategory getPriceBandCategory() {
+		return priceBandCategory;
+	}
 
 	public void setPriceBandCategory(PriceBandCategory priceBandCategory) {
 		this.priceBandCategory = priceBandCategory;
@@ -693,7 +695,7 @@ public class Product {
 				.append(brandId, product.brandId)
 				.append(brandDesc, product.brandDesc)
 				.append(assortmentListType, product.assortmentListType)
-				.append(priceBandCategory,product.priceBandCategory)
+				.append(priceBandCategory, product.priceBandCategory)
 				.append(strokeNumber, product.strokeNumber)
 				.append(hierarchyLevel8, product.hierarchyLevel8)
 				.append(colourDesc, product.colourDesc)
