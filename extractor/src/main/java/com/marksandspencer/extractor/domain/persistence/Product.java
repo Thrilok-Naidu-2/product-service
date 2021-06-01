@@ -44,7 +44,7 @@ import java.util.Map;
         "merchandiseCat",
         "barcodes",
         "status",
-        "priceBandCat",
+        "priceBandCategory",
         "assortmentListType",
         "productType",
         "strokeNumber",
@@ -152,7 +152,7 @@ public class Product {
     private String brandDesc;
 
     @JsonProperty
-    private PriceBandCategory priceBandCat;
+    private PriceBandCategory priceBandCategory;
 
     @JsonProperty
     @Indexed(name = "assortmentListType_1", background = true)
@@ -498,12 +498,12 @@ public class Product {
         this.colourDesc = colourDesc;
     }
 
-    public PriceBandCategory getPriceBandCat() {
-        return priceBandCat;
+    public PriceBandCategory getPriceBandCategory() {
+        return priceBandCategory;
     }
 
-    public void setPriceBandCat(PriceBandCategory priceBandCat) {
-        this.priceBandCat = priceBandCat;
+    public void setPriceBandCategory(PriceBandCategory priceBandCategory) {
+        this.priceBandCategory = priceBandCategory;
     }
 
     public ProductEnums.AssortmentListType getAssortmentListType() {
@@ -719,7 +719,7 @@ public class Product {
                 .append(status, product.status)
                 .append(brandId, product.brandId)
                 .append(brandDesc, product.brandDesc)
-                .append(priceBandCat, product.priceBandCat)
+                .append(priceBandCategory, product.priceBandCategory)
                 .append(assortmentListType, product.assortmentListType)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
@@ -773,7 +773,7 @@ public class Product {
                 .append(status)
                 .append(brandId)
                 .append(brandDesc)
-                .append(priceBandCat)
+                .append(priceBandCategory)
                 .append(assortmentListType)
                 .append(barcodeIndicator)
                 .append(strokeNumber)
