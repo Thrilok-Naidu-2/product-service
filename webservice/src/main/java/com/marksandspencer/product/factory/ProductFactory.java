@@ -30,6 +30,7 @@ import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.domain.wrappers.response.ProductWithDeliveryDataList;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
 import com.marksandspencer.product.enums.HazardousMaterialDescriptionEnum;
+import com.marksandspencer.product.enums.PriceBandCategory;
 import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
@@ -292,6 +293,7 @@ public class ProductFactory {
 		product.setHierarchyLevel8("G10-1000T");
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
+		product.setPriceBandCategory(PriceBandCategory.Z1);
         product.setLastUpdatedSource(getFormattedTimestamp());
         final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
         consumerInformation.setAlcoholPercentage(0.0);
