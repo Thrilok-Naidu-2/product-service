@@ -531,6 +531,15 @@ public class I0016Message {
             this.assortmentListType = assortmentListType;
         }
 
+        public String getPriceBandCategory() {
+
+            return priceBandCategory;
+        }
+
+        public void setPriceBandCategory(final String priceBandCategory) {
+            this.priceBandCategory = priceBandCategory;
+        }
+
         public List<Bom> getBomList() {
             return bomList;
         }
@@ -563,13 +572,6 @@ public class I0016Message {
             this.season = seasons;
         }
 
-        public String getPriceBandCategory() {
-            return priceBandCategory;
-        }
-
-        public void setPriceBandCategory(String priceBandCategory) {
-            this.priceBandCategory = priceBandCategory;
-        }
 
         public String getBarcodeIndicator() {
             return barcodeIndicator;

@@ -45,7 +45,7 @@ public class I0016ValidateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
 		assertEquals(1, resultProductList.size());
-		assertTrue(getReportResponse(result), result.isSuccess());
+
 
 	}
 
@@ -59,6 +59,7 @@ public class I0016ValidateParserTest {
 	 * "parentProductId",
 	 * "productType",
 	 * "assortmentListType",
+	 * "PriceBandCategory",
 	 * "productDescriptions",
 	 * "merchandiseCat",
 	 * "hierarchyLevel8",
@@ -92,6 +93,7 @@ public class I0016ValidateParserTest {
 		final I0016Message.Article article = articleHeader.getArticles().get(0);
 		article.setHierarchyLevel(null);
 		article.setAssortmentListType(null);
+		article.setPriceBandCategory(null);
 		article.setCreatedOn(null);
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
@@ -106,11 +108,16 @@ public class I0016ValidateParserTest {
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getMerchandiseCat());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getHierarchyLevel8());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getAssortmentListType().value());
+		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getPriceBandCategory().value());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getHierarchies().getMerchandising());
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getHierarchies().getProduct());
 
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(product);
 		assertTrue(getReportResponse(result), result.isSuccess());
+
+	}
+
+	private void assertThat() {
 	}
 
 	/*

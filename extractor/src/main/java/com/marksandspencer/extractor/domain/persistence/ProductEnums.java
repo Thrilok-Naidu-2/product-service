@@ -327,6 +327,43 @@ public class ProductEnums {
 		}
 	}
 
+	public enum PriceBandCategory implements EnumCustomConvertable {
+		Z1("Good"),
+		Z2("Better"),
+		Z3("Best"),
+		NOT_DEFINED(ProductEnums.NOT_DEFINED);
+
+		private String value;
+
+		PriceBandCategory(final String value) {
+			this.value = value;
+		}
+
+		/**
+		 * Map the string values of ProductType types to the enum.
+		 *
+		 * @param value
+		 * 		string name of the state
+		 * @return State enum matching the ProductType type
+		 */
+		@JsonCreator
+		public static PriceBandCategory fromValue(final String value) {
+			return EnumMapping.getEnum(PriceBandCategory.class, value);
+		}
+
+		@Override
+		public String toString() {
+			return this.value;
+		}
+
+		@JsonValue
+		public String value() {
+			return this.value;
+		}
+	}
+
+
+
 	public enum DemandPlanningStatus implements EnumCustomConvertable {
 		ACTIVE("Active"),
 		INACTIVE("Inactive"),
