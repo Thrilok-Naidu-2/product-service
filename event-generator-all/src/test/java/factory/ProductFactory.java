@@ -95,12 +95,11 @@ public class ProductFactory {
         versions.add(version);
         product.setVersion(versions);
         product.setTax(new ArrayList<Tax>());
-
         final List<Description> productDescriptions = new ArrayList<>();
         final Description description = new Description();
-        description.setDescription("Chocolate Cake");
-        description.setLanguage(LANGUAGE);
-        description.setType(ProductEnums.TextDescType.LONG);
+        description.setTextDesc("Chocolate Cake");
+        description.setTextLanguage(LANGUAGE);
+        description.setTextDescType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
         final ProductGroups productGroups = new ProductGroups();
@@ -171,9 +170,9 @@ public class ProductFactory {
 
         final List<Description> productDescriptions = new ArrayList<>();
         final Description description = new Description();
-        description.setDescription("Chocolate Cake");
-        description.setLanguage(LANGUAGE);
-        description.setType(ProductEnums.TextDescType.LONG);
+        description.setTextDesc("Chocolate Cake");
+        description.setTextLanguage(LANGUAGE);
+        description.setTextDescType(ProductEnums.TextDescType.LONG);
         productDescriptions.add(description);
         product.setProductDescriptions(productDescriptions);
         final ProductGroups productGroups = new ProductGroups();

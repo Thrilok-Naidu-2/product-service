@@ -15,15 +15,14 @@ import java.util.Map;
 /**
  * Class for the ProductGroups object which is a new view that holds attributes for groups.
  */
-@JsonInclude(value = JsonInclude.Include.NON_DEFAULT, content = JsonInclude.Include.NON_DEFAULT)
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class ProductGroups {
 
     @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_DEFAULT, content = JsonInclude.Include.NON_DEFAULT)
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private OrderType order;
 
     @JsonProperty
-    @JsonInclude(value = JsonInclude.Include.NON_DEFAULT, content = JsonInclude.Include.NON_DEFAULT)
     private String hospOrderingGrpID;
 
     public ProductGroups() {

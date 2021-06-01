@@ -9,38 +9,14 @@ public class Description {
 
 	@JsonProperty("textDescType")
 	@JsonInclude(JsonInclude.Include.NON_EMPTY)
-	private ProductEnums.TextDescType type;
+	private ProductEnums.TextDescType textDescType;
 
 	@JsonProperty("textDesc")
-	private String description;
+	private String textDesc;
 
 	@JsonProperty("textLanguage")
-	private String language;
+	private String textLanguage;
 
-
-	public ProductEnums.TextDescType getType() {
-		return type;
-	}
-
-	public void setType(ProductEnums.TextDescType type) {
-		this.type = type;
-	}
-
-	public String getDescription() {
-		return description;
-	}
-
-	public void setDescription(String description) {
-		this.description = description;
-	}
-
-	public String getLanguage() {
-		return language;
-	}
-
-	public void setLanguage(String language) {
-		this.language = language;
-	}
 
 	@Override
 	public boolean equals(final Object o) {
@@ -53,31 +29,54 @@ public class Description {
 
 		final Description that = (Description) o;
 
-		if (getType() != that.getType()) {
+		if (getTextDescType() != that.getTextDescType()) {
 			return false;
 		}
-		if (!getDescription().equals(that.getDescription())) {
+		if (!getTextDesc().equals(that.getTextDesc())) {
 			return false;
 		}
-		return getLanguage().equals(that.getLanguage());
+		return getTextLanguage().equals(that.getTextLanguage());
 	}
 
 	@Override
 	public int hashCode() {
-		int result = getType().hashCode();
-		result = 31 * result + getDescription().hashCode();
-		result = 31 * result + getLanguage().hashCode();
+		int result = getTextDescType().hashCode();
+		result = 31 * result + getTextDesc().hashCode();
+		result = 31 * result + getTextLanguage().hashCode();
 		return result;
 	}
 
 	@Override
 	public String toString() {
 		return "Description{"
-				+ "type="
-				+ type
-				+ ", description='" + description + '\''
-				+ ", language='" + language + '\''
+				+ "textDescType="
+				+ textDescType
+				+ ", textDesc='" + textDesc + '\''
+				+ ", textLanguage='" + textLanguage + '\''
 				+ '}';
 	}
 
+	public ProductEnums.TextDescType getTextDescType() {
+		return textDescType;
+	}
+
+	public void setTextDescType(ProductEnums.TextDescType textDescType) {
+		this.textDescType = textDescType;
+	}
+
+	public String getTextDesc() {
+		return textDesc;
+	}
+
+	public void setTextDesc(String textDesc) {
+		this.textDesc = textDesc;
+	}
+
+	public String getTextLanguage() {
+		return textLanguage;
+	}
+
+	public void setTextLanguage(String textLanguage) {
+		this.textLanguage = textLanguage;
+	}
 }

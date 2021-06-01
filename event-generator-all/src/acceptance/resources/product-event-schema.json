@@ -115,7 +115,7 @@
           "items": {
             "type": "object",
             "properties": {
-              "type": {
+              "textDescType": {
                 "description": "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used",
                 "type": "string",
                 "enum": [
@@ -124,12 +124,12 @@
                   "NotDefined"
                 ]
               },
-              "description": {
+              "textDesc": {
                 "description": "Mapping Desc in appropriate segment",
                 "type": "string",
                 "maxLength": 500
               },
-              "language": {
+              "textLanguage": {
                 "description": "Language ISO used for Communication or Description. Mapping LangKeyISO",
                 "type": "string",
                 "minLength": 2,
@@ -138,9 +138,9 @@
               }
             },
             "required": [
-              "type",
-              "description",
-              "language"
+              "textDescType",
+              "textDesc",
+              "textLanguage"
             ],
             "additionalProperties": false
           }
@@ -175,17 +175,22 @@
             "05",
             "06",
             "07",
-            "NotDefined"
+            "ND"
           ]
         },
         "brandId": {
           "description": "Brand Id related to the product where 201 is M&S Foods Brand , 202 - Foods Branded goods. Mapping should be done to ArticleHeader.Article.BrandID field from the Source IDOC XML. Thisfield would help to filter the Branded products(Foods) from the catalogue",
           "type": "string"
         },
+        "brandDesc": {
+          "description": "Brand description of the product . Mapping I0016/ArticleHeader/Article/BrandDesc",
+          "type": "string"
+        },
         "barcodes": {
           "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
           "type": "object",
           "properties": {
+
             "shortCode": {
               "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
               "type": "array",
@@ -215,6 +220,7 @@
                 "maxLength": 8
               }
             },
+
             "upc": {
               "description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.",
               "type": "array",
@@ -236,10 +242,6 @@
               }
             }
           }
-        },
-        "brandDesc": {
-          "description": "Brand description of the product . Mapping I0016/ArticleHeader/Article/BrandDesc",
-          "type": "string"
         },
         "suspendedDate": {
           "description": "Date when the product moved from status 5 (LIVE) to 6 (SUSPENDED). Mapping from I0016/ArticleHeader/Article/SuspendedDate",
@@ -289,7 +291,7 @@
                 "items": {
                   "type": "object",
                   "properties": {
-                    "factoryId": {
+                    "factoryID": {
                       "description": "Used in the supplier has multiple factories that could deliver the product. Mapping  I0016/ArticleHeader/Article/Vendor/Factory, if no factory field present under vendor segment use I0016/ArticleHeader/Article/Vendor/VendorNo",
                       "type": "string",
                       "maxLength": 10
@@ -300,7 +302,7 @@
                     }
                   },
                   "required": [
-                    "factoryId",
+                    "factoryID",
                     "primaryFactory"
                   ]
                 }
@@ -329,7 +331,7 @@
             },
             "year": {
               "description": "The planning year (or contract year). Also used for vintage year of product. Mapping  I0016/ArticleHeader/Article/SeasonYear",
-              "type": "integer",
+              "type": "string",
               "maxLength": 4
             }
           },
@@ -502,7 +504,7 @@
             "alcoholPercentage": {
               "description": "Percentage of alcohol contained in the base unit trade item. Includes decimal point e.g. 12.5. Mapping I0016/ArticleHeader/Article/AlcoholPercentage",
               "type": "number",
-              "minimum": 0,
+              "minimum": -1,
               "maximum": 100,
               "multipleOf": 0.1
             },
@@ -786,8 +788,8 @@
               "description": "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are ‘manual’ / ‘automatic’. Mapping ‘S’ –Automatic, ‘G’ - Manual, else drop the field\r\nMapped from I0016/ArticleHeader/HospStkMovementType",
               "type": "string",
               "enum": [
-                "manual",
-                "automatic"
+                "Manual",
+                "Automatic"
               ]
             }
           }
@@ -826,7 +828,7 @@
                     "classification": {
                       "description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
                       "type": "string",
-                      "maxLength": 1
+                      "maxLength": 2
                     }
                   },
                   "required": [
@@ -871,8 +873,7 @@
               },
               "agencyCode": {
                 "description": "Identifies the agency responsible for the tax code list, for example 96 (CA, Revenue Canada, Customs and Excise). ",
-                "type": "string",
-                "maxLength": 5
+                "type": "string"
               }
             },
             "required": [
@@ -1107,6 +1108,8 @@
             }
           }
         },
+
+
         "pack": {
           "description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs LITRE, KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted",
           "type": "array",

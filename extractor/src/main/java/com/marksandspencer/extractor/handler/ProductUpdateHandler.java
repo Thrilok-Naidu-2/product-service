@@ -107,6 +107,11 @@ public class ProductUpdateHandler {
 			logger.info("Existing Product is updated");
 			if (sendEvents) {
 				productUpdateEventHandler.process(product, existingProduct);
+				productUpdateEventHandler.processEvent(product, existingProduct);
+			}
+		} else {
+			if (sendEvents) {
+				productUpdateEventHandler.processEventForNewProduct(product);
 			}
 		}
 	}

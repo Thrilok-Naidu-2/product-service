@@ -102,7 +102,7 @@ public class ProductUpdateHandlerTest {
 		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
 		verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(PRODUCT_CLOTHING_AND_HOME), eq(ChangeTypeEnums.UPDATE));
-		verify(kafkaCloudEventService, times(1)).emitCloudEvent(any(CloudEvent.class), anyBoolean());
+		verify(kafkaCloudEventService, times(1)).emitCloudEvent(any(CloudEvent.class), any(), anyBoolean());
 		verify(productRepository, times(1)).save(PRODUCT_UPDATED);
 	}
 

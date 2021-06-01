@@ -57,6 +57,8 @@ kafkaeventhub:
   cloudevent:
     kafka:
       topic: eventhub
+      bomsEventTopic: es_events_product_boms
+      changeEventTopic: es_events_product_change
   kafka:
     topic: eventhub
   scheduler:
@@ -65,6 +67,8 @@ kafkaeventhub:
   statusChangeUpdateEvents: true
   attributeChangeUpdateEvents: false
   deleteEvents: true
+  bomsChangeEvents: true
+  productChangeEvents: true
   # comma separated attribute names of Product (JSON) domain object
   # (ie fields of com.marksandspencer.extractor.domain.persistence.Product)
   # for which events has to be emitted upon value change
@@ -120,6 +124,10 @@ management:
 
 security:
   azureConn: false
+
+schemaRef:
+  bomsSchema: https://product-service-console-stage.dev.platform.mnscorp.net/#docs/type/#744
+  productSchema: https://product-service-console-stage.dev.platform.mnscorp.net/#docs/type/#1721
 ---
 spring:
   profiles: test
@@ -171,6 +179,14 @@ referenceDataDelta:
     primarySize: 2147483647 #Integer.MAX_VALUE
     secondarySize: 2147483647 #Integer.MAX_VALUE
   maxProductChangePercentage: 2147483647 #Integer.MAX_VALUE
+
+kafkaeventhub:
+  sendEvents: true
+  statusChangeUpdateEvents: true
+  attributeChangeUpdateEvents: true
+  deleteEvents: true
+  bomsChangeEvents: true
+  productChangeEvents: true
 ---
 spring:
   profiles: dev

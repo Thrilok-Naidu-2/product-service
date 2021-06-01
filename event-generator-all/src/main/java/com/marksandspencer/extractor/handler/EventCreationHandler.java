@@ -88,7 +88,11 @@ public class EventCreationHandler {
         fullProduct.setProductId(product.getId());
         fullProduct.setParentProductId(product.getParentProductId());
         fullProduct.setLegacyProductId(product.getLegacyProductId());
-        fullProduct.setLastUpdatedSource(product.getLastUpdatedSource());
+        long lastUpdatedSource = product.getLastUpdatedSource();
+        if (lastUpdatedSource != 0L ) {
+            Instant lastUpdatedSourceInstant = Instant.ofEpochMilli(product.getLastUpdatedSource());
+            fullProduct.setLastUpdatedSource(lastUpdatedSourceInstant);
+        }
         fullProduct.setProductCategory(product.getProductCategory());
         fullProduct.setProductType(product.getProductType());
         fullProduct.setMerchandiseCat(product.getMerchandiseCat());
@@ -110,7 +114,6 @@ public class EventCreationHandler {
         fullProduct.setSize(product.getSize());
         fullProduct.setLegacySize(product.getLegacySize());
         fullProduct.setColours(product.getColours());
-        //TODO
         fullProduct.setSeason(product.getSeason());
         fullProduct.setEcomExclusive(product.isEcomExclusive());
         fullProduct.setProductLife(product.getProductLife());
@@ -130,9 +133,8 @@ public class EventCreationHandler {
         fullProduct.setPack(product.getPack());
         fullProduct.setProperties(product.getProperties());
         fullProduct.setHierarchies(product.getHierarchies());
-        fullProduct.setBoms(product.getBoms());
-        fullProduct.setProductHierarchies(product.getProductHierarchies());
-        return fullProduct;
+		fullProduct.setProductHierarchies(product.getProductHierarchies());
+		return fullProduct;
     }
 
 
