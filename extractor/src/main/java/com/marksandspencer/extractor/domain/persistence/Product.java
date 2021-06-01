@@ -498,12 +498,12 @@ public class Product {
         this.colourDesc = colourDesc;
     }
 
-    public PriceBandCategory getPriceBandCat() {
+    public PriceBandCategory getPriceBandCategory() {
         return priceBandCategory;
     }
 
-    public void setPriceBandCat(final PriceBandCategory priceBandCat) {
-        this.priceBandCategory = priceBandCat;
+    public void setPriceBandCategory(final PriceBandCategory priceBandCategory) {
+        this.priceBandCategory = priceBandCategory;
     }
 
     public ProductEnums.AssortmentListType getAssortmentListType() {
