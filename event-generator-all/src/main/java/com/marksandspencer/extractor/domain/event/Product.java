@@ -27,6 +27,7 @@ import com.marksandspencer.extractor.domain.StrokeDescription;
 import com.marksandspencer.extractor.domain.Supplier;
 import com.marksandspencer.extractor.domain.Tax;
 import com.marksandspencer.extractor.domain.Version;
+import com.marksandspencer.extractor.domain.enums.PriceBandCategory;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
@@ -79,6 +80,9 @@ public class Product {
 
     @JsonProperty
     private ProductEnums.AssortmentListType assortmentListType;
+
+    @JsonProperty
+    private PriceBandCategory priceBandCategory;
 
     @JsonProperty
     private String strokeNumber;
@@ -380,6 +384,14 @@ public class Product {
         this.assortmentListType = assortmentListType;
     }
 
+    public PriceBandCategory getPriceBandCategory() {
+        return priceBandCategory;
+    }
+
+    public void setPriceBandCategory(PriceBandCategory priceBandCategory) {
+        this.priceBandCategory = priceBandCategory;
+    }
+
     public Boolean isBarcodeIndicator() {
         return barcodeIndicator;
     }
@@ -518,6 +530,7 @@ public class Product {
                 .append(brandId, product.brandId)
                 .append(brandDesc, product.brandDesc)
                 .append(assortmentListType, product.assortmentListType)
+                .append(priceBandCategory, product.priceBandCategory)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
@@ -562,6 +575,7 @@ public class Product {
                 .append(brandId)
                 .append(brandDesc)
                 .append(assortmentListType)
+                .append(priceBandCategory)
                 .append(strokeNumber)
                 .append(hierarchyLevel8)
                 .append(colourCode)
@@ -608,6 +622,7 @@ public class Product {
                 .append("brandId", brandId)
                 .append("brandDesc", brandDesc)
                 .append("assortmentListType", assortmentListType)
+                .append("priceBandCategory", priceBandCategory)
                 .append("strokeNumber", strokeNumber)
                 .append("hierarchyLevel8", hierarchyLevel8)
                 .append("colourCode", colourCode)

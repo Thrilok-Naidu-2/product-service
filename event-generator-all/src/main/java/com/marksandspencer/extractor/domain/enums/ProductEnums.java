@@ -378,6 +378,7 @@ public class ProductEnums {
 		}
 	}
 
+
 	public enum Status {
 		ACTIVE("Active"),
 		INACTIVE("Inactive"),

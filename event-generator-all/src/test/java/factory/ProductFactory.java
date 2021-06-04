@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.domain.Size;
 import com.marksandspencer.extractor.domain.StoreDisplaySales;
 import com.marksandspencer.extractor.domain.Tax;
 import com.marksandspencer.extractor.domain.Version;
+import com.marksandspencer.extractor.domain.enums.PriceBandCategory;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.extractor.domain.event.ProductEvent;
 import com.marksandspencer.extractor.domain.kafka.Product;
@@ -84,6 +85,7 @@ public class ProductFactory {
         product.setOutletProduct("N");
         product.setOffset("50");
         product.setAssortmentListType(ProductEnums.AssortmentListType.FOODS);
+        product.setPriceBandCategory(PriceBandCategory.Z1);
         Barcodes barcodes = new Barcodes();
         barcodes.setUpc("09294639");
         product.setBarcodes(barcodes);
@@ -156,6 +158,7 @@ public class ProductFactory {
         product.setSize(size("", 1, "", 2));
         product.setLegacySize(legacySize(RANGE_CODE, 1, RANGE_CODE, 02));
         product.setAssortmentListType(ProductEnums.AssortmentListType.FOODS);
+        product.setPriceBandCategory(PriceBandCategory.Z1);
         Barcodes barcodes = new Barcodes();
         barcodes.setUpc("09294639");
         product.setBarcodes(barcodes);

@@ -249,6 +249,9 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Season")
         private List<Season> season;
 
+        @XStreamAlias("PriceBandCat")
+        private String priceBandCategory;
+
         @XStreamAlias("EcomExclDesc")
         private String ecomExclusiveIndicator;
 
@@ -528,6 +531,15 @@ public class I0016Message {
             this.assortmentListType = assortmentListType;
         }
 
+        public String getPriceBandCategory() {
+
+            return priceBandCategory;
+        }
+
+        public void setPriceBandCategory(final String priceBandCategory) {
+            this.priceBandCategory = priceBandCategory;
+        }
+
         public List<Bom> getBomList() {
             return bomList;
         }
@@ -559,6 +571,7 @@ public class I0016Message {
         public void setSeason(final List<Season> seasons) {
             this.season = seasons;
         }
+
 
         public String getBarcodeIndicator() {
             return barcodeIndicator;
