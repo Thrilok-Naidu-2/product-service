@@ -15,9 +15,6 @@
         },
         "assortmentListType": {
           "$ref": "../responses/product.schema.json#/definitions/product/definitions/assortmentListType"
-        },
-        "priceBandCategory": {
-          "$ref": "../responses/product.schema.json#/definitions/product/definitions/priceBandCategory"
         }
       },
       "required": [

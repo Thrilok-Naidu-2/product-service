@@ -45,6 +45,7 @@ public class I0016ValidateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
 		assertEquals(1, resultProductList.size());
+		assertTrue(getReportResponse(result), result.isSuccess());
 
 
 	}
