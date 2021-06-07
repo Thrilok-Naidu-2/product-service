@@ -15,12 +15,12 @@
         },
         "assortmentListType": {
           "$ref": "../responses/product.schema.json#/definitions/product/definitions/assortmentListType"
-        },
-        "required": [
-          "productId",
-          "lastUpdatedSource"
-        ]
-      }
+        }
+      },
+      "required": [
+        "productId",
+        "lastUpdatedSource"
+      ]
     }
   }
 }
