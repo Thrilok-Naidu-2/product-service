@@ -26,7 +26,6 @@ import com.marksandspencer.extractor.domain.StrokeDescription;
 import com.marksandspencer.extractor.domain.Supplier;
 import com.marksandspencer.extractor.domain.Tax;
 import com.marksandspencer.extractor.domain.Version;
-import com.marksandspencer.extractor.domain.enums.PriceBandCategory;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -145,7 +144,7 @@ public class Product {
 	private ProductEnums.AssortmentListType assortmentListType;
 
 	@JsonProperty
-	private PriceBandCategory priceBandCategory;
+	private String priceBandCategory;
 
 	@JsonProperty
 	private Boolean barcodeIndicator;
@@ -485,11 +484,11 @@ public class Product {
 		this.assortmentListType = assortmentListType;
 	}
 
-    public PriceBandCategory getPriceBandCategory() {
+    public String getPriceBandCategory() {
 		return priceBandCategory;
 	}
 
-	public void setPriceBandCategory(PriceBandCategory priceBandCategory) {
+	public void setPriceBandCategory(final String priceBandCategory) {
 		this.priceBandCategory = priceBandCategory;
 	}
 

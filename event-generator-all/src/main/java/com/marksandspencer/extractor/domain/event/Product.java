@@ -27,7 +27,6 @@ import com.marksandspencer.extractor.domain.StrokeDescription;
 import com.marksandspencer.extractor.domain.Supplier;
 import com.marksandspencer.extractor.domain.Tax;
 import com.marksandspencer.extractor.domain.Version;
-import com.marksandspencer.extractor.domain.enums.PriceBandCategory;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
@@ -82,7 +81,7 @@ public class Product {
     private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
-    private PriceBandCategory priceBandCategory;
+    private String priceBandCategory;
 
     @JsonProperty
     private String strokeNumber;
@@ -320,6 +319,14 @@ public class Product {
         this.strokeNumber = strokeNumber;
     }
 
+    public String getPriceBandCategory() {
+        return priceBandCategory;
+    }
+
+    public void setPriceBandCategory(final String priceBandCategory) {
+        this.priceBandCategory = priceBandCategory;
+    }
+
     public String getHierarchyLevel8() {
         return hierarchyLevel8;
     }
@@ -382,14 +389,6 @@ public class Product {
 
     public void setAssortmentListType(final ProductEnums.AssortmentListType assortmentListType) {
         this.assortmentListType = assortmentListType;
-    }
-
-    public PriceBandCategory getPriceBandCategory() {
-        return priceBandCategory;
-    }
-
-    public void setPriceBandCategory(PriceBandCategory priceBandCategory) {
-        this.priceBandCategory = priceBandCategory;
     }
 
     public Boolean isBarcodeIndicator() {

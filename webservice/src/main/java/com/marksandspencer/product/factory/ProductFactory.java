@@ -30,7 +30,6 @@ import com.marksandspencer.product.domain.wrappers.response.GroupList;
 import com.marksandspencer.product.domain.wrappers.response.ProductWithDeliveryDataList;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
 import com.marksandspencer.product.enums.HazardousMaterialDescriptionEnum;
-import com.marksandspencer.product.enums.PriceBandCategory;
 import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
@@ -47,6 +46,8 @@ public class ProductFactory {
 	private static final String DEFAULT_PRODUCT_ID = "1234";
 
 	private static final String DEFAULT_PRODUCT_ID_2 = "5678";
+
+	private static final String PRICE_BAND_CATEGORY = "Good";
 
 	private static final String COLOUR_CODE = "Y0";
 
@@ -104,6 +105,7 @@ public class ProductFactory {
 		barcodes_one.setUpc("06478637");
 		list_one.setBarcodes(barcodes_one);
 		list_one.setStrokeNumber("1137");
+		list_one.setPriceBandCategory("Good");
 		list_one.setColourCode(COLOUR_CODE);
 
 		final ProductListing list_two = new ProductListing();
@@ -293,7 +295,7 @@ public class ProductFactory {
 		product.setHierarchyLevel8("G10-1000T");
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
-		product.setPriceBandCategory(PriceBandCategory.Z1);
+		product.setPriceBandCategory("Good");
         product.setLastUpdatedSource(getFormattedTimestamp());
         final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
         consumerInformation.setAlcoholPercentage(0.0);

@@ -140,14 +140,8 @@
           ]
         },
         "priceBandCategory": {
-          "description": "Defines whether the product quality is Good, Better or Best. Mapping I0016/ArticleHeader/ProductQuality  Z1=Good, Z2=Better, Z3=Best",
-          "type": "string",
-          "enum": [
-            "Good",
-            "Better",
-            "Best",
-            "NotDefined"
-          ]
+          "description": "Price Band Category - the price band/allocation tier to which the article belongs e.g. Z1-Good,Z2-Better,Z3-Best. Mapped from I0016/ArticleHeader/Article/Price_Band field",
+          "type": "string"
         },
         "status": {
           "type": "string",

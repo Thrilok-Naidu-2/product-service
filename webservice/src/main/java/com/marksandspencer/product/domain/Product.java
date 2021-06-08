@@ -7,7 +7,6 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.product.domain.ProductEnums.ProductType;
-import com.marksandspencer.product.enums.PriceBandCategory;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
@@ -131,7 +130,7 @@ public class Product {
     private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
-    private PriceBandCategory priceBandCategory;
+    private String priceBandCategory;
 
     @JsonProperty
     private String strokeNumber;
@@ -428,11 +427,11 @@ public class Product {
         this.assortmentListType = assortmentListType;
     }
 
-    public PriceBandCategory getPriceBandCategory() {
+    public String getPriceBandCategory() {
         return priceBandCategory;
     }
 
-    public void setPriceBandCategory(final PriceBandCategory priceBandCategory) {
+    public void setPriceBandCategory( final String priceBandCategory) {
         this.priceBandCategory = priceBandCategory;
     }
 
@@ -699,7 +698,7 @@ public class Product {
                 .append("brandId", brandId)
                 .append("brandDesc", brandDesc)
                 .append("assortmentListType", assortmentListType)
-                .append("priceBandCat", priceBandCategory)
+                .append("priceBandCategory", priceBandCategory)
                 .append("strokeNumber", strokeNumber)
                 .append("hierarchyLevel8", hierarchyLevel8)
                 .append("colourCode", colourCode)
@@ -712,7 +711,7 @@ public class Product {
                 .append("ecomExclusive", ecomExclusive)
                 .append("season", season)
                 .append("productLife", productLife)
-                .append("priceBandCat", priceBandCategory)
+                .append("priceBandCatefory", priceBandCategory)
                 .append("demandPlanning", demandPlanning)
                 .append("version", version)
                 .append("groups", groups)
