@@ -338,10 +338,6 @@
 					],
 					"additionalProperties": false
 				},
-				"priceBandCategory": {
-					"description": "Price Band Category - the price band/allocation tier to which the article belongs e.g. Z1-Good,Z2-Better,Z3-Best. Mapped from I0016/ArticleHeader/Article/Price_Band field",
-					"type": "string"
-				},
 				"size": {
 					"description": "Size - used to define clothes product structure: Stroke, colour, size.  If no primary size exists drop this segment",
 					"type": "object",

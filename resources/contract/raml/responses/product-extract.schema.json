@@ -139,16 +139,6 @@
             "NotDefined"
           ]
         },
-        "priceBandCategory": {
-          "description": "Defines whether the Product Quality is Good,Better,Best. Used to filter. Mapping I0016/ArticleHeader/ProductQuality. Z1 = Good , Z2 = Better , Z3=Best",
-          "type": "string",
-          "enum": [
-            "Good",
-            "Better",
-            "Best",
-            "NotDefined"
-          ]
-        },
         "status": {
           "type": "string",
           "description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus",
@@ -600,10 +590,6 @@
             "comparativePricing": {
               "type": "object",
               "properties": {
-                "value": {
-                  "description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/CompPriceUnit",
-                  "type": "number"
-                },
                 "unitsOfComparison": {
                   "description": "3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (ISO Unit Of Measure 2 Code A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
                   "type": "string"
@@ -1188,9 +1174,6 @@
         "assortmentListType": {
           "$ref": "#/definitions/product/definitions/assortmentListType"
         },
-        "priceBandCategory": {
-          "$ref": "#/definitions/product/definitions/priceBandCategory"
-        },
         "status": {
           "$ref": "#/definitions/product/definitions/status"
         },
@@ -1292,7 +1275,6 @@
         "parentProductId",
         "productType",
         "assortmentListType",
-        "priceBandCategory",
         "productDescriptions",
         "merchandiseCat",
         "hierarchyLevel8",

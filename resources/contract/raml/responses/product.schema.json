@@ -139,16 +139,6 @@
             "NotDefined"
           ]
         },
-        "priceBandCategory": {
-          "description": "Defines whether the product quality is Good, Better or Best. Mapping I0016/ArticleHeader/ProductQuality  Z1=Good, Z2=Better, Z3=Best",
-          "type": "string",
-          "enum": [
-            "Good",
-            "Better",
-            "Best",
-            "NotDefined"
-          ]
-        },
         "status": {
           "type": "string",
           "description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus",
@@ -1151,9 +1141,6 @@
         },
         "assortmentListType": {
           "$ref": "#/definitions/product/definitions/assortmentListType"
-        },
-        "priceBandCategory": {
-          "$ref": "#/definitions/product/definitions/priceBandCategory"
         },
         "status": {
           "$ref": "#/definitions/product/definitions/status"
