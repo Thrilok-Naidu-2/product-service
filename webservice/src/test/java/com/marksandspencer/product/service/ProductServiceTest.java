@@ -238,7 +238,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductListingWhenUpdatedFromDateIsNull() {
 		defaultProduct.setLastUpdatedSource(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE));
-		defaultProduct.setAssortmentListType(ProductEnums.AssortmentListType.fromValue(ASSORTMENT_LIST_TYPE));
+		defaultProduct.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
 		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(defaultProduct));
 		when(productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(
 				Optional.empty(),
@@ -266,7 +266,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductListingWhenUpdatedToDateIsNull() {
 		defaultProduct.setLastUpdatedSource(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE));
-		defaultProduct.setAssortmentListType(ProductEnums.AssortmentListType.fromValue(ASSORTMENT_LIST_TYPE));
+		defaultProduct.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
 		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(defaultProduct));
 		when(productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(
 				Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_FROM_ISO_DATE)),
@@ -328,7 +328,7 @@ public class ProductServiceTest {
 	@Test
 	public void shouldGetProductListingWhenAllOptionalParametersAreProvided() {
 		defaultProduct.setLastUpdatedSource(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE));
-		defaultProduct.setAssortmentListType(ProductEnums.AssortmentListType.fromValue(ASSORTMENT_LIST_TYPE));
+		defaultProduct.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
 		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(defaultProduct));
 		when(productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(
 				Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_FROM_ISO_DATE)),
@@ -350,7 +350,7 @@ public class ProductServiceTest {
 	public void shouldGetProductListingWhenDateTimeIsProvidedInLastUpdatedDate() {
 
 		defaultProduct.setLastUpdatedSource(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE));
-		defaultProduct.setAssortmentListType(ProductEnums.AssortmentListType.fromValue(ASSORTMENT_LIST_TYPE));
+		defaultProduct.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
 		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(defaultProduct));
 		when(productRepository.listProductsByLastUpdatedSourceAndAssortmentListType(
 				Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE)),
@@ -504,7 +504,7 @@ public class ProductServiceTest {
 	}
 
 	@Test
-  public void shouldGetProductByProductIdWithSupplyChainType() {
+	public void shouldGetProductByProductIdWithSupplyChainType() {
 		when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultProduct);
 		final Product product = productService.getProductByProductId(PRODUCT_ID);
 		assertEquals("F02", product.getProperties().getSupplyChainType());

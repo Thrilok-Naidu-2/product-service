@@ -502,7 +502,7 @@ public class Product {
         return priceBandCategory;
     }
 
-    public void setPriceBandCategory(PriceBandCategory priceBandCategory) {
+    public void setPriceBandCategory(final PriceBandCategory priceBandCategory) {
         this.priceBandCategory = priceBandCategory;
     }
 

@@ -428,7 +428,9 @@ public class Product {
         this.assortmentListType = assortmentListType;
     }
 
-    public PriceBandCategory getPriceBandCategory() { return priceBandCategory; }
+    public PriceBandCategory getPriceBandCategory() {
+        return priceBandCategory;
+    }
 
     public void setPriceBandCategory(final PriceBandCategory priceBandCategory) {
         this.priceBandCategory = priceBandCategory;
