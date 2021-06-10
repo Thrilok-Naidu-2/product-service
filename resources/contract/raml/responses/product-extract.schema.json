@@ -596,7 +596,10 @@
                 }
               }
             }
-          },
+        },
+          "value": {
+          "description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/CompPriceUnit",
+          "type": "number",
           "required": [
             "version"
           ]
