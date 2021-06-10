@@ -37,8 +37,8 @@
 			"type": "string"
 		},
 		"data": {
-			"type": "object",
 			"description": "The event payload.",
+			"type": "object",
 			"properties": {
 				"productId": {
 					"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG, L) Mapping I0016/ArticleHeader/Article/ArticleNo",
@@ -65,8 +65,8 @@
 					"type": "string"
 				},
 				"merchandiseCat": {
-					"type": "string",
 					"description": "Defines the Merchandise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now",
+					"type": "string",
 					"maxLength": 12
 				},
 				"productType": {
@@ -190,7 +190,6 @@
 					"description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
 					"type": "object",
 					"properties": {
-
 						"shortCode": {
 							"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
 							"type": "array",
@@ -220,7 +219,6 @@
 								"maxLength": 8
 							}
 						},
-
 						"upc": {
 							"description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.",
 							"type": "array",
@@ -258,17 +256,17 @@
 					"type": "boolean"
 				},
 				"hierarchyLevel8": {
-					"type": "string",
-					"description": "Link to the product hierarchy node at the product hierarchy level 8. Mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyID = MS and HierarchyLevel = 8"
+					"description": "Link to the product hierarchy node at the product hierarchy level 8. Mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyID = MS and HierarchyLevel = 8",
+					"type": "string"
 				},
 				"colourCode": {
-					"type": "string",
 					"description": "Colour code ID. Mapping I0016/ArticleHeader/Article/ColourCode",
+					"type": "string",
 					"maxLength": 18
 				},
 				"colourDesc": {
-					"type": "string",
 					"description": "Colour Definition. TACTICAL mapping Mapping I0016/ArticleHeader/Article/ColourDesc",
+					"type": "string",
 					"maxLength": 40
 				},
 				"ecomExclusive": {
@@ -339,6 +337,10 @@
 						"year"
 					],
 					"additionalProperties": false
+				},
+				"priceBandCategory": {
+					"description": "Price Band Category - the price band/allocation tier to which the article belongs e.g. Z1-Good,Z2-Better,Z3-Best. Mapped from I0016/ArticleHeader/Article/Price_Band field",
+					"type": "string"
 				},
 				"size": {
 					"description": "Size - used to define clothes product structure: Stroke, colour, size.  If no primary size exists drop this segment",
@@ -1108,8 +1110,6 @@
 						}
 					}
 				},
-
-
 				"pack": {
 					"description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs LITRE, KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted",
 					"type": "array",
@@ -1128,15 +1128,15 @@
 			},
 			"required": [
 				"productId",
-				"lastUpdatedSource",
 				"productCategory",
 				"parentProductId",
-				"productType",
-				"assortmentListType",
-				"productDescriptions",
 				"merchandiseCat",
-				"hierarchyLevel8",
+				"productType",
+				"productDescriptions",
+				"assortmentListType",
 				"status",
+				"hierarchyLevel8",
+				"lastUpdatedSource",
 				"tax",
 				"hierarchies"
 			],
