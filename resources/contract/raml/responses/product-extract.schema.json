@@ -590,16 +590,17 @@
             "comparativePricing": {
               "type": "object",
               "properties": {
+                "value": {
+                  "description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/CompPriceUnit",
+                  "type": "number"
+                },
                 "unitsOfComparison": {
                   "description": "3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (ISO Unit Of Measure 2 Code A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
                   "type": "string"
                 }
               }
             }
-        },
-          "value": {
-          "description": "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/CompPriceUnit",
-          "type": "number",
+          },
           "required": [
             "version"
           ]
