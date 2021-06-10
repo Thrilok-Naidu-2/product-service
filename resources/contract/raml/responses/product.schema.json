@@ -139,8 +139,8 @@
             "NotDefined"
           ]
         },
-        "priceBandCategory": {
-          "description": "Price Band Category - the price band/allocation tier to which the article belongs e.g. Z1-Good,Z2-Better,Z3-Best. Mapped from I0016/ArticleHeader/Article/Price_Band field",
+        "priceBandCategoryDesc": {
+          "description": "Price Band Category Description is the Price Band / Allocation to which the article belongs to - Good, Better , Best. Mapped from I016/ArticleHeader/Article/PriceBandCatDesc",
           "type": "string"
         },
         "status": {
@@ -1146,8 +1146,8 @@
         "assortmentListType": {
           "$ref": "#/definitions/product/definitions/assortmentListType"
         },
-        "priceBandCategory": {
-          "$ref": "#/definitions/product/definitions/priceBandCategory"
+        "priceBandCategoryDesc": {
+          "$ref": "#/definitions/product/definitions/priceBandCategoryDesc"
         },
         "status": {
           "$ref": "#/definitions/product/definitions/status"

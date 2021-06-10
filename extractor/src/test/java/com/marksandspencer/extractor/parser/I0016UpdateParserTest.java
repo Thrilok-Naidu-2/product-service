@@ -21,7 +21,6 @@ import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
-import com.marksandspencer.extractor.enums.PriceBandCategory;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -297,10 +296,10 @@ public class I0016UpdateParserTest {
 	}
 
 	@Test
-	public void getPriceBandCategory() {
+	public void getPriceBandCategoryDesc() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
-		assertThat(resultProductList.get(0).getPriceBandCategory(), is(PriceBandCategory.Z1));
+		assertEquals(resultProductList.get(0).getPriceBandCategoryDesc(), "Good");
 
 	}
 

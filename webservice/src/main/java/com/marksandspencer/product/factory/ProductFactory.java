@@ -105,7 +105,7 @@ public class ProductFactory {
 		barcodes_one.setUpc("06478637");
 		list_one.setBarcodes(barcodes_one);
 		list_one.setStrokeNumber("1137");
-		list_one.setPriceBandCategory("Good");
+		list_one.setPriceBandCategoryDesc("Good");
 		list_one.setColourCode(COLOUR_CODE);
 
 		final ProductListing list_two = new ProductListing();
@@ -295,7 +295,7 @@ public class ProductFactory {
 		product.setHierarchyLevel8("G10-1000T");
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
-		product.setPriceBandCategory("Good");
+		product.setPriceBandCategoryDesc("Good");
         product.setLastUpdatedSource(getFormattedTimestamp());
         final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
         consumerInformation.setAlcoholPercentage(0.0);

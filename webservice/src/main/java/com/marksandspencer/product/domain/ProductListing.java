@@ -26,7 +26,7 @@ import java.util.List;
         "barcodes",
         "strokeNumber",
         "colourCode",
-        "priceBandCategory",
+        "priceBandCategoryDesc",
         "assortmentListType",
         "status"
         })
@@ -37,7 +37,7 @@ public class ProductListing {
 	private String productId;
 
 	@JsonProperty
-    private String priceBandCategory;
+    private String priceBandCategoryDesc;
 
 	@JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -76,7 +76,7 @@ public class ProductListing {
         this.barcodes = product.getBarcodes();
         this.strokeNumber = product.getStrokeNumber();
         this.colourCode = product.getColourCode();
-        this.priceBandCategory = product.getPriceBandCategory();
+        this.priceBandCategoryDesc = product.getPriceBandCategoryDesc();
     }
 
     public String getProductId() {
@@ -135,12 +135,12 @@ public class ProductListing {
         this.colourCode = colourCode;
     }
 
-    public String getPriceBandCategory() {
-        return priceBandCategory;
+    public String getPriceBandCategoryDesc() {
+        return priceBandCategoryDesc;
     }
 
-    public void setPriceBandCategory(final String priceBandCategory) {
-        this.priceBandCategory = priceBandCategory ;
+    public void setPriceBandCategoryDesc(final String priceBandCategoryDesc) {
+        this.priceBandCategoryDesc = priceBandCategoryDesc ;
     }
 
     @Override
@@ -163,7 +163,7 @@ public class ProductListing {
                 .append(barcodes, that.barcodes)
                 .append(strokeNumber, that.strokeNumber)
                 .append(colourCode, that.colourCode)
-                .append(priceBandCategory, that.priceBandCategory)
+                .append(priceBandCategoryDesc, that.priceBandCategoryDesc)
                 .isEquals();
     }
 
@@ -177,7 +177,7 @@ public class ProductListing {
                 .append(barcodes)
                 .append(strokeNumber)
                 .append(colourCode)
-                .append(priceBandCategory)
+                .append(priceBandCategoryDesc)
                 .toHashCode();
     }
 
@@ -191,7 +191,7 @@ public class ProductListing {
                 + ", barcodes='" + barcodes + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", colourCode='" + colourCode + '\''
-                + ", priceBandCategory='" + priceBandCategory + '\''
+                + ", priceBandCategoryDesc='" + priceBandCategoryDesc + '\''
                 + '}';
     }
 }
