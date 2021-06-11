@@ -41,6 +41,9 @@
         "assortmentListType": {
           "$ref": "product.schema.json#/definitions/product/definitions/assortmentListType"
         },
+        "priceBandCategoryDesc": {
+          "$ref": "product.schema.json#/definitions/product/definitions/priceBandCategoryDesc"
+        },
         "status": {
           "$ref": "product.schema.json#/definitions/product/definitions/status"
         },

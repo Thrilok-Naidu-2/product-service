@@ -139,6 +139,10 @@
             "NotDefined"
           ]
         },
+        "priceBandCategoryDesc": {
+          "description": "Price Band Category Description is the Price Band / Allocation to which the article belongs to - Good, Better , Best. Mapped from I016/ArticleHeader/Article/PriceBandCatDesc",
+          "type": "string"
+        },
         "status": {
           "type": "string",
           "description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus",
@@ -1177,6 +1181,9 @@
         },
         "assortmentListType": {
           "$ref": "#/definitions/product/definitions/assortmentListType"
+        },
+        "priceBandCategoryDesc": {
+          "$ref": "#/definitions/product/definitions/priceBandCategoryDesc"
         },
         "status": {
           "$ref": "#/definitions/product/definitions/status"

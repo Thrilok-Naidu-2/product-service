@@ -29,7 +29,6 @@ import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
-import com.marksandspencer.extractor.enums.PriceBandCategory;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
@@ -285,17 +284,17 @@ public class I0016UpdateParser {
         return mappedOrderType != null ? mappedOrderType : OrderType.NOT_DEFINED;
     }
 
-	/**
-	 * Create storeDisplaySales object. Try to add hospStkMoveType.
-	 * Parse display method.
-	 * If there is a value, set it and then attempt to find values for coupon and service warranty.
-	 *
-	 * @param message
-	 * 		needed for hospStk value.
-	 * @param article
-	 * 		contains the raw values for store display sales attributes.
-	 * @return empty object or populated object
-	 */
+    /**
+     * Create storeDisplaySales object. Try to add hospStkMoveType.
+     * Parse display method.
+     * If there is a value, set it and then attempt to find values for coupon and service warranty.
+     *
+     * @param message
+     * 		needed for hospStk value.
+     * @param article
+     * 		contains the raw values for store display sales attributes.
+     * @return empty object or populated object
+     */
     private StoreDisplaySales createStoreDisplaySales(final I0016Message message, final I0016Message.Article article) {
 
         final StoreDisplaySales storeDisplaySales = new StoreDisplaySales();
@@ -419,6 +418,7 @@ public class I0016UpdateParser {
         product.setLegacyProductId(fetchLegacyProductId(article));
         product.setBrandId(trimField(article.getBrandId()));
         product.setBrandDesc(trimField(article.getBrandDesc()));
+        product.setPriceBandCategoryDesc(trimField(article.getPriceBandCategoryDesc()));
 
         if (isNotBlank(article.getTotalShelfLife())) {
             product.setProductLife(createProductLife(article));
@@ -439,7 +439,6 @@ public class I0016UpdateParser {
         product.setProductCategory(parseProductCategory(article.getArticleCategory()));
         product.setParentProductId((String) commonUtils.requiredFieldConversion(articleHeader.getParentArticleNo(), "ParentArticleNo"));
         product.setProductType(parseProductType(articleHeader.getArticleType()));
-        product.setPriceBandCategory(parsePriceBandCategory(article.getPriceBandCategory()));
         product.setAssortmentListType(ParserUtils.parseAssortmentListType(article.getAssortmentListType()));
         MDC.put(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE, product.getAssortmentListType().toString());
         product.setProductDescriptions(createProductDescriptions(article));
@@ -468,19 +467,19 @@ public class I0016UpdateParser {
     }
 
     private Instant getLastUpdatedSource(final I0016Message i0016Message) {
-		String createdAt = i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null;
-		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedAt", Instant.class);
-	}
+        String createdAt = i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null;
+        return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedAt", Instant.class);
+    }
 
-	private String getSourceTransactionId(final I0016Message i0016Message) {
-		String sourceTransactionId = i0016Message.getHeader() != null && i0016Message.getHeader().getIntegrationExtension() != null ? i0016Message.getHeader().getIntegrationExtension().getiDocNum() : null;
-		return (String) commonUtils.requiredFieldConversion(sourceTransactionId, "IDocNum");
-	}
+    private String getSourceTransactionId(final I0016Message i0016Message) {
+        String sourceTransactionId = i0016Message.getHeader() != null && i0016Message.getHeader().getIntegrationExtension() != null ? i0016Message.getHeader().getIntegrationExtension().getiDocNum() : null;
+        return (String) commonUtils.requiredFieldConversion(sourceTransactionId, "IDocNum");
+    }
 
-	private String getMessageId(final I0016Message i0016Message) {
-		String messageId = i0016Message.getHeader() != null ? i0016Message.getHeader().getMessageId() : null;
-		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
-	}
+    private String getMessageId(final I0016Message i0016Message) {
+        String messageId = i0016Message.getHeader() != null ? i0016Message.getHeader().getMessageId() : null;
+        return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
+    }
 
     /**
      * Product Category is a required attribute so we want to set a default value and log if it is missing.
@@ -499,12 +498,7 @@ public class I0016UpdateParser {
         return ProductConstants.productCategoryMap.get(articleCategory);
     }
 
-    private PriceBandCategory parsePriceBandCategory(final String priceBandCategory) {
-        if (StringUtils.isBlank(priceBandCategory) || ProductConstants.priceBandCatMap.get(priceBandCategory) == null) {
-            return PriceBandCategory.NOT_DEFINED;
-        }
-        return ProductConstants.priceBandCatMap.get(priceBandCategory);
-    }
+
     /**
      * Product Type is a required attribute so we want to set a default value and log if it is missing.
      *
@@ -611,31 +605,31 @@ public class I0016UpdateParser {
      * @return null if no valid country else create object
      */
     private Product.DemandPlanning createProductDemandPlanning(final I0016Message.Site demandPlanning) {
-    	Product.DemandPlanning productDemandPlanning = null;
+        Product.DemandPlanning productDemandPlanning = null;
         LocalDate activateDate = null;
         LocalDate orderStartDate = null;
         LocalDate orderEndDate = null;
 
-    	// country is valid if begins with Z1
+        // country is valid if begins with Z1
         if (demandPlanning.getCountry().startsWith(ProductConstants.VALID_SITE_PREFIX)) {
             String countryCode = (String) commonUtils.requiredShortFieldConversion(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()), "Site/Site");
             ProductEnums.DemandPlanningStatus demandPlanningStatus = parseDpStatus(demandPlanning.getStatus());
             String salesProfile = isNotBlank(demandPlanning.getSalesProfile()) ? demandPlanning.getSalesProfile() : null;
             String salesProfileDesc = isNotBlank(demandPlanning.getSalesProfileDesc()) ? demandPlanning.getSalesProfileDesc() : null;
 
-	        // Only set a date value if there is a valid date from XML.
-	        if (isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
+            // Only set a date value if there is a valid date from XML.
+            if (isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
                 activateDate = formatDate(demandPlanning.getActivationDate());
-	        }
-	        if (isNotBlank(demandPlanning.getOrderStartDate()) && !demandPlanning.getOrderStartDate().matches("^0*$")) {
-	            orderStartDate = formatDate(demandPlanning.getOrderStartDate());
+            }
+            if (isNotBlank(demandPlanning.getOrderStartDate()) && !demandPlanning.getOrderStartDate().matches("^0*$")) {
+                orderStartDate = formatDate(demandPlanning.getOrderStartDate());
             }
 
             if (isNotBlank(demandPlanning.getOrderEndDate()) && !demandPlanning.getOrderEndDate().matches("^0*$")) {
                 orderEndDate = formatDate(demandPlanning.getOrderEndDate());
             }
 
-	        //If countryCode is ND along with all other invalid values then will not create demand planning object
+            //If countryCode is ND along with all other invalid values then will not create demand planning object
             if (!(countryCode.equals(LoggingConstants.STRING_SHORT_NOT_DEFINED) && (demandPlanningStatus == null || demandPlanningStatus.equals(ProductEnums.DemandPlanningStatus.NOT_DEFINED)) && activateDate == null && salesProfile == null && salesProfileDesc == null)) {
                 productDemandPlanning = new Product.DemandPlanning();
                 productDemandPlanning.setCountry(countryCode);
@@ -778,15 +772,15 @@ public class I0016UpdateParser {
                 for (final I0016Message.Uom uom : article.getUomList()) {
                     if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
 
-						final Version version = new Version();
-						version.setDepth(uom.getLength());
-						version.setHeight(uom.getHeight());
-						version.setWidth(uom.getWidth());
-						version.setUnitsOfDimension(uom.getUoDiso());
-						version.setVolume(uom.getVolume());
-						version.setUnitsOfVolume(uom.getVolumeUoMiso());
-						version.setGrossWeight(uom.getGrossWeight());
-						version.setUnitsOfWeight(uom.getWeightUoMiso());
+                        final Version version = new Version();
+                        version.setDepth(uom.getLength());
+                        version.setHeight(uom.getHeight());
+                        version.setWidth(uom.getWidth());
+                        version.setUnitsOfDimension(uom.getUoDiso());
+                        version.setVolume(uom.getVolume());
+                        version.setUnitsOfVolume(uom.getVolumeUoMiso());
+                        version.setGrossWeight(uom.getGrossWeight());
+                        version.setUnitsOfWeight(uom.getWeightUoMiso());
 
                         final Version.Barcodes barcodes = new Version.Barcodes();
                         final List<String> shortCode = new ArrayList<>();
@@ -808,31 +802,31 @@ public class I0016UpdateParser {
 
                         comparativePricing.setValue(convertToDouble(trimField(article.getCompPriceUnit())));
 
-						comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
-						version.setComparativePricing(comparativePricing);
-						setFoodsUnitWeight(article, version, versions);
+                        comparativePricing.setUnitsOfComparison(article.getContentUnitISO());
+                        version.setComparativePricing(comparativePricing);
+                        setFoodsUnitWeight(article, version, versions);
 
-					}
-				}
-			}
-		}
-		return versions;
-	}
+                    }
+                }
+            }
+        }
+        return versions;
+    }
 
-	private void setFoodsUnitWeight(final I0016Message.Article article, Version version, List<Version> versions) {
-		int versionId = 0;
-		List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<>();
+    private void setFoodsUnitWeight(final I0016Message.Article article, Version version, List<Version> versions) {
+        int versionId = 0;
+        List<I0016Message.FoodsUnitWeight> foodsUnitWeights = new ArrayList<>();
 
-		if (article.getFoodsUnitWeight() != null && !article.getFoodsUnitWeight().isEmpty() && checkIsSiteBlankPresent(article)) {
+        if (article.getFoodsUnitWeight() != null && !article.getFoodsUnitWeight().isEmpty() && checkIsSiteBlankPresent(article)) {
             article.getFoodsUnitWeight().stream().forEach(foodsUnitWeight -> {
-				if (((foodsUnitWeight.getSite().isEmpty()) || (isBlank(foodsUnitWeight.getSite())))) {
-					if (!checkFoodUnitWeightExistForStartDate(foodsUnitWeights, foodsUnitWeight.getStartDate())) {
-						foodsUnitWeights.add(foodsUnitWeight);
-					} else {
-						logger.warn("Product which has duplicate startdate for the site blank" + " " + article.getArticleNo());
-					}
-				}
-			});
+                if (((foodsUnitWeight.getSite().isEmpty()) || (isBlank(foodsUnitWeight.getSite())))) {
+                    if (!checkFoodUnitWeightExistForStartDate(foodsUnitWeights, foodsUnitWeight.getStartDate())) {
+                        foodsUnitWeights.add(foodsUnitWeight);
+                    } else {
+                        logger.warn("Product which has duplicate startdate for the site blank" + " " + article.getArticleNo());
+                    }
+                }
+            });
 
             if (!(foodsUnitWeights.isEmpty())) {
 
@@ -875,14 +869,14 @@ public class I0016UpdateParser {
             }
 
 
-		} else {
-			version.setVersion(versionId);
-			versions.add(version);
-		}
+        } else {
+            version.setVersion(versionId);
+            versions.add(version);
+        }
 
-	}
+    }
 
-	private boolean findCurrentDateVersion(I0016Message.FoodsUnitWeight foodsUnitWeight) {
+    private boolean findCurrentDateVersion(I0016Message.FoodsUnitWeight foodsUnitWeight) {
 
         if (((LocalDate.now().isAfter(formatDate(foodsUnitWeight.getStartDate()))) && (LocalDate.now().isBefore(formatDate(foodsUnitWeight.getEndDate()))))
                 || (LocalDate.now().isEqual(formatDate(foodsUnitWeight.getStartDate()))) || (LocalDate.now().isEqual(formatDate(foodsUnitWeight.getEndDate()))) ) {
@@ -901,15 +895,15 @@ public class I0016UpdateParser {
                 .isPresent();
     }
 
-	private boolean checkFoodUnitWeightExistForStartDate(List<I0016Message.FoodsUnitWeight> foodsUnitWeights, String startDate) {
+    private boolean checkFoodUnitWeightExistForStartDate(List<I0016Message.FoodsUnitWeight> foodsUnitWeights, String startDate) {
 
-		return foodsUnitWeights.size() > 0 && foodsUnitWeights
-				.stream()
-				.filter(foodsUnitWeight -> foodsUnitWeight.getStartDate().equals(startDate))
-				.findFirst()
-				.isPresent();
+        return foodsUnitWeights.size() > 0 && foodsUnitWeights
+                .stream()
+                .filter(foodsUnitWeight -> foodsUnitWeight.getStartDate().equals(startDate))
+                .findFirst()
+                .isPresent();
 
-	}
+    }
 
     private List<Tax.SplitTaxRate> extractSplitRateTax(final List<I0016Message.SplitRateTax> i0016SplitRateTaxList) {
         List<Tax.SplitTaxRate> splitTaxRateList = null;

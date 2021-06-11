@@ -27,7 +27,6 @@ import com.marksandspencer.extractor.domain.StrokeDescription;
 import com.marksandspencer.extractor.domain.Supplier;
 import com.marksandspencer.extractor.domain.Tax;
 import com.marksandspencer.extractor.domain.Version;
-import com.marksandspencer.extractor.domain.enums.PriceBandCategory;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
@@ -82,7 +81,7 @@ public class Product {
     private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
-    private PriceBandCategory priceBandCategory;
+    private String priceBandCategoryDesc;
 
     @JsonProperty
     private String strokeNumber;
@@ -320,6 +319,14 @@ public class Product {
         this.strokeNumber = strokeNumber;
     }
 
+    public String getPriceBandCategoryDesc() {
+        return priceBandCategoryDesc;
+    }
+
+    public void setPriceBandCategoryDesc(final String priceBandCategoryDesc) {
+        this.priceBandCategoryDesc = priceBandCategoryDesc;
+    }
+
     public String getHierarchyLevel8() {
         return hierarchyLevel8;
     }
@@ -382,14 +389,6 @@ public class Product {
 
     public void setAssortmentListType(final ProductEnums.AssortmentListType assortmentListType) {
         this.assortmentListType = assortmentListType;
-    }
-
-    public PriceBandCategory getPriceBandCategory() {
-        return priceBandCategory;
-    }
-
-    public void setPriceBandCategory(PriceBandCategory priceBandCategory) {
-        this.priceBandCategory = priceBandCategory;
     }
 
     public Boolean isBarcodeIndicator() {
@@ -530,7 +529,7 @@ public class Product {
                 .append(brandId, product.brandId)
                 .append(brandDesc, product.brandDesc)
                 .append(assortmentListType, product.assortmentListType)
-                .append(priceBandCategory, product.priceBandCategory)
+                .append(priceBandCategoryDesc, product.priceBandCategoryDesc)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
@@ -575,7 +574,7 @@ public class Product {
                 .append(brandId)
                 .append(brandDesc)
                 .append(assortmentListType)
-                .append(priceBandCategory)
+                .append(priceBandCategoryDesc)
                 .append(strokeNumber)
                 .append(hierarchyLevel8)
                 .append(colourCode)
@@ -622,7 +621,7 @@ public class Product {
                 .append("brandId", brandId)
                 .append("brandDesc", brandDesc)
                 .append("assortmentListType", assortmentListType)
-                .append("priceBandCategory", priceBandCategory)
+                .append("priceBandCategoryDesc", priceBandCategoryDesc)
                 .append("strokeNumber", strokeNumber)
                 .append("hierarchyLevel8", hierarchyLevel8)
                 .append("colourCode", colourCode)

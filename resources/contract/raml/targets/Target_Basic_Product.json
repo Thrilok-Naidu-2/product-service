@@ -1,7 +1,7 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services 05/10/2020 - V 1.1 Included 2 new fields Brand ID and Brand Description of Product V1.2 16/10/2020 Tariff Code segment is added as part of Brexit 19/10/2020 REMOVED ARTICLE from tariff segment, moved tariff segment within customs,changed recordtype and record description as enum fields, 21/10/2020 removed RecordType field as it doesnot carry relevant info, only recordTypeDescription is required ,02/11/2020 changed RecordTypeDescription's enum value as ExciseDutyCode instead of ExciseDuty 04/11/2020 V1.3 Tariff Start date and end date format is changed to string Pattern YYYY-MM-DD V1.31 10/05/2021 Added PriceBandCategory field V1.4 07/06/2021 Changes done to match API console - Fields ConsumerInformation, barcodes , ProductDescription,Size , Season ",
-		"type": "object",
+	"description": "This is the basic product. It contains only strategic attributes, however as service and domain definitions mature this may become an assembled contract of multiple smaller services 05/10/2020 - V 1.1 Included 2 new fields Brand ID and Brand Description of Product V1.2 16/10/2020 Tariff Code segment is added as part of Brexit 19/10/2020 REMOVED ARTICLE from tariff segment, moved tariff segment within customs,changed recordtype and record description as enum fields, 21/10/2020 removed RecordType field as it doesnot carry relevant info, only recordTypeDescription is required ,02/11/2020 changed RecordTypeDescription's enum value as ExciseDutyCode instead of ExciseDuty 04/11/2020 V1.3 Tariff Start date and end date format is changed to string Pattern YYYY-MM-DD V1.31 10/05/2021 Added PriceBandCategory field V1.4 07/06/2021 Changes done to match API console - Fields ConsumerInformation, barcodes , ProductDescription,Size , Season. V1.41 10/06/2021 Removed priceBandCategory and added priceBandCategoryDesc",
+	"type": "object",
 	"properties": {
 		"productId": {
 			"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG, L) Mapping I0016/ArticleHeader/Article/ArticleNo",
@@ -301,8 +301,8 @@
 			],
 			"additionalProperties": false
 		},
-		"priceBandCategory": {
-			"description": "Price Band Category - the price band/allocation tier to which the article belongs e.g. Z1-Good,Z2-Better,Z3-Best. Mapped from I0016/ArticleHeader/Article/Price_Band field",
+		"priceBandCategoryDesc": {
+			"description": "Price Band Category Description is the Price Band / Allocation to which the article belongs to - Good, Better , Best. Mapped from I016/ArticleHeader/Article/PriceBandCatDesc",
 			"type": "string"
 		},
 		"size": {

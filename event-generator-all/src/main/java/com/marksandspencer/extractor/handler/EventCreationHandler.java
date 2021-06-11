@@ -102,7 +102,7 @@ public class EventCreationHandler {
         fullProduct.setBrandId(product.getBrandId());
         fullProduct.setBrandDesc(product.getBrandDesc());
         fullProduct.setAssortmentListType(product.getAssortmentListType());
-        fullProduct.setPriceBandCategory(product.getPriceBandCategory());
+        fullProduct.setPriceBandCategoryDesc(product.getPriceBandCategoryDesc());
         fullProduct.setStrokeNumber(product.getStrokeNumber());
         fullProduct.setHierarchyLevel8(product.getHierarchyLevel8());
         fullProduct.setColourCode(product.getColourCode());

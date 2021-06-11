@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
-import com.marksandspencer.extractor.enums.PriceBandCategory;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import java.util.ArrayList;
@@ -25,8 +24,6 @@ public class ProductConstants {
     public static final Map<String, ProductGroups.OrderType> orderTypeMap;
 
     public static final Map<String, ProductEnums.AssortmentListType> assortmentListTypeMap;
-
-    public static final Map<String, PriceBandCategory> priceBandCatMap;
 
     public static final Map<String, String> iso2DigitCountryCodeMap;
 
@@ -164,12 +161,6 @@ public class ProductConstants {
         assortmentListTypes.put("B", ProductEnums.AssortmentListType.FOODS);
         assortmentListTypes.put("C", ProductEnums.AssortmentListType.OUTLET);
         assortmentListTypeMap = Collections.unmodifiableMap(assortmentListTypes);
-
-        final Map<String, PriceBandCategory> priceBandCategoryHashMapMap = new HashMap<>();
-        priceBandCategoryHashMapMap.put("Z1", PriceBandCategory.Z1);
-        priceBandCategoryHashMapMap.put("Z2", PriceBandCategory.Z2);
-        priceBandCategoryHashMapMap.put("Z3", PriceBandCategory.Z3);
-        priceBandCatMap = Collections.unmodifiableMap(priceBandCategoryHashMapMap);
 
         final Map<String, String> iso2DigitCountryCode = new HashMap<>();
         iso2DigitCountryCode.put("Z102", "GB");
