@@ -20,6 +20,9 @@ public class BillOfMaterial {
 	private String bomProductId;
 
 	@JsonProperty
+	private String upc;
+
+	@JsonProperty
 	private Double quantity;
 
 	@JsonProperty
@@ -28,6 +31,14 @@ public class BillOfMaterial {
 
 	public String getBomProductId() {
 		return bomProductId;
+	}
+
+	public String getUpc() {
+		return upc;
+	}
+
+	public void setUpc(String upc) {
+		this.upc = upc;
 	}
 
 	public void setBomProductId(final String bomProductId) {
@@ -64,6 +75,7 @@ public class BillOfMaterial {
 
 		return new EqualsBuilder()
 				.append(bomProductId, bom.bomProductId)
+				.append(upc, bom.upc)
 				.append(quantity, bom.quantity)
 				.append(unitQuantity, bom.unitQuantity)
 				.isEquals();
@@ -73,6 +85,7 @@ public class BillOfMaterial {
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
 				.append(bomProductId)
+				.append(upc)
 				.append(quantity)
 				.append(unitQuantity)
 				.toHashCode();
@@ -82,6 +95,7 @@ public class BillOfMaterial {
 	public String toString() {
 		return new ToStringBuilder(this)
 				.append("bomProductId", bomProductId)
+				.append("upc", upc)
 				.append("quantity", quantity)
 				.append("unitQuantity", unitQuantity)
 				.toString();

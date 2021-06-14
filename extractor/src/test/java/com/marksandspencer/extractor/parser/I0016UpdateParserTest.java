@@ -2741,4 +2741,12 @@ public class I0016UpdateParserTest {
         assertEquals(resultProductList.get(0).getProductType(), ProductEnums.ProductType.CUSTOM_FURNITURE_ARTICLES);
     }
 
+	@Test
+	public void shouldSetBOMProductUpc() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).getBomList().get(0).setBOMCompIntlArtNo("0012345");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals("0012345", resultProductList.get(0).getBoms().get(0).getUpc());
+	}
+
 }
