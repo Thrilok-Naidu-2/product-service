@@ -1654,6 +1654,9 @@ public class I0016Message {
         @XStreamAlias("BOMComponentArtNo")
         private String bOMComponentArtNo;
 
+        @XStreamAlias("BOMCompIntlArtNo")
+        private String bOMCompIntlArtNo;
+
         @XStreamAlias("ComponentQty")
         private String componentQty;
 
@@ -1675,6 +1678,14 @@ public class I0016Message {
 
         public void setbOMComponentArtNo(final String bOMComponentArtNo) {
             this.bOMComponentArtNo = bOMComponentArtNo;
+        }
+
+        public String getBOMCompIntlArtNo() {
+            return bOMCompIntlArtNo;
+        }
+
+        public void setBOMCompIntlArtNo(String bOMCompIntlArtNo) {
+            this.bOMCompIntlArtNo = bOMCompIntlArtNo;
         }
 
         public String getComponentQty() {

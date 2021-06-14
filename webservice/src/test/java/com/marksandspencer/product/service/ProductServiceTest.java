@@ -961,6 +961,16 @@ public class ProductServiceTest {
 	}
 
 	@Test
+	public void shouldGetBomProductUpcByProductId() {
+		when(productRepository.findBomByProductId(PRODUCT_ID)).thenReturn(defaultProductBom);
+
+		final ProductWithBom productWithBom = productService.getBomByProductId(PRODUCT_ID);
+
+		assertEquals("0012345", productWithBom.getBoms().get(0).getUpc());
+
+	}
+
+	@Test
 	public void shouldGetProductsByBomId() {
 		final Page<Product> pageProduct = new PageImpl<>(Collections.singletonList(ProductFactory.getProduct()));
 		when(productRepository.findByBomId(defaultPageRequest, BOM_ID)).thenReturn(pageProduct);

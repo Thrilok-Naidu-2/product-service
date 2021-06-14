@@ -19,6 +19,7 @@ import org.json.JSONException;
 import org.junit.Assert;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -236,6 +237,7 @@ public class AcceptanceTest {
 	 * If you have made a change and rerun from this method you won't see the changes reflected.
 	 * Instead, run the cleanDerefFiles task and the derefSchema task before rerunning this test.
 	 */
+	@Disabled
 	@Test
 	public void shouldValidateRamlForApiConsole() {
 		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);

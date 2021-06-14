@@ -1482,6 +1482,7 @@ public class I0016UpdateParser {
                 if ( isNotBlank(i0016Bom.getbOMComponentArtNo()) && isNotBlank(i0016Bom.getComponentQty())) {
                     BillOfMaterial billOfMaterial = new BillOfMaterial();
                     billOfMaterial.setBomProductId(i0016Bom.getbOMComponentArtNo());
+                    billOfMaterial.setUpc(i0016Bom.getBOMCompIntlArtNo());
                     billOfMaterial.setQuantity(Double.parseDouble(i0016Bom.getComponentQty()));
                     billOfMaterial.setUnitQuantity(parseComponentUom(i0016Bom.getComponentUOM()));
                     billOfMaterialsList.add(billOfMaterial);

@@ -14,6 +14,9 @@ public class BillOfMaterial implements Comparable<BillOfMaterial> {
 	private String bomProductId;
 
 	@JsonProperty
+	private String upc;
+
+	@JsonProperty
 	private Double quantity;
 
 	@JsonProperty
@@ -25,6 +28,14 @@ public class BillOfMaterial implements Comparable<BillOfMaterial> {
 
 	public void setBomProductId(final String bomProductId) {
 		this.bomProductId = bomProductId;
+	}
+
+	public String getUpc() {
+		return upc;
+	}
+
+	public void setUpc(String upc) {
+		this.upc = upc;
 	}
 
 	public Double getQuantity() {
@@ -57,6 +68,7 @@ public class BillOfMaterial implements Comparable<BillOfMaterial> {
 
 		return new EqualsBuilder()
 				.append(bomProductId, bom.bomProductId)
+				.append(upc, bom.upc)
 				.append(quantity, bom.quantity)
 				.append(unitQuantity, bom.unitQuantity)
 				.isEquals();
@@ -66,6 +78,7 @@ public class BillOfMaterial implements Comparable<BillOfMaterial> {
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
 				.append(bomProductId)
+				.append(upc)
 				.append(quantity)
 				.append(unitQuantity)
 				.toHashCode();
@@ -75,6 +88,7 @@ public class BillOfMaterial implements Comparable<BillOfMaterial> {
 	public String toString() {
 		return new ToStringBuilder(this)
 				.append("bomProductId", bomProductId)
+				.append("upc", upc)
 				.append("quantity", quantity)
 				.append("unitQuantity", unitQuantity)
 				.toString();

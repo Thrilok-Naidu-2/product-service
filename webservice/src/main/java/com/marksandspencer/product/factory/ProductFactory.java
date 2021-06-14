@@ -604,6 +604,7 @@ public class ProductFactory {
 	private static List<BillOfMaterial> getBomList() {
 		final BillOfMaterial billOfMaterial_1 = new BillOfMaterial();
 		billOfMaterial_1.setBomProductId("000000000060120486");
+		billOfMaterial_1.setUpc("0012345");
 		billOfMaterial_1.setQuantity(2.0);
 		billOfMaterial_1.setUnitQuantity(BomUnitQuantityEnum.P1);
 		final BillOfMaterial billOfMaterial_2 = new BillOfMaterial();
