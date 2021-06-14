@@ -1277,8 +1277,7 @@
         }
       },
       "required": [
-        "productId",
-        "boms"
+        "productId"
       ]
     }
   },
