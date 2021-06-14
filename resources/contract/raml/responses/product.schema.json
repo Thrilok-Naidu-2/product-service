@@ -1074,7 +1074,8 @@
               "$ref": "#/definitions/product/definitions/bomProductId"
             },
             "upc": {
-              "$ref": "#/definitions/product/definitions/upc"
+              "description": "Defines the UPC associated to the BOM article. This is not the UPC of main Article.This is the legacy id used in some legacy applications. It should not be used in new/strategic applications unless unavoidable.Mapping I0016/ArticleHeader/Article/BOM/BOMCompIntlArtNo EAN11",
+              "type": "string"
             },
             "quantity": {
               "$ref": "#/definitions/product/definitions/quantity"
@@ -1093,10 +1094,6 @@
           "description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
           "type": "string",
           "maxLength": 18
-        },
-        "upc": {
-          "description": "Defines the UPC associated to the BOM article. This is not the UPC of main Article.This is the legacy id used in some legacy applications. It should not be used in new/strategic applications unless unavoidable.Mapping I0016/ArticleHeader/Article/BOM/BOMCompIntlArtNo EAN11",
-          "type": "string"
         },
         "quantity": {
           "description": "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty",

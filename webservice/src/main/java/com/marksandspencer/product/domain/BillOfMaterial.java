@@ -11,6 +11,7 @@ import org.apache.commons.lang.builder.ToStringBuilder;
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder( {
 		"bomProductId",
+		"upc",
 		"quantity",
 		"unitQuantity"
 		})
