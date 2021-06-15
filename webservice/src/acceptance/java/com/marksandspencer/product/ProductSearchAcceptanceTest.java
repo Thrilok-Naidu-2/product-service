@@ -1,6 +1,6 @@
 package com.marksandspencer.product;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.domain.Product;
@@ -17,6 +17,7 @@ import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -49,7 +50,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@DirtiesContext
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class ProductSearchAcceptanceTest {
 
@@ -625,6 +626,14 @@ public class ProductSearchAcceptanceTest {
 		final int pageNo = 0;
 		final int pageSize = 2;
 		final int expectedTotalItems = 3;
+
+		given()
+				.queryParam(PARAMETER_PAGE_NO, pageNo)
+				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
+				.queryParam(PARAMETER_DESCRIPTION, "^Description.$")
+				.when()
+				.get(getSearchPath())
+				.then().log();
 
 		given()
 				.queryParam(PARAMETER_PAGE_NO, pageNo)

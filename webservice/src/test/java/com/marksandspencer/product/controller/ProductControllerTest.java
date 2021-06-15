@@ -45,7 +45,7 @@ import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
 import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.text.IsEqualIgnoringWhiteSpace.equalToIgnoringWhiteSpace;
+import static org.hamcrest.text.IsEqualCompressingWhiteSpace.equalToCompressingWhiteSpace;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -884,7 +884,7 @@ public class ProductControllerTest {
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON))
-				.header("Content-Type", equalToIgnoringWhiteSpace("application/x-group-stroke+json"));
+				.header("Content-Type", equalToCompressingWhiteSpace("application/x-group-stroke+json"));
 	}
 
 
@@ -907,7 +907,7 @@ public class ProductControllerTest {
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON))
-				.header("Content-Type", equalToIgnoringWhiteSpace("application/x-group-stroke-colour+json"));
+				.header("Content-Type", equalToCompressingWhiteSpace("application/x-group-stroke-colour+json"));
 	}
 
 	@Test
@@ -928,7 +928,7 @@ public class ProductControllerTest {
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUP_200_SCHEMA_JSON))
-				.header("Content-Type", equalToIgnoringWhiteSpace("application/x-group-parentProduct+json"));
+				.header("Content-Type", equalToCompressingWhiteSpace("application/x-group-parentproduct+json"));
 	}
 
 	@Test

@@ -16,7 +16,7 @@ import org.mockito.quality.Strictness;
 
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 

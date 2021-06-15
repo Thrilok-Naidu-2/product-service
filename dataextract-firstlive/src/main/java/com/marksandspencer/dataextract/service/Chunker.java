@@ -47,7 +47,7 @@ public class Chunker<T> {
 		logger.debug("Count: " + count + "; Chunk size: " + chunkSize + "; Starting from: " + firstChunkNo + "; Number of chunks: " + numberOfChunks);
 		List<Pageable> chunkRequests = new ArrayList<>((int) numberOfChunks);
 		for (int index = 0; index < numberOfChunks; index++) {
-			chunkRequests.add(new PageRequest(firstChunkNo + index, chunkSize));
+			chunkRequests.add(PageRequest.of(firstChunkNo + index, chunkSize));
 		}
 
 		return chunkRequests;

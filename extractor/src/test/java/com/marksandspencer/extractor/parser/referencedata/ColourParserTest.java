@@ -23,7 +23,7 @@ import static com.marksandspencer.extractor.domain.mq.I0022ColourMessageFactory.
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.getDefaultColourGroups;
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
-import static junit.framework.TestCase.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;

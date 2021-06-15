@@ -5,9 +5,10 @@ import com.marksandspencer.product.utils.ProductEnumMapping;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.logging.LoggingFilter;
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientOptions;
-import com.mongodb.MongoClientURI;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -15,14 +16,13 @@ import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.mongodb.MongoDbFactory;
+import org.springframework.data.mongodb.MongoDatabaseFactory;
 import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.convert.CustomConversions;
 import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
 import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.convert.MongoCustomConversions;
 import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
@@ -33,6 +33,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.Arrays;
 import java.util.List;
+
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @Configuration
 @EnableWebMvc
@@ -47,9 +49,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	 */
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
-
-	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-	private String maxConnectionIdleTimeInMs;
 
 	public static final String APPLICATION_NAME = "product-service-webservice";
 
@@ -83,38 +82,19 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	}
 
 	@Bean
-	@Profile("!test")
-	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		if (securityConfig.getAzureConn()) {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder()
-					.applicationName(APPLICATION_NAME)
-					.sslEnabled(true)
-					.maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
-		} else {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder()
-					.applicationName(APPLICATION_NAME)
-					.sslEnabled(false)
-					.maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
-		}
+	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+		return MongoClientSettings
+				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+				.build();
 	}
 
 	@Bean
-	@Profile("!test")
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
+	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+		return MongoClients.create(mongoClientSettings(databaseConfig));
 	}
-
-	@Bean
-	@Profile("test")
-	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		if (securityConfig.getAzureConn()) {
-			return MongoClientOptions.builder().applicationName(TEST_APPLICATION_NAME).sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-		} else {
-			return MongoClientOptions.builder().applicationName(TEST_APPLICATION_NAME).sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-		}
-
-	}
-
 
 	@Bean
 	public FilterRegistrationBean filterBean() {
@@ -137,14 +117,14 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 
 	@Bean
-	public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
+	public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDbFactory, MongoMappingContext context,
 									   EnumToStringConverter enumToStringConverter,
 									   EnumConverterFactory converterFactory, ProductEnumMapping enumMap) {
 
 		enumMap.initializeEnumValues();
 		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
 
-		mappingMongoConverter.setCustomConversions(new CustomConversions(Arrays.asList(enumToStringConverter, converterFactory)));
+		mappingMongoConverter.setCustomConversions(new MongoCustomConversions(Arrays.asList(enumToStringConverter, converterFactory)));
 
 		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
 		mappingMongoConverter.afterPropertiesSet();

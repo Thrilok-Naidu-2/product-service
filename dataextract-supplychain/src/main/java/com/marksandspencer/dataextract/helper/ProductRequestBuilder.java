@@ -3,7 +3,7 @@ package com.marksandspencer.dataextract.helper;
 import com.marksandspencer.dataextract.domain.ProductConstant;
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.service.ParallelProductQueryHelper;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 public class ProductRequestBuilder {
 

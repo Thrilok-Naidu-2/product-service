@@ -1,12 +1,12 @@
 package com.marksandspencer.product;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import com.marksandspencer.product.service.SupplyChainService;
-import com.marksandspencer.utils.raml.RamlValidator;
+import com.marksandspencer.test.utils.raml.RamlValidator;
 import com.mongodb.MongoException;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -16,7 +16,7 @@ import io.restassured.response.Response;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.http.HttpStatus;
 import org.json.JSONException;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
@@ -256,7 +256,7 @@ public class AcceptanceTest {
 				.get(getProductListingPath())
 				.then().extract().response();
 
-		Assert.assertTrue(StringUtils.equals(actualListingResponse.getHeader(appUuidKey), uuid));
+		Assertions.assertTrue(StringUtils.equals(actualListingResponse.getHeader(appUuidKey), uuid));
 	}
 
 	@Test
@@ -268,7 +268,7 @@ public class AcceptanceTest {
 				.get(getProductListingPath())
 				.then().extract().response();
 
-		Assert.assertTrue(StringUtils.isNotBlank(listingResponse.getHeader(appUuidKey)));
+		Assertions.assertTrue(StringUtils.isNotBlank(listingResponse.getHeader(appUuidKey)));
 	}
 
 	private static String getRandomUuid() {

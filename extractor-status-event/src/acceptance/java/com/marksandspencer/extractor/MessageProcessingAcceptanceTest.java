@@ -1,12 +1,11 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extensions.KafkaContainerExtension;
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.StatusEventEntity;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.StatusEventRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -86,7 +85,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
 
-    private void addMessageFromFile(final String fileName) throws InterruptedException, ParseException {
+    private void addMessageFromFile(final String fileName) throws InterruptedException {
         final String fileContents = FileUtils.readFile(fileName);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, fileContents);
         statusEventExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
@@ -94,7 +93,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldSetAllMandatoryFieldsToEntityFromKafkaMessage() throws InterruptedException, ParseException {
+    public void shouldSetAllMandatoryFieldsToEntityFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_SECOND_STATUS_EVENT);
 
         getStatusEventResultsList();
@@ -103,7 +102,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldSetFirstStatusEntityFromKafkaMessage() throws InterruptedException, ParseException {
+    public void shouldSetFirstStatusEntityFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_STATUS_EVENT);
         getStatusEventResultsList();
         assertStatusEventData();

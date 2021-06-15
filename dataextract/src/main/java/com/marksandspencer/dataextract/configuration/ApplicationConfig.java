@@ -42,8 +42,8 @@ public class ApplicationConfig {
     }
 
     @Bean
-    public FilterRegistrationBean filterBean() {
-        final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
+    public FilterRegistrationBean<LoggingFilter> filterBean() {
+        final FilterRegistrationBean<LoggingFilter> filterRegBean = new FilterRegistrationBean<>();
         filterRegBean.setFilter(new LoggingFilter(appUuidKey));
         filterRegBean.addUrlPatterns("/api/products/v1/*");
         filterRegBean.setEnabled(Boolean.TRUE);

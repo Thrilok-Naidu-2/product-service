@@ -50,13 +50,13 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
-import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.when;
@@ -2341,7 +2341,7 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		resultProductList.stream()
 				.map(product -> product.getSuppliers().get(0).getFactories().get(0).isPrimaryFactory())
-				.forEach(org.junit.Assert::assertFalse);
+				.forEach(org.junit.jupiter.api.Assertions::assertFalse);
 	}
 
 	@Test
@@ -2354,7 +2354,7 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		resultProductList.stream()
 				.map(product -> product.getSuppliers().get(0).getFactories().get(0).isPrimaryFactory())
-				.forEach(org.junit.Assert::assertTrue);
+				.forEach(org.junit.jupiter.api.Assertions::assertTrue);
 	}
 
 	@Test

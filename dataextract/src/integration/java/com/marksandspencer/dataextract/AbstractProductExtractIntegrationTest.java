@@ -14,7 +14,7 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
-import com.marksandspencer.utils.raml.RamlValidator;
+import com.marksandspencer.test.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
@@ -257,7 +257,7 @@ public abstract class AbstractProductExtractIntegrationTest {
 
     //This test requires the system time to be in UTC timezone
     @Test
-    public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
+    public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException, JSONException {
         givenFirstExtract();
 
         startExtraction();
@@ -289,7 +289,7 @@ public abstract class AbstractProductExtractIntegrationTest {
 
     //This test requires the system time to be in UTC timezone
     @Test
-    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException, JSONException {
         givenFirstExtract();
 
         startExtraction();
@@ -332,7 +332,7 @@ public abstract class AbstractProductExtractIntegrationTest {
         JSONAssert.assertEquals(expectedJson.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
-    private String extractUnZipValidateAndReturnContent(Response response) throws IOException {
+    private String extractUnZipValidateAndReturnContent(Response response) throws IOException, JSONException {
         byte[] contentAsByte = response.asByteArray();
 
         String content = "";

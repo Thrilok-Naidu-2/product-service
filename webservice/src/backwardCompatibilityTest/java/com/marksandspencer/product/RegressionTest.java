@@ -2,8 +2,8 @@ package com.marksandspencer.product;
 
 import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.UserConfig;
-import com.marksandspencer.utils.backwardcompatibility.model.ResponseBodyDifference;
-import com.marksandspencer.utils.backwardcompatibility.model.ResponseDifference;
+import com.marksandspencer.test.utils.backwardcompatibility.model.ResponseBodyDifference;
+import com.marksandspencer.test.utils.backwardcompatibility.model.ResponseDifference;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -16,10 +16,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 
 import java.io.IOException;
 
-import static com.marksandspencer.utils.backwardcompatibility.compare.ResponseDiffUtil.compareResponses;
+import static com.marksandspencer.test.utils.backwardcompatibility.compare.ResponseDiffUtil.compareResponses;
 import static com.marksandspencer.utils.string.StringUtil.isNullOrEmpty;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
@@ -30,6 +31,7 @@ import static org.springframework.util.CollectionUtils.isEmpty;
 
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("backwardcompatibility")
+@TestPropertySource(properties = "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration")
 public class RegressionTest {
 
     private static final String GET_ALL_PRODUCTS_OPERATION="/api/products/v1/listing";

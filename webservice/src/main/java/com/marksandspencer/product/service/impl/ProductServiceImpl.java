@@ -13,7 +13,7 @@ import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.helper.DateTimeExtractUtils;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.ProductService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.EnumUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

@@ -11,6 +11,7 @@ import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.StatusEventExtractQueries;
+import com.marksandspencer.dataextract.service.AsyncExtractor;
 import com.marksandspencer.dataextract.service.ChunkExtractor;
 import com.marksandspencer.dataextract.service.ChunkedAsyncExtractor;
 import com.marksandspencer.dataextract.service.Chunker;
@@ -115,7 +116,7 @@ public class StatusEventExtractConfig {
 	}
 
 	@Bean
-	public DataExtractService statusEventExtractDataExtractService(DataExtractStatusHelper statusEventExtractDataExtractStatusHelper, ChunkedAsyncExtractor<ProductStatusEvent> statusEventExtractChunkedAsyncExtractor) {
+	public DataExtractService statusEventExtractDataExtractService(DataExtractStatusHelper statusEventExtractDataExtractStatusHelper, AsyncExtractor statusEventExtractChunkedAsyncExtractor) {
 		return new DataExtractServiceImpl(statusEventExtractDataExtractStatusHelper, statusEventExtractChunkedAsyncExtractor);
 	}
 

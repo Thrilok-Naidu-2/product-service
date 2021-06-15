@@ -1,26 +1,27 @@
 package com.marksandspencer.dataextract.configuration;
 
+import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
+import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.logging.LoggingFilter;
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientOptions;
-import com.mongodb.MongoClientURI;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
-import org.springframework.data.convert.CustomConversions;
-import org.springframework.data.mongodb.MongoDbFactory;
+import org.springframework.data.mongodb.MongoDatabaseFactory;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
 import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.convert.MongoCustomConversions;
 import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 
-import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
-import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
-
 import java.util.Arrays;
+
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @ComponentScan(value = {"com.marksandspencer.utils.enumconverters"})
 @Configuration
@@ -31,12 +32,6 @@ public class ApplicationConfig {
      */
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
-
-    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-    private String maxConnectionIdleTimeInMs;
-
-    @Value("${security.azureConn:false}")
-    private boolean azureConn;
 
     @Value("${product.uuid.key:x-transaction-id}")
     private String appUuidKey;
@@ -50,39 +45,26 @@ public class ApplicationConfig {
     }
 
     @Bean
-    @Profile("!test")
-    public MongoClientURI mongoClientUri(final DatabaseConfig databaseConfig) {
-        return new MongoClientURI(databaseConfig.getUri(),
-                MongoClientOptions
-                        .builder()
-                        .sslEnabled(azureConn)
-                        .applicationName("product-service-dataextract-supplychain")
-                        .maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
-    }
-
-    @Bean
-    @Profile("!test")
-    public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
-        return new MongoClient(mongoClientUri(databaseConfig));
-    }
-
-    @Bean
-    @Profile("test")
-    public MongoClientOptions mongoClientOptions() {
-        return MongoClientOptions
-                .builder()
-                .sslEnabled(azureConn)
-                .applicationName("product-service-dataextract-supplychain-test")
-                .maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs))
+    public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+        return MongoClientSettings
+                .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+                .applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+                .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+                        databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
                 .build();
     }
 
     @Bean
-    public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
+    public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+        return MongoClients.create(mongoClientSettings(databaseConfig));
+    }
+
+    @Bean
+    public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDatabaseFactory, MongoMappingContext context,
                                        EnumToStringConverter enumToStringConverter , EnumConverterFactory enumConverterFactory) {
-        MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
-        mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, enumConverterFactory)));
-        MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
+        MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDatabaseFactory), context);
+        mappingMongoConverter.setCustomConversions(new MongoCustomConversions(Arrays.asList(enumToStringConverter, enumConverterFactory)));
+        MongoTemplate mongoTemplate = new MongoTemplate(mongoDatabaseFactory, mappingMongoConverter);
         mappingMongoConverter.afterPropertiesSet();
         return mongoTemplate;
     }

@@ -8,10 +8,9 @@ import com.marksandspencer.product.exception.NoProductFoundException;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.SupplyChainServiceImpl;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.List;
@@ -29,9 +28,6 @@ import static org.mockito.Mockito.when;
 
 public class SupplyChainServiceTest {
 
-	@Rule
-	public ExpectedException thrown = ExpectedException.none();
-
 	private final ProductWithDeliveryData defaultProduct = ProductFactory.getProductWithDeliveryData();
 
 	private final ProductWithDeliveryDataList deliveryDataList = ProductFactory.getProductWithDeliveryDataList();
@@ -47,7 +43,7 @@ public class SupplyChainServiceTest {
 	private SupplyChainService supplyChainService;
 
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		supplyChainService = new SupplyChainServiceImpl(productRepository);
 	}
@@ -74,16 +70,20 @@ public class SupplyChainServiceTest {
 	    assertThat(deliveryDataList.size(), is(2));
     }
 
-    @Test(expected = NoProductFoundException.class)
+    @Test
     public void shouldNotGetDeliveryDataListByProductIds() {
         when(productRepository.findDeliveryDataByProductIdIn(PRODUCT_IDS)).thenReturn(null);
-        supplyChainService.getDeliveryDataListByProductIds(PRODUCT_IDS);
+		Assertions.assertThrows(NoProductFoundException.class, () -> {
+			supplyChainService.getDeliveryDataListByProductIds(PRODUCT_IDS);
+		});
     }
 
-    @Test(expected = NoProductFoundException.class)
+    @Test
     public void shouldThrowExceptionGetDeliveryDataListByProductIds() {
         when(productRepository.findDeliveryDataByProductIdIn(PRODUCT_IDS)).thenReturn(getProductsWithEmptyDeliveryData(deliveryDataList.getDeliveryDataList()));
-        supplyChainService.getDeliveryDataListByProductIds(PRODUCT_IDS);
+        Assertions.assertThrows(NoProductFoundException.class, () -> {
+			supplyChainService.getDeliveryDataListByProductIds(PRODUCT_IDS);
+		});
     }
 
     private List<ProductWithDeliveryData> getProductsWithEmptyDeliveryData(List<ProductWithDeliveryData> deliveryDataList) {

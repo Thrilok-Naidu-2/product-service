@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.domain.event.ProductEvent;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import factory.ProductFactory;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;

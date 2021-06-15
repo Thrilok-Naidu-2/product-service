@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import static junit.framework.TestCase.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -45,8 +45,7 @@ public class I0016ValidateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
 		assertEquals(1, resultProductList.size());
-		assertTrue(getReportResponse(result), result.isSuccess());
-
+		assertTrue(result.isSuccess(), getReportResponse(result));
 
 	}
 
@@ -113,11 +112,7 @@ public class I0016ValidateParserTest {
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, product.getHierarchies().getProduct());
 
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(product);
-		assertTrue(getReportResponse(result), result.isSuccess());
-
-	}
-
-	private void assertThat() {
+		assertTrue(result.isSuccess(), getReportResponse(result));
 	}
 
 	/*
@@ -159,7 +154,7 @@ public class I0016ValidateParserTest {
 		assertEquals(1, resultProductList.get(0).getProductDescriptions().size());
 
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
-		assertTrue(getReportResponse(result), result.isSuccess());
+		assertTrue(result.isSuccess(), getReportResponse(result));
 	}
 
 	@Test
@@ -186,7 +181,7 @@ public class I0016ValidateParserTest {
         assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getProductDescriptions().get(1).getTextDesc());
 
         final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
-        assertTrue(getReportResponse(result), result.isSuccess());
+        assertTrue(result.isSuccess(), getReportResponse(result));
 
 	}
 
@@ -223,7 +218,7 @@ public class I0016ValidateParserTest {
 		assertEquals(LoggingConstants.STRING_SHORT_NOT_DEFINED, resultProductList.get(0).getTax().get(0).getCountry());
 
 		result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
-		assertTrue(getReportResponse(result), result.isSuccess());
+		assertTrue(result.isSuccess(), getReportResponse(result));
 	}
 
 	/**
@@ -253,7 +248,7 @@ public class I0016ValidateParserTest {
 		assertNotNull(outputTax.get(0).getOutputTaxType());
 
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
-		assertTrue(getReportResponse(result), result.isSuccess());
+		assertTrue(result.isSuccess(), getReportResponse(result));
 	}
 
 	/**
@@ -285,7 +280,7 @@ public class I0016ValidateParserTest {
 		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0.1);
 
 		ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
-		assertTrue(getReportResponse(result), result.isSuccess());
+		assertTrue(result.isSuccess(), getReportResponse(result));
 
 		final I0016Message.SplitRateTax splitRateTax2 = new I0016Message.SplitRateTax();
 		splitRateTax2.setTaxClassification("1");
@@ -302,7 +297,7 @@ public class I0016ValidateParserTest {
 		assertEquals(LoggingConstants.DOUBLE_NOT_DEFINED, splitTaxList.get(0).getPercentage(), 0.1);
 
 		result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
-		assertTrue(getReportResponse(result), result.isSuccess());
+		assertTrue(result.isSuccess(), getReportResponse(result));
 	}
 
 	/**
@@ -345,7 +340,7 @@ public class I0016ValidateParserTest {
 		assertEquals(LoggingConstants.STRING_NOT_DEFINED, resultProductList.get(0).getStrokeDesc().get(0).getDescription());
 
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductList.get(0));
-		assertTrue(getReportResponse(result), result.isSuccess());
+		assertTrue(result.isSuccess(), getReportResponse(result));
 	}
 
 	private String getReportResponse(final ProcessingReport result) {

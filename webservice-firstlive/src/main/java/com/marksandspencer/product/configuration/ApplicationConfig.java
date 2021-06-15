@@ -3,17 +3,16 @@ package com.marksandspencer.product.configuration;
 import ch.qos.logback.access.tomcat.LogbackValve;
 
 import com.marksandspencer.utils.logging.LoggingFilter;
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientOptions;
-import com.mongodb.MongoClientURI;
-import com.mongodb.ReadPreference;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
@@ -25,6 +24,8 @@ import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.List;
+
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @Configuration
 @EnableWebMvc
@@ -38,9 +39,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	 */
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
-
-	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-	private String maxConnectionIdleTimeInMs;
 
 	public String getCollectionName() {
 		return collectionName;
@@ -81,30 +79,18 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	}
 
 	@Bean
-	@Profile("!test")
-	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		if (securityConfig.getAzureConn()) {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName("product-service-webservice-firstlive").sslEnabled(true).readPreference(ReadPreference.secondaryPreferred()).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
-		} else {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName("product-service-webservice-firstlive").sslEnabled(false).readPreference(ReadPreference.secondaryPreferred()).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
-		}
+	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+		return MongoClientSettings
+				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+				.build();
 	}
 
 	@Bean
-	@Profile("!test")
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
-	}
-
-	@Bean
-	@Profile("test")
-	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		if (securityConfig.getAzureConn()) {
-			return MongoClientOptions.builder().applicationName("product-service-webservice-firstlive-test").sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-		} else {
-			return MongoClientOptions.builder().applicationName("product-service-webservice-firstlive-test").sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-		}
-
+	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+		return MongoClients.create(mongoClientSettings(databaseConfig));
 	}
 
 

@@ -1,6 +1,6 @@
 package com.marksandspencer.product;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.domain.Product;
@@ -145,7 +145,7 @@ public class ProductMultipleGroupingAcceptTest {
 
 	private static final String GROUP_BY_STROKE_COLOUR_CONTENT_TYPE = "/x-group-stroke-colour+";
 
-	private static final String GROUP_BY_PARENT_PRODUCT_CONTENT_TYPE = "/x-group-parentProduct+";
+	private static final String GROUP_BY_PARENT_PRODUCT_CONTENT_TYPE = "/x-group-parentproduct+";
 
 	@RegisterExtension
 	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();

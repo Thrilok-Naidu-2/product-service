@@ -5,7 +5,7 @@ import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.factory.ProductStatusEventFactory;
 import com.marksandspencer.product.helper.Constant;
 import com.marksandspencer.product.service.ProductStatusEventService;
-import com.marksandspencer.utils.raml.RamlValidator;
+import com.marksandspencer.test.utils.raml.RamlValidator;
 import com.mongodb.MongoException;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -33,13 +33,13 @@ import org.springframework.web.context.request.async.AsyncRequestTimeoutExceptio
 import java.util.Arrays;
 import java.util.List;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;

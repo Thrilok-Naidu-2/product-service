@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.utils;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeLookupKey;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class SizeLookupKeyConverterTest {
 

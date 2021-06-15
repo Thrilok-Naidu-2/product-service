@@ -9,8 +9,8 @@ spring:
     user:
       name: mfs
       roles: USER
-  profiles:
-    include: credentials
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       host: localhost:27017
@@ -19,6 +19,7 @@ spring:
       productDeletedCollectionName: ProductDeleted
       kafkaEventHistoryCollectionName: KafkaEventHistory
       maxConnectionIdleTimeInMs: 1740000
+      auto-index-creation: true
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -130,7 +131,9 @@ schemaRef:
   productSchema: https://product-service-console-stage.dev.platform.mnscorp.net/#docs/type/#1721
 ---
 spring:
-  profiles: test
+  config:
+    activate:
+      on-profile: test
   data:
     mongodb:
       host: localhost
@@ -148,7 +151,9 @@ kafka:
 
 ---
 spring:
-  profiles: acceptanceTest
+  config:
+    activate:
+      on-profile: acceptanceTest
   data:
     mongodb:
       host: localhost
@@ -189,7 +194,9 @@ kafkaeventhub:
   productChangeEvents: true
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net

@@ -15,12 +15,10 @@ import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.helper.DateTimeExtractUtils;
 import com.marksandspencer.product.repository.ProductRepository;
 import com.marksandspencer.product.service.impl.ProductServiceImpl;
-import org.junit.Rule;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.rules.ExpectedException;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
@@ -28,6 +26,7 @@ import org.mockito.quality.Strictness;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.time.LocalDate;
 import java.time.Month;
@@ -57,10 +56,8 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @MockitoSettings(strictness = Strictness.LENIENT)
+@ActiveProfiles("dev")
 public class ProductServiceTest {
-
-	@Rule
-	public ExpectedException thrown = ExpectedException.none();
 
 	private static final String PRODUCT_ID = "1234";
 
@@ -162,7 +159,7 @@ public class ProductServiceTest {
 
 	private static final String PRODUCT_WITH_ID = "Product with barcode ";
 
-	private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
+	private final PageRequest defaultPageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
 	private final Page<Product> defaultPageProductsList = new PageImpl<>(ProductFactory.getPageProductsList().getContent(), defaultPageRequest, PAGE_TOTAL_ELEMENTS);
 

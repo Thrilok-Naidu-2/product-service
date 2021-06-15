@@ -28,7 +28,7 @@ import java.util.List;
 @ExtendWith(SpringExtension.class)
 @ComponentScan(basePackages = "com.marksandspencer.extractor.repository.referencedata.bulkupdate")
 @SpringBootTest
-@ActiveProfiles("test")
+@ActiveProfiles("dev")
 @DirtiesContext
 @EmbeddedKafka
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})

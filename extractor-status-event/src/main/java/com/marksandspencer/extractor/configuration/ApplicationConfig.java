@@ -1,18 +1,20 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientOptions;
-import com.mongodb.MongoClientURI;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.data.mongodb.config.EnableMongoAuditing;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @EnableWebMvc
 @EnableCaching
@@ -35,40 +37,20 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.deletedProductCollectionName}")
 	private String deletedProductCollectionName;
 
-	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-	private int maxConnectionIdleTimeInMs;
-
-	@Value("${security.azureConn:false}")
-	private boolean azureConn;
-
-
 	@Bean
-	@Profile("!acceptanceTest")
-	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions
-				.builder()
-				.sslEnabled(azureConn)
-				.applicationName(APPLICATION_NAME)
-				.maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+		return MongoClientSettings
+				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+				.build();
 	}
 
 	@Bean
-	@Profile("!acceptanceTest")
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
+	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+		return MongoClients.create(mongoClientSettings(databaseConfig));
 	}
-
-
-	@Bean
-	@Profile("acceptanceTest")
-	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-        return MongoClientOptions
-                .builder()
-                .sslEnabled(azureConn)
-                .applicationName(APPLICATION_NAME_TEST)
-                .maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-	}
-
 
 	public String getCollectionName() {
 		return collectionName;
