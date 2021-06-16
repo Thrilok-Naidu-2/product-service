@@ -52,7 +52,6 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         implementation "org.springframework.boot:spring-boot-autoconfigure"
         implementation "org.springframework.boot:spring-boot-starter"
         implementation "org.springframework.boot:spring-boot-starter-actuator"
-        implementation "org.springframework.boot:spring-boot-starter-security"
         implementation "org.springframework.boot:spring-boot-starter-validation"
         implementation "org.springframework.boot:spring-boot-starter-web"
 
