@@ -3,7 +3,6 @@ package com.marksandspencer.product;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.product.configuration.ProductConfig;
-import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
@@ -29,7 +28,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.apache.http.HttpStatus.SC_NOT_ACCEPTABLE;
@@ -162,9 +160,6 @@ public class DownstreamIntegrationTest {
 	private ProductConfig productConfig;
 
 	@Autowired
-	private UserConfig userConfig;
-
-	@Autowired
 	private MongoTemplate mongoTemplate;
 
 	@LocalServerPort
@@ -190,8 +185,6 @@ public class DownstreamIntegrationTest {
 	@BeforeEach
 	public void setup() {
 		path = productConfig.getEndpoint() + ":" + port + "/api/products/";
-		final UserConfig.User user = userConfig.getUser();
-		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedProducts = new ArrayList<>();
 
 		initialData = (int) productRepository.count();

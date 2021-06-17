@@ -2,7 +2,6 @@ package com.marksandspencer.product;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.product.configuration.ProductConfig;
-import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.test.utils.backwardcompatibility.model.SwaggerDifference;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -17,7 +16,6 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 
 import static com.marksandspencer.test.utils.backwardcompatibility.compare.ContractDiffUtil.compareResults;
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -36,9 +34,6 @@ public class SwaggerContractTest {
     @Autowired
     private ProductConfig productConfig;
 
-    @Autowired
-    private UserConfig userConfig;
-
     @Value("${primary.endpoint}")
     private String primaryHost;
 
@@ -53,8 +48,6 @@ public class SwaggerContractTest {
 
     @BeforeEach
     public void doFirst() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
         path = productConfig.getEndpoint() + ":" + port;
 
         newSpec = given().config(relaxedValidationConfig).get(path + SWAGGER_V2_APIDOCS_PATH).body().as(JsonNode.class);

@@ -1,7 +1,6 @@
 package com.marksandspencer.product;
 
 import com.marksandspencer.product.configuration.ProductConfig;
-import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.test.utils.backwardcompatibility.model.ResponseBodyDifference;
 import com.marksandspencer.test.utils.backwardcompatibility.model.ResponseDifference;
 import io.restassured.RestAssured;
@@ -22,7 +21,6 @@ import java.io.IOException;
 
 import static com.marksandspencer.test.utils.backwardcompatibility.compare.ResponseDiffUtil.compareResponses;
 import static com.marksandspencer.utils.string.StringUtil.isNullOrEmpty;
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -79,9 +77,6 @@ public class RegressionTest {
     @Autowired
     private ProductConfig productConfig;
 
-    @Autowired
-    private UserConfig userConfig;
-
     @Value("${primary.endpoint}")
     private String primaryHost;
 
@@ -92,8 +87,6 @@ public class RegressionTest {
 
     @BeforeEach
     public void doFirst() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
         path = productConfig.getEndpoint() + ":" + port;
     }
     @Test

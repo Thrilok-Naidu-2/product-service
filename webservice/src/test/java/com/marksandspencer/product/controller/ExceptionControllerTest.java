@@ -1,7 +1,6 @@
 package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.configuration.ProductConfig;
-import com.marksandspencer.product.configuration.UserConfig;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -17,7 +16,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -30,9 +28,6 @@ public class ExceptionControllerTest {
 
     @Autowired
     private ProductConfig productConfig;
-
-    @Autowired
-    private UserConfig userConfig;
 
     @LocalServerPort
     private int port;
@@ -50,16 +45,6 @@ public class ExceptionControllerTest {
     @BeforeEach
     public void setup() {
         path = productConfig.getEndpoint() + ":" + port + "/api";
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
-    }
-
-    @Test()
-    public void throwsUnauthorisedJson() {
-		RestAssured.authentication = basic("wrong", "wrong");
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/products/v1/listing")
-                .then()
-                .statusCode(HttpStatus.UNAUTHORIZED.value());
     }
 
     @Test()
