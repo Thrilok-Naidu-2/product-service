@@ -31,6 +31,7 @@ dependencies {
     implementation "org.javers:javers-core:6.1.1"
 
     runtimeOnly "com.ibm:com.ibm.mq.jmqi"
+    runtimeOnly "com.ibm:dhbcore"
     runtimeOnly "javax.jms:javax.jms-api:2.0.1"
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 
