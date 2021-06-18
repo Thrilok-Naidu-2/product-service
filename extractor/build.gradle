@@ -30,21 +30,26 @@ dependencies {
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
     implementation "org.javers:javers-core:6.1.1"
 
+    runtimeOnly "com.ibm:com.ibm.mq.jmqi"
     runtimeOnly "javax.jms:javax.jms-api:2.0.1"
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 
     testImplementation "com.marksandspencer:common-test-utils:1.2.1"
     testImplementation "org.springframework.kafka:spring-kafka-test"
 
-    acceptanceTestImplementation "org.awaitility:awaitility:3.1.2"
     acceptanceTestImplementation "org.apache.activemq:artemis-jms-server"
+    acceptanceTestImplementation "org.awaitility:awaitility:3.1.2"
 
-    acceptanceTestRuntimeOnly "org.springframework.boot:spring-boot-starter-artemis"
     acceptanceTestRuntimeOnly "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.2.0"
+    acceptanceTestRuntimeOnly "org.springframework.boot:spring-boot-starter-artemis"
 }
 
 bootRun {
     systemProperties = System.properties
+}
+
+springBoot {
+    mainClass.set('com.marksandspencer.extractor.ExtractorApplication')
 }
 
 bootJar {
