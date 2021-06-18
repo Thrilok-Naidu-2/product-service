@@ -212,7 +212,7 @@ security:
   azureConn: true
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   timeout: 10000
   i0016:
     topic: I0016_dev
