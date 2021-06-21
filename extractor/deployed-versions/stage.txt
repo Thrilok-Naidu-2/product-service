@@ -2,6 +2,6 @@
 # Modifying this file will trigger a redeployment of the app in stage. Proceed with caution.
 #
 # Previous tag:
-# 1.0.830
+# 1.0.836
 # Deploy tag:
-1.0.836
+2.0.3
