@@ -5,7 +5,7 @@ metadata:
   description: |
     The Product Service provides real-time APIs, Data Extracts and Events for managing Products, which is the lowest level at which stock is maintained at within the Enterprise.
   annotations:
-    # backstage.io/techdocs-ref: 'url:https://github.com/DigitalInnovation/product-service'
+    backstage.io/techdocs-ref: 'url:https://github.com/DigitalInnovation/product-service'
     github.com/project-slug: DigitalInnovation/product-service
     kafka.apache.org/consumer-groups: "esi-non-prod/stage_productextractor_26"
     # 'backstage.io/kubernetes-id': product-service
