@@ -1,5 +1,5 @@
 site_name: 'product-service'
-site_description: 'Documentation for product service'
+site_description: 'Documentation for Product Service'
 
 plugins:
   - techdocs-core
