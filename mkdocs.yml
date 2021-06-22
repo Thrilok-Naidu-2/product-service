@@ -1,8 +1,8 @@
 site_name: 'product-service'
-site_description: 'Documentation for product-service'
+site_description: 'Documentation for product service'
 
 plugins:
   - techdocs-core
 
 nav:
-  - Product-service Overview: 'index.md'
+  - Product service Overview: 'index.md'
