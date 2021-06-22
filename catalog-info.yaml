@@ -37,20 +37,20 @@ spec:
   lifecycle: production
   owner: Data-Services
   system: Product
-  #providesApis:
-    #- product-webservice
-    # - product-dataextract-openapi
-    # - product-events-asyncapi
+  providesApis:
+     - product-webservice
+     #- product-dataextract-openapi
+     #- product-events-asyncapi
 #---
-#apiVersion: backstage.io/v1alpha1
-#kind: API
-#metadata:
- # name: product-webservice
-  #description: The Product Webservice API
-#spec:
- # type: openapi
-  #lifecycle: production
-  #owner: Data-Services
-  #system: Product
-  #definition:
-   # $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/stage/webservice-openapi.json
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: product-webservice
+  description: The Product Webservice API
+spec:
+  type: openapi
+  lifecycle: production
+  owner: Data-Services
+  system: Product
+  definition:
+    $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/stage/webservice-openapi.json
