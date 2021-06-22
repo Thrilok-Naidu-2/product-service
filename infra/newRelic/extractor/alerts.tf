@@ -30,7 +30,7 @@ locals {
     "Invalid I0016 XML Message" = {
       title = "Invalid I0016 XML Message"
       widget_type = "widget_line"
-      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' AND message LIKE '%Message unsuccessfully read from Kafka due to invalid XML%' SINCE 1 day ago TIMESERIES"
+      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' AND message LIKE '%Listener could not process i0016 message%' SINCE 1 day ago TIMESERIES"
       channels = {
         prod = "jira"
       }
