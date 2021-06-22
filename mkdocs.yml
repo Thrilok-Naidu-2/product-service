@@ -1,0 +1,8 @@
+site_name: 'Product Service Overview'
+site_description: 'Documentation for Product Service'
+
+plugins:
+- techdocs-core
+
+nav:
+- Product Service Overview: 'index.md'
