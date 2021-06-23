@@ -68,4 +68,4 @@ spec:
   system: Product
   owner: data-services
   definition:
-    $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/events-async.yaml
+    $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/stage/events-async.yaml
