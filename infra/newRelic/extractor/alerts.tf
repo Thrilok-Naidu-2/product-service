@@ -38,7 +38,7 @@ locals {
     "Deleted Product Status changed" = {
       title = "Deleted Product Status changed"
       widget_type = "widget_line"
-      query = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND HOSTNAME NOT LIKE '%parallel%' AND message LIKE '%Product:%and its status is changed from 08 to%which is not valid to be processed since it is already part of Deleted Product%' facet message SINCE 1 day ago TIMESERIES"
+      query = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND container_name NOT LIKE '%parallel%' AND message LIKE '%Product:%and its status is changed from 08 to%which is not valid to be processed since it is already part of Deleted Product%' facet message SINCE 1 day ago TIMESERIES"
       description = "{{tag.message}}"
       channels = {
         prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, grp-mainframeservicesteam@mnscorp.onmicrosoft.com"
