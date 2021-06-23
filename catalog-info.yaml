@@ -41,7 +41,7 @@ spec:
      - product-webservice
      #- product-dataextract-openapi
      #- product-events-asyncapi
-#---
+---
 apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
