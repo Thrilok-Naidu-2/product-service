@@ -40,7 +40,7 @@ spec:
   providesApis:
      - product-webservice
      #- product-dataextract-openapi
-     #- product-events-asyncapi
+     - product-events-asyncapi
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
@@ -54,3 +54,18 @@ spec:
   system: Product
   definition:
     $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/stage/webservice-openapi.json
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: product-events-asyncapi
+  description: AsnycApi (Events) definitions, schema and onboarding for Product change events.
+  tags:
+    - events-schema
+spec:
+  type: asyncapi
+  lifecycle: experimental
+  system: Product
+  owner: data-services
+  definition:
+    $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/events-async.yaml
