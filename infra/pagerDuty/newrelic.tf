@@ -25,3 +25,9 @@ resource "pagerduty_service_integration" "newrelic-jms" {
   service = pagerduty_service.product-jms.id
   vendor  = data.pagerduty_vendor.newrelic.id
 }
+
+resource "pagerduty_service_integration" "newrelic-event-generator-all" {
+  name    = "Product Event-generator-all New Relic Channel"
+  service = pagerduty_service.product-event-generator-all.id
+  vendor  = data.pagerduty_vendor.newrelic.id
+}
