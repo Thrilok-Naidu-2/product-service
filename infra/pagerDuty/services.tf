@@ -60,6 +60,20 @@ resource "pagerduty_service" "product-jms" {
   }
 }
 
+resource "pagerduty_service" "product-event-generator-all" {
+  name                    = var.product-event-generator-all-service
+  description             = "A Spring Boot application to generate kafka events when there is any change. Deployed in k8s"
+  acknowledgement_timeout = 600
+  escalation_policy       = data.pagerduty_escalation_policy.escalation_policy.id
+  alert_creation          = "create_alerts_and_incidents"
+  alert_grouping          = "time"
+  alert_grouping_timeout  = 10
+  incident_urgency_rule {
+    type    = "constant"
+    urgency = "severity_based"
+  }
+}
+
 
 data "pagerduty_business_service" "es-business-service" {
   name = "Enterprise Services"
@@ -84,6 +98,20 @@ resource "pagerduty_service_dependency" "serving_product_dex" {
   dependency {
     dependent_service {
       id   = pagerduty_service.product-dex.id
+      type = "service"
+    }
+    supporting_service {
+      id   = pagerduty_service.product-ext.id
+      type = "service"
+    }
+  }
+}
+
+// ext -> event-generator-all
+resource "pagerduty_service_dependency" "serving_product_event-generator-all" {
+  dependency {
+    dependent_service {
+      id   = pagerduty_service.product-event-generator-all.id
       type = "service"
     }
     supporting_service {
@@ -130,6 +158,20 @@ resource "pagerduty_service_dependency" "serving_end_consumers_02" {
     }
     supporting_service {
       id   = pagerduty_service.product-web.id
+      type = "service"
+    }
+  }
+}
+
+// event-generator-all -> end-consumers
+resource "pagerduty_service_dependency" "serving_end_consumers_03" {
+  dependency {
+    dependent_service {
+      id   = data.pagerduty_business_service.es-business-service.id
+      type = "business_service"
+    }
+    supporting_service {
+      id   = pagerduty_service.product-event-generator-all.id
       type = "service"
     }
   }
