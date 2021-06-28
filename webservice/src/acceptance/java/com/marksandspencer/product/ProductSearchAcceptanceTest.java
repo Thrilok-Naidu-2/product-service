@@ -1,8 +1,7 @@
 package com.marksandspencer.product;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.product.configuration.ProductConfig;
-import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductEnums;
@@ -24,7 +23,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -36,7 +34,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.withArgs;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -49,7 +46,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@DirtiesContext
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class ProductSearchAcceptanceTest {
 
@@ -169,9 +166,6 @@ public class ProductSearchAcceptanceTest {
 	@Autowired
 	private ProductConfig productConfig;
 
-	@Autowired
-	private UserConfig userConfig;
-
 	@LocalServerPort
 	private int port;
 
@@ -193,8 +187,6 @@ public class ProductSearchAcceptanceTest {
 
 	@BeforeEach
 	public void setup() {
-		final UserConfig.User user = userConfig.getUser();
-		RestAssured.authentication = basic(user.getName(), user.getPassword());
 
 		buildTestFixure();
 	}
@@ -625,6 +617,14 @@ public class ProductSearchAcceptanceTest {
 		final int pageNo = 0;
 		final int pageSize = 2;
 		final int expectedTotalItems = 3;
+
+		given()
+				.queryParam(PARAMETER_PAGE_NO, pageNo)
+				.queryParam(PARAMETER_PAGE_SIZE, pageSize)
+				.queryParam(PARAMETER_DESCRIPTION, "^Description.$")
+				.when()
+				.get(getSearchPath())
+				.then().log();
 
 		given()
 				.queryParam(PARAMETER_PAGE_NO, pageNo)

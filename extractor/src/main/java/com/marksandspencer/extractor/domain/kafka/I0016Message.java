@@ -249,6 +249,9 @@ public class I0016Message {
         @XStreamImplicit(itemFieldName = "Season")
         private List<Season> season;
 
+        @XStreamAlias("PriceBandCatDesc")
+        private String priceBandCategoryDesc;
+
         @XStreamAlias("EcomExclDesc")
         private String ecomExclusiveIndicator;
 
@@ -528,6 +531,15 @@ public class I0016Message {
             this.assortmentListType = assortmentListType;
         }
 
+        public String getPriceBandCategoryDesc() {
+
+            return priceBandCategoryDesc;
+        }
+
+        public void setPriceBandCategoryDesc(final String priceBandCategoryDesc) {
+            this.priceBandCategoryDesc = priceBandCategoryDesc;
+        }
+
         public List<Bom> getBomList() {
             return bomList;
         }
@@ -559,6 +571,7 @@ public class I0016Message {
         public void setSeason(final List<Season> seasons) {
             this.season = seasons;
         }
+
 
         public String getBarcodeIndicator() {
             return barcodeIndicator;
@@ -1641,6 +1654,9 @@ public class I0016Message {
         @XStreamAlias("BOMComponentArtNo")
         private String bOMComponentArtNo;
 
+        @XStreamAlias("BOMCompIntlArtNo")
+        private String bOMCompIntlArtNo;
+
         @XStreamAlias("ComponentQty")
         private String componentQty;
 
@@ -1662,6 +1678,14 @@ public class I0016Message {
 
         public void setbOMComponentArtNo(final String bOMComponentArtNo) {
             this.bOMComponentArtNo = bOMComponentArtNo;
+        }
+
+        public String getBOMCompIntlArtNo() {
+            return bOMCompIntlArtNo;
+        }
+
+        public void setBOMCompIntlArtNo(String bOMCompIntlArtNo) {
+            this.bOMCompIntlArtNo = bOMCompIntlArtNo;
         }
 
         public String getComponentQty() {

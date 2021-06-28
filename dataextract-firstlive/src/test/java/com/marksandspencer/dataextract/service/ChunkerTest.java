@@ -29,8 +29,8 @@ import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.is;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assert.fail;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -57,11 +57,11 @@ public class ChunkerTest {
 	@InjectMocks
 	private Chunker<?> chunker;
 
-	private Pageable chunkRequest1 = new PageRequest(0, CHUNK_SIZE);
+	private Pageable chunkRequest1 = PageRequest.of(0, CHUNK_SIZE);
 
-	private Pageable chunkRequest2 = new PageRequest(1, CHUNK_SIZE);
+	private Pageable chunkRequest2 = PageRequest.of(1, CHUNK_SIZE);
 
-	private Pageable chunkRequest3 = new PageRequest(2, CHUNK_SIZE);
+	private Pageable chunkRequest3 = PageRequest.of(2, CHUNK_SIZE);
 
 	@BeforeEach
 	public void setup() {

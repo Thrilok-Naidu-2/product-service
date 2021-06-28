@@ -47,6 +47,8 @@ public class ProductFactory {
 
 	private static final String DEFAULT_PRODUCT_ID_2 = "5678";
 
+	private static final String PRICE_BAND_CATEGORY = "Good";
+
 	private static final String COLOUR_CODE = "Y0";
 
 	private static final String TIMESTAMP_FORMAT = "yyyy-mm-dd hh:mm:ss";
@@ -103,6 +105,7 @@ public class ProductFactory {
 		barcodes_one.setUpc("06478637");
 		list_one.setBarcodes(barcodes_one);
 		list_one.setStrokeNumber("1137");
+		list_one.setPriceBandCategoryDesc("Good");
 		list_one.setColourCode(COLOUR_CODE);
 
 		final ProductListing list_two = new ProductListing();
@@ -292,6 +295,7 @@ public class ProductFactory {
 		product.setHierarchyLevel8("G10-1000T");
 		product.setColourCode(COLOUR_CODE);
 		product.setAssortmentListType(ProductEnums.AssortmentListType.OUTLET);
+		product.setPriceBandCategoryDesc("Good");
         product.setLastUpdatedSource(getFormattedTimestamp());
         final Product.ConsumerInformation consumerInformation = new Product.ConsumerInformation();
         consumerInformation.setAlcoholPercentage(0.0);
@@ -600,6 +604,7 @@ public class ProductFactory {
 	private static List<BillOfMaterial> getBomList() {
 		final BillOfMaterial billOfMaterial_1 = new BillOfMaterial();
 		billOfMaterial_1.setBomProductId("000000000060120486");
+		billOfMaterial_1.setUpc("0012345");
 		billOfMaterial_1.setQuantity(2.0);
 		billOfMaterial_1.setUnitQuantity(BomUnitQuantityEnum.P1);
 		final BillOfMaterial billOfMaterial_2 = new BillOfMaterial();

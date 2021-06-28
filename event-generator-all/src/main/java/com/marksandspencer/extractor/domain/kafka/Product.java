@@ -52,6 +52,7 @@ import java.util.List;
 		"barcodes",
 		"status",
 		"assortmentListType",
+		"priceBandCategoryDesc",
 		"productType",
 		"strokeNumber",
 		"hierarchyLevel8",
@@ -141,6 +142,9 @@ public class Product {
 
 	@JsonProperty
 	private ProductEnums.AssortmentListType assortmentListType;
+
+	@JsonProperty
+	private String priceBandCategoryDesc;
 
 	@JsonProperty
 	private Boolean barcodeIndicator;
@@ -480,6 +484,14 @@ public class Product {
 		this.assortmentListType = assortmentListType;
 	}
 
+    public String getPriceBandCategoryDesc() {
+		return priceBandCategoryDesc;
+	}
+
+	public void setPriceBandCategoryDesc(final String priceBandCategoryDesc) {
+		this.priceBandCategoryDesc = priceBandCategoryDesc;
+	}
+
 	public Boolean isEcomExclusive() {
 		return isEcomExclusive;
 	}
@@ -682,6 +694,7 @@ public class Product {
 				.append(brandId, product.brandId)
 				.append(brandDesc, product.brandDesc)
 				.append(assortmentListType, product.assortmentListType)
+				.append(priceBandCategoryDesc, product.priceBandCategoryDesc)
 				.append(strokeNumber, product.strokeNumber)
 				.append(hierarchyLevel8, product.hierarchyLevel8)
 				.append(colourDesc, product.colourDesc)
@@ -734,6 +747,7 @@ public class Product {
 				.append(brandId)
 				.append(brandDesc)
 				.append(assortmentListType)
+				.append(productCategory)
 				.append(barcodeIndicator)
 				.append(strokeNumber)
 				.append(hierarchyLevel8)
@@ -789,6 +803,7 @@ public class Product {
 				.append("brandId", brandId)
 				.append("brandDesc", brandDesc)
 				.append("assortmentListType", assortmentListType)
+				.append("priceBandCategoryDesc", priceBandCategoryDesc)
 				.append("barcodeIndicator", barcodeIndicator)
 				.append("strokeNumber", strokeNumber)
 				.append("hierarchyLevel8", hierarchyLevel8)

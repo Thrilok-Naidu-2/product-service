@@ -39,6 +39,7 @@ import java.util.List;
         "brandId",
         "brandDesc",
         "assortmentListType",
+        "priceBandCategoryDesc",
         "productType",
         "lastUpdatedSource",
         "strokeNumber",
@@ -127,6 +128,9 @@ public class Product {
 
     @JsonProperty
     private ProductEnums.AssortmentListType assortmentListType;
+
+    @JsonProperty
+    private String priceBandCategoryDesc;
 
     @JsonProperty
     private String strokeNumber;
@@ -423,6 +427,17 @@ public class Product {
         this.assortmentListType = assortmentListType;
     }
 
+    public String getPriceBandCategoryDesc() {
+        return priceBandCategoryDesc;
+    }
+
+    public void setPriceBandCategoryDesc( final String priceBandCategoryDesc) {
+        this.priceBandCategoryDesc = priceBandCategoryDesc;
+    }
+
+
+
+
     public Boolean isBarcodeIndicator() {
         return barcodeIndicator;
     }
@@ -588,6 +603,7 @@ public class Product {
                 .append(brandId, product.brandId)
                 .append(brandDesc, product.brandDesc)
                 .append(assortmentListType, product.assortmentListType)
+                .append(priceBandCategoryDesc, product.priceBandCategoryDesc)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
@@ -598,6 +614,7 @@ public class Product {
                 .append(colours, product.colours)
                 .append(season, product.season)
                 .append(productLife, product.productLife)
+                .append(priceBandCategoryDesc, product.priceBandCategoryDesc)
                 .append(demandPlanning, product.demandPlanning)
                 .append(version, product.version)
                 .append(groups, product.groups)
@@ -645,6 +662,7 @@ public class Product {
                 .append(ecomExclusive)
                 .append(season)
                 .append(productLife)
+                .append(priceBandCategoryDesc)
                 .append(demandPlanning)
                 .append(version)
                 .append(groups)
@@ -680,6 +698,7 @@ public class Product {
                 .append("brandId", brandId)
                 .append("brandDesc", brandDesc)
                 .append("assortmentListType", assortmentListType)
+                .append("priceBandCategoryDesc", priceBandCategoryDesc)
                 .append("strokeNumber", strokeNumber)
                 .append("hierarchyLevel8", hierarchyLevel8)
                 .append("colourCode", colourCode)
@@ -692,6 +711,7 @@ public class Product {
                 .append("ecomExclusive", ecomExclusive)
                 .append("season", season)
                 .append("productLife", productLife)
+                .append("priceBandCategoryDesc", priceBandCategoryDesc)
                 .append("demandPlanning", demandPlanning)
                 .append("version", version)
                 .append("groups", groups)

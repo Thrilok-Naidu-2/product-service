@@ -29,8 +29,8 @@ import java.util.Map;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.TimeUnit;
 
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 @TestPropertySource(properties = {"kafka.referenceDataDeltaEvent.enabled=true"})
 public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends ProductReferenceData> extends AbstractReferenceDataAcceptanceTest<T> {
@@ -129,18 +129,18 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 		KafkaMessageListenerContainer<String, String> referenceDataDeltaEventListenerContainer = new KafkaMessageListenerContainer<>(consumerFactory, containerProperties);
 		referenceDataDeltaEventListenerContainer.setupMessageListener((MessageListener<String, String>) record -> referenceDataDeltaEventRecords.add(record));
 		referenceDataDeltaEventListenerContainer.start();
-		ContainerTestUtils.waitForAssignment(referenceDataDeltaEventListenerContainer, 1);
+		ContainerTestUtils.waitForAssignment(referenceDataDeltaEventListenerContainer, embeddedKafka.getPartitionsPerTopic());
 	}
 
 	protected ReferenceDataDeltaEvent pollKafkaTopicAndGetEventData(BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords) throws Exception {
 		ConsumerRecord<String, String> receivedReferenceDataDeltaEvent = getKafkaMessage(referenceDataDeltaEventRecords);
-		assertNotNull("Reference Data Delta Event not sent", receivedReferenceDataDeltaEvent);
+		assertNotNull(receivedReferenceDataDeltaEvent, "Reference Data Delta Event not sent");
 		return new ObjectMapper().readValue(receivedReferenceDataDeltaEvent.value(), ReferenceDataDeltaEvent.class);
 	}
 
 	protected void pollKafkaTopicAndAssertNoEventSent(BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords) throws Exception {
 		ConsumerRecord<String, String> receivedReferenceDataDeltaEvent = getKafkaMessage(referenceDataDeltaEventRecords);
-		assertNull("Reference Data Delta Event should not be sent", receivedReferenceDataDeltaEvent);
+		assertNull(receivedReferenceDataDeltaEvent, "Reference Data Delta Event should not be sent");
 	}
 
 	private ConsumerRecord<String, String> getKafkaMessage(BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords) throws Exception {

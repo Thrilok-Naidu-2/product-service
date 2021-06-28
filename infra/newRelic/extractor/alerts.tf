@@ -30,7 +30,7 @@ locals {
     "Invalid I0016 XML Message" = {
       title = "Invalid I0016 XML Message"
       widget_type = "widget_line"
-      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' AND message LIKE '%Message unsuccessfully read from Kafka due to invalid XML%' SINCE 1 day ago TIMESERIES"
+      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' AND message LIKE '%Listener could not process i0016 message%' SINCE 1 day ago TIMESERIES"
       channels = {
         prod = "jira"
       }
@@ -38,10 +38,10 @@ locals {
     "Deleted Product Status changed" = {
       title = "Deleted Product Status changed"
       widget_type = "widget_line"
-      query = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND HOSTNAME NOT LIKE '%parallel%' AND message LIKE '%Product:%and its status is changed from 08 to%which is not valid to be processed since it is already part of Deleted Product%' facet message SINCE 1 day ago TIMESERIES"
+      query = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND container_name NOT LIKE '%parallel%' AND message LIKE '%Product:%and its status is changed from 08 to%which is not valid to be processed since it is already part of Deleted Product%' facet message SINCE 1 day ago TIMESERIES"
       description = "{{tag.message}}"
       channels = {
-        prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, grp-mainframeservicesteam@mnscorp.onmicrosoft.com"
+        prod = "grp-esdataservcies@mnscorp.onmicrosoft.com"
       }
     }
     "Reference data bulk update of product has exceeded the threshold percentage" = {

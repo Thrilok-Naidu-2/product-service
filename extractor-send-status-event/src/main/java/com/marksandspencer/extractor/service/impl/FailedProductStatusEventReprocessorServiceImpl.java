@@ -33,7 +33,7 @@ public class FailedProductStatusEventReprocessorServiceImpl implements FailedEve
 	@Override
 	public void reprocessFailedEvents() {
 		logger.info("Start job - FailedProductStatusEventReprocessor");
-		Pageable pageable = new PageRequest(0, 100);
+		Pageable pageable = PageRequest.of(0, 100);
 		Page<ProductStatusEvent> failedProductStatusEvents;
 		do {
 			failedProductStatusEvents = failedProductStatusEventRepository.findByEventName(EventEnums.PRODUCT_STATUS_EVENT.value(), pageable);

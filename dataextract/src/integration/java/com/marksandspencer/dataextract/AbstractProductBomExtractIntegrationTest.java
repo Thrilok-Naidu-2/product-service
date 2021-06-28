@@ -17,12 +17,13 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
 import com.marksandspencer.utils.files.FileUtils;
-import com.marksandspencer.utils.raml.RamlValidator;
+import com.marksandspencer.test.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.json.JSONException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
@@ -85,9 +86,6 @@ import static org.springframework.test.util.AssertionErrors.assertTrue;
 public abstract class AbstractProductBomExtractIntegrationTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
-
-    @Value("${spring.profiles.active}")
-    private String profile;
 
     private static final int HTTP_CODE_OK = 200;
 
@@ -247,7 +245,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
     //This test requires the system time to be in UTC timezone
     @Test
-    public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
+    public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException, JSONException {
         givenFirstExtract();
 
         sendExtractRequestAndAssertStartedResponse();
@@ -294,7 +292,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
     //This test requires the system time to be in UTC timezone
     @Test
-    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException, JSONException {
 
         givenFirstExtract();
 

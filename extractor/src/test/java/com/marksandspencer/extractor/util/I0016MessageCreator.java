@@ -180,6 +180,7 @@ public class I0016MessageCreator {
         article.setBarcodeIndicator("X");
         article.setArticleNo(articleNo);
         article.setAssortmentListType("A");
+        article.setPriceBandCategoryDesc("Good");
         List<I0016Message.Tax> taxList = new ArrayList<>();
         I0016Message.Tax tax = new I0016Message.Tax();
         tax.setOutputTaxCat1("1");

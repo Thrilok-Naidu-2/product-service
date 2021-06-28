@@ -1,13 +1,11 @@
 package com.marksandspencer.product;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.product.configuration.ProductConfig;
-import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.wrappers.request.HierarchyLevel8Values;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
-import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.AfterEach;
@@ -20,7 +18,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -29,7 +26,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.withArgs;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -110,9 +106,6 @@ public class ProductGroupingAcceptanceTest {
     @Autowired
     private ProductConfig productConfig;
 
-    @Autowired
-    private UserConfig userConfig;
-
     @LocalServerPort
     private int port;
 
@@ -148,8 +141,6 @@ public class ProductGroupingAcceptanceTest {
 
     @BeforeEach
     public void setup() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
 
         buildTestFixure();
     }

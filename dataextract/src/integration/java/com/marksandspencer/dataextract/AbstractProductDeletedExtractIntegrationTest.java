@@ -14,13 +14,14 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductDeletedRepository;
 import com.marksandspencer.dataextract.testutils.ProductDeletedFactory;
 import com.marksandspencer.utils.files.FileUtils;
-import com.marksandspencer.utils.raml.RamlValidator;
+import com.marksandspencer.test.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.apache.commons.collections.CollectionUtils;
+import org.json.JSONException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -202,7 +203,7 @@ import static org.springframework.test.util.AssertionErrors.fail;
 
     //This test requires the system time to be in UTC timezone
     @Test
-    public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
+    public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException, JSONException {
         givenFirstExtract();
 
         sendExtractRequestAndAssertStartedResponse();
@@ -240,7 +241,7 @@ import static org.springframework.test.util.AssertionErrors.fail;
 
     //This test requires the system time to be in UTC timezone
     @Test
-    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException, JSONException {
         givenFirstExtract();
 
         sendExtractRequestAndAssertStartedResponse();
@@ -270,7 +271,7 @@ import static org.springframework.test.util.AssertionErrors.fail;
         assertResponseFileIsAsExpected(content);
     }
 
-    private void assertResponseFileIsAsExpected(Response response) {
+    private void assertResponseFileIsAsExpected(Response response) throws JSONException {
         final JsonNode content = getJsonNodeFromString(response.body().prettyPrint());
         JsonNode expected = FileUtils.getJsonFromFile(getExpectedJsonPath());
         if (expected.isArray()) {
@@ -283,7 +284,7 @@ import static org.springframework.test.util.AssertionErrors.fail;
         JSONAssert.assertEquals(expected.toString(), content.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
-    private void assertResponseFileIsAsExpected(String content) {
+    private void assertResponseFileIsAsExpected(String content) throws JSONException {
         JsonNode expected = FileUtils.getJsonFromFile(getExpectedJsonPath());
         if (expected.isArray()) {
             for (final JsonNode objNode : expected) {

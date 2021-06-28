@@ -3,11 +3,13 @@
   "boms": [
     {
       "bomProductId": "000000000060120486",
+      "upc": "0012345",
       "quantity": 1,
       "unitQuantity": "POR"
     },
     {
       "bomProductId": "000000000060120482",
+      "upc": "0012456",
       "quantity": 1,
       "unitQuantity": "POR"
     }

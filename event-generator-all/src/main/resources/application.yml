@@ -11,7 +11,8 @@ spring:
       roles: USER
   profiles:
     active: dev
-    include: 'credentials'
+  config:
+    import: optional:classpath:application-credentials.yml
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -74,7 +75,9 @@ security:
 ---
 
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
 
 security:
   azureConn: true

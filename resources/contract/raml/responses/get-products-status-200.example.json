@@ -4,6 +4,7 @@
       "productId": "1234",
       "status" : "05",
       "assortmentListType" : "Outlet",
+      "priceBandCategoryDesc" : "Good",
       "statusActiveDate" : "2011-02-17T00:00:00.000Z",
       "version": [
         {
@@ -32,6 +33,7 @@
       "productId": "5123",
       "status" : "05",
       "assortmentListType" : "Outlet",
+      "priceBandCategoryDesc" : "Good",
       "statusActiveDate" : "2011-02-17T00:00:00.000Z",
       "version": [
         {

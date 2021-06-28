@@ -6,9 +6,8 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
-import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
-
+import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;

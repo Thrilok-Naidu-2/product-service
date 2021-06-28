@@ -81,6 +81,9 @@ public class Product {
     private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
+    private String priceBandCategoryDesc;
+
+    @JsonProperty
     private String strokeNumber;
 
     @JsonProperty
@@ -316,6 +319,14 @@ public class Product {
         this.strokeNumber = strokeNumber;
     }
 
+    public String getPriceBandCategoryDesc() {
+        return priceBandCategoryDesc;
+    }
+
+    public void setPriceBandCategoryDesc(final String priceBandCategoryDesc) {
+        this.priceBandCategoryDesc = priceBandCategoryDesc;
+    }
+
     public String getHierarchyLevel8() {
         return hierarchyLevel8;
     }
@@ -518,6 +529,7 @@ public class Product {
                 .append(brandId, product.brandId)
                 .append(brandDesc, product.brandDesc)
                 .append(assortmentListType, product.assortmentListType)
+                .append(priceBandCategoryDesc, product.priceBandCategoryDesc)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
                 .append(colourCode, product.colourCode)
@@ -562,6 +574,7 @@ public class Product {
                 .append(brandId)
                 .append(brandDesc)
                 .append(assortmentListType)
+                .append(priceBandCategoryDesc)
                 .append(strokeNumber)
                 .append(hierarchyLevel8)
                 .append(colourCode)
@@ -608,6 +621,7 @@ public class Product {
                 .append("brandId", brandId)
                 .append("brandDesc", brandDesc)
                 .append("assortmentListType", assortmentListType)
+                .append("priceBandCategoryDesc", priceBandCategoryDesc)
                 .append("strokeNumber", strokeNumber)
                 .append("hierarchyLevel8", hierarchyLevel8)
                 .append("colourCode", colourCode)

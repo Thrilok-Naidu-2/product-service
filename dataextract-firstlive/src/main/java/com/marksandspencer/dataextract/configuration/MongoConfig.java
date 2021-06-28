@@ -1,45 +1,32 @@
 package com.marksandspencer.dataextract.configuration;
 
-
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientOptions;
-import com.mongodb.MongoClientURI;
-import org.springframework.beans.factory.annotation.Value;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
+
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @Configuration
 public class MongoConfig {
 
-    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-    private int maxConnectionIdleTimeInMs;
-
     public static final String APPLICATION_NAME = "product-service-dataextract-firstlive";
 
     @Bean
-    @Profile("!acceptancetest")
-    public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder()
-                .sslEnabled(securityConfig.getAzureConn())
-                .applicationName(APPLICATION_NAME)
-                .maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+    public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+        return MongoClientSettings
+                .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+                .applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+                .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+                        databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+                .build();
     }
 
     @Bean
-    @Profile("!acceptancetest")
-    public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-        return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
-    }
-
-    @Bean
-    @Profile("acceptancetest")
-    public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-        return MongoClientOptions.builder()
-                .sslEnabled(securityConfig.getAzureConn())
-                .applicationName(APPLICATION_NAME)
-                .maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-
+    public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+        return MongoClients.create(mongoClientSettings(databaseConfig));
     }
 
 }

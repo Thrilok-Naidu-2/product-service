@@ -3,6 +3,7 @@
     "productId": "000000000010008565",
     "status": "05",
     "assortmentListType" : "Outlet",
+    "priceBandCategoryDesc" : "Good",
     "statusActiveDate": "2001-05-03T18:24:22Z",
     "version": [
       {
@@ -31,6 +32,7 @@
     "productId": "000000000010009125",
     "status": "05",
     "assortmentListType" : "ClothingAndHome",
+    "priceBandCategoryDesc" : "Good",
     "statusActiveDate": "2001-05-14T18:24:22Z",
     "version" : [
       {

@@ -43,6 +43,7 @@ import java.util.Map;
         "merchandiseCat",
         "barcodes",
         "status",
+        "priceBandCategoryDesc",
         "assortmentListType",
         "productType",
         "strokeNumber",
@@ -148,6 +149,9 @@ public class Product {
 
     @JsonProperty
     private String brandDesc;
+
+    @JsonProperty
+    private String priceBandCategoryDesc;
 
     @JsonProperty
     @Indexed(name = "assortmentListType_1", background = true)
@@ -498,7 +502,9 @@ public class Product {
     }
 
     public void setAssortmentListType(final ProductEnums.AssortmentListType assortmentListType) {
+
         this.assortmentListType = assortmentListType;
+
     }
 
     public Boolean isEcomExclusive() {
@@ -677,6 +683,14 @@ public class Product {
         this.brandDesc = brandDesc;
     }
 
+    public String getPriceBandCategoryDesc() {
+        return priceBandCategoryDesc;
+    }
+
+    public void setPriceBandCategoryDesc(final String priceBandCategoryDesc) {
+        this.priceBandCategoryDesc = priceBandCategoryDesc;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -704,6 +718,7 @@ public class Product {
                 .append(status, product.status)
                 .append(brandId, product.brandId)
                 .append(brandDesc, product.brandDesc)
+                .append(priceBandCategoryDesc, product.priceBandCategoryDesc)
                 .append(assortmentListType, product.assortmentListType)
                 .append(strokeNumber, product.strokeNumber)
                 .append(hierarchyLevel8, product.hierarchyLevel8)
@@ -757,6 +772,7 @@ public class Product {
                 .append(status)
                 .append(brandId)
                 .append(brandDesc)
+                .append(priceBandCategoryDesc)
                 .append(assortmentListType)
                 .append(barcodeIndicator)
                 .append(strokeNumber)
@@ -813,6 +829,7 @@ public class Product {
                 .append("status", status)
                 .append("brandId", brandId)
                 .append("brandDesc", brandDesc)
+                .append("priceBandCategoryDesc", priceBandCategoryDesc)
                 .append("assortmentListType", assortmentListType)
                 .append("barcodeIndicator", barcodeIndicator)
                 .append("strokeNumber", strokeNumber)

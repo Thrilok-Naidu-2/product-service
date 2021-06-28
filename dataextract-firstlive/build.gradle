@@ -1,5 +1,5 @@
 plugins {
-    id "org.sonarqube" version "2.6.2"
+    id "org.sonarqube" version "3.0"
 }
 
 mainClassName = "com.marksandspencer.dataextract.Application"
@@ -12,39 +12,32 @@ repositories {
 }
 
 jar {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     enabled = true
-    baseName = 'product-dataextract-firstlive-service'
-    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    archiveBaseName = 'product-dataextract-firstlive-service'
+    archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
         attributes 'Implementation-Title': 'Product-DataExtract-FirstLive',
-                'Implementation-Version': version
+                'Implementation-Version': archiveVersion
+
     }
 }
 
 dependencies {
-    compile group: 'com.microsoft.azure', name: 'azure-storage', version: '8.0.0'
-    compile group: 'com.fasterxml.jackson.datatype', name: 'jackson-datatype-jsr310', version: '2.9.7'
-    compile "org.javers:javers-core:3.1.0"
-    compile "com.thoughtworks.xstream:xstream:1.4.9"
-    compile "com.fasterxml.jackson.dataformat:jackson-dataformat-csv:2.8.6"
-    compile "com.microsoft.azure:azure-storage:6.0.0"
-    compile "commons-io:commons-io:2.5"
+    implementation "com.marksandspencer:common-utils:1.4.2"
+    implementation "com.marksandspencer:blob-framework:1.0.8"
+    implementation "commons-io:commons-io:2.9.0"
+    implementation "org.springframework.boot:spring-boot-starter-security"
 
-    compile "com.marksandspencer:blob-framework:0.9"
-    compile "com.marksandspencer:common-utils:1.0.90"
+    acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
+    acceptanceTestImplementation "io.rest-assured:rest-assured:3.3.0"
 
-    testCompile "com.marksandspencer:junit-container-extension:1.0.5"
-
-    acceptanceTestCompile group: 'de.flapdoodle.embed', name: 'de.flapdoodle.embed.mongo', version: '2.1.1'
+    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 }
 
 bootRun {
         // This line loads all command line arguments into gradle
     systemProperties = System.properties
-}
-
-springBoot {
-    mainClassName = "com.marksandspencer.dataextract.Application"
 }
 
 bootJar {

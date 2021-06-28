@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
-@ActiveProfiles("test")
+@ActiveProfiles("dev")
 @DirtiesContext
 @EmbeddedKafka
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
@@ -102,6 +102,7 @@ public class ProductColoursBulkUpdaterTest {
 
 	@Autowired
 	public EmbeddedKafkaBroker embeddedKafka;
+
 
 	@BeforeAll
 	public static void setUpBeforeClass() {

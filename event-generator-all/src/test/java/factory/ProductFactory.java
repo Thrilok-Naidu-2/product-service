@@ -84,6 +84,7 @@ public class ProductFactory {
         product.setOutletProduct("N");
         product.setOffset("50");
         product.setAssortmentListType(ProductEnums.AssortmentListType.FOODS);
+        product.setPriceBandCategoryDesc("Good");
         Barcodes barcodes = new Barcodes();
         barcodes.setUpc("09294639");
         product.setBarcodes(barcodes);
@@ -156,6 +157,7 @@ public class ProductFactory {
         product.setSize(size("", 1, "", 2));
         product.setLegacySize(legacySize(RANGE_CODE, 1, RANGE_CODE, 02));
         product.setAssortmentListType(ProductEnums.AssortmentListType.FOODS);
+        product.setPriceBandCategoryDesc("Good");
         Barcodes barcodes = new Barcodes();
         barcodes.setUpc("09294639");
         product.setBarcodes(barcodes);

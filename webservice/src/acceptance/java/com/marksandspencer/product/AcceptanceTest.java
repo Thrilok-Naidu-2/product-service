@@ -1,12 +1,11 @@
 package com.marksandspencer.product;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.product.configuration.ProductConfig;
-import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import com.marksandspencer.product.service.SupplyChainService;
-import com.marksandspencer.utils.raml.RamlValidator;
+import com.marksandspencer.test.utils.raml.RamlValidator;
 import com.mongodb.MongoException;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -16,9 +15,9 @@ import io.restassured.response.Response;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.http.HttpStatus;
 import org.json.JSONException;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -29,7 +28,6 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
@@ -38,7 +36,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
@@ -114,9 +111,6 @@ public class AcceptanceTest {
 
 	private static final String PRODUCTS_LISTING_PATH = "v1/listing";
 
-	@Autowired
-	private UserConfig userConfig;
-
 	@Value("${product.uuid.key:x-transaction-id}")
 	private String appUuidKey;
 
@@ -126,17 +120,6 @@ public class AcceptanceTest {
 	@BeforeAll
 	public static void setUpEnvVars() throws Exception {
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-	}
-
-
-
-	/**
-	 * Pre-test method to prepare the database for the tests.
-	 */
-	@BeforeEach
-	public void setup() {
-		final UserConfig.User user = userConfig.getUser();
-		RestAssured.authentication = basic(user.getName(), user.getPassword());
 	}
 
 	@Test
@@ -236,6 +219,7 @@ public class AcceptanceTest {
 	 * If you have made a change and rerun from this method you won't see the changes reflected.
 	 * Instead, run the cleanDerefFiles task and the derefSchema task before rerunning this test.
 	 */
+	@Disabled
 	@Test
 	public void shouldValidateRamlForApiConsole() {
 		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
@@ -254,7 +238,7 @@ public class AcceptanceTest {
 				.get(getProductListingPath())
 				.then().extract().response();
 
-		Assert.assertTrue(StringUtils.equals(actualListingResponse.getHeader(appUuidKey), uuid));
+		Assertions.assertTrue(StringUtils.equals(actualListingResponse.getHeader(appUuidKey), uuid));
 	}
 
 	@Test
@@ -266,7 +250,7 @@ public class AcceptanceTest {
 				.get(getProductListingPath())
 				.then().extract().response();
 
-		Assert.assertTrue(StringUtils.isNotBlank(listingResponse.getHeader(appUuidKey)));
+		Assertions.assertTrue(StringUtils.isNotBlank(listingResponse.getHeader(appUuidKey)));
 	}
 
 	private static String getRandomUuid() {

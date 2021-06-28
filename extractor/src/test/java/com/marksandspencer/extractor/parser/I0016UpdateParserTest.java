@@ -19,8 +19,8 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.Size;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeDescription;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
-import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
+import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -66,7 +66,8 @@ public class I0016UpdateParserTest {
 
 	private static final String Y_STRING = "Y";
 
-	private static final String N_STRING = "N";
+	private static final String
+			N_STRING = "N";
 
 	private static final String NON_EMPTY_STRING = "Description here";
 
@@ -292,6 +293,14 @@ public class I0016UpdateParserTest {
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setaRMethodOutlets("123");
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue(N_STRING.equals(resultProductList.get(0).getOutletProduct()), OUTLET_PRODUCT_SHOULD_BE_N_INSTEAD_OF_Y);
+	}
+
+	@Test
+	public void getPriceBandCategoryDesc() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(resultProductList.get(0).getPriceBandCategoryDesc(), "Good");
+
 	}
 
 	@Test
@@ -2332,7 +2341,7 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		resultProductList.stream()
 				.map(product -> product.getSuppliers().get(0).getFactories().get(0).isPrimaryFactory())
-				.forEach(org.junit.Assert::assertFalse);
+				.forEach(org.junit.jupiter.api.Assertions::assertFalse);
 	}
 
 	@Test
@@ -2345,7 +2354,7 @@ public class I0016UpdateParserTest {
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		resultProductList.stream()
 				.map(product -> product.getSuppliers().get(0).getFactories().get(0).isPrimaryFactory())
-				.forEach(org.junit.Assert::assertTrue);
+				.forEach(org.junit.jupiter.api.Assertions::assertTrue);
 	}
 
 	@Test
@@ -2731,5 +2740,13 @@ public class I0016UpdateParserTest {
         final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
         assertEquals(resultProductList.get(0).getProductType(), ProductEnums.ProductType.CUSTOM_FURNITURE_ARTICLES);
     }
+
+	@Test
+	public void shouldSetBOMProductUpc() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).getBomList().get(0).setBOMCompIntlArtNo("0012345");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals("0012345", resultProductList.get(0).getBoms().get(0).getUpc());
+	}
 
 }

@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.utils;
 
 import static java.lang.Integer.parseInt;
 import static java.lang.String.format;
-import static org.apache.commons.lang.StringUtils.isBlank;
+import static org.apache.commons.lang3.StringUtils.isBlank;
 
 public class ReferenceDataUtils {
 

@@ -3,9 +3,10 @@ package com.marksandspencer.extractor.configuration;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientOptions;
-import com.mongodb.MongoClientURI;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
 import com.thoughtworks.xstream.XStream;
 import io.prometheus.client.CollectorRegistry;
 
@@ -14,7 +15,7 @@ import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
+import org.springframework.context.annotation.FilterType;
 import org.springframework.data.mongodb.config.EnableMongoAuditing;
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -22,46 +23,34 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
+
 @EnableWebMvc
 @EnableCaching
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"})
+@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"},
+		excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
 @EnableMongoAuditing
 @EnableMongoRepositories(basePackages = "com.marksandspencer.extractor.repository")
 @EnableScheduling
 public class ApplicationConfig implements WebMvcConfigurer {
 
-	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-	private int maxConnectionIdleTimeInMs;
-
 	@Value("${scheduler.delay.failedStatusEventReprocessor}")
 	private String failedStatusEventReprocessorDelay;
 
 	@Bean
-	@Profile(value = {"!test", "!acceptanceTest"})
-	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		if (securityConfig.getAzureConn()) {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName("Product-service-extractor-send-status-event").sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
-		} else {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName("Product-service-extractor-send-status-event").sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
-		}
+	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+		return MongoClientSettings
+				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+				.build();
 	}
 
 	@Bean
-	@Profile(value = {"!test", "!acceptanceTest"})
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
-	}
-
-	@Bean
-	@Profile(value = {"test", "acceptanceTest"})
-	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		if (securityConfig.getAzureConn()) {
-			return MongoClientOptions.builder().applicationName("Product-service-extractor-send-status-event-test").sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-		} else {
-			return MongoClientOptions.builder().applicationName("Product-service-extractor-send-status-event-test").sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-		}
-
+	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+		return MongoClients.create(mongoClientSettings(databaseConfig));
 	}
 
 	@Bean

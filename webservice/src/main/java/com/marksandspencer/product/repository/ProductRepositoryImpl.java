@@ -147,9 +147,9 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
 
         Query query = new Query().addCriteria(criteria).with(pageable);
 
-        long total = mongoTemplate.count(query, Product.class);
-
         List<Product> products = mongoTemplate.find(query, Product.class);
+
+        long total = mongoTemplate.count(query.skip(-1).limit(-1), Product.class);
 
         PageImpl<Product> page = new PageImpl<Product>(products, pageable, total);
 
@@ -293,8 +293,8 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
 
         Query query = new Query().addCriteria(criteria).with(pageable);
 
-        long total = mongoTemplate.count(query, Product.class);
         List<Product> products = mongoTemplate.find(query, Product.class);
+        long total = mongoTemplate.count(query.skip(-1).limit(-1), Product.class);
         return new PageImpl<Product>(products, pageable, total);
     }
 }

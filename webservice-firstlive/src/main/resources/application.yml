@@ -5,8 +5,9 @@ product:
   endpoint: http://localhost
 security:
   azureConn: false
-spring.profiles.include: 'credentials'
 spring:
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       protocol: https
@@ -51,7 +52,9 @@ management:
 
 ---
 spring:
-  profiles: test
+  config:
+    activate:
+      on-profile: test
   data:
     mongodb:
       host: localhost
@@ -65,7 +68,9 @@ spring:
 
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net

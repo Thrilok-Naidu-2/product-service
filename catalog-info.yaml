@@ -1,0 +1,71 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: product-service
+  description: |
+    The Product Service provides real-time APIs, Data Extracts and Events for managing Products, which is the lowest level at which stock is maintained at within the Enterprise.
+  annotations:
+    backstage.io/techdocs-ref: 'url:https://github.com/DigitalInnovation/product-service'
+    github.com/project-slug: DigitalInnovation/product-service
+    kafka.apache.org/consumer-groups: "esi-non-prod/stage_productextractor_26"
+    # 'backstage.io/kubernetes-id': product-service
+    pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
+    sonarqube.org/project-key: "product-service:webservice"
+  tags:
+    - product
+  links:
+    - url: "https://github.com/DigitalInnovation/product-service"
+      title: GitHub Repo
+      icon: github
+    - url: "https://confluence.marksandspencer.app/display/SER/Product"
+      title: About Product Enterprise Service
+      icon: catalog
+    - url: "https://forms.office.com/Pages/ResponsePage.aspx?id=E2dcvZlzMUu-eXjy0HjlQ1srLQp0tjZMrIbVIoLv3CpUOE81MTlVR1ZXUUVBQzlRSlZKQllLQ0RLUCQlQCN0PWcu"
+      title: Onboarding Request Form
+      icon: docs
+    - url: "https://confluence.marksandspencer.app/display/EE/Product+Service+Consumers"
+      title: Service Consumers
+      icon: group
+    - url: "https://product-service-console.dev.platform.mnscorp.net"
+      title: API Console
+      icon: web
+    - url: "https://product-service.dev.platform.mnscorp.net/swagger-ui.html"
+      title: Swagger UI
+      icon: web
+spec:
+  type: service
+  lifecycle: production
+  owner: Data-Services
+  system: Product
+  providesApis:
+     - product-webservice
+     #- product-dataextract-openapi
+     - product-events-asyncapi
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: product-webservice
+  description: The Product Webservice API
+spec:
+  type: openapi
+  lifecycle: production
+  owner: Data-Services
+  system: Product
+  definition:
+    $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/stage/webservice-openapi.json
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: product-events-asyncapi
+  description: AsnycApi (Events) definitions, schema and onboarding for Product change events.
+  tags:
+    - events-schema
+spec:
+  type: asyncapi
+  lifecycle: experimental
+  system: Product
+  owner: data-services
+  definition:
+    $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/stage/events-async.yaml

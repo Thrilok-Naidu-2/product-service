@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.service;
 
 
-import com.marksandspencer.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.extensions.services.containers.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.service.impl.ProductVersionUpdaterService;

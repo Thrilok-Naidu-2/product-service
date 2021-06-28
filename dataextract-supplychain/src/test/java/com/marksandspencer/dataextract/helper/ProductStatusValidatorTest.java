@@ -2,23 +2,16 @@ package com.marksandspencer.dataextract.helper;
 
 
 import com.marksandspencer.dataextract.exception.InvalidStatusCodeException;
-import org.junit.Rule;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.rules.ExpectedException;
-import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 
 @ExtendWith(MockitoExtension.class)
 public class ProductStatusValidatorTest {
 
-
-    @Rule
-    public ExpectedException expectedException = ExpectedException.none();
-
-    @Mock
-    private ProductStatusValidator productStatusValidator;
+    private ProductStatusValidator productStatusValidator =  new ProductStatusValidator();
 
 
     @Test
@@ -27,12 +20,14 @@ public class ProductStatusValidatorTest {
         String invalidStatus1 = "01,10,03";
         String invalidStatus2 = "11";
 
-        expectedException.expect(InvalidStatusCodeException.class);
-        expectedException.expectMessage("There are invalid status codes in the request, status: " + invalidStatus1);
-        expectedException.expectMessage("There are invalid status codes in the request, status: " + invalidStatus2);
-
-        productStatusValidator.validateStatusCode(invalidStatus1);
-        productStatusValidator.validateStatusCode(invalidStatus2);
+        InvalidStatusCodeException ex1 = Assertions.assertThrows(InvalidStatusCodeException.class, () -> {
+            productStatusValidator.validateStatusCode(invalidStatus1);
+        });
+        InvalidStatusCodeException ex2 = Assertions.assertThrows(InvalidStatusCodeException.class, () -> {
+            productStatusValidator.validateStatusCode(invalidStatus2);
+        });
+        Assertions.assertTrue(ex1.getMessage().contains("There are invalid status codes in the request, status: " + invalidStatus1));
+        Assertions.assertTrue(ex2.getMessage().contains("There are invalid status codes in the request, status: " + invalidStatus2));
 
     }
 

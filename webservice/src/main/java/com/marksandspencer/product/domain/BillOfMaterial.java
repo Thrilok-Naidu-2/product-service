@@ -4,13 +4,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
-import org.apache.commons.lang.builder.EqualsBuilder;
-import org.apache.commons.lang.builder.HashCodeBuilder;
-import org.apache.commons.lang.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder( {
 		"bomProductId",
+		"upc",
 		"quantity",
 		"unitQuantity"
 		})
@@ -18,6 +19,9 @@ public class BillOfMaterial {
 
 	@JsonProperty
 	private String bomProductId;
+
+	@JsonProperty
+	private String upc;
 
 	@JsonProperty
 	private Double quantity;
@@ -28,6 +32,14 @@ public class BillOfMaterial {
 
 	public String getBomProductId() {
 		return bomProductId;
+	}
+
+	public String getUpc() {
+		return upc;
+	}
+
+	public void setUpc(String upc) {
+		this.upc = upc;
 	}
 
 	public void setBomProductId(final String bomProductId) {
@@ -64,6 +76,7 @@ public class BillOfMaterial {
 
 		return new EqualsBuilder()
 				.append(bomProductId, bom.bomProductId)
+				.append(upc, bom.upc)
 				.append(quantity, bom.quantity)
 				.append(unitQuantity, bom.unitQuantity)
 				.isEquals();
@@ -73,6 +86,7 @@ public class BillOfMaterial {
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
 				.append(bomProductId)
+				.append(upc)
 				.append(quantity)
 				.append(unitQuantity)
 				.toHashCode();
@@ -82,6 +96,7 @@ public class BillOfMaterial {
 	public String toString() {
 		return new ToStringBuilder(this)
 				.append("bomProductId", bomProductId)
+				.append("upc", upc)
 				.append("quantity", quantity)
 				.append("unitQuantity", unitQuantity)
 				.toString();

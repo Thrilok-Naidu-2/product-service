@@ -139,6 +139,10 @@
             "NotDefined"
           ]
         },
+        "priceBandCategoryDesc": {
+          "description": "Price Band Category Description is the Price Band / Allocation to which the article belongs to - Good, Better , Best. Mapped from I016/ArticleHeader/Article/PriceBandCatDesc",
+          "type": "string"
+        },
         "status": {
           "type": "string",
           "description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus",
@@ -1069,6 +1073,9 @@
             "bomProductId": {
               "$ref": "#/definitions/product/definitions/bomProductId"
             },
+            "upc": {
+              "$ref": "#/definitions/product/definitions/upc"
+            },
             "quantity": {
               "$ref": "#/definitions/product/definitions/quantity"
             },
@@ -1086,6 +1093,10 @@
           "description": "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo ",
           "type": "string",
           "maxLength": 18
+        },
+        "upc": {
+          "description": "Defines the UPC associated to the BOM article. This is not the UPC of main Article.This is the legacy id used in some legacy applications. It should not be used in new/strategic applications unless unavoidable.Mapping I0016/ArticleHeader/Article/BOM/BOMCompIntlArtNo EAN11",
+          "type": "string"
         },
         "quantity": {
           "description": "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty",
@@ -1141,6 +1152,9 @@
         },
         "assortmentListType": {
           "$ref": "#/definitions/product/definitions/assortmentListType"
+        },
+        "priceBandCategoryDesc": {
+          "$ref": "#/definitions/product/definitions/priceBandCategoryDesc"
         },
         "status": {
           "$ref": "#/definitions/product/definitions/status"

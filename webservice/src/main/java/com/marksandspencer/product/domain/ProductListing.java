@@ -26,6 +26,7 @@ import java.util.List;
         "barcodes",
         "strokeNumber",
         "colourCode",
+        "priceBandCategoryDesc",
         "assortmentListType",
         "status"
         })
@@ -34,6 +35,9 @@ public class ProductListing {
 
 	@JsonProperty
 	private String productId;
+
+	@JsonProperty
+    private String priceBandCategoryDesc;
 
 	@JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -60,6 +64,7 @@ public class ProductListing {
     @JsonProperty
     private String colourCode;
 
+
     public ProductListing() {
 	}
 
@@ -71,6 +76,7 @@ public class ProductListing {
         this.barcodes = product.getBarcodes();
         this.strokeNumber = product.getStrokeNumber();
         this.colourCode = product.getColourCode();
+        this.priceBandCategoryDesc = product.getPriceBandCategoryDesc();
     }
 
     public String getProductId() {
@@ -129,6 +135,14 @@ public class ProductListing {
         this.colourCode = colourCode;
     }
 
+    public String getPriceBandCategoryDesc() {
+        return priceBandCategoryDesc;
+    }
+
+    public void setPriceBandCategoryDesc(final String priceBandCategoryDesc) {
+        this.priceBandCategoryDesc = priceBandCategoryDesc ;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -149,6 +163,7 @@ public class ProductListing {
                 .append(barcodes, that.barcodes)
                 .append(strokeNumber, that.strokeNumber)
                 .append(colourCode, that.colourCode)
+                .append(priceBandCategoryDesc, that.priceBandCategoryDesc)
                 .isEquals();
     }
 
@@ -162,6 +177,7 @@ public class ProductListing {
                 .append(barcodes)
                 .append(strokeNumber)
                 .append(colourCode)
+                .append(priceBandCategoryDesc)
                 .toHashCode();
     }
 
@@ -175,6 +191,7 @@ public class ProductListing {
                 + ", barcodes='" + barcodes + '\''
                 + ", strokeNumber='" + strokeNumber + '\''
                 + ", colourCode='" + colourCode + '\''
+                + ", priceBandCategoryDesc='" + priceBandCategoryDesc + '\''
                 + '}';
     }
 }

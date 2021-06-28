@@ -1,47 +1,42 @@
 plugins {
     id "java"
-    id "org.springframework.boot"                           version "2.1.1.RELEASE"
-    id "io.spring.dependency-management"                    version "1.0.6.RELEASE"
-    id "com.marksandspencer.acceptance-test"                version "1.0.2"
-    id "com.marksandspencer.integration-test"               version "1.0.1"
-    id "com.marksandspencer.backward-compatibility-test"    version "1.0.0"
-    id "com.bmuschko.docker-remote-api"                     version "3.6.0"
-    id "com.bmuschko.docker-java-application"               version "3.6.0"
-    id "com.moowork.node"                                   version "1.2.0"
+    id "org.springframework.boot"                           version "2.4.1"
+    id "io.spring.dependency-management"                    version "1.0.10.RELEASE"
+    id "com.marksandspencer.acceptance-test"                version "2.0.0"
+    id "com.marksandspencer.integration-test"               version "2.0.0"
+    id "com.marksandspencer.backward-compatibility-test"    version "2.0.0"
+    id 'com.google.cloud.tools.jib'                         version '2.8.0'
+    id "com.github.node-gradle.node"                        version "2.2.4"
     id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
 }
 
 
-def springBootVersion = '2.1.1.RELEASE'
-def restAssuredVersion = '3.1.1'
+def springBootVersion = '2.4.1'
 
-apply from: 'gradleHelper/utils.gradle'
-
+apply from: 'gradle/utils.gradle'
 apply plugin: "com.github.ManifestClasspath"
-
-sourceCompatibility = JavaVersion.VERSION_11
 
 subprojects {
     // same for all subprojects
     repositories {
 
+        jcenter()
+        mavenCentral()
         flatDir {
             dirs "$rootDir/gradle/dependencies"
+            dirs "$rootDir/gradle/dependencies/mq"
         }
         maven{
             credentials {
                 username nexusUsername
                 password nexusPassword
             }
-            url  "${nexusUrl}/repository/maven-public/"
+            url  "${nexusUrl}/repository/maven-releases/"
         }
-    }
-    bootJar {
-        mainClassName = 'dummy.main.class.name'
     }
 }
 
-
+def newrelicVersion = '6.4.2'
 // These are all java code applications
 configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","event-generator-all","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive","stackTest"]}){
     // all java
@@ -51,10 +46,17 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     apply plugin: "io.spring.dependency-management"
     apply plugin: "org.springframework.boot"
 
+    sourceCompatibility = JavaVersion.VERSION_11
+
     dependencies {
-        compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
+        implementation "org.springframework.boot:spring-boot-autoconfigure"
+        implementation "org.springframework.boot:spring-boot-starter"
+        implementation "org.springframework.boot:spring-boot-starter-actuator"
+        implementation "org.springframework.boot:spring-boot-starter-validation"
+        implementation "org.springframework.boot:spring-boot-starter-web"
+
+        testImplementation "org.springframework.boot:spring-boot-starter-test"
+
     }
 
     // all java apps
@@ -82,8 +84,8 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         }
     }
 
-    springBoot {
-        // mainClass = mainClassName
+    processResources {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
     }
 
     bootRun {
@@ -96,69 +98,60 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 //configure(allprojects.findAll {it.name != "stackTest"}) {
 configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","event-generator-all","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}){
     // not stack
-    apply plugin: "com.bmuschko.docker-remote-api"
-    apply plugin: "com.bmuschko.docker-java-application"
+    apply plugin: "com.google.cloud.tools.jib"
     // these are across all the java apps since concourse will call the tests even if there are none in the project
     apply plugin: "com.marksandspencer.integration-test"
     apply plugin: "com.marksandspencer.acceptance-test"
-    apply plugin: "com.marksandspencer.backward-compatibility-test"
+
+    repositories {
+        maven {
+            url "https://repository-master.mulesoft.org/nexus/content/repositories/releases"
+        }
+        maven {
+            url "https://jitpack.io"
+        }
+    }
 
     // not stack
     dependencies {
 
-        compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
-        compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
-        compile "io.micrometer:micrometer-core:1.0.6"
-        compile "org.aspectj:aspectjweaver:1.9.2"
+        implementation "io.micrometer:micrometer-registry-prometheus"
 
-        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
+        runtimeOnly "ch.qos.logback:logback-access:1.2.3"
+        runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
+        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
 
-        compile "commons-lang:commons-lang:2.6"
-        compile "commons-collections:commons-collections:3.2"
-        compile "org.apache.commons:commons-lang3:3.5"
+        acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.1"
 
-        compile "ch.qos.logback:logback-core:1.2.3"
-        compile "ch.qos.logback:logback-access:1.2.3"
-        compile "net.logstash.logback:logstash-logback-encoder:6.1"
-        compile "javax.xml.bind:jaxb-api:2.3.0"
-        compile group: 'com.sun.xml.bind', name: 'jaxb-impl', version: '2.2.3-1'
-        compile group: 'com.sun.xml.bind', name: 'jaxb-core', version: '2.3.0.1'
-
-        testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-        testCompile "io.rest-assured:spring-mock-mvc:${restAssuredVersion}"
-        testCompile "io.rest-assured:json-schema-validator:${restAssuredVersion}"
-
-        testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
-        testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
-        testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
-
-
-        testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
-        testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
     }
 
     // not stack
     group = "services"
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-    def registry = project.hasProperty("registry") ? project["registry"] : lookupESRegistryHost()
+    def registry = lookupESRegistryHost();
 
     // not stack
-    docker {
-        url = lookupDockerHost()
-        certPath = lookupSslKeysDirectory()
-        registryCredentials {
-            url = registry + "/v2"
-            username = lookupDockerRegistryUser()
-            password = lookupDockerRegistryPassword()
+    jib {
+        from {
+            image = 'gcr.io/distroless/java-debian10:11'
         }
-
-        javaApplication {
-            baseImage = "${registry}/build-infra/openjdk-11.0.3:latest"
-            maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
-            ports = [8080]
-            tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
+        to {
+            image = "${registry}/${group}/${rootProject.name}-${name}"
+            tags = ["${project.version}"]
+            auth {
+                username = lookupDockerRegistryUser()
+                password = lookupDockerRegistryPassword()
+            }
+        }
+        container {
+            user = '5128'
+            workingDirectory = '/home/mns'
+            jvmFlags = [
+                    '-javaagent:/app/libs/newrelic-agent-' + newrelicVersion + '.jar'
+            ]
         }
     }
+
 
     // not stack
     test {
@@ -181,20 +174,18 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     }
 }
 
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
-
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive","stackTest"]}) {
     dependencies {
-        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
-        testCompile "com.marksandspencer:junit-container-extension:1.0.5"
+        implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
+    }
+}
 
-    }
-    }
+configure(subprojects.findAll {it.name in ["webservice"]}) {
+    apply plugin: "com.marksandspencer.backward-compatibility-test"
+}
+
 configure(subprojects.findAll {it.name in ["webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
-    apply plugin: "com.moowork.node"
-
-    dependencies {
-        compile "org.raml:raml-parser-2:1.0.9"
-    }
+    apply plugin: "com.github.node-gradle.node"
 
     npm_install{
         copy {
@@ -203,6 +194,10 @@ configure(subprojects.findAll {it.name in ["webservice","webservice-meta","datae
         }
         copy {
             from "${project.projectDir}/../api-console/package.json"
+            into "${project.projectDir}"
+        }
+        copy {
+            from "${project.projectDir}/../api-console/package-lock.json"
             into "${project.projectDir}"
         }
         copy {
@@ -216,8 +211,8 @@ configure(subprojects.findAll {it.name in ["webservice","webservice-meta","datae
     }
 
     node {
-        version = '8.1.4'
-        npmVersion = '5.0.3'
+        version = '14.16.0'
+        npmVersion = '7.8.0'
         download = true
         // distBaseUrl = Custom artifactory location here for node/npm.
     }

@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.referencedata;
 
-import com.marksandspencer.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.extensions.services.containers.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
 import com.marksandspencer.extractor.repository.referencedata.event.FailedReferenceDataDeltaEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
@@ -80,7 +80,7 @@ public class FailedReferenceDataDeltaEventsProcessorAcceptanceTest {
     }
 
     //enable after the container test slowness issue is resolved in MFS-4483
-     @Test
+    @Test
     public void shouldReprocessFailedEvents() throws Exception {
 
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();

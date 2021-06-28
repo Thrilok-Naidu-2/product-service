@@ -1,10 +1,8 @@
 package com.marksandspencer.product.helper;
 
 import com.marksandspencer.product.exception.ValidationException;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
-
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
@@ -14,9 +12,6 @@ import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 public class DateTimeExtractUtilsTest {
-
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
 
     private static final String ISO_LOCAL_DATE_STRING = "2018-07-20";
 
@@ -54,9 +49,10 @@ public class DateTimeExtractUtilsTest {
 
     @Test
     public void shouldThrowValidationExceptionWhenSinceUpdatedIsInUnsupportedFormat() {
-        thrown.expect(ValidationException.class);
-        thrown.expectMessage(INVALID_SINCE_UPDATED_STRING + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ].");
-        Instant instant = DateTimeExtractUtils.getInstantFromParsedDate(INVALID_SINCE_UPDATED_STRING);
+        ValidationException ex = Assertions.assertThrows(ValidationException.class, () -> {
+            DateTimeExtractUtils.getInstantFromParsedDate(INVALID_SINCE_UPDATED_STRING);
+        });
+        Assertions.assertTrue(ex.getMessage().contains(INVALID_SINCE_UPDATED_STRING + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ]."));
     }
 
 }

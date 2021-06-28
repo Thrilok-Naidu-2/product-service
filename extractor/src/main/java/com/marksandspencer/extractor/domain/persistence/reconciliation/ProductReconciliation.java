@@ -8,13 +8,11 @@ import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 
-@Document(collection = "#{@applicationConfig.getProductReconciliationCollectionName()}")
 public class ProductReconciliation {
 
 	@Id
