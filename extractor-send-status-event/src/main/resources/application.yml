@@ -8,8 +8,6 @@ spring:
       roles: USER
   main:
     allow-bean-definition-overriding: true
-  profiles:
-    active: dev
   config:
     import: optional:classpath:application-credentials.yml
   data:
