@@ -233,7 +233,7 @@ resource "pagerduty_service_dependency" "serving_end_consumers_03" {
 }
 
 // webservice-firstlive -> end-consumers
-resource "pagerduty_service_dependency" "serving_end_consumers_03" {
+resource "pagerduty_service_dependency" "serving_end_consumers_04" {
   dependency {
     dependent_service {
       id   = data.pagerduty_business_service.es-business-service.id
@@ -248,7 +248,7 @@ resource "pagerduty_service_dependency" "serving_end_consumers_03" {
 
 
 // extractor-data-integrity -> end-consumers
-resource "pagerduty_service_dependency" "serving_end_consumers_03" {
+resource "pagerduty_service_dependency" "serving_end_consumers_05" {
   dependency {
     dependent_service {
       id   = data.pagerduty_business_service.es-business-service.id
