@@ -17,3 +17,11 @@ variable "product-ext-service" {
 variable "product-event-generator-all-service" {
   type = string
 }
+
+variable "product-webservice-firstlive-service" {
+  type = string
+}
+
+variable "product-extractor-data-integrity-service" {
+  type = string
+}
