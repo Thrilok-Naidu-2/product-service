@@ -31,3 +31,15 @@ resource "pagerduty_service_integration" "newrelic-event-generator-all" {
   service = pagerduty_service.product-event-generator-all.id
   vendor  = data.pagerduty_vendor.newrelic.id
 }
+
+resource "pagerduty_service_integration" "newrelic-ext-send-status-event" {
+  name    = "Product Ext Send Status Event New Relic Channel"
+  service = pagerduty_service.product-ext-send-status-event.id
+  vendor  = data.pagerduty_vendor.newrelic.id
+}
+
+resource "pagerduty_service_integration" "newrelic-ext-status-event" {
+  name    = "Product Extractor Status Event New Relic Channel"
+  service = pagerduty_service.product-ext-status-event.id
+  vendor  = data.pagerduty_vendor.newrelic.id
+}
