@@ -32,6 +32,18 @@ resource "pagerduty_service_integration" "newrelic-event-generator-all" {
   vendor  = data.pagerduty_vendor.newrelic.id
 }
 
+resource "pagerduty_service_integration" "newrelic-webservice-firstlive" {
+  name    = "Product Webservice-firstlive New Relic Channel"
+  service = pagerduty_service.product-webservice-firstlive.id
+  vendor  = data.pagerduty_vendor.newrelic.id
+}
+
+resource "pagerduty_service_integration" "newrelic-extractor-data-integrity" {
+  name    = "Product Extractor-data-integrity New Relic Channel"
+  service = pagerduty_service.product-extractor-data-integrity.id
+  vendor  = data.pagerduty_vendor.newrelic.id
+}
+
 resource "pagerduty_service_integration" "newrelic-ext-send-status-event" {
   name    = "Product Ext Send Status Event New Relic Channel"
   service = pagerduty_service.product-ext-send-status-event.id

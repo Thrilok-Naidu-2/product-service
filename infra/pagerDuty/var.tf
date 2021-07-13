@@ -18,6 +18,14 @@ variable "product-event-generator-all-service" {
   type = string
 }
 
+variable "product-web-firstlive-service" {
+  type = string
+}
+
+variable "product-ext-data-integrity-service" {
+  type = string
+}
+
 variable "product-ext-send-status-event-service" {
   type = string
 }
