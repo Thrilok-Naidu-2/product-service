@@ -75,7 +75,7 @@ resource "pagerduty_service" "product-event-generator-all" {
 }
 
 resource "pagerduty_service" "product-webservice-firstlive" {
-  name                    = var.product-webservice-firstlive-service
+  name                    = var.product-web-firstlive-service
   description             = "A Spring Boot application to generate kafka events when there is any change. Deployed in k8s"
   acknowledgement_timeout = 600
   escalation_policy       = data.pagerduty_escalation_policy.escalation_policy.id
@@ -89,7 +89,7 @@ resource "pagerduty_service" "product-webservice-firstlive" {
 }
 
 resource "pagerduty_service" "product-extractor-data-integrity" {
-  name                    = var.product-extractor-data-integrity-service
+  name                    = var.product-ext-data-integrity-service
   description             = "A Spring Boot application to generate kafka events when there is any change. Deployed in k8s"
   acknowledgement_timeout = 600
   escalation_policy       = data.pagerduty_escalation_policy.escalation_policy.id
