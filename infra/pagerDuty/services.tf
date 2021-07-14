@@ -102,6 +102,34 @@ resource "pagerduty_service" "product-extractor-data-integrity" {
   }
 }
 
+resource "pagerduty_service" "product-ext-send-status-event" {
+  name                    = var.product-ext-send-status-event-service
+  description             = "A Spring Boot Kafka consumer to generate kafka events for status changes. Deployed in k8s"
+  acknowledgement_timeout = 600
+  escalation_policy       = data.pagerduty_escalation_policy.escalation_policy.id
+  alert_creation          = "create_alerts_and_incidents"
+  alert_grouping          = "time"
+  alert_grouping_timeout  = 10
+  incident_urgency_rule {
+    type    = "constant"
+    urgency = "severity_based"
+  }
+}
+
+resource "pagerduty_service" "product-ext-status-event" {
+  name                    = var.product-ext-status-event-service
+  description             = "A Spring Boot Kafka consumer with MongoAtlas as backend to provide data for webservice-firstlive. Deployed in k8s"
+  acknowledgement_timeout = 600
+  escalation_policy       = data.pagerduty_escalation_policy.escalation_policy.id
+  alert_creation          = "create_alerts_and_incidents"
+  alert_grouping          = "time"
+  alert_grouping_timeout  = 10
+  incident_urgency_rule {
+    type    = "constant"
+    urgency = "severity_based"
+  }
+}
+
 data "pagerduty_business_service" "es-business-service" {
   name = "Enterprise Services"
 }
@@ -148,7 +176,21 @@ resource "pagerduty_service_dependency" "serving_product_event-generator-all" {
   }
 }
 
-// ext -> webservice-firstlive
+// ext-send-status-event -> ext-status-event
+resource "pagerduty_service_dependency" "serving_product_ext-status-event" {
+  dependency {
+    dependent_service {
+      id   = pagerduty_service.product-ext-status-event.id
+      type = "service"
+    }
+    supporting_service {
+      id   = pagerduty_service.product-ext-send-status-event.id
+      type = "service"
+    }
+  }
+}
+
+// ext-status-event -> webservice-firstlive
 resource "pagerduty_service_dependency" "serving_product_webservice-firstlive" {
   dependency {
     dependent_service {
@@ -156,7 +198,7 @@ resource "pagerduty_service_dependency" "serving_product_webservice-firstlive" {
       type = "service"
     }
     supporting_service {
-      id   = pagerduty_service.product-ext.id
+      id   = pagerduty_service.product-ext-status-event.id
       type = "service"
     }
   }
@@ -175,6 +217,7 @@ resource "pagerduty_service_dependency" "serving_product_extractor-data-integrit
     }
   }
 }
+
 
 // ext -> jms bridge
 resource "pagerduty_service_dependency" "serving_product_ext" {

@@ -25,3 +25,11 @@ variable "product-web-firstlive-service" {
 variable "product-ext-data-integrity-service" {
   type = string
 }
+
+variable "product-ext-send-status-event-service" {
+  type = string
+}
+
+variable "product-ext-status-event-service" {
+  type = string
+}
