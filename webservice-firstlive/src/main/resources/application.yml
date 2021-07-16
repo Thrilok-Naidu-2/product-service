@@ -22,6 +22,8 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+server:
+  shutdown: graceful
 logging:
   level.ROOT: ERROR
 logging.level.com.marksandspencer: INFO
@@ -43,12 +45,21 @@ management:
       exposure:
         exclude: '*'
     web:
-      base-path: /
+      base-path: /actuator/productsfirstlive/
       path-mapping:
         prometheus: metrics
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
       exposure:
         include: prometheus, health
+
+springfox:
+  documentation:
+    swaggerUi:
+      enabled: false
+      baseUrl: /api/productsfirstlive/v1
+    openApi:
+      v3:
+        path: /api/productsfirstlive/v1/api-docs
 
 ---
 spring:
