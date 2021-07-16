@@ -21,6 +21,7 @@ public class SwaggerConfig {
 
 	@Value("${product.uuid.key:x-transaction-id}")
 	private String appUuidKey;
+
 	/**
 	 * Build an api to use for Swagger documentation.
 	 *
