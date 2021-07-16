@@ -10,7 +10,6 @@ import springfox.documentation.builders.RequestParameterBuilder;
 import springfox.documentation.service.RequestParameter;
 import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
-import springfox.documentation.swagger2.annotations.EnableSwagger2;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.ArrayList;
