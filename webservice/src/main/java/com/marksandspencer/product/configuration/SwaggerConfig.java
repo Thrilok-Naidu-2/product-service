@@ -5,14 +5,12 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import springfox.documentation.builders.ParameterBuilder;
 import springfox.documentation.builders.PathSelectors;
 import springfox.documentation.builders.RequestHandlerSelectors;
-import springfox.documentation.schema.ModelRef;
-import springfox.documentation.service.Parameter;
+import springfox.documentation.builders.RequestParameterBuilder;
+import springfox.documentation.service.RequestParameter;
 import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
-import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +18,6 @@ import java.util.List;
 
 @Configuration
 @EnableWebMvc
-@EnableSwagger2
 public class SwaggerConfig {
 
     @Value("${product.uuid.key:x-transaction-id}")
@@ -34,11 +31,11 @@ public class SwaggerConfig {
 
 	@Bean
 	public Docket api() {
-		ParameterBuilder headerParameterBuilder = new ParameterBuilder();
-		headerParameterBuilder.name(appUuidKey).modelRef(new ModelRef("string")).description("Transaction Id").parameterType("header").required(false).build();
-		List<Parameter> operationParameters = new ArrayList<>();
-		operationParameters.add(headerParameterBuilder.build());
-		return new Docket(DocumentationType.SWAGGER_2).globalOperationParameters(operationParameters)
+		RequestParameterBuilder requestParameterBuilder = new RequestParameterBuilder();
+		requestParameterBuilder.name(appUuidKey).description("Transaction Id").in("header").required(false);
+		List<RequestParameter> requestParameters = new ArrayList<>(1);
+		requestParameters.add(requestParameterBuilder.build());
+		return new Docket(DocumentationType.OAS_30).globalRequestParameters(requestParameters)
 				.select()
 				.apis(RequestHandlerSelectors.withClassAnnotation(RestController.class))
 				.paths(PathSelectors.any())

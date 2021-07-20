@@ -28,7 +28,6 @@ import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.Arrays;
@@ -66,15 +65,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	}
 
 	@Override
-	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
-		registry.addResourceHandler("/static/**").addResourceLocations("/static/").setCachePeriod(3600);
-		registry.addResourceHandler("swagger-ui.html")
-				.addResourceLocations("classpath:/META-INF/resources/");
-		registry.addResourceHandler("/webjars/**")
-				.addResourceLocations("classpath:/META-INF/resources/webjars/");
-	}
-
-	@Override
 	public void addArgumentResolvers(final List<HandlerMethodArgumentResolver> argumentResolvers) {
 		final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
 		resolver.setFallbackPageable(PageRequest.of(0, 7));
@@ -97,9 +87,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	}
 
 	@Bean
-	public FilterRegistrationBean filterBean() {
-		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-		filterRegBean.setFilter(new LoggingFilter(appUuidKey));
+	public FilterRegistrationBean<LoggingFilter> filterBean() {
+		final FilterRegistrationBean<LoggingFilter>  filterRegBean = new FilterRegistrationBean<>();
+		filterRegBean.setFilter(new LoggingFilter(this.appUuidKey));
 		filterRegBean.addUrlPatterns("/api/products/v1/*");
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");

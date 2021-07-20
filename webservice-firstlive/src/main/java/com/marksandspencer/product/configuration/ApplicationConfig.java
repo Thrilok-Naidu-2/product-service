@@ -19,8 +19,6 @@ import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.List;
@@ -51,31 +49,11 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		this.collectionName = collectionName;
 	}
 
-    @Override
-	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
-		registry.addResourceHandler("/static/**")
-				.addResourceLocations("/static/").setCachePeriod(3600);
-		registry.addResourceHandler("swagger-ui.html")
-				.addResourceLocations("classpath:/META-INF/resources/");
-		registry.addResourceHandler("/webjars/**")
-				.addResourceLocations("classpath:/META-INF/resources/webjars/");
-		registry.addResourceHandler("/firstlive/**")
-				.addResourceLocations("classpath:/META-INF/resources/");
-	}
-
 	@Override
 	public void addArgumentResolvers(final List<HandlerMethodArgumentResolver> argumentResolvers) {
 		final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
 		resolver.setFallbackPageable(PageRequest.of(0, 7));
 		argumentResolvers.add(resolver);
-	}
-
-	@Override
-	public void addViewControllers(ViewControllerRegistry registry) {
-		registry.addRedirectViewController("/firstlive/v2/api-docs", "/v2/api-docs").setKeepQueryParams(true);
-		registry.addRedirectViewController("/firstlive/swagger-resources/configuration/ui", "/swagger-resources/configuration/ui");
-		registry.addRedirectViewController("/firstlive/swagger-resources/configuration/security", "/swagger-resources/configuration/security");
-		registry.addRedirectViewController("/firstlive/swagger-resources", "/swagger-resources");
 	}
 
 	@Bean
@@ -95,9 +73,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 
 	@Bean
-	public FilterRegistrationBean filterBean() {
-		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-		filterRegBean.setFilter(new LoggingFilter(appUuidKey));
+	public FilterRegistrationBean<LoggingFilter>  filterBean() {
+		final FilterRegistrationBean<LoggingFilter>  filterRegBean = new FilterRegistrationBean<>();
+		filterRegBean.setFilter(new LoggingFilter(this.appUuidKey));
 		filterRegBean.addUrlPatterns("/api/products/v1/*");
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");

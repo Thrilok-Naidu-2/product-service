@@ -28,7 +28,7 @@ import java.time.Instant;
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @DirtiesContext
-@ActiveProfiles("acceptanceTest")
+@ActiveProfiles("dev")
 @ComponentScan(basePackages = "com.marksandspencer.extractor.processor.ProductDataIntegrityProcessor")
 @EmbeddedKafka
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
