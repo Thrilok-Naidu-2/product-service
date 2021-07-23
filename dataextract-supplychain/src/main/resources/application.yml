@@ -8,9 +8,9 @@ product:
 security:
   azureConn: false
 
-spring.profiles.include: 'credentials'
-
 spring:
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       host: localhost:27017
@@ -99,7 +99,9 @@ management:
 
 ---
 spring:
-  profiles: test
+  config:
+    activate:
+      on-profile: test
   data:
     mongodb:
       host: localhost
@@ -107,7 +109,9 @@ spring:
 
 ---
 spring:
-  profiles: integration
+  config:
+    activate:
+      on-profile: integration
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -136,7 +140,9 @@ dataextract:
     configFileName: dev-kubeconfig.yaml
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -166,7 +172,9 @@ dataextract:
 
 ---
 spring:
-  profiles: statusTest
+  config:
+    activate:
+      on-profile: statusTest
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
