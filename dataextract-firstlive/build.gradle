@@ -31,6 +31,7 @@ dependencies {
 
     acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
     acceptanceTestImplementation "io.rest-assured:rest-assured:3.3.0"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.1"
 
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 }
