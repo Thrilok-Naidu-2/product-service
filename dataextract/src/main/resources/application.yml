@@ -10,8 +10,10 @@ product:
 security:
   azureConn: false
 
-spring.profiles.include: 'credentials'
+
 spring:
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       host: localhost:27017
@@ -131,7 +133,9 @@ management:
 
 ---
 spring:
-  profiles: integrationtest
+  config:
+    activate:
+      on-profile: integrationtest
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -175,7 +179,9 @@ storage:
           containerName:  integrationtest-productdeletedextracts
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -243,7 +249,9 @@ processing:
 ---
 
 spring:
-  profiles: statusTest
+  config:
+    activate:
+      on-profile: statusTest
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net

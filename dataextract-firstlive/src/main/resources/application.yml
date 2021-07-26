@@ -5,8 +5,10 @@ product:
   endpoint: http://localhost
 security:
   azureConn: false
-spring.profiles.include: 'credentials'
+
 spring:
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       host: localhost:27017
@@ -74,7 +76,9 @@ management:
 
 ---
 spring:
-  profiles: test
+  config:
+    activate:
+      on-profile: test
   data:
     mongodb:
       host: localhost
@@ -82,7 +86,9 @@ spring:
 
 ---
 spring:
-  profiles: acceptancetest
+  config:
+    activate:
+      on-profile: acceptancetest
   data:
     mongodb:
       host: localhost
@@ -105,7 +111,9 @@ storage:
         containerName: acceptancetest-productextracts
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
