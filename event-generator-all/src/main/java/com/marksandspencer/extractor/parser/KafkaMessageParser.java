@@ -34,7 +34,7 @@ public class KafkaMessageParser {
 
 			//logger.info("Message successfully read from Kafka");
 		} catch (Exception e) {
-			logger.error("Message unsuccessfully read from Kafka due to invalid json.", e);
+			logger.error("Message unsuccessfully read from Kafka due to invalid json..", e);
 		}
 		return rawProductEvent;
 
