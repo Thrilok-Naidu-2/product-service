@@ -4,7 +4,7 @@ terraform {
     resource_group_name  = "esPagerDutyTStates01"
     storage_account_name = "espdterraformstates"
     container_name       = "tstates"
-    key                  = "product"
+    key                  = "product-supplychain"
   }
 
   required_providers {
