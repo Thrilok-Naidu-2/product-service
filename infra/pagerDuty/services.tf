@@ -247,6 +247,20 @@ resource "pagerduty_service_dependency" "serving_product_ext" {
   }
 }
 
+// dex-supplychain -> web
+resource "pagerduty_service_dependency" "serving_product_dex_supplychain" {
+  dependency {
+    dependent_service {
+      id   = pagerduty_service.product-dex-supplychain.id
+      type = "service"
+    }
+    supporting_service {
+      id   = pagerduty_service.product-ext.id
+      type = "service"
+    }
+  }
+}
+
 // dex -> end-consumers
 resource "pagerduty_service_dependency" "serving_end_consumers_01" {
   dependency {
@@ -318,15 +332,15 @@ resource "pagerduty_service_dependency" "serving_end_consumers_05" {
   }
 }
 
-// ext-supplychain -> web
-resource "pagerduty_service_dependency" "serving_product_dex_supplychain" {
+// dex -> end-consumers
+resource "pagerduty_service_dependency" "serving_end_consumers_06" {
   dependency {
     dependent_service {
-      id   = pagerduty_service.product-dex-supplychain.id
-      type = "service"
+      id   = data.pagerduty_business_service.es-business-service.id
+      type = "business_service"
     }
     supporting_service {
-      id   = pagerduty_service.product-ext.id
+      id   = pagerduty_service.product-dex-supplychain.id
       type = "service"
     }
   }
