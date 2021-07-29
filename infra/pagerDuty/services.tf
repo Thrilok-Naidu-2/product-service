@@ -226,7 +226,7 @@ resource "pagerduty_service_dependency" "serving_product_extractor-data-integrit
       type = "service"
     }
     supporting_service {
-      id   = pagerduty_service.product-dex.id
+      id   = pagerduty_service.product-ext.id
       type = "service"
     }
   }
