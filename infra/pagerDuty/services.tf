@@ -332,7 +332,7 @@ resource "pagerduty_service_dependency" "serving_end_consumers_05" {
   }
 }
 
-// dex -> end-consumers
+// dex-supplychain -> end-consumers
 resource "pagerduty_service_dependency" "serving_end_consumers_06" {
   dependency {
     dependent_service {
