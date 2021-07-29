@@ -247,7 +247,7 @@ resource "pagerduty_service_dependency" "serving_product_ext" {
   }
 }
 
-// dex-supplychain -> web
+//  ext -> dex-supplychain
 resource "pagerduty_service_dependency" "serving_product_dex_supplychain" {
   dependency {
     dependent_service {
