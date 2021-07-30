@@ -55,3 +55,9 @@ resource "pagerduty_service_integration" "newrelic-ext-status-event" {
   service = pagerduty_service.product-ext-status-event.id
   vendor  = data.pagerduty_vendor.newrelic.id
 }
+
+resource "pagerduty_service_integration" "newrelic-dex-supplychain" {
+  name    = "Product DataExtract-supplychain New Relic Channel"
+  service = pagerduty_service.product-dex-supplychain.id
+  vendor  = data.pagerduty_vendor.newrelic.id
+}

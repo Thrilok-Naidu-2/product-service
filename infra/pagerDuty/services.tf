@@ -130,6 +130,20 @@ resource "pagerduty_service" "product-ext-status-event" {
   }
 }
 
+resource "pagerduty_service" "product-dex-supplychain" {
+  name                    = var.product-dex-supplychain-service
+  description             = "A restful web app for product domain deployed in k8s to push filtered database dumps to blobstorage"
+  acknowledgement_timeout = 600
+  escalation_policy       = data.pagerduty_escalation_policy.escalation_policy.id
+  alert_creation          = "create_alerts_and_incidents"
+  alert_grouping          = "time"
+  alert_grouping_timeout  = 10
+  incident_urgency_rule {
+    type    = "constant"
+    urgency = "severity_based"
+  }
+}
+
 data "pagerduty_business_service" "es-business-service" {
   name = "Enterprise Services"
 }
@@ -233,6 +247,20 @@ resource "pagerduty_service_dependency" "serving_product_ext" {
   }
 }
 
+//  ext -> dex-supplychain
+resource "pagerduty_service_dependency" "serving_product_dex_supplychain" {
+  dependency {
+    dependent_service {
+      id   = pagerduty_service.product-dex-supplychain.id
+      type = "service"
+    }
+    supporting_service {
+      id   = pagerduty_service.product-ext.id
+      type = "service"
+    }
+  }
+}
+
 // dex -> end-consumers
 resource "pagerduty_service_dependency" "serving_end_consumers_01" {
   dependency {
@@ -299,6 +327,20 @@ resource "pagerduty_service_dependency" "serving_end_consumers_05" {
     }
     supporting_service {
       id   = pagerduty_service.product-extractor-data-integrity.id
+      type = "service"
+    }
+  }
+}
+
+// dex-supplychain -> end-consumers
+resource "pagerduty_service_dependency" "serving_end_consumers_06" {
+  dependency {
+    dependent_service {
+      id   = data.pagerduty_business_service.es-business-service.id
+      type = "business_service"
+    }
+    supporting_service {
+      id   = pagerduty_service.product-dex-supplychain.id
       type = "service"
     }
   }
