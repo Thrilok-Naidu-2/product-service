@@ -96,9 +96,9 @@ eventhub:
 dataextract:
   kubernetes:
     podName: product-dataextract
-    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:1.0.1
-    service:  product-service
-    namespace:  esi-dev
+    image: mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:1.0.1
+    service: product-service
+    namespace: esi-dev
     configFileName: dev-esi-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
 
@@ -165,7 +165,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: esdevdataextractblob
+      accountName: esecpdevdataextractblob
       endPointSuffix: core.windows.net
     resourcecontext:
       blobAccountConfigMap:
@@ -281,7 +281,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: esdevdataextractblob
+      accountName: esecpdevdataextractblob
       endPointSuffix: core.windows.net
     resourcecontext:
       blobAccountConfigMap:
