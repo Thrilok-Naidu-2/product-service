@@ -5,7 +5,7 @@ data "pagerduty_vendor" "newrelic" {
 
 data "pagerduty_service" "pagerduty" {
   count   = length(local.pagerDutyChannels)>0?1:0
-  name    = join(" " , ["ES",title(var.service),title(var.application),"Service"])
+  name    = join(" " , ["ES",title(split("-",var.service)[0]),title(var.application),"Service"])
 }
 
 # Creating new relic integration key in pagerduty
