@@ -99,7 +99,7 @@ dataextract:
     image: mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:1.0.1
     service: product-service
     namespace: esi-dev
-    configFileName: esi-dev-v2-kubeconfig.yaml
+    configFileName: dev-esi-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
 
 kafka:
@@ -239,7 +239,7 @@ security:
 dataextract:
   kubernetes:
     namespace:  esi-dev
-    configFileName: esi-dev-v2-kubeconfig.yaml
+    configFileName: dev-esi-kubeconfig.yaml
 
 processing:
   productextract:
