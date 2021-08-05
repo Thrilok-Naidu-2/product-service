@@ -40,6 +40,9 @@ public class DatabaseConfig {
 	@Value("${spring.data.mongodb.productDeletedCollectionName}")
 	private String productDeletedCollectionName;
 
+	@Value("${spring.data.mongodb.dataExtractStatusCollectionName}")
+	private String dataExtractStatusCollectionName;
+
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private long maxConnectionIdleTimeInMs;
 
@@ -91,6 +94,10 @@ public class DatabaseConfig {
 
 	public String getCollectionName() {
 		return collectionName;
+	}
+
+	public String getDataExtractStatusCollectionName() {
+		return dataExtractStatusCollectionName;
 	}
 
 	public long getMaxConnectionIdleTimeInMs() {
