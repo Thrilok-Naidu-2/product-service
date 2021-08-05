@@ -7,3 +7,4 @@ product-web-firstlive-service         = "ES Product Webservice-firstlive Service
 product-ext-data-integrity-service    = "ES Product Extractor-data-integrity Service"
 product-ext-send-status-event-service = "ES Product Extractor-send-status-event Service"
 product-ext-status-event-service      = "ES Product Extractor-status-event Service"
+product-dex-supplychain-service       = "ES Product Dataextract-Supplychain Service"
