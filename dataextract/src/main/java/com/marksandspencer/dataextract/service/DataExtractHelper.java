@@ -72,6 +72,7 @@ public class DataExtractHelper {
 			environmentVariable.put("collection", databaseConfig.getCollectionName());
 		}
 		environmentVariable.put("dataExtractStatusCollection", databaseConfig.getDataExtractStatusCollectionName());
+		environmentVariable.put("maxConnectionIdleTimeInMs", String.valueOf(databaseConfig.getMaxConnectionIdleTimeInMs()));
 		environmentVariable.put("replicaSet", databaseConfig.getReplicaSet());
 		environmentVariable.put("accountName", blobAccountConfig.getAccountName());
 		environmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
