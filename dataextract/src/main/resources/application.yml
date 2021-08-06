@@ -96,7 +96,7 @@ eventhub:
 dataextract:
   kubernetes:
     podName: product-dataextract
-    image: mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.2
+    image: mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.4
     service: product-service
     namespace: esi-dev
     configFileName: dev-esi-kubeconfig.yaml
