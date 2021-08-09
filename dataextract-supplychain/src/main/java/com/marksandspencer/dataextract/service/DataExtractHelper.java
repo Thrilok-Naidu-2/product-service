@@ -65,6 +65,8 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("database", databaseConfig.getDatabase());
         kubeEnvironmentVariable.put("host", databaseConfig.getClusterUrl());
         kubeEnvironmentVariable.put("collection", applicationConfig.getCollectionName());
+        kubeEnvironmentVariable.put("dataExtractStatusCollection", databaseConfig.getDataExtractStatusCollectionName());
+        kubeEnvironmentVariable.put("maxConnectionIdleTimeInMs", String.valueOf(databaseConfig.getMaxConnectionIdleTimeInMs()));
 
         kubeEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
         kubeEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
