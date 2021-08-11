@@ -153,8 +153,8 @@ security:
 
 dataextract:
   kubernetes:
-    namespace:  esi-dev
-    configFileName: dev-esi-kubeconfig.yaml
+    namespace:  esi-stage
+    configFileName: stage-esi-kubeconfig.yaml
     resourceRequest:
       cpu: 300m
       memory: 800Mi
