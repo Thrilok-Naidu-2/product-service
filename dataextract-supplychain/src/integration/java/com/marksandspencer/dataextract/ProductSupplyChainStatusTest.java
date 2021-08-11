@@ -1,4 +1,4 @@
-/*package com.marksandspencer.dataextract;
+package com.marksandspencer.dataextract;
 
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
@@ -143,4 +143,4 @@ public class ProductSupplyChainStatusTest {
 			dataExtractStatusRepository.deleteById(dataExtractStatus.getId());
 		}
 	}
-} */
+}
