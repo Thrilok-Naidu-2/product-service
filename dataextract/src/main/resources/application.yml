@@ -160,6 +160,17 @@ spring:
 
 security:
   azureConn: true
+  
+dataextract:
+  kubernetes:
+    namespace: esi-dev
+    configFileName: dev-esi-kubeconfig.yaml
+    resourceRequest:
+      cpu: 300m
+      memory: 800Mi
+    resourceLimit:
+      cpu: 800m
+      memory: 2000Mi
 
 storage:
   blob:
