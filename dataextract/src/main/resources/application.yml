@@ -20,6 +20,7 @@ spring:
       database: regDB
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
+      dataExtractStatusCollectionName: DataExtractStatus
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -55,7 +56,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: esdevdataextractblob
+      accountName: esecpdevdataextractblob
       endPointSuffix: core.windows.net
     resourcecontext:
       blobAccountConfigMap:
@@ -95,10 +96,10 @@ eventhub:
 dataextract:
   kubernetes:
     podName: product-dataextract
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.136
-    service:  product-service
-    namespace:  centralservices
-    configFileName: dev-kubeconfig.yaml
+    image: mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.4
+    service: product-service
+    namespace: esi-dev
+    configFileName: dev-esi-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
 
 kafka:
@@ -124,12 +125,21 @@ management:
       exposure:
         exclude: '*'
     web:
-      base-path: /
+      base-path: /actuator/products/dex
       path-mapping:
         prometheus: metrics
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
       exposure:
         include: prometheus, health
+
+springfox:
+  documentation:
+    swaggerUi:
+      enabled: false
+      baseUrl: /api/products/dex/v1
+    openApi:
+      v3:
+        path: /api/products/dex/v1/api-docs
 
 ---
 spring:
@@ -155,7 +165,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: esdevdataextractblob
+      accountName: esecpdevdataextractblob
       endPointSuffix: core.windows.net
     resourcecontext:
       blobAccountConfigMap:
@@ -228,8 +238,8 @@ security:
 
 dataextract:
   kubernetes:
-    namespace:  centralservices
-    configFileName: dev-kubeconfig.yaml
+    namespace:  esi-dev
+    configFileName: dev-esi-kubeconfig.yaml
 
 processing:
   productextract:
@@ -271,7 +281,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: esdevdataextractblob
+      accountName: esecpdevdataextractblob
       endPointSuffix: core.windows.net
     resourcecontext:
       blobAccountConfigMap:
@@ -289,6 +299,6 @@ processing:
 
 dataextract:
   kubernetes:
-    namespace:  centralservices
+    namespace: esi-dev
     image:  test
     configFileLocation:
