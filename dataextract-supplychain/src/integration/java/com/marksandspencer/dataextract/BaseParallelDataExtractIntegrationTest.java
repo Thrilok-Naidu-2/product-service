@@ -1,19 +1,19 @@
 package com.marksandspencer.dataextract;
 
-import ch.qos.logback.classic.Level;
+//import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.test.utils.raml.RamlValidator;
+//import com.marksandspencer.test.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
+//import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -39,8 +39,8 @@ import java.io.IOException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.List;
-import java.util.concurrent.TimeUnit;
+//import java.util.List;
+//import java.util.concurrent.TimeUnit;
 import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.domain.ExtractStatus.FAILED;
@@ -53,8 +53,8 @@ import static java.time.temporal.ChronoUnit.HOURS;
 import static org.assertj.core.api.Assertions.fail;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.atLeastOnce;
-import static org.mockito.Mockito.verify;
+//import static org.mockito.Mockito.atLeastOnce;
+//import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
@@ -142,7 +142,7 @@ public abstract class BaseParallelDataExtractIntegrationTest {
         clearUpTestFixure();
     }
 
-    @Test
+   /* @Test
     public void shouldStartExtractionWhenFirstExtract() {
         givenFirstExtract();
         sendExtractRequestAndAssertStartedResponse();
@@ -161,7 +161,7 @@ public abstract class BaseParallelDataExtractIntegrationTest {
     public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
         givenExtractStarted();
         sendExtractRequestAndAssertInProgressResponse();
-    }
+    } */
 
     @Test
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
@@ -171,7 +171,7 @@ public abstract class BaseParallelDataExtractIntegrationTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
-    @Test
+    /*@Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         givenFirstExtract();
         startExtraction();
@@ -223,7 +223,7 @@ public abstract class BaseParallelDataExtractIntegrationTest {
     public void shouldValidateRamlForApiConsole() {
         final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
         assertTrue(validationResults.isEmpty());
-    }
+    } */
 
     protected void setAuthentication() {
         final UserConfig.User user = userConfig.getUser();
