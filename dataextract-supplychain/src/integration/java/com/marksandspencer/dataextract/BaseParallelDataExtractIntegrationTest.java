@@ -131,7 +131,7 @@ public abstract class BaseParallelDataExtractIntegrationTest {
 
     @BeforeEach
     public void setup() {
-        setAuthentication();
+        //setAuthentication();
         buildTestFixture();
         ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
         logger.addAppender(appender);
