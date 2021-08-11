@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.service;
 import com.marksandspencer.dataextract.configuration.ApplicationConfig;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
+import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.ProductRequest;
@@ -25,16 +26,20 @@ public class DataExtractHelper {
 
     private EventHubConfig eventHubConfig;
 
+    private KafkaConfig kafkaConfig;
+
     private ParallelDataExtractUtils parallelDataExtractUtils;
 
+
     public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
-                             final ApplicationConfig applicationConfig, final ParallelDataExtractUtils parallelDataExtractUtils) {
+                             final ApplicationConfig applicationConfig, final ParallelDataExtractUtils parallelDataExtractUtils, KafkaConfig kafkaConfig) {
         this.statusHelper = statusHelper;
         this.blobAccountConfig = blobAccountConfig;
         this.databaseConfig = databaseConfig;
         this.parallelDataExtractUtils = parallelDataExtractUtils;
         this.applicationConfig = applicationConfig;
         this.eventHubConfig = eventHubConfig;
+        this.kafkaConfig = kafkaConfig;
     }
 
     /**
@@ -63,6 +68,7 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("username", databaseConfig.getUsername());
         kubeEnvironmentVariable.put("password", databaseConfig.getPassword());
         kubeEnvironmentVariable.put("database", databaseConfig.getDatabase());
+        kubeEnvironmentVariable.put("replicaSet", databaseConfig.getReplicaSet());
         kubeEnvironmentVariable.put("host", databaseConfig.getClusterUrl());
         kubeEnvironmentVariable.put("collection", applicationConfig.getCollectionName());
         kubeEnvironmentVariable.put("dataExtractStatusCollection", databaseConfig.getDataExtractStatusCollectionName());
@@ -86,6 +92,12 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
         kubeEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
         kubeEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
+
+        kubeEnvironmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServer());
+        kubeEnvironmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
+        kubeEnvironmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
+        kubeEnvironmentVariable.put("concurrency", kafkaConfig.getConcurrency());
+        kubeEnvironmentVariable.put("topic", kafkaConfig.getEventsTopic());
 
         kubeEnvironmentVariable.put("statusId", statusId);
         kubeEnvironmentVariable.put("transactionId", UUID.randomUUID().toString());

@@ -119,7 +119,7 @@ public class ParallelExtractConfig {
     public DataExtractHelper dataExtractHelper(final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
                                                final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
                                                final EventHubConfig eventHubConfig, final ApplicationConfig applicationConfig,
-                                               final ParallelDataExtractUtils parallelDataExtractUtils) {
-        return new DataExtractHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, applicationConfig, parallelDataExtractUtils);
+                                               final ParallelDataExtractUtils parallelDataExtractUtils, KafkaConfig kafkaConfig) {
+        return new DataExtractHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, applicationConfig, parallelDataExtractUtils, kafkaConfig);
     }
 }
