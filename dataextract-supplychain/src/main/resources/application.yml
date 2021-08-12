@@ -16,6 +16,7 @@ spring:
       host: localhost:27017
       database: regDB
       collectionName: Product
+      dataExtractStatusCollectionName: DataExtractStatus
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -46,7 +47,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: esdevdataextractblob
+      accountName: esecpdevdataextractblob
       endPointSuffix: core.windows.net
     resourceContext:
       parallelSupplyChainExtract:
@@ -67,11 +68,18 @@ eventhub:
 dataextract:
   kubernetes:
     podName: product-service-parallel-dataextract-supplychain
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.47
+    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.4
     service:  product-service
-    namespace:  centralservices
-    configFileName: dev-kubeconfig.yaml
+    namespace:  esi-dev
+    configFileName: dev-esi-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
+
+kafka:
+  maxrequest-size: 1048576
+  acks: 1
+  concurrency: 1
+  bootstrap-server: localhost:9092
+  events-topic: es_events_dataextract_function_local_v1x00
 
 management:
   endpoint:
@@ -89,12 +97,21 @@ management:
       exposure:
         exclude: '*'
     web:
-      base-path: /
+      base-path: /actuator/productssupplychain/dex
       path-mapping:
         prometheus: metrics
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
       exposure:
         include: prometheus, health
+
+springfox:
+  documentation:
+    swaggerUi:
+      enabled: false
+      baseUrl: /api/productssupplychain/dex/v1
+    openApi:
+      v3:
+        path: /api/productssupplychain/dex/v1/api-docs
 
 
 ---
@@ -136,8 +153,15 @@ security:
 
 dataextract:
   kubernetes:
-    namespace:  centralservices
-    configFileName: dev-kubeconfig.yaml
+    namespace:  esi-dev
+    configFileName: dev-esi-kubeconfig.yaml
+    resourceRequest:
+      cpu: 300m
+      memory: 800Mi
+    resourceLimit:
+      cpu: 800m
+      memory: 2000Mi
+
 ---
 spring:
   config:
@@ -167,8 +191,8 @@ security:
 
 dataextract:
   kubernetes:
-    namespace:  centralservices
-    configFileName: dev-kubeconfig.yaml
+    namespace:  esi-dev
+    configFileName: dev-esi-kubeconfig.yaml
 
 ---
 spring:
@@ -199,7 +223,7 @@ security:
 
 dataextract:
   kubernetes:
-    namespace:  centralservices
+    namespace:  esi-dev
     image:  test
     configFileLocation:
 

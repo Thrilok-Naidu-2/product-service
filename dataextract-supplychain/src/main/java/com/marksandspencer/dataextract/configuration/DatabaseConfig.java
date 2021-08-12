@@ -41,6 +41,9 @@ public class DatabaseConfig {
 	@Value("${security.azureConn:false}")
 	private boolean azureConn;
 
+	@Value("${spring.data.mongodb.dataExtractStatusCollectionName}")
+	private String dataExtractStatusCollectionName;
+
 	private String uri;
 
 	@PostConstruct
@@ -78,6 +81,10 @@ public class DatabaseConfig {
 
 	public String getClusterUrl() {
 		return clusterUrl;
+	}
+
+	public String getDataExtractStatusCollectionName() {
+		return dataExtractStatusCollectionName;
 	}
 
 	public long getMaxConnectionIdleTimeInMs() {
