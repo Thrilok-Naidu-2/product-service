@@ -12,7 +12,7 @@
     }
   },
   "host": "product-service-dataextract-supplychain",
-  "basePath": "/api/products/v1/dataextract",
+  "basePath": "/api/products/v1/context/dataextract",
 
   "schemes": [
     "http"
