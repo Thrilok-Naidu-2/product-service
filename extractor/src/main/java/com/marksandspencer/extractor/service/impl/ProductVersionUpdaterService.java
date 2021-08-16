@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.repository.ProductVersionUpdater;
+import com.mongodb.client.result.UpdateResult;
 import org.apache.commons.collections.ListUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -76,9 +77,13 @@ public class ProductVersionUpdaterService {
 			newVersion0.setVersion(0);
 			updatedVersions.add(0, newVersion0);
 			product.setVersion(updatedVersions);
-			productVersionUpdater.update(product);
-			logger.info("Product version updated successfully");
-
+			UpdateResult updateResult = productVersionUpdater.update(product);
+			if (updateResult.getModifiedCount() == 1) {
+                logger.info("Product version updated successfully");
+            }
+			else {
+			    logger.debug("No change in product version");
+            }
 			if (sendEvents && sendProductChangeEvents) {
 				Product updatedProduct = productRepository.findByProductId(product.getProductId());
 				productUpdateEventHandler.processEvent(updatedProduct, existingProduct);
