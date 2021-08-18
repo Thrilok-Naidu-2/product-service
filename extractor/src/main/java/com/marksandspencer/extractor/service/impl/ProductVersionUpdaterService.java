@@ -80,8 +80,7 @@ public class ProductVersionUpdaterService {
 			UpdateResult updateResult = productVersionUpdater.update(product);
 			if (updateResult.getModifiedCount() == 1) {
                 logger.info("Product version updated successfully");
-            }
-			else {
+            } else {
 			    logger.debug("No change in product version");
             }
 			if (sendEvents && sendProductChangeEvents) {
