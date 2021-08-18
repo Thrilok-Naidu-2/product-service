@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.repository;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.mongodb.client.result.UpdateResult;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -18,10 +19,12 @@ public class ProductVersionUpdater {
 		this.mongoTemplate = mongoTemplate;
 	}
 
-	public void update(Product product) {
+	public UpdateResult update(Product product) {
 		Query query = new Query();
 		query.addCriteria(Criteria.where("_id").is(product.getProductId()));
 		Update update = Update.update("version", product.getVersion());
-		mongoTemplate.updateMulti(query, update, Product.class);
+		UpdateResult updateResult = mongoTemplate.updateMulti(query, update, Product.class);
+		return updateResult;
+
 	}
 }

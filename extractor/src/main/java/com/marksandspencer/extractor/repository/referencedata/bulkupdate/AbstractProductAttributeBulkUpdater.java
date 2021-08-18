@@ -2,10 +2,12 @@ package com.marksandspencer.extractor.repository.referencedata.bulkupdate;
 
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDelta;
+import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.logging.Tracer;
 import com.mongodb.bulk.BulkWriteResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.data.mongodb.core.BulkOperations;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
@@ -56,11 +58,15 @@ public abstract class AbstractProductAttributeBulkUpdater {
 
 		BulkWriteResult bulkUpdateResult = bulkUpdate.execute();
 
+		MDC.put(ProductLoggingConstants.MODIFIED_COUNT, Integer.toString(bulkUpdateResult.getModifiedCount()));
+
 		if (!bulkUpdateResult.wasAcknowledged()) {
 			logger.error("Bulk updates were not acknowledged.");
 		}
 
 		logger.info("Matched count: " + bulkUpdateResult.getMatchedCount());
 		logger.info("Modified count: " + bulkUpdateResult.getModifiedCount());
+
+		MDC.remove(ProductLoggingConstants.MODIFIED_COUNT);
 	}
 }

@@ -11,4 +11,6 @@ public class ProductLoggingConstants {
 	public static final String LOGGING_FIELD_ASSORTMENTLISTTYPE = "assortmentListType";
 
 	public static final String LOGGING_FIELD_PACKID = "packId";
+
+	public static final String MODIFIED_COUNT = "modifiedCount";
 }
