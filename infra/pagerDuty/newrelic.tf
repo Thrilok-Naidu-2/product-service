@@ -61,3 +61,9 @@ resource "pagerduty_service_integration" "newrelic-dex-supplychain" {
   service = pagerduty_service.product-dex-supplychain.id
   vendor  = data.pagerduty_vendor.newrelic.id
 }
+
+resource "pagerduty_service_integration" "newrelic-dex-firstlive" {
+  name    = "Product DataExtract-firstlive New Relic Channel"
+  service = pagerduty_service.product-dex-firstlive.id
+  vendor  = data.pagerduty_vendor.newrelic.id
+}
