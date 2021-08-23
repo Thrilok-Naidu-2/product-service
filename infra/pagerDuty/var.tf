@@ -37,3 +37,7 @@ variable "product-ext-status-event-service" {
 variable "product-dex-supplychain-service" {
   type = string
 }
+
+variable "product-dex-firstlive-service" {
+  type = string
+}
