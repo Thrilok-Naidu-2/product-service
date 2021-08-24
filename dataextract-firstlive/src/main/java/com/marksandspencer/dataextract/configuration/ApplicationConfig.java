@@ -18,6 +18,9 @@ public class ApplicationConfig {
     @Value("${product.uuid.key:x-transaction-id}")
     private String appUuidKey;
 
+    @Value("${spring.data.mongodb.dataExtractStatusCollectionName}")
+    private String dataExtractStatusCollectionName;
+
     public String getCollectionName() {
         return collectionName;
     }
@@ -26,6 +29,9 @@ public class ApplicationConfig {
         this.collectionName = collectionName;
     }
 
+    public String getDataExtractStatusCollectionName() {
+        return dataExtractStatusCollectionName;
+    }
 
     @Bean
     public FilterRegistrationBean filterBean() {

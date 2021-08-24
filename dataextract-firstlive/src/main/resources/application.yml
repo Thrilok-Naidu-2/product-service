@@ -1,4 +1,4 @@
-product:
+Xproduct:
   uuid:
     key: 'x-transaction-id'
   apiKey: DummyKey
@@ -15,6 +15,7 @@ spring:
       database: regDB
       collectionName: StatusEventEntity_v1
       maxConnectionIdleTimeInMs: 1740000
+      dataExtractStatusCollectionName: DataExtractStatus
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -46,7 +47,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: esdevdataextractblob
+      accountName: esecpdevdataextractblob
       endPointSuffix: core.windows.net
     resourceContext:
       statusEventExtract:
@@ -68,11 +69,21 @@ management:
       exposure:
         exclude: '*'
     web:
-      base-path: /
+      base-path: /actuator/productsfirstlive/dex
       path-mapping:
         prometheus: metrics
       exposure:
         include: prometheus, health
+
+springfox:
+  documentation:
+    swaggerUi:
+      enabled: false
+      baseUrl: /api/productsfirstlive/dex/v1
+    openApi:
+      v3:
+        path: /api/productsfirstlive/dex/v1/api-docs
+
 
 ---
 spring:
