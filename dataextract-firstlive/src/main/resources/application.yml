@@ -1,4 +1,4 @@
-Xproduct:
+product:
   uuid:
     key: 'x-transaction-id'
   apiKey: DummyKey
