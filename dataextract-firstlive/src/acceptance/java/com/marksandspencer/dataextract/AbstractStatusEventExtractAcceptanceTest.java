@@ -73,7 +73,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
 
-    protected static final String RESOURCE_URL_HEAD = "https://esdevdataextractblob.blob.core.windows.net";
+    protected static final String RESOURCE_URL_HEAD = "https://esecpdevdataextractblob.blob.core.windows.net";
 
     protected static final String STATUS_FIELD = "status";
 
@@ -144,7 +144,6 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
 
     @BeforeEach
     public void setup() {
-        setAuthentication();
         assertEmptyCollection();
         buildTestFixture();
     }
@@ -316,11 +315,6 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
         assertCreatedAndExpiryTime(completedMessage);
 
         return completedMessage;
-    }
-
-    protected void setAuthentication() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 
     private void assertEmptyCollection() {

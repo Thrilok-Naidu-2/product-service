@@ -7,7 +7,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 
-@Document(collection = "DataExtractStatus")
+@Document(collection = "#{@applicationConfig.getDataExtractStatusCollectionName()}")
 public class DataExtractStatus {
 
     public DataExtractStatus(final String extractName, final Instant extractTime, final ExtractStatus extractStatus, final String extractUrl) {
