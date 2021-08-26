@@ -144,7 +144,6 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
 
     @BeforeEach
     public void setup() {
-        setAuthentication();
         assertEmptyCollection();
         buildTestFixture();
     }
@@ -316,11 +315,6 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
         assertCreatedAndExpiryTime(completedMessage);
 
         return completedMessage;
-    }
-
-    protected void setAuthentication() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 
     private void assertEmptyCollection() {
