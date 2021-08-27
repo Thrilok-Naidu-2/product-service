@@ -6,3 +6,4 @@
 * Triggering new build for non-privileged-user test
 * ESS-1354 Verifying dev deployment
 * Triggering for spring boot upgrade
+* Triggering for v2 migration
