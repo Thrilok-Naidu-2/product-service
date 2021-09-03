@@ -8,4 +8,4 @@ product-ext-data-integrity-service    = "ES Product Extractor-data-integrity Ser
 product-ext-send-status-event-service = "ES Product Extractor-send-status-event Service"
 product-ext-status-event-service      = "ES Product Extractor-status-event Service"
 product-dex-supplychain-service       = "ES Product Dataextract-Supplychain Service"
-product-dex-firstlive-service         = "ES Product Dataextract-firstlive Service"
+product-dex-firstlive-service         = "ES Product Dataextract-Firstlive Service"
