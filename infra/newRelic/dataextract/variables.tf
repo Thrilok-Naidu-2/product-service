@@ -17,4 +17,5 @@ variable "jiraAuth" {
 
 locals {
     filter_service = "app='dataextract-service' AND namespace_name='esi-${var.env}'"
+    filter_child_pod = "pod_name like '%product-${var.application}%' AND namespace_name='esi-${var.env}'"
 }
