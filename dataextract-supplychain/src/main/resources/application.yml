@@ -25,8 +25,8 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level.root: INFO
-logging.level.com.marksandspencer: DEBUG
+  level.root: ERROR
+logging.level.com.marksandspencer: INFO
 logging.level.product-service-dataextract-supplyChain-aop: off
 
 processing:
