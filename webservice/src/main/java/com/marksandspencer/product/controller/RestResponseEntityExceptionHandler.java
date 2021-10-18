@@ -35,7 +35,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(value = { ValidationException.class })
 	protected ResponseEntity<MessageResponse> handleSchemaValidationExceptions(ValidationException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef), HttpStatus.BAD_REQUEST);
 	}
 
@@ -47,7 +47,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(NoProductFoundException.class)
 	public ResponseEntity<MessageResponse> noProductFoundExceptionHandler(final NoProductFoundException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.NOT_FOUND);
 	}
 
@@ -63,7 +63,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(PatternSyntaxException.class)
 	public ResponseEntity<MessageResponse> regexPatternSyntaxExceptionHandler(final PatternSyntaxException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(HttpStatus.BAD_REQUEST.getReasonPhrase() + COLON + errorRef), HttpStatus.BAD_REQUEST);
 	}
 
@@ -71,6 +71,12 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		String errorRef = "Error Reference: " + UUID.randomUUID();
 		logger.error(errorRef, ex);
 		return errorRef;
+	}
+
+	private String logInfo(Exception ex) {
+		String infoRef = "Error Reference: " + UUID.randomUUID();
+		logger.info(infoRef, ex);
+		return infoRef;
 	}
 
 }

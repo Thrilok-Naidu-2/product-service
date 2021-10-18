@@ -22,13 +22,13 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
     @ExceptionHandler (ApplicationNameMissing.class)
     public ResponseEntity<MessageResponse> applicationNameMissingExceptionHandler(final ApplicationNameMissing ex) {
-        String errorRef = logError(ex);
+        String errorRef = logInfo(ex);
         return new ResponseEntity<>(new MessageResponse(ex.getMessage() + SEMICOLON + errorRef), HttpStatus.BAD_REQUEST);
     }
 
-    private String logError(Exception ex) {
-        String errorRef = "Error Reference: " + UUID.randomUUID();
-        logger.error(errorRef, ex);
-        return errorRef;
+    private String logInfo(Exception ex) {
+        String infoRef = "Error Reference: " + UUID.randomUUID();
+        logger.info(infoRef, ex);
+        return infoRef;
     }
 }

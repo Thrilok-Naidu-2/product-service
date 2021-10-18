@@ -86,7 +86,7 @@ public abstract class AbstractExtractController {
     public ResponseEntity<DataExtractResponse> validationExceptionHandler(final ValidationException ex) {
         UUID uuid = UUID.randomUUID();
 
-        logger.error("Caught by validation exception handler. Reference: " + uuid, ex);
+        logger.info("Caught by validation exception handler. Reference: " + uuid, ex);
 
         DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ex.getMessage()  + ":" + uuid);
 
@@ -95,7 +95,7 @@ public abstract class AbstractExtractController {
 
     @ExceptionHandler (ApplicationNameMissing.class)
     public ResponseEntity<MessageResponse> applicationNameMissingExceptionHandler(final ApplicationNameMissing ex) {
-        String errorRef = logError(ex);
+        String errorRef = logInfo(ex);
         return new ResponseEntity<>(new MessageResponse(ex.getMessage() + SEMICOLON + errorRef), HttpStatus.BAD_REQUEST);
     }
 
@@ -107,9 +107,9 @@ public abstract class AbstractExtractController {
         productRequestValidator.validateDate(dateText);
     }
 
-    private String logError(Exception ex) {
-        String errorRef = "Error Reference: " + UUID.randomUUID();
-        logger.error(errorRef, ex);
-        return errorRef;
+    private String logInfo(Exception ex) {
+        String infoRef = "Error Reference: " + UUID.randomUUID();
+        logger.info(infoRef, ex);
+        return infoRef;
     }
 }
