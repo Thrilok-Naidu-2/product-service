@@ -53,7 +53,7 @@ public class ParserUtils {
         return (articleShouldBeSavedByCreationStatus(article) || articleShouldBeDeletedByStatus(article)) && articleWithValidArticleNoShouldBeSaved(article);
     }
 
-    private static boolean articleWithValidArticleNoShouldBeSaved(final I0016Message.Article article) {
+    public static boolean articleWithValidArticleNoShouldBeSaved(final I0016Message.Article article) {
         return article.getArticleNo() != null && article.getArticleNo().matches("\\d+");
     }
 

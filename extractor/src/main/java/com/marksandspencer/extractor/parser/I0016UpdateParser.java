@@ -32,6 +32,7 @@ import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -87,6 +88,9 @@ public class I0016UpdateParser {
     private static final String VALUE_X = "X";
 
     private static final String TEXT_ID = "02";
+
+    @Autowired
+    private ProductRepository productRepository;
 
 
 
@@ -389,6 +393,14 @@ public class I0016UpdateParser {
     private String getSeasonCodeFromEnum(final I0016Message.Season articleSeason) {
         //get first 2 characters of season eg SP17 -> SP
         return ProductEnums.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2)).toString();
+    }
+
+    public ProductRepository getProductRepository() {
+        return productRepository;
+    }
+
+    public void setProductRepository(final ProductRepository productRepository) {
+        this.productRepository = productRepository;
     }
 
     private Product createProduct(final I0016Message i0016Message, final I0016Message.Article article) {
@@ -1171,7 +1183,20 @@ public class I0016UpdateParser {
         if (ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
             return true;
         } else {
-            logger.info("Product should not be saved due to filters.");
+            if ( !(ParserUtils.articleShouldBeSavedByCreationStatus(article) || ParserUtils.articleShouldBeDeletedByStatus(article))) {
+                Product product = productRepository.findByProductId(article.getArticleNo());
+                if (product != null) {
+                    logger.warn("Product: " + product.getProductId() + " and its status is changed from " + product.getStatus() + " to " + article.getCreationStatus() + " which is not valid to be processed");
+                } else {
+                    logger.info("Product should not be saved since status is " + article.getCreationStatus());
+                }
+            }
+            if (!ParserUtils.articleWithValidArticleNoShouldBeSaved(article)) {
+                logger.info("Product should not be saved since article number is invalid.");
+            }
+            if (!ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
+                logger.info("Product should not be saved since article category is " + article.getArticleCategory());
+            }
             MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
             return false;
         }

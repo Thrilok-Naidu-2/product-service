@@ -1,5 +1,8 @@
 package com.marksandspencer.extractor.parser;
 
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
@@ -21,6 +24,8 @@ import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
+import com.marksandspencer.extractor.factory.ProductFactory;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -31,6 +36,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.slf4j.LoggerFactory;
+import ch.qos.logback.classic.Level;
 
 import java.text.SimpleDateFormat;
 import java.time.Instant;
@@ -60,6 +67,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.mock;
 
 @ExtendWith(MockitoExtension.class)
 public class I0016UpdateParserTest {
@@ -189,7 +197,7 @@ public class I0016UpdateParserTest {
 
 	private static final String END_DATE = "20250927";
 
-	private static final String END_DATE1 = "20240927";
+	private static final String END_DATE1 = "20210930";
 
 	private static final String ARTICLE_NUMBER = "123456";
 
@@ -215,6 +223,10 @@ public class I0016UpdateParserTest {
 
 	private static final String HAZARDOUS_MATERIAL_NO = "3164";
 
+	private static final String ZERO_TWO_AS_STRING = "02";
+
+	private final ProductRepository productRepository = mock(ProductRepository.class);
+
 	@Mock
 	ReferenceDataService referenceDataService;
 
@@ -222,6 +234,7 @@ public class I0016UpdateParserTest {
 	@BeforeEach
 	public void setUp() {
 		i0016UpdateParser = new I0016UpdateParser(new CommonUtils(), referenceDataService);
+		i0016UpdateParser.setProductRepository(productRepository);
 	}
 
 	@Test
@@ -314,7 +327,7 @@ public class I0016UpdateParserTest {
 	@Test
 	public void checkOutletIsYlFrom2String() {
 		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setaRMethodOutlets("02");
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setaRMethodOutlets(ZERO_TWO_AS_STRING);
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertTrue(Y_STRING.equals(resultProductList.get(0).getOutletProduct()), OUTLET_PRODUCT_SHOULD_BE_Y_INSTEAD_OF_N);
 	}
@@ -527,7 +540,7 @@ public class I0016UpdateParserTest {
 		final I0016Message.UoMArtText uoMArtText = new I0016Message.UoMArtText();
 		uoMArtText.setUoMArticleDesc("This is Till Desc");
 		uoMArtText.setLangKeyIso(LANGUAGE_FR);
-		uoMArtText.setTextId("02");
+		uoMArtText.setTextId(ZERO_TWO_AS_STRING);
 		final List<I0016Message.UoMArtText> uoMArtTextList = new ArrayList<>();
 		uoMArtTextList.add(uoMArtText);
 		uom.setUoMArtTextList(uoMArtTextList);
@@ -2749,4 +2762,75 @@ public class I0016UpdateParserTest {
 		assertEquals("0012345", resultProductList.get(0).getBoms().get(0).getUpc());
 	}
 
+	@Test
+	public void testLoggerMessageForInvalidStatus() {
+		ListAppender<ILoggingEvent> listAppender = startAppender();
+
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCreationStatus(ZERO_TWO_AS_STRING);
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(0, resultProductList.size());
+
+		List<ILoggingEvent> logsList = listAppender.list;
+
+		assertEquals(Level.INFO, logsList.get(0).getLevel());
+		assertEquals("Product should not be saved since status is 02", logsList.get(0).getMessage());
+	}
+
+	@Test
+	public void testLoggerMessageForInvalidArticleNumber() {
+		ListAppender<ILoggingEvent> listAppender = startAppender();
+
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleNo("A23R");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(0, resultProductList.size());
+
+		List<ILoggingEvent> logsList = listAppender.list;
+
+		assertEquals(Level.INFO, logsList.get(0).getLevel());
+		assertEquals("Product should not be saved since article number is invalid.", logsList.get(0).getMessage());
+	}
+
+	@Test
+	public void testLoggerMessageForInvalidArticleCategory() {
+		ListAppender<ILoggingEvent> listAppender = startAppender();
+
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setArticleCategory("03");
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(0, resultProductList.size());
+
+		List<ILoggingEvent> logsList = listAppender.list;
+
+		assertEquals(Level.INFO, logsList.get(0).getLevel());
+		assertEquals("Product should not be saved since article category is 03", logsList.get(0).getMessage());
+	}
+
+	@Test
+	public void testLoggerMessageForInvalidStatusChangingFromActive() {
+		ProductFactory productFactory = new ProductFactory();
+		ListAppender<ILoggingEvent> listAppender = startAppender();
+
+		when(productRepository.findByProductId(productFactory.getProduct_005().getProductId())).thenReturn(productFactory.getProduct_005());
+
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setCreationStatus(ZERO_TWO_AS_STRING);
+
+		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
+		assertEquals(0, resultProductList.size());
+
+		List<ILoggingEvent> logsList = listAppender.list;
+
+		assertEquals(Level.WARN, logsList.get(0).getLevel());
+		assertEquals("Product: 000000898 and its status is changed from 05 to 02 which is not valid to be processed", logsList.get(0).getMessage());
+	}
+
+	ListAppender<ILoggingEvent> startAppender() {
+		Logger logger = (Logger) LoggerFactory.getLogger(I0016UpdateParser.class);
+		ListAppender<ILoggingEvent> listAppender = new ListAppender<>();
+		listAppender.start();
+		logger.addAppender(listAppender);
+		return listAppender;
+	}
 }
