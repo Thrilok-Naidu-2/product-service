@@ -1191,7 +1191,7 @@ public class I0016UpdateParser {
                     logger.info("Product should not be saved since status is " + article.getCreationStatus());
                 }
             }
-            if (!ParserUtils.articleWithValidArticleNoShouldBeSaved(article)) {
+            if (!ParserUtils.isValidArticleNumber(article)) {
                 logger.info("Product should not be saved since article number is invalid.");
             }
             if (!ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
