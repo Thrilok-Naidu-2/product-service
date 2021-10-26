@@ -41,3 +41,4 @@
 * triggering new build for non-privileged-user test
 * increased nodeTask stack-size
 * ESS-1354 Verifying dev deployment
+* Trigger for Gradle properties updates
