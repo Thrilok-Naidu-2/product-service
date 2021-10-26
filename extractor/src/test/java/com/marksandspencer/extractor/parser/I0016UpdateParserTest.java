@@ -2774,7 +2774,7 @@ public class I0016UpdateParserTest {
 		List<ILoggingEvent> logsList = listAppender.list;
 
 		assertEquals(Level.INFO, logsList.get(0).getLevel());
-		assertEquals("Product should not be saved since status is 02", logsList.get(0).getMessage());
+		assertEquals("Product not saved due to status 02", logsList.get(0).getMessage());
 	}
 
 	@Test
@@ -2789,7 +2789,7 @@ public class I0016UpdateParserTest {
 		List<ILoggingEvent> logsList = listAppender.list;
 
 		assertEquals(Level.INFO, logsList.get(0).getLevel());
-		assertEquals("Product should not be saved since article number is invalid.", logsList.get(0).getMessage());
+		assertEquals("Product not saved due to invalid article number.", logsList.get(0).getMessage());
 	}
 
 	@Test
@@ -2804,7 +2804,7 @@ public class I0016UpdateParserTest {
 		List<ILoggingEvent> logsList = listAppender.list;
 
 		assertEquals(Level.INFO, logsList.get(0).getLevel());
-		assertEquals("Product should not be saved since article category is 03", logsList.get(0).getMessage());
+		assertEquals("Product not saved due to article category 03", logsList.get(0).getMessage());
 	}
 
 	@Test
@@ -2823,7 +2823,7 @@ public class I0016UpdateParserTest {
 		List<ILoggingEvent> logsList = listAppender.list;
 
 		assertEquals(Level.WARN, logsList.get(0).getLevel());
-		assertEquals("Product: 000000898 and its status is changed from 05 to 02 which is not valid to be processed", logsList.get(0).getMessage());
+		assertEquals("Product: 000000898 not saved due to status change from 05 to 02", logsList.get(0).getMessage());
 	}
 
 	ListAppender<ILoggingEvent> startAppender() {

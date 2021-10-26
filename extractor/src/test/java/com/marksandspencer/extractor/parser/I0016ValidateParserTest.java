@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.Tax;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
@@ -24,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.Mockito.mock;
 
 public class I0016ValidateParserTest {
 
@@ -31,12 +33,15 @@ public class I0016ValidateParserTest {
 
 	private I0016UpdateParser i0016UpdateParser;
 
+	private final ProductRepository productRepository = mock(ProductRepository.class);
+
 	@Mock
 	private ReferenceDataService referenceDataService;
 
 	@BeforeEach
 	public void setUp() {
 		i0016UpdateParser = new I0016UpdateParser(new CommonUtils(), referenceDataService);
+		i0016UpdateParser.setProductRepository(productRepository);
 	}
 
 	@Test

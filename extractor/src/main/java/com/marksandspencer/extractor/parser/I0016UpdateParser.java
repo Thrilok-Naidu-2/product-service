@@ -31,6 +31,8 @@ import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
+import com.marksandspencer.extractor.exception.InvalidStatusChangeException;
+import com.marksandspencer.extractor.exception.ValidationException;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.service.ReferenceDataService;
@@ -1180,26 +1182,19 @@ public class I0016UpdateParser {
 
     private boolean isArticleToUpdate(final I0016Message.Article article) {
         MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, article.getArticleNo());
-        if (ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
-            return true;
-        } else {
-            if ( !(ParserUtils.articleShouldBeSavedByCreationStatus(article) || ParserUtils.articleShouldBeDeletedByStatus(article))) {
-                Product product = productRepository.findByProductId(article.getArticleNo());
-                if (product != null) {
-                    logger.warn("Product: " + product.getProductId() + " and its status is changed from " + product.getStatus() + " to " + article.getCreationStatus() + " which is not valid to be processed");
-                } else {
-                    logger.info("Product should not be saved since status is " + article.getCreationStatus());
-                }
+        Product product = productRepository.findByProductId(article.getArticleNo());
+        try {
+            if (ParserUtils.isCreationStatusToProcess(article, product) && ParserUtils.isValidArticleNumber(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
+                return true;
             }
-            if (!ParserUtils.isValidArticleNumber(article)) {
-                logger.info("Product should not be saved since article number is invalid.");
-            }
-            if (!ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
-                logger.info("Product should not be saved since article category is " + article.getArticleCategory());
-            }
-            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
-            return false;
+        } catch (ValidationException validationException) {
+            logger.info(validationException.getMessage());
+        } catch (InvalidStatusChangeException invalidStatusChangeException) {
+            logger.warn(invalidStatusChangeException.getMessage());
         }
+        MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
+        return false;
+
     }
 
     public double convertToDouble(final String number) {

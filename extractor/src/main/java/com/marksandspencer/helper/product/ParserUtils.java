@@ -2,7 +2,10 @@ package com.marksandspencer.helper.product;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
+import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.exception.InvalidStatusChangeException;
+import com.marksandspencer.extractor.exception.ValidationException;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.StringUtils;
 
@@ -44,17 +47,34 @@ public class ParserUtils {
      */
 
     public static boolean isArticleCategoryToProcess(final String articleCategory) {
-        return StringUtils.equals(articleCategory, "00")
+        if (StringUtils.equals(articleCategory, "00")
                 || StringUtils.equals(articleCategory, "02")
-                || StringUtils.equals(articleCategory, "10");
-    }
+                || StringUtils.equals(articleCategory, "10")) {
+            return true;
+        } else {
+            throw new ValidationException("Product not saved due to article category " + articleCategory);
+        }
 
-    public static boolean articleShouldBeSaved(final I0016Message.Article article) {
-        return (articleShouldBeSavedByCreationStatus(article) || articleShouldBeDeletedByStatus(article)) && isValidArticleNumber(article);
     }
 
     public static boolean isValidArticleNumber(final I0016Message.Article article) {
-        return article.getArticleNo() != null && article.getArticleNo().matches("\\d+");
+        if (article.getArticleNo() != null && article.getArticleNo().matches("\\d+")) {
+            return true;
+        } else {
+            throw new ValidationException("Product not saved due to invalid article number.");
+        }
+    }
+
+    public static boolean isCreationStatusToProcess(final I0016Message.Article article, Product product) {
+        if (articleShouldBeSavedByCreationStatus(article) || articleShouldBeDeletedByStatus(article)) {
+            return true;
+        } else {
+            if (product == null) {
+                throw new ValidationException("Product not saved due to status " + article.getCreationStatus());
+            } else {
+                throw new InvalidStatusChangeException("Product: " + product.getProductId() + " not saved due to status change from " + product.getStatus() + " to " + article.getCreationStatus());
+            }
+        }
     }
 
     public static boolean articleShouldBeSavedByCreationStatus(final I0016Message.Article article) {
