@@ -54,7 +54,7 @@ public class ParserUtilsTest {
     }
 
     @Test
-    public void testArticleShouldBeSavedIfArticleNumberIsCorrectValue() {
+    public void testArticleShouldBeSavedIfArticleNumberIsCorrectValue() throws ValidationException {
         assertTrue(ParserUtils.isValidArticleNumber(I0016MessageCreator.createBareMinimumArticle("909008098090")));
     }
 

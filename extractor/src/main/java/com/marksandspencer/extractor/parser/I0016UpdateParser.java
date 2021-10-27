@@ -524,6 +524,7 @@ public class I0016UpdateParser {
     private ProductEnums.ProductType parseProductType(final String articleType) {
         if (StringUtils.isBlank(articleType) || ProductConstants.productTypeMap.get(articleType) == null) {
             LoggingConstants.logRequiredAttributeMsg("ArticleType");
+            logger.info("Not defined article type " + articleType);
             return ProductEnums.ProductType.NOT_DEFINED;
         }
         return ProductConstants.productTypeMap.get(articleType);
@@ -1182,15 +1183,15 @@ public class I0016UpdateParser {
 
     private boolean isArticleToUpdate(final I0016Message.Article article) {
         MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, article.getArticleNo());
-        Product product = productRepository.findByProductId(article.getArticleNo());
+        Product existingProductInDB = productRepository.findByProductId(article.getArticleNo());
         try {
-            if (ParserUtils.isCreationStatusToProcess(article, product) && ParserUtils.isValidArticleNumber(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
+            if (ParserUtils.isCreationStatusToProcess(article, existingProductInDB) && ParserUtils.isValidArticleNumber(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
                 return true;
             }
-        } catch (ValidationException validationException) {
-            logger.info(validationException.getMessage());
         } catch (InvalidStatusChangeException invalidStatusChangeException) {
             logger.warn(invalidStatusChangeException.getMessage());
+        } catch (ValidationException validationException) {
+            logger.info(validationException.getMessage());
         }
         MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
         return false;

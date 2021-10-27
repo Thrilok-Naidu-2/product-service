@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.exception;
 
-public class InvalidStatusChangeException extends RuntimeException {
+public class InvalidStatusChangeException extends ValidationException {
 
     private static final long serialVersionUID = 1L;
 

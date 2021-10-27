@@ -46,7 +46,7 @@ public class ParserUtils {
      * @return true if the article should be processed
      */
 
-    public static boolean isArticleCategoryToProcess(final String articleCategory) {
+    public static boolean isArticleCategoryToProcess(final String articleCategory) throws ValidationException {
         if (StringUtils.equals(articleCategory, "00")
                 || StringUtils.equals(articleCategory, "02")
                 || StringUtils.equals(articleCategory, "10")) {
@@ -57,7 +57,7 @@ public class ParserUtils {
 
     }
 
-    public static boolean isValidArticleNumber(final I0016Message.Article article) {
+    public static boolean isValidArticleNumber(final I0016Message.Article article) throws ValidationException {
         if (article.getArticleNo() != null && article.getArticleNo().matches("\\d+")) {
             return true;
         } else {
@@ -65,14 +65,14 @@ public class ParserUtils {
         }
     }
 
-    public static boolean isCreationStatusToProcess(final I0016Message.Article article, Product product) {
+    public static boolean isCreationStatusToProcess(final I0016Message.Article article, Product existingProductInDB) throws ValidationException {
         if (articleShouldBeSavedByCreationStatus(article) || articleShouldBeDeletedByStatus(article)) {
             return true;
         } else {
-            if (product == null) {
+            if (existingProductInDB == null) {
                 throw new ValidationException("Product not saved due to status " + article.getCreationStatus());
             } else {
-                throw new InvalidStatusChangeException("Product: " + product.getProductId() + " not saved due to status change from " + product.getStatus() + " to " + article.getCreationStatus());
+                throw new InvalidStatusChangeException("Product: " + existingProductInDB.getProductId() + " not saved due to status change from " + existingProductInDB.getStatus() + " to " + article.getCreationStatus());
             }
         }
     }
