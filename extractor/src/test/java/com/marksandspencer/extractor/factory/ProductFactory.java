@@ -125,6 +125,13 @@ public class ProductFactory {
         return product;
     }
 
+    public static Product getProduct_005() {
+        Product product = getProduct_001();
+        product.setProductId("000000898");
+        product.setStatus("05");
+        return product;
+    }
+
     public static List<Product> getProducts() {
         List<Product> productList = new ArrayList<>();
         productList.add(getProduct_001());

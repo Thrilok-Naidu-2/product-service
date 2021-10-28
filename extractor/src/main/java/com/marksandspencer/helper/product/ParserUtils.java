@@ -2,7 +2,10 @@ package com.marksandspencer.helper.product;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductConstants;
+import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
+import com.marksandspencer.extractor.exception.InvalidStatusChangeException;
+import com.marksandspencer.extractor.exception.ValidationException;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.StringUtils;
 
@@ -43,18 +46,35 @@ public class ParserUtils {
      * @return true if the article should be processed
      */
 
-    public static boolean isArticleCategoryToProcess(final String articleCategory) {
-        return StringUtils.equals(articleCategory, "00")
+    public static boolean isArticleCategoryToProcess(final String articleCategory) throws ValidationException {
+        if (StringUtils.equals(articleCategory, "00")
                 || StringUtils.equals(articleCategory, "02")
-                || StringUtils.equals(articleCategory, "10");
+                || StringUtils.equals(articleCategory, "10")) {
+            return true;
+        } else {
+            throw new ValidationException("Product not saved due to article category " + articleCategory);
+        }
+
     }
 
-    public static boolean articleShouldBeSaved(final I0016Message.Article article) {
-        return (articleShouldBeSavedByCreationStatus(article) || articleShouldBeDeletedByStatus(article)) && articleWithValidArticleNoShouldBeSaved(article);
+    public static boolean isValidArticleNumber(final I0016Message.Article article) throws ValidationException {
+        if (article.getArticleNo() != null && article.getArticleNo().matches("\\d+")) {
+            return true;
+        } else {
+            throw new ValidationException("Product not saved due to invalid article number.");
+        }
     }
 
-    private static boolean articleWithValidArticleNoShouldBeSaved(final I0016Message.Article article) {
-        return article.getArticleNo() != null && article.getArticleNo().matches("\\d+");
+    public static boolean isCreationStatusToProcess(final I0016Message.Article article, Product existingProductInDB) throws ValidationException {
+        if (articleShouldBeSavedByCreationStatus(article) || articleShouldBeDeletedByStatus(article)) {
+            return true;
+        } else {
+            if (existingProductInDB == null) {
+                throw new ValidationException("Product not saved due to status " + article.getCreationStatus());
+            } else {
+                throw new InvalidStatusChangeException("Product: " + existingProductInDB.getProductId() + " not saved due to status change from " + existingProductInDB.getStatus() + " to " + article.getCreationStatus());
+            }
+        }
     }
 
     public static boolean articleShouldBeSavedByCreationStatus(final I0016Message.Article article) {

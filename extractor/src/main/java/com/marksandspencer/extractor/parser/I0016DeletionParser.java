@@ -2,9 +2,12 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.exception.ValidationException;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -19,6 +22,8 @@ public class I0016DeletionParser {
     private final ProductRepository repository;
 
     private final CommonUtils commonUtils;
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Autowired
     public I0016DeletionParser(final ProductRepository repository, final CommonUtils commonUtils) {
@@ -39,7 +44,12 @@ public class I0016DeletionParser {
     }
 
     private boolean isArticleToDelete(final I0016Message.Article article) {
-        return ParserUtils.articleShouldBeDeletedByStatus(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory());
+        try {
+            return ParserUtils.articleShouldBeDeletedByStatus(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory());
+        } catch (ValidationException validationException) {
+            logger.info(validationException.getMessage());
+            return false;
+        }
     }
 
     public List<Product> parseMessageForDeletedProducts(final I0016Message i0016Message) {
@@ -63,7 +73,12 @@ public class I0016DeletionParser {
     }
 
     private boolean isArticleUpcRemovedAndNotInDeletedStatus(final I0016Message.Article article) {
-        return !ParserUtils.articleHasUpcBarcode(article) && !ParserUtils.articleShouldBeDeletedByStatus(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory());
+        try {
+            return !ParserUtils.articleHasUpcBarcode(article) && !ParserUtils.articleShouldBeDeletedByStatus(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory());
+        } catch (ValidationException validationException) {
+            logger.info(validationException.getMessage());
+            return false;
+        }
     }
 
     private Product parseArticleToDelete(final I0016Message message, final I0016Message.Article article) {

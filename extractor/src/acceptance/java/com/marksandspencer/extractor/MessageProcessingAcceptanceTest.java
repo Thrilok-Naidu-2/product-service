@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.exception.ValidationException;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.event.EventEnums;
@@ -1093,7 +1094,13 @@ public class MessageProcessingAcceptanceTest {
 
     private List<String> getProductIdsFromArticles(final List<I0016Message.Article> articles) {
         return articles.stream()
-                .filter(article -> isArticleCategoryToProcess(article.getArticleCategory()))
+                .filter(article -> {
+                    try {
+                        return isArticleCategoryToProcess(article.getArticleCategory());
+                    } catch (ValidationException validationException) {
+                        return false;
+                    }
+                })
                 .map(article -> article.getArticleNo())
                 .collect(Collectors.toList());
     }

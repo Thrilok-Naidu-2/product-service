@@ -31,7 +31,10 @@ import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
+import com.marksandspencer.extractor.exception.InvalidStatusChangeException;
+import com.marksandspencer.extractor.exception.ValidationException;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.service.ReferenceDataService;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -87,6 +90,9 @@ public class I0016UpdateParser {
     private static final String VALUE_X = "X";
 
     private static final String TEXT_ID = "02";
+
+    @Autowired
+    private ProductRepository productRepository;
 
 
 
@@ -391,6 +397,14 @@ public class I0016UpdateParser {
         return ProductEnums.SeasonCode.valueOf(articleSeason.getSeason().substring(0, 2)).toString();
     }
 
+    public ProductRepository getProductRepository() {
+        return productRepository;
+    }
+
+    public void setProductRepository(final ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
+
     private Product createProduct(final I0016Message i0016Message, final I0016Message.Article article) {
         final I0016Message.ArticleHeader articleHeader = i0016Message.getPayload().getArticleHeader();
         Product product = new Product();
@@ -510,6 +524,7 @@ public class I0016UpdateParser {
     private ProductEnums.ProductType parseProductType(final String articleType) {
         if (StringUtils.isBlank(articleType) || ProductConstants.productTypeMap.get(articleType) == null) {
             LoggingConstants.logRequiredAttributeMsg("ArticleType");
+            logger.info("Not defined article type " + articleType);
             return ProductEnums.ProductType.NOT_DEFINED;
         }
         return ProductConstants.productTypeMap.get(articleType);
@@ -1168,13 +1183,19 @@ public class I0016UpdateParser {
 
     private boolean isArticleToUpdate(final I0016Message.Article article) {
         MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, article.getArticleNo());
-        if (ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
-            return true;
-        } else {
-            logger.info("Product should not be saved due to filters.");
-            MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
-            return false;
+        Product existingProductInDB = productRepository.findByProductId(article.getArticleNo());
+        try {
+            if (ParserUtils.isCreationStatusToProcess(article, existingProductInDB) && ParserUtils.isValidArticleNumber(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
+                return true;
+            }
+        } catch (InvalidStatusChangeException invalidStatusChangeException) {
+            logger.warn(invalidStatusChangeException.getMessage());
+        } catch (ValidationException validationException) {
+            logger.info(validationException.getMessage());
         }
+        MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
+        return false;
+
     }
 
     public double convertToDouble(final String number) {
