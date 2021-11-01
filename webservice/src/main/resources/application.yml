@@ -30,7 +30,7 @@ logging:
   level:
     ROOT: ERROR
     com.marksandspencer: INFO
-    com.mongodb: INFO
+    com.mongodb: DEBUG
 logging.level.product-service-webservice-aop: off
 eventhub:
   sasKeyName: mfs
