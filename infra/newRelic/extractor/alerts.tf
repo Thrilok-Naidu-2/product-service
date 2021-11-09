@@ -44,6 +44,15 @@ locals {
         prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
       }
     }
+    "Active product status changed to invalid status" = {
+      title = "Active product status changed to invalid status"
+      widget_type = "widget_line"
+      query = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND container_name NOT LIKE '%parallel%' AND level='WARN' AND message LIKE '%Product:%not saved due to status change from%to%' facet message SINCE 1 day ago TIMESERIES"
+      description = "{{tag.message}}"
+      channels = {
+        prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
+        }
+     }
     "Reference data bulk update of product has exceeded the threshold percentage" = {
       title = "Reference data bulk update of product has exceeded the threshold percentage"
       widget_type = "widget_line"
