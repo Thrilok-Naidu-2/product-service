@@ -58,7 +58,7 @@
         },
         "productCategory": {
           "type": "string",
-          "description": "This defines whether the Article is a variant, generic, single or BOM. Mapping I0016/ArticleHeader/Article/ArticleCategory and code to desc mapping",
+          "description": "This defines whether the Article is a variant, generic, single or BOM. Mapping I0016/ArticleHeader/Article/ArticleCategory and code to desc mapping (00 is SingleArticle, 02 is VariantArticle, 10 is SalesSet - for info 01 is GenericArticle)",
           "enum": [
             "SingleArticle",
             "SalesSet",
@@ -266,7 +266,11 @@
             "secondarySizeDesc": {
               "$ref": "#/definitions/product/definitions/secondarySizeDesc"
             }
-          }
+          },
+          "required": [
+            "primarySizeDesc",
+            "primarySizePosition"
+          ]
         },
         "primarySizeDesc": {
           "description": "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = PrimSizeIndex",
@@ -378,7 +382,10 @@
             "year": {
               "$ref": "#/definitions/product/definitions/year"
             }
-          }
+          },
+          "required": [
+            "year"
+          ]
         },
         "seasonId": {
           "description": "identifies the season in the GM Merchandising Planning calendar. Mapping I0016/ArticleHeader/Article/Season - first two chars and mapping to enum values i.e. SP = Spring",
@@ -602,7 +609,11 @@
                   "description": "3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (ISO Unit Of Measure 2 Code A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm). Mapped from I0016/ArticleHeader/Article/ContentUnitISO",
                   "type": "string"
                 }
-              }
+              },
+              "required": [
+                "value",
+                "unitsOfComparison"
+              ]
             }
           },
           "required": [
@@ -678,15 +689,7 @@
                 "type": "string",
                 "description": "Country where tax rates apply ISO2. Tax rates apply per country",
                 "minLength": 2,
-                "maxLength": 2,
-                "enum": [
-                  "GB",
-                  "IE",
-                  "FR",
-                  "NL",
-                  "BE",
-                  "ND"
-                ]
+                "maxLength": 2
               },
               "outputTax": {
                 "type": "array",
@@ -781,7 +784,8 @@
                   }
                 },
                 "required": [
-                  "country"
+                  "country",
+                  "value"
                 ]
               }
             }

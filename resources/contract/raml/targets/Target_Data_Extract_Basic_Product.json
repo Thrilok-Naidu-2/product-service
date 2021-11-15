@@ -784,7 +784,7 @@
 								"classification": {
 									"description": "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClassification*, where * matches the number in the array",
 									"type": "string",
-									"maxLength": 1
+									"maxLength": 2
 								}
 							},
 							"required": [
@@ -808,7 +808,7 @@
 								"classificationValue": {
 									"description": "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxClassification for each instance",
 									"type": "string",
-									"maxLength": 1
+									"maxLength": 2
 								},
 								"percentage": {
 									"description": "percentage of classification value that is used to calculate the splitrate tax. Mapped from I0016/Header/Article/Tax/SplitRateTax/ProductPercentage",
