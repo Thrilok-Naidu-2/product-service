@@ -11,6 +11,7 @@ metadata:
     # 'backstage.io/kubernetes-id': product-service
     pagerduty.com/integration-key: 40541cbb8afb4b0ad0a43e6bdf130a6f
     sonarqube.org/project-key: "product-service:webservice"
+    onboarding-form-path: 'https://github.com/DigitalInnovation/service-whisks/blob/master/infra/apigee/edge/resources/developerAppCredentials.csv'
   tags:
     - product
   links:
@@ -47,6 +48,8 @@ kind: API
 metadata:
   name: product-webservice
   description: Definitions, schema and onboarding for Product REST APIs
+  annotations:
+    mnscorp.net/apigee-mg-onboarding-creds-path: 'https://github.com/DigitalInnovation/service-whisks/blob/master/infra/apigee/edge/resources/developerAppCredentials.csv'
 spec:
   type: openapi
   lifecycle: production
