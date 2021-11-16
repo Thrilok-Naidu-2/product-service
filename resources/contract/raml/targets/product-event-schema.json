@@ -220,7 +220,7 @@
 							}
 						},
 						"upc": {
-							"description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.",
+							"description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM.MainIntlArticleNo when I0016/ArticleHeader/Article/BaseUoM matches I0016/ArticleHeader/Article/UOM/UoM",
 							"type": "array",
 							"minItems": 1,
 							"items": {
@@ -616,9 +616,6 @@
 							"version": {
 								"description": "Defines version of the consumable product in case multiple versions are available. For foods in the default version 0 copy the record where repStartDate =< current date, and repStartDate is the nearest to currentDate to be a Version 0 record.",
 								"type": "number",
-								"minimum": 0,
-								"maximum": 999.99,
-								"multipleOf": 0.01,
 								"default": 0
 							},
 							"repStartDate": {
@@ -854,7 +851,7 @@
 										"classificationValue": {
 											"description": "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxClassification for each instance",
 											"type": "string",
-											"maxLength": 1
+											"maxLength": 2
 										},
 										"percentage": {
 											"description": "percentage of classification value that is used to calculate the splitrate tax. Mapped from I0016/Header/Article/Tax/SplitRateTax/ProductPercentage",
