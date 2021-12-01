@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
@@ -78,5 +79,12 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		logger.info(infoRef, ex);
 		return infoRef;
 	}
+
+	@Override
+	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+		String infoRef = logInfo(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), HttpStatus.BAD_REQUEST);
+	}
+
 
 }

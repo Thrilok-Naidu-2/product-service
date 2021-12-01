@@ -14,6 +14,7 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.http.HttpStatus;
+import org.hamcrest.core.StringContains;
 import org.json.JSONException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
@@ -102,6 +103,10 @@ public class AcceptanceTest {
 	private static final String errorMessage = "test error message that should be output in response body";
 
 	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
+
+	private static final String BODY_POST_MALFORMED_PRODUCTID_JSON = "{\"productId\": }\"X\"}";
+
+	private static final String errorMessageForMalformedJson = "JSON parse error: Unexpected character ('}' (code 125))";
 
 	private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
@@ -259,6 +264,16 @@ public class AcceptanceTest {
 
 	private String getProductListingPath() {
 		return productConfig.getEndpoint() + ":" + port + PATH + PRODUCTS_LISTING_PATH;
+	}
+
+	@Test
+	public void shouldThrowExceptionForMalformedJson() {
+		final String path = baseUrl + port + productServiceUri + getProductPath ;
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.body(BODY_POST_MALFORMED_PRODUCTID_JSON)
+				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+				.body(message, StringContains.containsString(errorMessageForMalformedJson))
+				.and().body(message, StringContains.containsString("Error Reference:"));
 	}
 
 
