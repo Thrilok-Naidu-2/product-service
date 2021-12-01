@@ -268,7 +268,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowExceptionForMalformedJson() {
-		final String path = baseUrl + port + productServiceUri + getProductPath ;
+		final String path = baseUrl + port + productServiceUri + getProductByProductId ;
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body(BODY_POST_MALFORMED_PRODUCTID_JSON)
 				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
