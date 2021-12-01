@@ -10,6 +10,7 @@ import com.marksandspencer.product.exception.ServerException;
 import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.product.service.SupplyChainService;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -37,11 +38,13 @@ public class SupplyChainController {
 	}
 
 
+	@Operation(summary = "This will return DeliveryData by productId.")
 	@RequestMapping(value = "/v1/context/supplychain/id/{productId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductWithDeliveryData> getProductByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<ProductWithDeliveryData>(supplyChainService.getDeliveryDataByProductId(productId), HttpStatus.OK);
 	}
 
+	@Operation(summary = "This will return list of DeliveryData by productIds.")
 	@RequestMapping(value = "/v1/context/supplychain/ids", method = RequestMethod.POST, produces = "application/json")
 	public ResponseEntity<ProductWithDeliveryDataList> getProductsWithDeliveryDataByProductIds(@Valid @RequestBody final ProductIds productIds) {
         validateSearchRequest(schemaProductIdsRequestPath, productIds);

@@ -73,7 +73,7 @@
 			]
 		},
 		"productDescriptions": {
-			"description": "defines the description interms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where TextT ID = 02 ",
+			"description": "Defines the description interms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where TextT ID = 02 ",
 			"type": "array",
 			"items": {
 				"type": "object",
@@ -280,7 +280,7 @@
 			"type": "object",
 			"properties": {
 				"season": {
-					"description": "identifies the season in the GM Merchandising Planning calendar. Mapping  I0016/ArticleHeader/Article/Season - first two chars and mapping to enum values i.e. SP = Spring",
+					"description": "Identifies the season in the GM Merchandising Planning calendar. Mapping  I0016/ArticleHeader/Article/Season - first two chars and mapping to enum values i.e. SP = Spring",
 					"type": "string",
 					"enum": [
 						"Spring",
@@ -358,7 +358,7 @@
 			]
 		},
 		"strokeDesc": {
-			"description": "Tactical - as we should have a style and colour grouping. This is  the description of the parent storke ",
+			"description": "Tactical - as we should have a style and colour grouping. This is  the description of the parent stroke ",
 			"type": "array",
 			"items": {
 				"type": "object",
@@ -401,7 +401,7 @@
 						"maxLength": 18
 					},
 					"descriptions": {
-						"description": "enables multi-lingual descriptions",
+						"description": "Enables multi-lingual descriptions",
 						"type": "array",
 						"items": {
 							"type": "object",
@@ -1020,7 +1020,7 @@
 			]
 		},
 		"properties": {
-			"description": "additional properties of a product",
+			"description": "Additional properties of a product",
 			"type": "object",
 			"properties": {
 				"boxedHanging": {

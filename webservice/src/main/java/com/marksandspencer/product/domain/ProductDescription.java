@@ -3,6 +3,7 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -10,13 +11,16 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 public class ProductDescription {
 
 	@JsonProperty
+	@Parameter(description = "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used")
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private ProductEnums.TextDescType textDescType;
 
 	@JsonProperty
+	@Parameter(description = "Mapping Desc in appropriate segment from I0016/ArticleHeader/Article/ArticleDescription/ArticleDesc")
 	private String textDesc;
 
 	@JsonProperty
+	@Parameter(description = "Language ISO used for Communication or Description. Mapping I0016/ArticleHeader/Article/ArticleDescription/LangKeyISO")
 	private String textLanguage;
 
 	public ProductEnums.TextDescType getTextDescType() {

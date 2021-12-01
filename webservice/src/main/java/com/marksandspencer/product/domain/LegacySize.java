@@ -2,6 +2,7 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -10,15 +11,19 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 public class LegacySize {
 
     @JsonProperty
+    @Parameter(description = "This is the primary size range group of the article.  Mapping I0016/ArticleHeader/Article/PrimSizeRange")
     private String primarySizeRange;
 
     @JsonProperty
+    @Parameter(description = "This defines the value within the sizeRange. Mapping I0016/ArticleHeader/Article/PrimSizeIndex")
     private Integer primarySizeIndex;
 
     @JsonProperty
+    @Parameter(description = "This is the secondary size range group of the article.  Mapping I0016/ArticleHeader/Article/SecSizeRange")
     private String secondarySizeRange;
 
     @JsonProperty
+    @Parameter(description = "This defines the value within the secondary sizeRange. Mapping I0016/ArticleHeader/Article/SecSizeIndex")
     private Integer secondarySizeIndex;
 
 

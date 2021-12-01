@@ -11,6 +11,7 @@ import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -82,80 +83,103 @@ public class Product {
      */
     @JsonProperty
     @Id
+    @Parameter(description = "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG, L) Mapping I0016/ArticleHeader/Article/ArticleNo")
     @Field(value = "_id")
     private String productId;
 
     @JsonProperty
+    @Parameter(description = "ProductID of generic. Expect to be the same as ProductID in case of single and generic Articles. Mapping I0016/ArticleHeader/ParentArticle")
     private String parentProductId;
 
     @JsonProperty
+    @Parameter(description = "This is the legacy UPC id used as the unique key for the product in legacy application. Mapping I0016/Article/UOM/MainIntlArticleNo, where UOM.UoM = Article.BaseUoM")
     private String legacyProductId;
 
     @JsonProperty
+    @Parameter(description = "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping")
     private ProductType productType;
 
     @JsonProperty
+    @Parameter(description = "Defines the Merchandise category link. Mapping I0016/ArticleHeader/MerchandiseCat - just ue code for now")
     private String merchandiseCat;
 
     @JsonProperty
+    @Parameter(description = "This defines whether the Article is a variant, generic, single or SalesSet eg.BOM. Mapping I0016/ArticleHeader/Article/ArticleCategory and code to desc mapping (00 is SingleArticle, 02 is VariantArticle, 10 is SalesSet - for info 01 is GenericArticle)")
     private ProductEnums.ProductCategory productCategory;
 
     @JsonProperty
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @Parameter(description = "Mapping I0016/Header/CreatedTimestamp. Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z")
     private Instant lastUpdatedSource;
 
     @JsonProperty(value = "productDescriptions")
     @JsonInclude(JsonInclude.Include.ALWAYS)
     // required field
+    @Parameter(description = "Defines the description in terms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where TextT ID = 02 ")
     private List<ProductDescription> productDescriptions;
 
     @JsonProperty
+    @Parameter(description = "Only L, EA or KGM allowed. Defines the base units of the product. Mapping I0016/ArticleHeader/Article/BaseUoM")
     private ProductEnums.BaseTradeItemFormat baseTradeItemFormat;
 
     @JsonProperty
+    @Parameter(description = "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNo where UOM.UoM = Article.BaseUoM.")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Barcodes barcodes;
 
     @JsonProperty
+    @Parameter(description = "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus")
     private String status;
 
     @JsonProperty
+    @Parameter(description = "Brand Id related to the product where 201 is M&S Foods Brand , 202 - Foods Branded goods. Mapping should be done to ArticleHeader/Article/BrandID field from the Source IDOC XML. This field would help to filter the Branded products(Foods) from the catalogue")
     private String brandId;
 
     @JsonProperty
+    @Parameter(description = "Brand description of the product . Mapping I0016/ArticleHeader/Article/BrandDesc")
     private String brandDesc;
 
     @JsonProperty
+    @Parameter(description = "Defines whether the article is foods, ClothingAndHome or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = ClothingAndHome, B=Food, C=Outlet")
     private ProductEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
+    @Parameter(description = "Price Band Category Description is the Price Band / Allocation to which the article belongs to - Good, Better , Best. Mapped from I016/ArticleHeader/Article/PriceBandCatDesc")
     private String priceBandCategoryDesc;
 
     @JsonProperty
+    @Parameter(description = "A stroke number groups a set of generic products, without considering the colour of the generic product. Mapping I0016/ArticleHeader/Article/Stroke")
     private String strokeNumber;
 
     @JsonProperty
+    @Parameter(description = "Link to the product hierarchy node at the product hierarchy level 8. Mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyID = MS and HierarchyLevel = 8")
     private String hierarchyLevel8;
 
     @JsonProperty
+    @Parameter(description = "Colour code ID. Mapping I0016/ArticleHeader/Article/ColourCode")
     private String colourCode;
 
     @JsonProperty
+    @Parameter(description = "Colour Definition. TACTICAL mapping. Mapping I0016/ArticleHeader/Article/ColourDesc")
     private String colourDesc;
 
     @JsonProperty
+    @Parameter(description = "consumer information that would usually go on labels or on the website")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private ConsumerInformation consumerInformation;
 
     @JsonProperty
+    @Parameter(description = "Indicates whether an article requires a barcode - loose oranges does not. Mapping I0016/ArticleHeader/Article/BarcodeReqInd. True is when x or X is present")
     private Boolean barcodeIndicator;
 
     @JsonProperty
+    @Parameter(description = "Size - used to define clothes product structure: Stroke, colour, size.  If no primary size exists drop this segment")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Size size;
 
     @JsonProperty
+    @Parameter(description = "TECHNICAL DEBT. TO BE REMOVED LATER Legacy Size definitions")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private LegacySize legacySize;
 
@@ -163,21 +187,26 @@ public class Product {
     private List<Colour> colours;
 
     @JsonProperty
+    @Parameter(description = "Ecom exclusive product flag. Mapping I0016/ArticleHeader/Article/EcomExclDesc. True is YES (in any form of small and capital letters) everything else is false")
     private Boolean ecomExclusive;
 
     @JsonProperty
+    @Parameter(description = "Indication of the season, in which the trade item is available. This takes the latest effective date set which is in SAP, as this is an operational view. Historic data should come from reporting, and is not a repeating element.")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Season season;
 
     @JsonProperty
+    @Parameter(description = "Parameters used to define the shelf life. Used in Food and Beauty")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private ProductLife productLife;
 
     @JsonProperty
+    @Parameter(description = "TECHNICAL DEBT. TO BE MOVED LATER - Used currently by foods to determine which countries the product can be sold to and the date to start the demand planning.")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<DemandPlanning> demandPlanning;
 
     @JsonProperty
+    @Parameter(description = "Defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM.")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Version> version;
 
@@ -186,18 +215,22 @@ public class Product {
     private ProductGroups groups;
 
     @JsonProperty
+    @Parameter(description = "Tax classification and category of the product")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Tax> tax;
 
     @JsonProperty
+    @Parameter(description = "Tactical - as we should have a style and colour grouping. This is  the description of the parent stroke")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<StrokeDescription> strokeDesc;
 
     @JsonProperty
+    @Parameter(description = "defines attributes for the store display or means of sale")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private StoreDisplaySales storeDisplaySales;
 
     @JsonProperty
+    @Parameter(description = "Defines any restrictions of the product")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private ProductRestrictions productRestrictions;
 
@@ -206,23 +239,28 @@ public class Product {
     private FreshChilled freshChilled;
 
     @JsonProperty
+    @Parameter(description = "Date when the product moved from status 5 (LIVE) to 6 (SUSPENDED). Mapping from I0016/ArticleHeader/Article/SuspendedDate")
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate suspendedDate;
 
     @JsonProperty
+    @Parameter(description = "Imports and exports of trade items typically require classification codes to determine appropriate duties and tariffs e.g. CommodityCode (CCN)")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private Customs customs;
 
     @JsonProperty
+    @Parameter(description = "Suppliers of the Product. Suppliers are set up at the generic level, and not exploded to the variant levels. Therefore the suppliers for a variant product is the union of the generic article suppliers and any variant ones.")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Supplier> suppliers;
 
     @JsonProperty
+    @Parameter(description = "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs LITRE, KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<Pack> pack;
 
     @JsonProperty
+    @Parameter(description = "Additional properties of a product")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private ProductProperties properties;
 
@@ -231,6 +269,7 @@ public class Product {
     private Hierarchies hierarchies;
 
     @JsonProperty
+    @Parameter(description = "To find if the BOM component is a Raw Material or Sellable Unit, then the Product definition of the BOMProductID is required")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<BillOfMaterial> boms;
 
@@ -742,31 +781,38 @@ public class Product {
     public static class DemandPlanning {
 
         @JsonProperty
+        @Parameter(description = "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site where Z102 to GB, Z106 to IE, Z113 to FR, Z117 to NL, Z139 to BE. This is equivalent to M35, therefore any M35 changes need to update this as well. Only sites starting with Z1 and Distribution Channel = 01 in M035 should be defined as countries, any other sites  numbers should be dropped")
         private String country;
 
         @JsonProperty(value = "status")
+        @Parameter(description = "Defines the planned status in the country.  Expected to be mandatory for foods form status 5, else issues in test system - so needs a separate test case. Mapped from I0016/ArticleHeader/Article/Site/RPType. ND is Not Planned, Z1 is active, Z2 is inactive")
         @Field(value = "demandPlanningStatus")
         private ProductEnums.Status demandPlanningStatus;
 
         @JsonProperty
+        @Parameter(description = "Date at which the planned status is expected to take effect. Mapped from I0016/ArticleHeader/Article/Site/EstimationDate. If the date provided is 0, then do not populate the field.")
         @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
         @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
         private LocalDate activationDate;
 
         @JsonProperty
+        @Parameter(description = "Defines the first into store date, for the main store in the country, for which this product will be active for ordering or was last made active for ordering  Mapped from I0016/ArticleHeader/Article/Site/OrderStartDate when Article.Site.SiteSpecificArtStatus is Z7, else leave blank (SiteSpecificArtStatus Z7 implies that Foods product is active for ordering)")
         @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
         @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
         private LocalDate activeForOrderingStart;
 
         @JsonProperty
+        @Parameter(description = "Defines the last into store date, for the main store in the country, for which this product will be active for ordering or was last made active for ordering  Mapped from I0016/ArticleHeader/Article/Site/OrderEndDate when Article.Site.SiteSpecificArtStatus is Z7, else leave blank  (SiteSpecificArtStatus Z7 implies that Foods product is active for ordering)")
         @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
         @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
         private LocalDate activeForOrderingEnd;
 
         @JsonProperty
+        @Parameter(description = "Defines the sales profile the product is assigned to in the country.  Mapped from I0016/ArticleHeader/Article/Site/SalesProfile")
         private String salesProfile;
 
         @JsonProperty
+        @Parameter(description = "Defines the sales profile description in english only.  Mapped from I0016/ArticleHeader/Article/Site/salesProfileDesc")
         private String salesProfileDesc;
 
         public String getCountry() {
@@ -850,6 +896,7 @@ public class Product {
          * The UPC is set with only 8 digits.
          */
         @JsonProperty(value = "UPC")
+        @Parameter(description = "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN. IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.")
         @Field(value = "UPC")
         private String upc;
 
@@ -857,19 +904,23 @@ public class Product {
          * The EAN13 is set with only 13 digits.
          */
         @JsonProperty(value = "EAN13")
+        @Parameter(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13")
         @Field(value = "EAN13")
         private String ean13;
 
         @JsonProperty(value = "EAN8")
+        @Parameter(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZB, ZC are EAN 8")
         @Field(value = "EAN8")
         private String ean8;
 
 
         @JsonProperty(value = "SHORTCODE")
+        @Parameter(description = "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value")
         @Field(value = "SHORTCODE")
         private String shortCode;
 
         @JsonProperty(value = "UPCA")
+        @Parameter(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A")
         @Field(value = "UPCA")
         private String upcA;
 
@@ -930,18 +981,22 @@ public class Product {
     public static class Size {
 
         @JsonProperty(value = "primarySizeDesc")
+        @Parameter(description = "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I022/Payload/ZMDB_NCHRMAS01/IDOC/Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/ArticleHeader/Article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = I0016/ArticleHeader/Article/PrimSizeIndex")
         @Field(value = "primarySizeDesc")
         private String primarySizeDesc;
 
         @JsonProperty(value = "primarySizePosition")
+        @Parameter(description = "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1', ELSEIF  I022/Payload/ZMDB_NCHRMAS01/IDOC/Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/ArticleHeader/Article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = I0016/ArticleHeader/Article/PrimSizeIndex")
         @Field(value = "primarySizePosition")
         private Integer primarySizePosition;
 
         @JsonProperty(value = "secondarySizeDesc")
+        @Parameter(description = "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex. Strategic Mapping I022/Payload/ZMDB_NCHRMAS01/IDOC/Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = I0016/ArticleHeader/Article/SecSizeIndex")
         @Field(value = "secondarySizeDesc")
         private String secondarySizeDesc;
 
         @JsonProperty(value = "secondarySizePosition")
+        @Parameter(description = "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex. Strategic Mapping I022/Payload/ZMDB_NCHRMAS01/IDOC/Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = I0016/ArticleHeader/Article/SecSizeIndex")
         @Field(value = "secondarySizePosition")
         private Integer secondarySizePosition;
 
@@ -994,9 +1049,11 @@ public class Product {
     public static class ProductLife {
 
         @JsonProperty
+        @Parameter(description = "Period for which the material will keep in total, that is, from the date of production to the shelf life expiration date. Mapping  I0016/ArticleHeader/Article/TotalShelfLife")
         private String totalShelfLife;
 
         @JsonProperty
+        @Parameter(description = "The period indicator specifies the unit of measurement for a period. Mapping  I0016/ArticleHeader/Article/SLEDPeriodInd, where H=Hour, D=Day, W=Week, M=Month, Y=Year")
         private ProductEnums.PeriodIndicatorEnum periodIndicator;
 
         public ProductEnums.PeriodIndicatorEnum getPeriodIndicator() {
@@ -1052,9 +1109,11 @@ public class Product {
     public static class ConsumerInformation {
 
         @JsonProperty
+        @Parameter(description = "Percentage of alcohol contained in the base unit trade item. Includes decimal point e.g. 12.5. Mapping I0016/ArticleHeader/Article/AlcoholPercentage")
         private Double alcoholPercentage;
 
         @JsonProperty
+        @Parameter(description = "This is the number of portions that this consumable product contains. Where I0016/ArticleHeader/Article/UOM/UoM equals POR, map the value of (UoMToBaseUoMDenominator divided by UoMToBaseUoMNumerator  within the same segment)")
         private Double numberOfServings;
 
         public Double getAlcoholPercentage() {
@@ -1108,6 +1167,7 @@ public class Product {
     public static class Pack {
 
         @JsonProperty
+        @Parameter(description = "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UOM/UoM (e.g. 000000021200085001DIS) where UOM/UoM not equal to L, KG, EA or POR")
         private String packID;
 
         @Override
