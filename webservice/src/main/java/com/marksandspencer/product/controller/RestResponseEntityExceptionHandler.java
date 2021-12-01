@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.util.WebUtils;
 
@@ -23,6 +24,8 @@ import java.util.regex.PatternSyntaxException;
 public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	private static final String ERROR_LOG_FOR_INVALID_PRODUCTTYPE = "No enum constant com.marksandspencer.product.domain.ProductEnums.Barcodes" ;
 
 	private static final String COLON = "  :  ";
 
@@ -59,6 +62,19 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		}
 		String errorRef = logError(ex);
 		return new ResponseEntity<Object>(new MessageResponse(status.getReasonPhrase() + COLON + errorRef), headers, status);
+	}
+
+	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+	public ResponseEntity<MessageResponse> handleMethodArgumentTypeMismatchException(final Exception ex) {
+		String errorRef = "Error Reference: " + UUID.randomUUID();
+		String methodName = ex.getMessage();
+		String invalidTypeInput = methodName.substring(methodName.indexOf("] for value ") + 12);
+		invalidTypeInput = invalidTypeInput.substring(0, invalidTypeInput.indexOf(";"));
+		if (methodName.contains(ERROR_LOG_FOR_INVALID_PRODUCTTYPE)) {
+			return noProductFoundExceptionHandler(new NoProductFoundException("Invalid barcodeType. No Product found with the entered barcodeType " + invalidTypeInput));
+		} else {
+			return new ResponseEntity<>(new MessageResponse(HttpStatus.BAD_REQUEST.getReasonPhrase() + COLON + errorRef), HttpStatus.BAD_REQUEST);
+		}
 	}
 
 	@ExceptionHandler(PatternSyntaxException.class)
