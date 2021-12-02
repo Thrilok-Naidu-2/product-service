@@ -33,7 +33,7 @@ public class ProductStatusEventController {
 		this.productStatusEventService = productStatusEventService;
 	}
 
-	@Operation(summary = "This will return lists of ProductStatusEvent.")
+	@Operation(summary = "get the list of products with status 05")
 	@RequestMapping(value = "/v1/firstlive/listing", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
@@ -48,13 +48,13 @@ public class ProductStatusEventController {
 		return new ResponseEntity(new ProductStatusEventList((PageImpl<ProductStatusEventListing>) productStatusEventService.getProductStatusEventListing(pageable, Constant.PRODUCT_LIVE_STATUS)), HttpStatus.OK);
 	}
 
-	@Operation(summary = "This will return first ProductStatusEvent by productIds.")
+	@Operation(summary = "Returns the first active live date for the given product with status 05")
 	@RequestMapping(value = "/v1/firstlive/id/{productId}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<ProductStatusEvent> getFirstLiveProductByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(productStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, Constant.PRODUCT_LIVE_STATUS), HttpStatus.OK);
 	}
 
-	@Operation(summary = "This will return ProductStatusEvents by productIds.")
+	@Operation(summary = "Post a list of product Ids and get the the earliest product live dates with status 05 for the given product idsF")
 	@RequestMapping(value = {"/v1/firstlive/ids"}, method = RequestMethod.POST , consumes = {MediaType.APPLICATION_JSON_VALUE}, produces = {MediaType.APPLICATION_JSON_VALUE})
 	public ResponseEntity<ProductStatusEventsList> getFirstLiveProductsByProductIds(@Valid @RequestBody final ProductIds productIds) {
 		return new ResponseEntity<>(new ProductStatusEventsList(productStatusEventService.getProductStatusEventsByProductIds(productIds.getProductId(), Constant.PRODUCT_LIVE_STATUS)), HttpStatus.OK);

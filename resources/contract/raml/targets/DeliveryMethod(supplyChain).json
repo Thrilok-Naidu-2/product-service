@@ -4,7 +4,7 @@
 	"type": "object",
 	"properties": {
 		"productID": {
-			"description": " Mapped from I0016/ArticleHeader/Article/ArticlleNo",
+			"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. Mapped from I0016/ArticleHeader/Article/ArticleNo",
 			"type": "string",
 			"maxLength": 18
 		},
@@ -30,7 +30,7 @@
 			]
 		},
 		"delMethDesc": {
-			"description": "static mapping to the deliveryMethod A = AMBIENT,B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED",
+			"description": "Static mapping to the deliveryMethod A = AMBIENT, B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED",
 			"type": "string",
 			"enum": [
 				"Ambient",
@@ -72,7 +72,7 @@
 			]
 		},
 		"futDelMethDesc": {
-			"description": "static mapping to the futureDeliveryMethod A = AMBIENT,B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED",
+			"description": "Static mapping to the futureDeliveryMethod A = AMBIENT, B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED",
 			"type": "string",
 			"enum": [
 				"Ambient",
