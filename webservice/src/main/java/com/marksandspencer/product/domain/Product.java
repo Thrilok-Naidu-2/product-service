@@ -781,7 +781,8 @@ public class Product {
     public static class DemandPlanning {
 
         @JsonProperty
-        @Parameter(description = "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site where Z102 to GB, Z106 to IE, Z113 to FR, Z117 to NL, Z139 to BE. This is equivalent to M35, therefore any M35 changes need to update this as well. Only sites starting with Z1 and Distribution Channel = 01 in M035 should be defined as countries, any other sites  numbers should be dropped")
+        @Parameter(description = "Planned country for product - ISO 2 character standard. Mapped from I0016/ArticleHeader/Article/Site/Site where Z102 to GB, Z106 to IE, Z113 to FR, Z117 to NL, Z139 to BE. "
+                + "This is equivalent to M35, therefore any M35 changes need to update this as well. Only sites starting with Z1 and Distribution Channel = 01 in M035 should be defined as countries, any other sites  numbers should be dropped")
         private String country;
 
         @JsonProperty(value = "status")
@@ -796,13 +797,15 @@ public class Product {
         private LocalDate activationDate;
 
         @JsonProperty
-        @Parameter(description = "Defines the first into store date, for the main store in the country, for which this product will be active for ordering or was last made active for ordering  Mapped from I0016/ArticleHeader/Article/Site/OrderStartDate when Article.Site.SiteSpecificArtStatus is Z7, else leave blank (SiteSpecificArtStatus Z7 implies that Foods product is active for ordering)")
+        @Parameter(description = "Defines the first into store date, for the main store in the country, for which this product will be active for ordering or was last made active for ordering  "
+                + "Mapped from I0016/ArticleHeader/Article/Site/OrderStartDate when Article.Site.SiteSpecificArtStatus is Z7, else leave blank (SiteSpecificArtStatus Z7 implies that Foods product is active for ordering)")
         @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
         @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
         private LocalDate activeForOrderingStart;
 
         @JsonProperty
-        @Parameter(description = "Defines the last into store date, for the main store in the country, for which this product will be active for ordering or was last made active for ordering  Mapped from I0016/ArticleHeader/Article/Site/OrderEndDate when Article.Site.SiteSpecificArtStatus is Z7, else leave blank  (SiteSpecificArtStatus Z7 implies that Foods product is active for ordering)")
+        @Parameter(description = "Defines the last into store date, for the main store in the country, for which this product will be active for ordering or was last made active for ordering  "
+                + "Mapped from I0016/ArticleHeader/Article/Site/OrderEndDate when Article.Site.SiteSpecificArtStatus is Z7, else leave blank  (SiteSpecificArtStatus Z7 implies that Foods product is active for ordering)")
         @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
         @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
         private LocalDate activeForOrderingEnd;
@@ -981,22 +984,29 @@ public class Product {
     public static class Size {
 
         @JsonProperty(value = "primarySizeDesc")
-        @Parameter(description = "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I022/Payload/ZMDB_NCHRMAS01/IDOC/Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/ArticleHeader/Article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = I0016/ArticleHeader/Article/PrimSizeIndex")
+        @Parameter(description = "This is the primary size description of the article.  Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1SIZE', ELSEIF I022/Payload/ZMDB_NCHRMAS01/IDOC/Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, "
+                + "where language is english, Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/ArticleHeader/Article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = I0016/ArticleHeader/Article/PrimSizeIndex")
         @Field(value = "primarySizeDesc")
         private String primarySizeDesc;
 
         @JsonProperty(value = "primarySizePosition")
-        @Parameter(description = "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1', ELSEIF  I022/Payload/ZMDB_NCHRMAS01/IDOC/Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/ArticleHeader/Article/PrimSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = I0016/ArticleHeader/Article/PrimSizeIndex")
+        @Parameter(description = "This defines the sequence in which the variant primary sizes should be displayed (i0022 - SizePosition). Mapping IF productCategory = singleArticle AND Assortment Type = (A or C) then set to '1', "
+                + "ELSEIF  I022/Payload/ZMDB_NCHRMAS01/IDOC/Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =1, Z1MD_W1RFNOD/NODE_NAME = I0016/ArticleHeader/Article/PrimSizeRange and "
+                + "Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = I0016/ArticleHeader/Article/PrimSizeIndex")
         @Field(value = "primarySizePosition")
         private Integer primarySizePosition;
 
         @JsonProperty(value = "secondarySizeDesc")
-        @Parameter(description = "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex. Strategic Mapping I022/Payload/ZMDB_NCHRMAS01/IDOC/Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = I0016/ArticleHeader/Article/SecSizeIndex")
+        @Parameter(description = "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex. "
+                + "Strategic Mapping I022/Payload/ZMDB_NCHRMAS01/IDOC/Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME = I0016/article/SecSizeRange and "
+                + "Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = I0016/ArticleHeader/Article/SecSizeIndex")
         @Field(value = "secondarySizeDesc")
         private String secondarySizeDesc;
 
         @JsonProperty(value = "secondarySizePosition")
-        @Parameter(description = "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex. Strategic Mapping I022/Payload/ZMDB_NCHRMAS01/IDOC/Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME = I0016/article/SecSizeRange and Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = I0016/ArticleHeader/Article/SecSizeIndex")
+        @Parameter(description = "This defines the sequence in which the variant secondary sizes should be should be displayed (i0022 - size position). Tactical Mapping I0016/ArticleHeader/Article/SecSizeIndex. "
+                + "Strategic Mapping I022/Payload/ZMDB_NCHRMAS01/IDOC/Z1MD_CABNM/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD04, where Z1MD_CABNM/CHARTYP =2, Z1MD_W1RFNOD/NODE_NAME = I0016/article/SecSizeRange and "
+                + "Z1MD_W1RFNOD/NODE_LEVEL = 02, I0022/Z1MD_W1RFNOD/Z1MD_W1RFOBJ/CSTFLD03 (last 2 chars due to I0016 CDF defn) = I0016/ArticleHeader/Article/SecSizeIndex")
         @Field(value = "secondarySizePosition")
         private Integer secondarySizePosition;
 
@@ -1167,7 +1177,8 @@ public class Product {
     public static class Pack {
 
         @JsonProperty
-        @Parameter(description = "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UOM/UoM (e.g. 000000021200085001DIS) where UOM/UoM not equal to L, KG, EA or POR")
+        @Parameter(description = "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. "
+                + "Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UOM/UoM (e.g. 000000021200085001DIS) where UOM/UoM not equal to L, KG, EA or POR")
         private String packID;
 
         @Override

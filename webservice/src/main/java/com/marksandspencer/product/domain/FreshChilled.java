@@ -18,7 +18,8 @@ public class FreshChilled {
 	private Boolean typeCode;
 
 	@JsonProperty
-	@Parameter(description = "Defines the type of catchweight. Mapped from I0016/ArticleHeader/Article/POS/UnitType, where POS/SalesOrg = 1000 & POS/DistrributionChannel= 01. CW = Catchweight, LI = LooseItem, LW = LooseWeighed, SL = Sliced. CW implies that the product is bought in eachs and sold in KG - hence cost price is in each and selling price in KGs. This leads to a necessity that to calculate margin an average price in eaches is required")
+	@Parameter(description = "Defines the type of catchweight. Mapped from I0016/ArticleHeader/Article/POS/UnitType, where POS/SalesOrg = 1000 & POS/DistrributionChannel= 01. CW = Catchweight, LI = LooseItem, LW = LooseWeighed, SL = Sliced. "
+			+ "CW implies that the product is bought in eachs and sold in KG - hence cost price is in each and selling price in KGs. This leads to a necessity that to calculate margin an average price in eaches is required")
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private ProductEnums.CatchweightType catchweightType;
 

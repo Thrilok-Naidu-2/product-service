@@ -22,7 +22,8 @@ public class ProductGroups {
     private OrderType order;
 
     @JsonProperty
-    @Parameter(description = "Represents the ordering group of Articles used in hospitality to manage stock of a product that is used in multiple locations within the store. The HospOrderingGrpID is the ProductID of the Product that is ordered (the parent), whereas this product is the child that is sold/stock adjusted. Mapped from I0016/ArticleHeader/HospOrderingGrpID")
+    @Parameter(description = "Represents the ordering group of Articles used in hospitality to manage stock of a product that is used in multiple locations within the store. The HospOrderingGrpID is the ProductID of the Product that is ordered (the parent), " 
+            + "whereas this product is the child that is sold/stock adjusted. Mapped from I0016/ArticleHeader/HospOrderingGrpID")
     private String hospOrderingGrpID;
 
     public OrderType getOrder() {

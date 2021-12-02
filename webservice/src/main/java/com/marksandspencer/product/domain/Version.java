@@ -50,11 +50,13 @@ public class Version {
 	private String grossWeight;
 
 	@JsonProperty
-	@Parameter(description = "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions.This is used as the GrossContents for comparative pricing I0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the date, where the /FoodsUnitWeight/Site attribute is blank")
+	@Parameter(description = "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions."
+			+ "This is used as the GrossContents for comparative pricing I0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the date, where the /FoodsUnitWeight/Site attribute is blank")
 	private Integer unitNetWeight;
 
 	@JsonProperty
-	@Parameter(description = "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar it would be the 180gm of pickles. This is used as the NetContents for comparative pricing. Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the date, where the /FoodsUnitWeight/Site attribute is blank")
+	@Parameter(description = "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar it would be the 180gm of pickles. This is used as the NetContents for comparative pricing. "
+			+ "Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the date, where the /FoodsUnitWeight/Site attribute is blank")
 	private Integer drainedWeight;
 
 	@JsonProperty
@@ -73,7 +75,9 @@ public class Version {
 
 
 	@JsonProperty
-	@Parameter(description = "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/StartDate where site is blank. As this is entered within SAP with no data entry validation, we can have data errors. Therefore following the approach of for now, we take the first record, and then the next record where the start date > end date of first record. All records that fail this are logged and follow that process until all lines have been read.")
+	@Parameter(description = "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. "
+			+ "Mapped from I0016/Article/FoodsUnitWeight/StartDate where site is blank. As this is entered within SAP with no data entry validation, we can have data errors. "
+			+ "Therefore following the approach of for now, we take the first record, and then the next record where the start date > end date of first record. All records that fail this are logged and follow that process until all lines have been read.")
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate repStartDate;
@@ -278,27 +282,27 @@ public class Version {
 	public static class Barcodes {
 
 		@JsonProperty
-		@Parameter(description ="Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code")
+		@Parameter(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code")
 		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> shortCode;
 
 		@JsonProperty
-		@Parameter(description ="Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13")
+		@Parameter(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13")
 		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> ean13;
 
 		@JsonProperty
-		@Parameter(description ="Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZB, ZC are EAN 8")
+		@Parameter(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZB, ZC are EAN 8")
 		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> ean8;
 
 		@JsonProperty
-		@Parameter(description ="Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN. IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.")
+		@Parameter(description = "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN. IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.")
 		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> upc;
 
 		@JsonProperty
-		@Parameter(description ="Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A")
+		@Parameter(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A")
 		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> upcA;
 
@@ -386,11 +390,11 @@ public class Version {
 	public static class ComparativePricing {
 
 		@JsonProperty
-		@Parameter(description ="The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/CompPriceUnit")
+		@Parameter(description = "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/CompPriceUnit")
 		private Double value;
 
 		@JsonProperty
-		@Parameter(description ="3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (ISO Unit Of Measure 2 Code A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm). Mapped from I0016/ArticleHeader/Article/ContentUnitISO")
+		@Parameter(description = "3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (ISO Unit Of Measure 2 Code A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm). Mapped from I0016/ArticleHeader/Article/ContentUnitISO")
 		private String unitsOfComparison;
 
 		public Double getValue() {

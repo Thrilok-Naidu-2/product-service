@@ -19,7 +19,8 @@ public class Tariffs {
 	private String countryCode;
 
 	@JsonProperty
-	@Parameter(description = "Description of each Tariff Type For eg:Commodity Data of a UPC by Country Mapped from I0016/ArticleHeader/Article/TariffType/RecordTypeDescription Tariff belongs to COMMODITY CODE - International agreed code for classifying a product’s trade status,MEURSING code = An additional code for determining trade tariffs on sweets and biscuits,EXCISE DUTY CODE = Code for classifying the excise duty due on the product in importing country")
+	@Parameter(description = "Description of each Tariff Type For eg:Commodity Data of a UPC by Country Mapped from I0016/ArticleHeader/Article/TariffType/RecordTypeDescription Tariff belongs to COMMODITY CODE - International agreed code for classifying a product’s trade status, "
+			+ "MEURSING code = An additional code for determining trade tariffs on sweets and biscuits,EXCISE DUTY CODE = Code for classifying the excise duty due on the product in importing country")
 	private ProductEnums.RecordTypeDescription recordTypeDescription;
 
 	@JsonProperty

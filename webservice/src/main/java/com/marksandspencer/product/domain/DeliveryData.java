@@ -20,7 +20,8 @@ public class DeliveryData {
 	private String deliveryMethod;
 
 	@JsonProperty
-	@Parameter(description = "Static mapping to the deliveryMethod A = AMBIENT, B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED")
+	@Parameter(description = "Static mapping to the deliveryMethod A = AMBIENT, B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, "
+			+ "L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED")
 	private DeliveryMethodEnums.DeliveryType delMethDesc;
 
 	@JsonProperty
@@ -28,7 +29,8 @@ public class DeliveryData {
 	private String futureDeliveryMethod;
 
 	@JsonProperty
-	@Parameter(description = "Static mapping to the futureDeliveryMethod A = AMBIENT, B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED")
+	@Parameter(description = "Static mapping to the futureDeliveryMethod A = AMBIENT, B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, "
+			+ "L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED")
 	private DeliveryMethodEnums.FutureDeliveryType futDelMethDesc;
 
 	@JsonProperty

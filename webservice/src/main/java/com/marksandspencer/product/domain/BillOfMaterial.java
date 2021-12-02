@@ -23,7 +23,8 @@ public class BillOfMaterial {
 	private String bomProductId;
 
 	@JsonProperty
-	@Parameter(description = "Defines the UPC associated to the BOM article. This is not the UPC of main Article.This is the legacy id used in some legacy applications. It should not be used in new/strategic applications unless unavoidable.Mapping I0016/ArticleHeader/Article/BOM/BOMCompIntlArtNo EAN11")
+	@Parameter(description = "Defines the UPC associated to the BOM article. This is not the UPC of main Article.This is the legacy id used in some legacy applications. "
+			+ "It should not be used in new/strategic applications unless unavoidable.Mapping I0016/ArticleHeader/Article/BOM/BOMCompIntlArtNo EAN11")
 	private String upc;
 
 	@JsonProperty
