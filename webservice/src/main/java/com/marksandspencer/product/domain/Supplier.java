@@ -3,7 +3,7 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -13,7 +13,7 @@ import java.util.List;
 public class Supplier {
 
 	@JsonProperty
-	@Parameter(description = "Supplier organisation of the Product. Mapping  I0016/ArticleHeader/Article/Vendor/VendorNo for the related generic (if this is a variant), and the variant ones")
+	@Schema(description = "Supplier organisation of the Product. Mapping  I0016/ArticleHeader/Article/Vendor/VendorNo for the related generic (if this is a variant), and the variant ones")
 	private String supplierID;
 
 	@JsonProperty
@@ -74,11 +74,11 @@ public class Supplier {
 	public static class Factory {
 
 		@JsonProperty
-		@Parameter(description = "Used in the supplier has multiple factories that could deliver the product. Mapping  I0016/ArticleHeader/Article/Vendor/Factory, if no factory field present under vendor segment use I0016/ArticleHeader/Article/Vendor/VendorNo")
+		@Schema(description = "Used in the supplier has multiple factories that could deliver the product. Mapping  I0016/ArticleHeader/Article/Vendor/Factory, if no factory field present under vendor segment use I0016/ArticleHeader/Article/Vendor/VendorNo")
 		private String factoryID;
 
 		@JsonProperty
-		@Parameter(description = "Defines the primary supplier and factory. Mapping  I0016/ArticleHeader/Article/Vendor/RegVendorFlag. True if value is 'X' or'x' else false")
+		@Schema(description = "Defines the primary supplier and factory. Mapping  I0016/ArticleHeader/Article/Vendor/RegVendorFlag. True if value is 'X' or'x' else false")
 		private Boolean primaryFactory;
 
 		public String getFactoryID() {

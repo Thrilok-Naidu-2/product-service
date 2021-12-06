@@ -2,7 +2,7 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -18,16 +18,16 @@ import java.util.List;
 public class Colour {
 
     @JsonProperty
-    @Parameter(description = "Defines which colour chart is used MandS, Pantone")
+    @Schema(description = "Defines which colour chart is used MandS, Pantone")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private ProductEnums.ColourChart chart;
 
     @JsonProperty
-    @Parameter(description = "Colour code ID. For MandS mapping I0016/ArticleHeader/Article/ColourCode")
+    @Schema(description = "Colour code ID. For MandS mapping I0016/ArticleHeader/Article/ColourCode")
     private String code;
 
     @JsonProperty
-    @Parameter(description = "Enables multi-lingual descriptions")
+    @Schema(description = "Enables multi-lingual descriptions")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<ColourDescription> descriptions;
 

@@ -2,7 +2,7 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -12,7 +12,7 @@ import java.util.List;
 public class Tax {
 
     @JsonProperty
-    @Parameter(description = "Country where tax rates apply ISO2. Tax rates apply per country")
+    @Schema(description = "Country where tax rates apply ISO2. Tax rates apply per country")
     private String country;
 
     @JsonProperty
@@ -20,16 +20,16 @@ public class Tax {
     private List<OutputTax> outputTax;
 
     @JsonProperty
-    @Parameter(description = "Used to define split tax rates")
+    @Schema(description = "Used to define split tax rates")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<SplitTaxRate> splitTaxRate;
 
     @JsonProperty
-    @Parameter(description = "Mapped from I0016/Header/Article/Tax/InputTaxInd for correct country")
+    @Schema(description = "Mapped from I0016/Header/Article/Tax/InputTaxInd for correct country")
     private String inputTaxIndicator;
 
     @JsonProperty
-    @Parameter(description = "Identifies the agency responsible for the tax code list, for example 96 (CA, Revenue Canada, Customs and Excise).")
+    @Schema(description = "Identifies the agency responsible for the tax code list, for example 96 (CA, Revenue Canada, Customs and Excise).")
     private String agencyCode;
 
     public String getCountry() {
@@ -115,15 +115,15 @@ public class Tax {
     public static class OutputTax {
 
         @JsonProperty
-        @Parameter(description = "Reference number - Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * is the reference number")
+        @Schema(description = "Reference number - Mapped from I0016/Header/Article/Tax/OutputTaxCategory*, where * is the reference number")
         private Integer outputTaxType;
 
         @JsonProperty
-        @Parameter(description = "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists. Mapped from I0016/Header/Article/Tax/OutputTaxCat*, where * matches the number in the array")
+        @Schema(description = "Identification of the type of duty or tax or fee applicable to the trade item. This will vary by target market. http://www.gs1.org/gdsn/local-code-lists. Mapped from I0016/Header/Article/Tax/OutputTaxCat*, where * matches the number in the array")
         private String category;
 
         @JsonProperty
-        @Parameter(description = "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClass*, where * matches the number in the array")
+        @Schema(description = "Depicts the applicability of the tax rate or amount for a trade item for example zero, low or exempt. Multiple are used when setting up split tax rates. Mapped from I0016/Header/Article/Tax/OutputTaxClass*, where * matches the number in the array")
         private String classification;
 
         public Integer getOutputTaxType() {
@@ -189,15 +189,15 @@ public class Tax {
     public static class SplitTaxRate {
 
         @JsonProperty
-        @Parameter(description = "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxCategory for each instance")
+        @Schema(description = "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxCategory for each instance")
         private String categoryValue;
 
         @JsonProperty
-        @Parameter(description = "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxClassification for each instance")
+        @Schema(description = "Mapped from I0016/Header/Article/Tax/SplitRateTax/TaxClassification for each instance")
         private String classificationValue;
 
         @JsonProperty
-        @Parameter(description = "percentage of classification value that is used to calculate the splitrate tax. Mapped from I0016/Header/Article/Tax/SplitRateTax/ProductPercentage")
+        @Schema(description = "percentage of classification value that is used to calculate the splitrate tax. Mapped from I0016/Header/Article/Tax/SplitRateTax/ProductPercentage")
         private Double percentage;
 
         public String getCategoryValue() {

@@ -1,7 +1,7 @@
 package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -11,20 +11,20 @@ import java.util.List;
 public class Tariffs {
 
 	@JsonProperty
-	@Parameter(description = "Function of Tariff Code Mapped from I0016/ArticleHeader/Article/TariffType/Function")
+	@Schema(description = "Function of Tariff Code Mapped from I0016/ArticleHeader/Article/TariffType/Function")
 	private String function;
 
 	@JsonProperty
-	@Parameter(description = "Country for which Tariff code are maintained. 2 byte Country / group Code ‘GB’ or ‘EU’ Mapped from I0016/ArticleHeader/Article/TariffType/CountryCode")
+	@Schema(description = "Country for which Tariff code are maintained. 2 byte Country / group Code ‘GB’ or ‘EU’ Mapped from I0016/ArticleHeader/Article/TariffType/CountryCode")
 	private String countryCode;
 
 	@JsonProperty
-	@Parameter(description = "Description of each Tariff Type For eg:Commodity Data of a UPC by Country Mapped from I0016/ArticleHeader/Article/TariffType/RecordTypeDescription Tariff belongs to COMMODITY CODE - International agreed code for classifying a product’s trade status, "
+	@Schema(description = "Description of each Tariff Type For eg:Commodity Data of a UPC by Country Mapped from I0016/ArticleHeader/Article/TariffType/RecordTypeDescription Tariff belongs to COMMODITY CODE - International agreed code for classifying a product’s trade status, "
 			+ "MEURSING code = An additional code for determining trade tariffs on sweets and biscuits,EXCISE DUTY CODE = Code for classifying the excise duty due on the product in importing country")
 	private ProductEnums.RecordTypeDescription recordTypeDescription;
 
 	@JsonProperty
-	@Parameter(description = "TariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader/Article/TariffType/tariffCode ")
+	@Schema(description = "TariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader/Article/TariffType/tariffCode ")
 	private List<Tariff> tariff;
 
 	public String getFunction() {
