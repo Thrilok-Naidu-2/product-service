@@ -2,6 +2,7 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -17,39 +18,53 @@ import java.time.LocalDate;
 public class Version {
 
 	@JsonProperty
+	@Parameter(description = "Defines version of the consumable product in case multiple versions are available. For foods in the default version 0 copy the record where repStartDate =< current date, and repStartDate is the nearest to currentDate to be a Version 0 record.")
 	private Integer version;
 
 	@JsonProperty
+	@Parameter(description = "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UOM/Length, where UOM.UoM = Article.BaseUoM")
 	private String depth;
 
 	@JsonProperty
+	@Parameter(description = "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UOM/Height, where UOM.UoM = Article.BaseUoM")
 	private String height;
 
 	@JsonProperty
+	@Parameter(description = "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UOM/Width, where UOM.UoM = Article.BaseUoM")
 	private String width;
 
 	@JsonProperty
+	@Parameter(description = "ISO 3 digit dimension code for height, width, depth ISO A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm Unit Of Measure 2 Code. Mapped from I0016/ArticleHeader/Article/UOM/UoDISO, where UOM.UoM = Article.BaseUoM")
 	private String unitsOfDimension;
 
 	@JsonProperty
+	@Parameter(description = "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UOM/volume, where UOM.UoM = Article.BaseUoM")
 	private String volume;
 
 	@JsonProperty
+	@Parameter(description = "ISO 3 digit dimension code for volume (ISO A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm Unit Of Measure 2 Code ). Mapped from I0016/ArticleHeader/Article/UOM/VolumeUoMISO, where UOM.UoM = Article.BaseUoM")
 	private String unitsOfVolume;
 
 	@JsonProperty
+	@Parameter(description = "Used to identify the gross weight of the trade item. The gross weight includes all packaging materials of the trade item. Mapped from I0016/ArticleHeader/Article/UOM/GrossWeight, where UOM.UoM = Article.BaseUoM")
 	private String grossWeight;
 
 	@JsonProperty
+	@Parameter(description = "Used to identify the net weight of the trade item. Net weight excludes any packaging materials - This can be the weight of a product including the fluid use to preserve it - e.g. the vinegar and onions in pickled onions."
+			+ "This is used as the GrossContents for comparative pricing I0016/Article/FoodsUnitWeight/UnitNetWeight with the date range covering the date, where the /FoodsUnitWeight/Site attribute is blank")
 	private Integer unitNetWeight;
 
 	@JsonProperty
+	@Parameter(description = "The weight of the trade item when drained of its liquid. For example 225 grm, Jar of pickles in vinegar it would be the 180gm of pickles. This is used as the NetContents for comparative pricing. "
+			+ "Has to be associated with a valid UoM. Mapped from I0016/Article/FoodsUnitWeight/PackNetContent with the date range covering the date, where the /FoodsUnitWeight/Site attribute is blank")
 	private Integer drainedWeight;
 
 	@JsonProperty
+	@Parameter(description = "ISO 3 digit dimension code for weight (ISO Unit Of Measure 2 Code A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm). Mapped from I0016/ArticleHeader/Article/UOM/WeightUoMISO, where UOM.UoM = Article.BaseUoM")
 	private String unitsOfWeight;
 
 	@JsonProperty
+	@Parameter(description = "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNo where UOM.UoM = Article.BaseUoM.")
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private Barcodes barcodes;
 
@@ -60,11 +75,15 @@ public class Version {
 
 
 	@JsonProperty
+	@Parameter(description = "Start date from which this version is valid for ordering and replenishment, if there are more than a single version. "
+			+ "Mapped from I0016/Article/FoodsUnitWeight/StartDate where site is blank. As this is entered within SAP with no data entry validation, we can have data errors. "
+			+ "Therefore following the approach of for now, we take the first record, and then the next record where the start date > end date of first record. All records that fail this are logged and follow that process until all lines have been read.")
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate repStartDate;
 
 	@JsonProperty
+	@Parameter(description = "End date until this version is valid for ordering and replenishment, if there are more than a single version. Mapped from I0016/Article/FoodsUnitWeight/EndDate with the date range where site is blank")
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate repEndDate;
@@ -263,22 +282,27 @@ public class Version {
 	public static class Barcodes {
 
 		@JsonProperty
+		@Parameter(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code")
 		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> shortCode;
 
 		@JsonProperty
+		@Parameter(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13")
 		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> ean13;
 
 		@JsonProperty
+		@Parameter(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZB, ZC are EAN 8")
 		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> ean8;
 
 		@JsonProperty
+		@Parameter(description = "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN. IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.")
 		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> upc;
 
 		@JsonProperty
+		@Parameter(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A")
 		@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 		private List<String> upcA;
 
@@ -366,9 +390,11 @@ public class Version {
 	public static class ComparativePricing {
 
 		@JsonProperty
+		@Parameter(description = "The amount of units used in comparative pricing of the comparative pricing of the product (e.g. 100ml). Mapped from I0016/ArticleHeader/Article/CompPriceUnit")
 		private Double value;
 
 		@JsonProperty
+		@Parameter(description = "3 digit ISO value to define the units of dimension for the comparative pricing (e.g. millilitres) (ISO Unit Of Measure 2 Code A list of the current internationally agreed ISO codes from the UN Economic Commission for Europe (WP.4 Trade Facilitation Recommendations, Recommendation 20), these can be viewed directly on the link http://www.unece.org/cefact/codesfortrade/codes_index.htm). Mapped from I0016/ArticleHeader/Article/ContentUnitISO")
 		private String unitsOfComparison;
 
 		public Double getValue() {

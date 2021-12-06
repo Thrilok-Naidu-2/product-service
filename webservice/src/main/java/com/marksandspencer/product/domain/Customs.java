@@ -2,6 +2,7 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -11,6 +12,7 @@ import java.util.List;
 public class Customs {
 
 	@JsonProperty
+	@Parameter(description = "The value for an associated import classification type.. CCN. Mapping I0016/Header/Article/CommodityCode")
 	private String commodityCode;
 
 	private List<Tariffs> tariffs;

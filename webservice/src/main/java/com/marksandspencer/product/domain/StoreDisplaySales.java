@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
 import com.marksandspencer.utils.logging.LoggingConstants;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -17,16 +18,20 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 public class StoreDisplaySales {
 
     @JsonProperty
+    @Parameter(description = "how a given product is displayed (i.e. in single units or as straight on tray). I0016/ArticleHeader/Article/DisplayMethod U-Unit, S-DisplayPack (tray)")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private DisplayMethod displayMethod;
 
     @JsonProperty
+    @Parameter(description = "True implies coupons are accepted. Mapped from I0016/ArticleHeader/Article/POS/CouponAcceptInd where POS/SalesOrg = 1000 & POS/DistrributionChannel= 01 (in I0016, 00 = coupon accepted, 01 = coupon not excepted)")
     private Boolean couponAccepted;
 
     @JsonProperty
+    @Parameter(description = "True indicates Service Warranty is applicable. Mapped from I0016/ArticleHeader/Article/POS/ServiceWarranty where POS/SalesOrg = 1000 & POS/DistrributionChannel= 01 (in I0016, 00 is service warranty not applicable, 01 is service warranty applicable)")
     private Boolean serviceWarranty;
 
     @JsonProperty
+    @Parameter(description = "This defines whether the hospitality stock movement is manual via a HTT, or automatic through a recipe. The Values are ‘manual’ / ‘automatic’. Mapping ‘S’ –Automatic, ‘G’ - Manual, else drop the field. Mapped from I0016/ArticleHeader/HospStkMovementType")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private HospStkMoveType hospStkMovementType;
 

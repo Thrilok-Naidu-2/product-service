@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -16,10 +17,13 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 public class ProductGroups {
 
     @JsonProperty
+    @Parameter(description = "TECHNICAL DEBT. TO BE EDEFINED LATER -The reference to the order group id. map from I0016/Article/OrderType. N=Normal, D=DepositPaid, P=PersonalisedCake, M=MadeToMeasure, 01 = MTOFurniture, 02 = Flowers, 03 = Hospitality, 04 = EnergyProducts, 05 = ChilledHampers")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private OrderType order;
 
     @JsonProperty
+    @Parameter(description = "Represents the ordering group of Articles used in hospitality to manage stock of a product that is used in multiple locations within the store. The HospOrderingGrpID is the ProductID of the Product that is ordered (the parent), " 
+            + "whereas this product is the child that is sold/stock adjusted. Mapped from I0016/ArticleHeader/HospOrderingGrpID")
     private String hospOrderingGrpID;
 
     public OrderType getOrder() {

@@ -280,7 +280,7 @@
 			"type": "object",
 			"properties": {
 				"season": {
-					"description": "identifies the season in the GM Merchandising Planning calendar. Mapping  I0016/ArticleHeader/Article/Season - first two chars and mapping to enum values i.e. SP = Spring",
+					"description": "Identifies the season in the GM Merchandising Planning calendar. Mapping  I0016/ArticleHeader/Article/Season - first two chars and mapping to enum values i.e. SP = Spring",
 					"type": "string",
 					"enum": [
 						"Spring",
@@ -401,7 +401,7 @@
 						"maxLength": 18
 					},
 					"descriptions": {
-						"description": "enables multi-lingual descriptions",
+						"description": "Enables multi-lingual descriptions",
 						"type": "array",
 						"items": {
 							"type": "object",
@@ -1025,7 +1025,7 @@
 			]
 		},
 		"properties": {
-			"description": "additional properties of a product",
+			"description": "Additional properties of a product",
 			"type": "object",
 			"properties": {
 				"boxedHanging": {

@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -15,18 +16,25 @@ import java.time.LocalDate;
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class DeliveryData {
 	@JsonProperty
+	@Parameter(description = "Defines the future delivery method for foods, which is active on the deliveryMethod data. This is tactical and will be reworked when a SupplyOrder domain is ready. Mapped from I0016/ArticleHeader/Article/StorageConditions")
 	private String deliveryMethod;
 
 	@JsonProperty
+	@Parameter(description = "Static mapping to the deliveryMethod A = AMBIENT, B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, "
+			+ "L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED")
 	private DeliveryMethodEnums.DeliveryType delMethDesc;
 
 	@JsonProperty
+	@Parameter(description = "Defines the future delivery method for foods, which is active on the deliveryMethod data. This is tactical and will be reworked when a SupplyOrder domain is ready. Mapped from I0016/ArticleHeader/Article/DeliveryMethod")
 	private String futureDeliveryMethod;
 
 	@JsonProperty
+	@Parameter(description = "Static mapping to the futureDeliveryMethod A = AMBIENT, B = REPLENISHMENT 2, C = COLD CHAIN, D = DIRECT VIA DEPOT 2, F = FROZEN, G = HORT AMBIENT, H = DIRECT VIA DEPOT, "
+			+ "L = LONG LIFE AMBIENT, R = REPLENISHMENT, S = PICK AND PACK, T = ENGLISH MILK, W = LONG LIFE AMBIENT 2, X = AMBIENT ORDERING, Y = COLD CHAIN ORDERING, ND = NOT DEFINED")
 	private DeliveryMethodEnums.FutureDeliveryType futDelMethDesc;
 
 	@JsonProperty
+	@Parameter(description = "Date at which the future Delivery Method becomes active. Mapped from I0016/ArticleHeader/Article/DeliveryMethodStartDate")
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate futDelMethDate;

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -18,15 +19,20 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 public class BillOfMaterial {
 
 	@JsonProperty
+	@Parameter(description = "Unique identifier of the BOM product. Mapping I0016/ArticleHeader/Article/BOM/BOMComponentArtNo")
 	private String bomProductId;
 
 	@JsonProperty
+	@Parameter(description = "Defines the UPC associated to the BOM article. This is not the UPC of main Article.This is the legacy id used in some legacy applications. "
+			+ "It should not be used in new/strategic applications unless unavoidable.Mapping I0016/ArticleHeader/Article/BOM/BOMCompIntlArtNo EAN11")
 	private String upc;
 
 	@JsonProperty
+	@Parameter(description = "Indicates the number of raw materials of type BOMProductID in one selling product based on the quantityUnit. Mapped from Article.BOM/ComponentQty")
 	private Double quantity;
 
 	@JsonProperty
+	@Parameter(description = "Units of Measure of the quantity. ISO 3 digits (ISO 20022 Unit Of Measure 2 Code ). EA = Each, P1 = Percent, GR = Gram, ML Millilitre, POR = Portion. Article.BOM/ComponentUOM")
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private BomUnitQuantityEnum unitQuantity;
 

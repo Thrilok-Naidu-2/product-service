@@ -2,14 +2,17 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.Parameter;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class Season {
 
 	@JsonProperty
+	@Parameter(description = "Identifies the season in the GM Merchandising Planning calendar. Mapping  I0016/ArticleHeader/Article/Season - first two chars and mapping to enum values i.e. SP = Spring")
 	private String season;
 
 	@JsonProperty
+	@Parameter(description = "The planning year (or contract year). Also used for vintage year of product. Mapping  I0016/ArticleHeader/Article/SeasonYear")
 	private String year;
 
 	public Season(final String season, final String year) {
