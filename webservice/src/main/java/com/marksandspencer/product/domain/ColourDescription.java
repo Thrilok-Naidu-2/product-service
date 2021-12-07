@@ -2,7 +2,7 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -11,12 +11,12 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 public class ColourDescription {
 
     @JsonProperty
-    @Parameter(description = "Colour Definition. Mapping I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where Z1MD_CABNM/CHARTYP = 0 and Z1MD_CABNM/W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME = colourCode and " 
+    @Schema(description = "Colour Definition. Mapping I0022 W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/OBJ_DESC, where Z1MD_CABNM/CHARTYP = 0 and Z1MD_CABNM/W1RFNOD/NODE_LEVEL = 02 and Z1MD_W1RFNOD/Z1MD_W1RFOBJ/OBJ_NAME = colourCode and "
             + "language (W1RFNOD/W1RFOBJ/Z1MD_W1RFOBJT/SPRAS = E) for EN (based of middleware table M030 table ). Else create extra description/lang combination")
     private String description;
 
     @JsonProperty
-    @Parameter(description = "Language ISO used for Communication or Description. Mapping LangKeyISO. based of middleware table M030 table")
+    @Schema(description = "Language ISO used for Communication or Description. Mapping LangKeyISO. based of middleware table M030 table")
     private String language;
 
     public String getDescription() {

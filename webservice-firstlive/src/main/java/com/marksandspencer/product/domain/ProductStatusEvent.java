@@ -6,7 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
-import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -25,26 +25,26 @@ public class ProductStatusEvent {
     private String eventId;
 
     @JsonProperty
-    @Parameter(description = "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG, L) Mapping I0016/ArticleHeader/Article/ArticleNo")
+    @Schema(description = "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG, L) Mapping I0016/ArticleHeader/Article/ArticleNo")
     private String productId;
 
     @JsonProperty
-    @Parameter(description = "Mapping I0016/Header/CreatedTimestamp. Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z")
+    @Schema(description = "Mapping I0016/Header/CreatedTimestamp. Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z")
     @Field("lastUpdatedSource")
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant statusActiveDate;
 
     @JsonProperty
-    @Parameter(description = "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus")
+    @Schema(description = "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus")
     private String status;
 
     @JsonProperty
-    @Parameter(description = "Defines whether the article is foods, Clothing&Home or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = C&H, B=Food, C=Outlet")
+    @Schema(description = "Defines whether the article is foods, Clothing&Home or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = C&H, B=Food, C=Outlet")
     private String assortmentListType;
 
     @JsonProperty
-    @Parameter(description = "Defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM. ")
+    @Schema(description = "Defines consumable product dimensions, barcode and packaging - where UOM.UoM = Article.BaseUoM. ")
     private List<Version> version;
 
     public List<Version> getVersion() {

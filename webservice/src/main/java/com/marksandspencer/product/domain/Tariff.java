@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
-import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -15,19 +15,19 @@ import java.time.LocalDate;
 public class Tariff {
 
 	@JsonProperty
-	@Parameter(description = "Validity Start date Mapped from I0016/ArticleHeader/Article/TariffType/TariffCode/StartDate in the format YYYY-MM-DD ")
+	@Schema(description = "Validity Start date Mapped from I0016/ArticleHeader/Article/TariffType/TariffCode/StartDate in the format YYYY-MM-DD ")
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate startDate;
 
 	@JsonProperty
-	@Parameter(description = "Validity End date Mapped from I0016/ArticleHeader/Article/TariffType/TariffCode/EndDate in the format YYYY-MM-DD ")
+	@Schema(description = "Validity End date Mapped from I0016/ArticleHeader/Article/TariffType/TariffCode/EndDate in the format YYYY-MM-DD ")
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate endDate;
 
 	@JsonProperty
-	@Parameter(description = "\tTariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader/Article/TariffType/TariffCode/TariffCode")
+	@Schema(description = "\tTariffCode indicates the actual commodity code Mapped from I0016/ArticleHeader/Article/TariffType/TariffCode/TariffCode")
 	private String tariffCode;
 
 	public LocalDate getStartDate() {

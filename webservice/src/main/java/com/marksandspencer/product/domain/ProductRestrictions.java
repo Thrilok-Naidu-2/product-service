@@ -2,7 +2,7 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -12,7 +12,7 @@ import java.util.List;
 public class ProductRestrictions {
 
     @JsonProperty
-    @Parameter(description = "Age from which the product may be sold. If no entry then the product can be sold to all ages")
+    @Schema(description = "Age from which the product may be sold. If no entry then the product can be sold to all ages")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<AgeRestriction> ageRestriction;
 
@@ -55,11 +55,11 @@ public class ProductRestrictions {
     public static class AgeRestriction {
 
         @JsonProperty
-        @Parameter(description = "ISO 2 digit country code. Mapped from I0016/ArticleHeader/Article/Site/Site and M035")
+        @Schema(description = "ISO 2 digit country code. Mapped from I0016/ArticleHeader/Article/Site/Site and M035")
         private String country;
 
         @JsonProperty
-        @Parameter(description = "Mapped from I0016/ArticleHeader/Article/Site/AgeRestrictionCode. If value blank then drop this array instance")
+        @Schema(description = "Mapped from I0016/ArticleHeader/Article/Site/AgeRestrictionCode. If value blank then drop this array instance")
         private Integer value;
 
         public String getCountry() {

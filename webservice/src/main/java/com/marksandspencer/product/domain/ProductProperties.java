@@ -3,7 +3,7 @@ package com.marksandspencer.product.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.product.enums.HazardousMaterialDescriptionEnum;
-import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -11,24 +11,24 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 public class ProductProperties {
 
     @JsonProperty
-    @Parameter(description = "Defines whether the product is purchased boxed or hanging. Mapped from I0016/Article/TransportationGroup -  Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods")
+    @Schema(description = "Defines whether the product is purchased boxed or hanging. Mapped from I0016/Article/TransportationGroup -  Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private ProductEnums.BoxedHanging boxedHanging;
 
     @JsonProperty
-    @Parameter(description = "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Article/CustomMadeInd. 'X' or 'x' is yes, blank or anything else is no")
+    @Schema(description = "Defines whether the product has been custom made for customer. True implies it is custom made. mapped from I0016/Article/CustomMadeInd. 'X' or 'x' is yes, blank or anything else is no")
     private Boolean customMade;
 
     @JsonProperty
-    @Parameter(description = "Supply chain type is a field  used to determine the type of supply chain network to which an article is associated with and the network through it is routed across the M&S supply chain. This needs to me mapped to I0016/ArticleHeader/Article/SupplyChainType")
+    @Schema(description = "Supply chain type is a field  used to determine the type of supply chain network to which an article is associated with and the network through it is routed across the M&S supply chain. This needs to me mapped to I0016/ArticleHeader/Article/SupplyChainType")
     private String supplyChainType;
 
     @JsonProperty
-    @Parameter(description = "United Nations (UN) number used to identify hazardous chemicals or classes of hazardous materials worldwide. UN ID's are of four digit number and the values with preceeding zero's from source has to be ignored. Mapped from I0016/Article/HazardArticleNo")
+    @Schema(description = "United Nations (UN) number used to identify hazardous chemicals or classes of hazardous materials worldwide. UN ID's are of four digit number and the values with preceeding zero's from source has to be ignored. Mapped from I0016/Article/HazardArticleNo")
     private String hazardousMaterialNumber;
 
     @JsonProperty
-    @Parameter(description = "Description of hazardous material is mapped from I0016/Article/HazardArticleNo - 1263= Nail Polish Class 3, 1266= Perfume Class 3, 1479= Oxidising, 1950= Aerosol, 1973= Harmful / Irritant, 3164= Highly Flammable, 3260= Corrosive, 3481= Lithium Ion batteries")
+    @Schema(description = "Description of hazardous material is mapped from I0016/Article/HazardArticleNo - 1263= Nail Polish Class 3, 1266= Perfume Class 3, 1479= Oxidising, 1950= Aerosol, 1973= Harmful / Irritant, 3164= Highly Flammable, 3260= Corrosive, 3481= Lithium Ion batteries")
     private HazardousMaterialDescriptionEnum hazardousMaterialDescription;
 
     public String getHazardousMaterialNumber() {

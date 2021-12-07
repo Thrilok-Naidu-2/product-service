@@ -2,7 +2,7 @@ package com.marksandspencer.product.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -11,11 +11,11 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 public class Hierarchies {
 
     @JsonProperty
-    @Parameter(description = "Defines link to product hierarchy node. Mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyLevel/HierarchyID = MS and HierarchyLevel/HierarchyLevel = 8")
+    @Schema(description = "Defines link to product hierarchy node. Mapping I0016/ArticleHeader/Article/HierarchyLevel/HierarchyNode where HierarchyLevel/HierarchyID = MS and HierarchyLevel/HierarchyLevel = 8")
     private String product;
 
     @JsonProperty
-    @Parameter(description = "Defines link to merchandising hierarchy node.   Mapping I0016/ArticleHeader/MerchandiseCat")
+    @Schema(description = "Defines link to merchandising hierarchy node.   Mapping I0016/ArticleHeader/MerchandiseCat")
     private String merchandising;
 
     public String getProduct() {
