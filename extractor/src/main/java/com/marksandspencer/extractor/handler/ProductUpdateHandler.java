@@ -51,7 +51,7 @@ public class ProductUpdateHandler {
 			products = i0016UpdateParser.parseMessage(message);
 			logger.info("Successfully parsed record for saving");
 		} catch (Exception e) {
-			logger.error("Unsuccessfully parsed record for saving", e);
+			logger.info("Unsuccessfully parsed record for saving", e);
 		}
 		return products;
 	}

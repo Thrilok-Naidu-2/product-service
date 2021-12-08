@@ -57,7 +57,7 @@ public class ColourCache implements ApplicationListener<ApplicationReadyEvent>, 
 
                 logger.info("Cache refreshed.");
             } else {
-                logger.error("No Colour Group data was found to load/reload the cache");
+                logger.info("No Colour Group data was found to load/reload the cache");
             }
         } catch (Exception e) {
             logger.error("Error occurred while refreshing the Colour Cache.", e);

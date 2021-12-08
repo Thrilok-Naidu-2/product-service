@@ -52,7 +52,7 @@ public class Listener {
             i0016MessageHandler.process(record);
             i0016Latch.countDown();
         } catch (Exception e) {
-            logger.error("Listener could not process i0016 message.");
+            logger.info("Listener could not process i0016 message.");
         } finally {
             MDC.clear();
             acknowledgment.acknowledge();
@@ -68,7 +68,7 @@ public class Listener {
             referenceDataDeltaEventMessageHandler.process(record);
             refDataLatch.countDown();
         } catch (Exception e) {
-            logger.error("Listener could not process reference data delta event message.", e);
+            logger.info("Listener could not process reference data delta event message.", e);
         } finally {
             MDC.clear();
             acknowledgment.acknowledge();

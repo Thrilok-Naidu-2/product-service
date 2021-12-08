@@ -65,7 +65,7 @@ public class I0016MessageHandler {
             String messageId = i0016Message.getHeader().getMessageId();
             MDC.put("messageId", messageId);
         } else {
-            logger.warn("No Message ID found for message");
+            logger.info("No Message ID found for message");
         }
     }
 
@@ -74,7 +74,7 @@ public class I0016MessageHandler {
             String iDocNum = i0016Message.getHeader().getIntegrationExtension().getiDocNum();
             MDC.put("sourceTransactionId", iDocNum);
         } else {
-            logger.warn("No IDocNum found for message");
+            logger.info("No IDocNum found for message");
         }
     }
     /**

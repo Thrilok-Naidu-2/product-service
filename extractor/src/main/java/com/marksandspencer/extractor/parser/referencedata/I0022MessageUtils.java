@@ -92,7 +92,7 @@ public class I0022MessageUtils {
 		boolean isValid = expectedDataType == referenceDataType;
 
 		if (!isValid) {
-			logger.warn("Unexpected data type in document. [Expected: " + expectedDataType + ", Was: " + referenceDataType + "]");
+			logger.info("Unexpected data type in document. [Expected: " + expectedDataType + ", Was: " + referenceDataType + "]");
 		}
 
 		return isValid;
@@ -103,7 +103,7 @@ public class I0022MessageUtils {
 		List<CharacteristicsBasicData> basicData = i0160Message.getPayload().getCharacteristicsStorage().getIdocs().stream().map(IDoc::getCharacteristicsBasicData).filter(Objects::nonNull).collect(toList());
 
 		if (basicData.isEmpty()) {
-			logger.warn("No document was found.");
+			logger.info("No document was found.");
 		}
 
 		return basicData;
@@ -118,7 +118,7 @@ public class I0022MessageUtils {
 		}
 
 		if (nodes.isEmpty()) {
-			logger.warn("No node was found for document: " + basicData.info());
+			logger.info("No node was found for document: " + basicData.info());
 		}
 
 		return nodes;
@@ -133,7 +133,7 @@ public class I0022MessageUtils {
 		}
 
 		if (descriptions.isEmpty()) {
-			logger.warn("No description was found for node: " + node.info());
+			logger.info("No description was found for node: " + node.info());
 		}
 
 		return descriptions;
@@ -148,7 +148,7 @@ public class I0022MessageUtils {
 		}
 
 		if (values.isEmpty()) {
-			logger.warn("No node value was found for node: " + node.info());
+			logger.info("No node value was found for node: " + node.info());
 		}
 
 		return values;
@@ -167,7 +167,7 @@ public class I0022MessageUtils {
 		}
 
 		if (descriptions.isEmpty()) {
-			logger.warn("No description was found for value: " + nodeValue.info());
+			logger.info("No description was found for value: " + nodeValue.info());
 		}
 
 		return descriptions;

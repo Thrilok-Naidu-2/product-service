@@ -28,7 +28,7 @@ spring:
       write-dates-as-timestamps: false
 logging:
     level:
-      root: WARN
+      root: ERROR
       com.marksandspencer: INFO
       product-service-extractor-aop: off
 kafka:
