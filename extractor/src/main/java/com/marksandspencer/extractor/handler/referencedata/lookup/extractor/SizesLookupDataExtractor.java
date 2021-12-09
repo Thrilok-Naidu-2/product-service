@@ -44,7 +44,7 @@ public class SizesLookupDataExtractor {
 	private boolean validCategoryName(SizeCategory category) {
 		if (isBlank(category.getCategoryName())) {
 			//In this case the data is corrupt and the algorithm likely will not work as expected so need to alert.
-			logger.error("Blank category name '" + category.getCategoryName() + "' with category ID: '" + category.getCategoryId() + "' and descriptions: '" + category.getCategoryDescriptions() + "'.");
+			logger.info("Blank category name '" + category.getCategoryName() + "' with category ID: '" + category.getCategoryId() + "' and descriptions: '" + category.getCategoryDescriptions() + "'.");
 		}
 
 		//But if there is only one of these errors the algorithm may be able to recover from it so let it continue.
@@ -65,7 +65,7 @@ public class SizesLookupDataExtractor {
 	 */
 	private boolean validRangeCode(SizeRange range) {
 		if (isBlank(range.getRangeCode())) {
-			logger.error("Blank range code with range ID: '" + range.getRangeId() + "'.");
+			logger.info("Blank range code with range ID: '" + range.getRangeId() + "'.");
 			return false;
 		}
 
@@ -94,7 +94,7 @@ public class SizesLookupDataExtractor {
 	private boolean hasIndex(Size size) {
 		String index = size.getIndex();
 		if (isBlank(index)) {
-			logger.error("Blank size index for size: " + size);
+			logger.info("Blank size index for size: " + size);
 			return false;
 		}
 
@@ -106,11 +106,11 @@ public class SizesLookupDataExtractor {
 		List<SizeDescription> englishDescriptions = listOf(originalSize.getDescriptions()).stream().filter(this::isEnglish).collect(toList());
 
 		if (englishDescriptions.size() < 1) {
-			logger.warn("No English description was found for size: " + originalSize);
+			logger.info("No English description was found for size: " + originalSize);
 		}
 
 		if (englishDescriptions.size() > 1) {
-			logger.warn("More than one English description was found for size: " + originalSize);
+			logger.info("More than one English description was found for size: " + originalSize);
 		}
 
 		return new Size(originalSize.getIndex(), originalSize.getPosition(), englishDescriptions);
@@ -128,12 +128,12 @@ public class SizesLookupDataExtractor {
 		List<Size> sizes = sizesForSameIndex.getValue();
 
 		if (sizes.size() > 1) {
-			logger.error("Multiple sizes were found for the same key within the same category. Key: " + key + ", Sizes: [" + sizes + "]");
+			logger.info("Multiple sizes were found for the same key within the same category. Key: " + key + ", Sizes: [" + sizes + "]");
 			return false;
 		}
 
 		if (sizes.size() < 1) {
-			logger.warn("No size for key: [" + key + "]");
+			logger.info("No size for key: [" + key + "]");
 			return false;
 		}
 
@@ -169,7 +169,7 @@ public class SizesLookupDataExtractor {
 	private void mergeSizesPerCategory(Map<SizeLookupKey, List<SizeWithCategory>> allSizes, String category, Map<SizeLookupKey, Size> sizesForCategory) {
 
 		if (sizesForCategory == null) {
-			logger.error("No sizes were found for category: " + category);
+			logger.info("No sizes were found for category: " + category);
 			return;
 		}
 
@@ -199,7 +199,7 @@ public class SizesLookupDataExtractor {
 
 		if (sizesWithCategory.size() > 1) {
 			for (SizeWithCategory sizeWithCategory : sizesWithCategory) {
-				logger.error("Multiple sizes were found for the same key. Key:  " + sizesPerKey.getKey() + ", Category: " + sizeWithCategory.getCategory() + ", size: " + sizeWithCategory.getSize());
+				logger.info("Multiple sizes were found for the same key. Key:  " + sizesPerKey.getKey() + ", Category: " + sizeWithCategory.getCategory() + ", size: " + sizeWithCategory.getSize());
 			}
 			return false;
 		} else {

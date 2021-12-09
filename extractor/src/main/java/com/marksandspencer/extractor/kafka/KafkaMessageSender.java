@@ -35,7 +35,7 @@ public class KafkaMessageSender {
 			logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
 			kafkaProducer.flush();
 		} catch (Exception exception) {
-			logger.error("Kafka processing failed: " + exception.getMessage());
+			logger.info("Kafka processing failed: " + exception.getMessage());
 			throw exception;
 		}
 		return event;

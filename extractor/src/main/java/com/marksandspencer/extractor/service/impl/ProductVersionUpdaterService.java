@@ -67,7 +67,7 @@ public class ProductVersionUpdaterService {
 			if (currentVersion0.isPresent()) {
 				newVersion0 = new Version(currentVersion0.get());
 			} else {
-				logger.warn("No current version 0 found for Product");
+				logger.info("No current version 0 found for Product");
 				newVersion0 = new Version(Iterables.getLast(product.getVersion()));
 				newVersion0.setRepStartDate(null);
 				newVersion0.setRepEndDate(null);

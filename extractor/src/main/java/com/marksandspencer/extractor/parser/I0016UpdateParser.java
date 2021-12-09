@@ -570,7 +570,7 @@ public class I0016UpdateParser {
                         }
 
                     } catch (Exception e) {
-                        logger.error("Unable to calculate NumberOfServings " + e);
+                        logger.info("Unable to calculate NumberOfServings " + e);
                     }
                     break;
                 }
@@ -838,7 +838,7 @@ public class I0016UpdateParser {
                     if (!checkFoodUnitWeightExistForStartDate(foodsUnitWeights, foodsUnitWeight.getStartDate())) {
                         foodsUnitWeights.add(foodsUnitWeight);
                     } else {
-                        logger.warn("Product which has duplicate startdate for the site blank" + " " + article.getArticleNo());
+                        logger.info("Product which has duplicate startdate for the site blank" + " " + article.getArticleNo());
                     }
                 }
             });
@@ -1034,7 +1034,7 @@ public class I0016UpdateParser {
                         upcA.add(ean.getIntlArticleNo());
                         break;
                     default:
-                        logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                        logger.info("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
                         break;
                 }
             }
@@ -1080,10 +1080,10 @@ public class I0016UpdateParser {
                                         barcodes.put(ProductEnums.BarcodeType.UPCA, ean.getIntlArticleNo());
                                         break;
                                     default:
-                                        logger.warn("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
+                                        logger.info("Unrecognised BarcodeType Ignoring: TypeCode:" + ean.getIntlArticleNoCat() + "product: " + article.getArticleNo());
                                 }
                             } else {
-                                logger.error("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + " product: " + article.getArticleNo());
+                                logger.info("EAN Object missing parameters  CAT:" + ean.getIntlArticleNoCat() + "  NO: " + ean.getIntlArticleNo() + " product: " + article.getArticleNo());
                             }
                         }
                     }
@@ -1124,11 +1124,11 @@ public class I0016UpdateParser {
                 String description = isSingleArticle(productCategory, assortmentListType) ? ProductConstants.ONE_SIZE : (String) commonUtils.requiredFieldConversion(getSizeDescriptionText(primarySizeRefData), "description");
                 size.setPrimarySizeDesc(description);
             } else {
-                logger.warn("Primary Size reference Data is not found for Range: " + primSizeRange + " and Index: " + primSizeIndex);
+                logger.info("Primary Size reference Data is not found for Range: " + primSizeRange + " and Index: " + primSizeIndex);
                 setDefaultPrimarySizeValues(size);
             }
         } else {
-            logger.warn("Primary size cannot be set because size range and/or index is missing from the message. Range: " + primSizeRange + ", Index: " + primSizeIndex);
+            logger.info("Primary size cannot be set because size range and/or index is missing from the message. Range: " + primSizeRange + ", Index: " + primSizeIndex);
             setDefaultPrimarySizeValues(size);
         }
 
@@ -1157,7 +1157,7 @@ public class I0016UpdateParser {
                 String description = getSizeDescriptionText(secondarySizeRefData);
                 size.setSecondarySizeDesc(description);
             } else {
-                logger.warn("Secondary Size reference Data is not found for Range: " + secSizeRange + " and Index: " + secSizeIndex);
+                logger.info("Secondary Size reference Data is not found for Range: " + secSizeRange + " and Index: " + secSizeIndex);
             }
         } else {
             logger.debug("Secondary size cannot be set because size range and/or index is missing from the message. Range: " + secSizeRange + ", Index: " + secSizeIndex);
@@ -1225,7 +1225,7 @@ public class I0016UpdateParser {
             try {
                 return Integer.parseInt(number);
             } catch (NumberFormatException e) {
-                logger.warn("Could not parse as integer : " + number);
+                logger.info("Could not parse as integer : " + number);
             }
         }
         return null;
@@ -1341,10 +1341,10 @@ public class I0016UpdateParser {
                     List<ColourDescription> colourDescriptions = colourReferenceData.getDescriptions().stream().map(this::createColourDescriptions).collect(Collectors.toList());
                     colour.setDescriptions(colourDescriptions);
                 } else {
-                    logger.warn("Colour Descriptions Reference Data is not found for Colour Code: " + colourCode);
+                    logger.info("Colour Descriptions Reference Data is not found for Colour Code: " + colourCode);
                 }
             } else {
-                logger.warn("Colour Reference Data is not found for Colour Code: " + colourCode);
+                logger.info("Colour Reference Data is not found for Colour Code: " + colourCode);
                 final ColourDescription colourDescription = new ColourDescription();
                 colourDescription.setDescription(LoggingConstants.STRING_NOT_DEFINED);
                 colourDescription.setLanguage(LANGUAGE_EN);
