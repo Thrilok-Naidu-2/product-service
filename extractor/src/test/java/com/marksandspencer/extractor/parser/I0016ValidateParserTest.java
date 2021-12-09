@@ -335,6 +335,7 @@ public class I0016ValidateParserTest {
 		uomArtTextList.add(uomArtText);
 		uom.setUoMArtTextList(uomArtTextList);
 		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setUomList(Collections.singletonList(uom));
+		sapMessage.getPayload().getArticleHeader().getArticles().get(0).setContentUnitISO("GRM");
 
 		final List<Product> resultProductList = i0016UpdateParser.parseMessage(sapMessage);
 		assertEquals(1, resultProductList.size());
