@@ -26,3 +26,4 @@
 * ESS-1354 Verifying dev deployment
 * Story/ess 1185: moving common javaops to dex module
 * retrigger
+* triggering new build
