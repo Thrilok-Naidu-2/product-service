@@ -36,7 +36,7 @@ subprojects {
     }
 }
 
-def newrelicVersion = '6.4.2'
+def newrelicVersion = '7.4.1'
 // These are all java code applications
 configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","event-generator-all","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive","stackTest"]}){
     // all java
