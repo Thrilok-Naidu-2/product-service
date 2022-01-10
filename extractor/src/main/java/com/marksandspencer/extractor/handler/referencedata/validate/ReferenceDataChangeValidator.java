@@ -51,11 +51,9 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 			return;
 		}
 		if (exceededMaxChangePercentage(deltaWithStats)) {
-			logger.error("Reference data delta has exceeded the threshold percentage");
 			throw new ReferenceDataValidationException("Reference data delta has exceeded the threshold percentage");
 		}
 		if (exceedMaxProductChangePercentage(deltaWithStats)) {
-			logger.error("Reference data bulk update of product has exceeded the threshold percentage");
 			throw new ReferenceDataValidationException("Reference data bulk update of product has exceeded the threshold percentage");
 		}
 	}
@@ -74,7 +72,13 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 		logger.info("Percentage to update: " + percentageToUpdate);
 
 		logger.info("Product update percentage threshold: " + maxProductChangePercentage);
-		return percentageToUpdate > maxProductChangePercentage;
+
+		if (percentageToUpdate > maxProductChangePercentage) {
+			logger.warn("Reference data bulk update of product has exceeded the threshold percentage. Product update count: {}", productUpdateCount);
+			return true;
+		} else {
+			return false;
+		}
 	}
 
 	private boolean exceededMaxChangePercentage(DeltaWithStats<T> deltaWithStats) {
@@ -86,7 +90,13 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 
 		logger.info("Reference data change threshold percentage: " + maxChangePercentage);
 
-		return ((changeCount * 100) / origCount) > maxChangePercentage;
+		if (((changeCount * 100) / origCount) > maxChangePercentage) {
+			logger.warn("Reference data delta has exceeded the threshold percentage. Reference data update count: {}", changeCount);
+			return true;
+		} else {
+			return false;
+		}
+
 	}
 
 	protected abstract int getChangeCount(DeltaWithStats<T> deltaWithStats);
