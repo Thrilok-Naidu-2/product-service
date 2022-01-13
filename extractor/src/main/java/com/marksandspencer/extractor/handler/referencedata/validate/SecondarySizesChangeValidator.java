@@ -17,7 +17,7 @@ public class SecondarySizesChangeValidator extends ReferenceDataChangeValidator<
 			@Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
 			final ProductSecondarySizesBulkUpdater productSecondarySizesBulkUpdater,
 			final ProductBulkUpdateCount productBulkUpdateCount) {
-		super(maxChangePercentage, maxProductChangePercentage, productSecondarySizesBulkUpdater, productBulkUpdateCount);
+		super(maxChangePercentage, maxProductChangePercentage, productSecondarySizesBulkUpdater, productBulkUpdateCount, "Secondary Sizes");
 	}
 
 	@Override

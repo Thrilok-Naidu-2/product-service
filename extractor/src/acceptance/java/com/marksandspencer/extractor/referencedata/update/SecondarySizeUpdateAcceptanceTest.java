@@ -1,5 +1,9 @@
 package com.marksandspencer.extractor.referencedata.update;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.cache.SecondarySizeCache;
 import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
@@ -11,10 +15,12 @@ import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepos
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.jupiter.api.Test;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
+import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
@@ -23,6 +29,7 @@ import static com.marksandspencer.extractor.factory.SecondarySizeReferenceDataEv
 import static com.marksandspencer.extractor.factory.SecondarySizeReferenceDataEventFactory.getRemovedSecondarySizeReferenceDataEvent;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnableAutoConfiguration
 public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<SecondarySizeCategory> {
@@ -463,6 +470,54 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 	}
 
+    //Test to make sure WARN level log is there when secondary Sizes Reference data delta exceeded the threshold percentage. Using this log, we are alerting SAP and POS team
+    @Test
+	public void shouldLogForAddedRefDataDeltaExceedingThreshold() throws Exception {
+		ListAppender<ILoggingEvent> listAppender = startAppender();
+
+		secondarySizesChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_REMOVED_SIZES, RESULT_SECONDARY_SIZE_REMOVED_SIZES);
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_REMOVED_SIZES);
+
+		List<ILoggingEvent> logsList = listAppender.list;
+
+		assertTrue(logsList.stream().anyMatch(log ->
+				log.getFormattedMessage().equals("Secondary Sizes Reference data delta has exceeded the threshold percentage. Reference data update count: 3") && log.getLevel() == Level.WARN));
+
+		//Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
+		secondarySizesChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
+	}
+
+    //Test to make sure WARN level log is there when secondary Sizes Reference data delta exceeded the Product Change threshold percentage. Using this log, we are alerting SAP and POS team
+    @Test
+	public void shouldLogIfProductChangeCountIsGreaterThanMaxProductChange() throws Exception {
+		ListAppender<ILoggingEvent> listAppender = startAppender();
+
+		secondarySizesChangeValidator.setMaxProductChangePercentage(LOW_PRODUCT_MAX_CHANGE_PERCENTAGE);
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_DEFAULT, RESULT_SECONDARY_SIZE_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_2_SIZE_1);
+		sendProductMessage(I0016_PRODUCT_3_SIZE_2);
+		sendProductMessage(I0016_PRODUCT_4_SIZE_3);
+		sendProductMessage(I0016_PRODUCT_5_SIZE_4);
+
+		sendAndAssertReferenceDataMessage(I0022_SECONDARY_SIZE_CHANGED_SIZES, RESULT_SECONDARY_SIZE_DEFAULT);
+
+		List<ILoggingEvent> logsList = listAppender.list;
+
+		assertTrue(logsList.stream().anyMatch(log ->
+				log.getFormattedMessage().equals("Secondary Sizes Reference data bulk update of product has exceeded the threshold percentage. Product update count: 4") && log.getLevel() == Level.WARN));
+
+		//Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
+		secondarySizesChangeValidator.setMaxProductChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE);
+	}
+
 	private void assertSecondarySizeValuesForProduct(String productId, Integer position, String descriptionText) {
 		Product defaultProduct = productRepository.findById(productId).get();
 
@@ -493,6 +548,14 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 	private String getConsumerGroupName() {
 		return SECONDARY_SIZE_REFERENCE_DATA_DELTA_CONSUMER_GROUP + RandomStringUtils.randomAlphanumeric(2).toLowerCase();
+	}
+
+	ListAppender<ILoggingEvent> startAppender() {
+		Logger logger = (Logger) LoggerFactory.getLogger(SecondarySizesChangeValidator.class);
+		ListAppender<ILoggingEvent> listAppender = new ListAppender<>();
+		listAppender.start();
+		logger.addAppender(listAppender);
+		return listAppender;
 	}
 }
 

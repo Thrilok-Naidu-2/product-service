@@ -19,6 +19,8 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 
 	private int maxProductChangePercentage;
 
+	private String referenceData;
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public void setMaxChangePercentage(final int maxChangePercentage) {
@@ -36,11 +38,12 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 	public ReferenceDataChangeValidator(final int maxChangePercentage,
 										final int maxProductChangePercentage,
 										final AbstractProductAttributeBulkUpdater productAttributeBulkUpdater,
-										final ProductBulkUpdateCount productBulkUpdateCount) {
+										final ProductBulkUpdateCount productBulkUpdateCount, final String referenceData) {
 		this.maxChangePercentage = maxChangePercentage;
 		this.maxProductChangePercentage = maxProductChangePercentage;
 		this.productAttributeBulkUpdater = productAttributeBulkUpdater;
 		this.productBulkUpdateCount = productBulkUpdateCount;
+		this.referenceData = referenceData;
 	}
 
 	public void validate(DeltaWithStats<T> deltaWithStats) {
@@ -74,7 +77,7 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 		logger.info("Product update percentage threshold: " + maxProductChangePercentage);
 
 		if (percentageToUpdate > maxProductChangePercentage) {
-			logger.warn("Reference data bulk update of product has exceeded the threshold percentage. Product update count: {}", productUpdateCount);
+			logger.warn("{} Reference data bulk update of product has exceeded the threshold percentage. Product update count: {}", referenceData, productUpdateCount);
 			return true;
 		} else {
 			return false;
@@ -91,7 +94,7 @@ public abstract class ReferenceDataChangeValidator<T extends ReferenceDataDelta>
 		logger.info("Reference data change threshold percentage: " + maxChangePercentage);
 
 		if (((changeCount * 100) / origCount) > maxChangePercentage) {
-			logger.warn("Reference data delta has exceeded the threshold percentage. Reference data update count: {}", changeCount);
+			logger.warn("{} Reference data delta has exceeded the threshold percentage. Reference data update count: {}", referenceData, changeCount);
 			return true;
 		} else {
 			return false;

@@ -17,7 +17,7 @@ public class ColoursChangeValidator extends ReferenceDataChangeValidator<Colours
 			@Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
 			final ProductColoursBulkUpdater productColoursBulkUpdater,
 			final ProductBulkUpdateCount productBulkUpdateCount) {
-		super(maxChangePercentage, maxProductChangePercentage, productColoursBulkUpdater, productBulkUpdateCount);
+		super(maxChangePercentage, maxProductChangePercentage, productColoursBulkUpdater, productBulkUpdateCount, "Colour");
 	}
 
 	@Override

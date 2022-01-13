@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 public class FlexibleAttributesChangeValidator extends ReferenceDataChangeValidator<FlexibleAttributesDelta> {
 
 	public FlexibleAttributesChangeValidator() {
-		super(0, 0, null, null);
+		super(0, 0, null, null, "Flexible Attributes");
 	}
 
 	@Override
