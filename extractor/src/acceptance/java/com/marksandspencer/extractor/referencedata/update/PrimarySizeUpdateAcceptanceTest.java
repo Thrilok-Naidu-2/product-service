@@ -474,7 +474,10 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 
 	}
 
-	//Test to make sure WARN level log is there when Primary Sizes Reference data delta exceeded the threshold percentage. Using this log, we are alerting SAP and POS team
+	/**
+	 * Test to make sure WARN level log is there when Primary Sizes Reference data delta exceeded the threshold percentage.
+	 * Using this log, we are alerting SAP and POS team
+	 */
 	@Test
 	public void shouldLogForAddedRefDataDeltaExceedingThreshold() throws Exception {
 		ListAppender<ILoggingEvent> listAppender = startAppender();
@@ -496,7 +499,10 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 		primarySizesChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
 	}
 
-	//Test to make sure WARN level log is there when Primary Sizes Reference data delta exceeded the Product Change threshold percentage. Using this log, we are alerting SAP and POS team
+	/**
+	 * Test to make sure WARN level log is there when Primary Sizes Reference data delta exceeded the
+	 * Product Change threshold percentage. Using this log, we are alerting SAP and POS team
+	 */
     @Test
 	public void shouldLogProductChangeCountIsGreaterThanMaxProductChange() throws Exception {
 		ListAppender<ILoggingEvent> listAppender = startAppender();

@@ -470,7 +470,10 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 
 	}
 
-    //Test to make sure WARN level log is there when secondary Sizes Reference data delta exceeded the threshold percentage. Using this log, we are alerting SAP and POS team
+    /**
+     * Test to make sure WARN level log is there when secondary Sizes Reference data delta exceeded the
+     * threshold percentage. Using this log, we are alerting SAP and POS team
+     */
     @Test
 	public void shouldLogForAddedRefDataDeltaExceedingThreshold() throws Exception {
 		ListAppender<ILoggingEvent> listAppender = startAppender();
@@ -492,7 +495,10 @@ public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpda
 		secondarySizesChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
 	}
 
-    //Test to make sure WARN level log is there when secondary Sizes Reference data delta exceeded the Product Change threshold percentage. Using this log, we are alerting SAP and POS team
+    /**
+     * Test to make sure WARN level log is there when secondary Sizes Reference data delta exceeded the
+     * Product Change threshold percentage. Using this log, we are alerting SAP and POS team
+     */
     @Test
 	public void shouldLogIfProductChangeCountIsGreaterThanMaxProductChange() throws Exception {
 		ListAppender<ILoggingEvent> listAppender = startAppender();

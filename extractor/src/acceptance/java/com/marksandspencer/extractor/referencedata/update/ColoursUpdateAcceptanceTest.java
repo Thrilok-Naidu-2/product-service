@@ -433,7 +433,10 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
 	}
 
-    //Test to make sure WARN level log is there when Colours Reference data delta exceeded the threshold percentage. Using this log, we are alerting SAP and POS team
+    /**
+     * Test to make sure WARN level log is there when Colours Reference data delta exceeded the threshold percentage.
+     * Using this log, we are alerting SAP and POS team
+     */
     @Test
 	public void shouldLogColoursDeltaEventForAddedRefDataDeltaExceedingThreshold() throws Exception {
 		ListAppender<ILoggingEvent> listAppender = startAppender();
@@ -455,7 +458,10 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
 	}
 
-    //Test to make sure WARN level log is there when Colours Reference data delta exceeded the Product Change threshold percentage. Using this log, we are alerting SAP and POS team
+    /**
+     * Test to make sure WARN level log is there when Colours Reference data delta exceeded
+     *  the Product Change threshold percentage. Using this log, we are alerting SAP and POS team
+     */
     @Test
 	public void shouldLogIfProductChangeIsGreaterThanMaxProductChange() throws Exception {
 		ListAppender<ILoggingEvent> listAppender = startAppender();
