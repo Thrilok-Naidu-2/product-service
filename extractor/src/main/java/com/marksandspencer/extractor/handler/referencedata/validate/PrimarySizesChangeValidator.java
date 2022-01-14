@@ -17,7 +17,7 @@ public class PrimarySizesChangeValidator extends ReferenceDataChangeValidator<Si
 			@Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
 			final ProductPrimarySizesBulkUpdater productPrimarySizesBulkUpdater,
 			final ProductBulkUpdateCount productBulkUpdateCount) {
-		super(maxChangePercentage, maxProductChangePercentage, productPrimarySizesBulkUpdater, productBulkUpdateCount);
+		super(maxChangePercentage, maxProductChangePercentage, productPrimarySizesBulkUpdater, productBulkUpdateCount, "Primary Sizes");
 	}
 
 	@Override

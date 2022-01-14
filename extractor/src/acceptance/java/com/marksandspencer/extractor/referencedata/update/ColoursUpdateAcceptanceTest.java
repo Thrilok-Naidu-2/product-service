@@ -1,6 +1,10 @@
 package com.marksandspencer.extractor.referencedata.update;
 
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
 import com.marksandspencer.extractor.cache.ColourCache;
 import com.marksandspencer.extractor.cache.ReferenceDataCache;
 import com.marksandspencer.extractor.domain.event.ReferenceDataDeltaEvent;
@@ -15,6 +19,7 @@ import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.jupiter.api.Test;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -29,6 +34,7 @@ import static com.marksandspencer.extractor.factory.ColourReferenceDataEventFact
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnableAutoConfiguration
 public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<ColourGroup> {
@@ -427,6 +433,59 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 		assertColourDescriptionForProduct(PRODUCT_4_ID, COLOUR_3_CODE, DEFAULT_COLOUR_3_DESCRIPTION);
 	}
 
+    /**
+     * Test to make sure WARN level log is there when Colours Reference data delta exceeded the threshold percentage.
+     * Using this log, we are alerting SAP and POS team
+     */
+    @Test
+	public void shouldLogColoursDeltaEventForAddedRefDataDeltaExceedingThreshold() throws Exception {
+		ListAppender<ILoggingEvent> listAppender = startAppender();
+
+		coloursChangeValidator.setMaxChangePercentage(LOW_DELTA_MAX_CHANGE_PERCENTAGE);
+
+		final BlockingQueue<ConsumerRecord<String, String>> referenceDataDeltaEventRecords = new LinkedBlockingQueue<>();
+		createKafkaConsumer(getConsumerGroupName(), referenceDataDeltaEventRecords);
+
+		sendAndAssertColourMessage(I0022_COLOUR_REMOVED_COLOURS, RESULT_COLOUR_REMOVED_COLOURS);
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_REMOVED_COLOURS);
+
+		List<ILoggingEvent> logsList = listAppender.list;
+
+		assertTrue(logsList.stream().anyMatch(log ->
+				log.getFormattedMessage().equals("Colour Reference data delta has exceeded the threshold percentage. Reference data update count: 2") && log.getLevel() == Level.WARN));
+
+		//Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
+		coloursChangeValidator.setMaxChangePercentage(HIGH_DELTA_MAX_CHANGE_PERCENTAGE);
+	}
+
+    /**
+     * Test to make sure WARN level log is there when Colours Reference data delta exceeded
+     *  the Product Change threshold percentage. Using this log, we are alerting SAP and POS team
+     */
+    @Test
+	public void shouldLogIfProductChangeIsGreaterThanMaxProductChange() throws Exception {
+		ListAppender<ILoggingEvent> listAppender = startAppender();
+
+		coloursChangeValidator.setMaxProductChangePercentage(LOW_PRODUCT_MAX_CHANGE_PERCENTAGE);
+
+		sendAndAssertColourMessage(I0022_COLOUR_DEFAULT, RESULT_COLOUR_DEFAULT);
+
+		sendProductMessage(I0016_PRODUCT_1_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_2_COLOUR_1);
+		sendProductMessage(I0016_PRODUCT_3_COLOUR_2);
+		sendProductMessage(I0016_PRODUCT_4_COLOUR_3);
+
+		sendAndAssertColourMessage(I0022_COLOUR_CHANGED_DESCRIPTION, RESULT_COLOUR_DEFAULT);
+
+		List<ILoggingEvent> logsList = listAppender.list;
+
+		assertTrue(logsList.stream().anyMatch(log ->
+				log.getFormattedMessage().equals("Colour Reference data bulk update of product has exceeded the threshold percentage. Product update count: 3") && log.getLevel() == Level.WARN));
+
+		//Resetting the MaxChangePercentage to larger value so that the other tests are unaffected
+		coloursChangeValidator.setMaxProductChangePercentage(HIGH_PRODUCT_MAX_CHANGE_PERCENTAGE);
+	}
+
 	private void assertColourDescriptionForProduct(String productId, String colourCode, String descriptionText) {
 		Product defaultProduct = productRepository.findById(productId).get();
 
@@ -469,6 +528,14 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 
 	private String getConsumerGroupName() {
 		return COLOUR_REFERENCE_DATA_DELTA_CONSUMER_GROUP + RandomStringUtils.randomAlphanumeric(2).toLowerCase();
+	}
+
+	ListAppender<ILoggingEvent> startAppender() {
+		Logger logger = (Logger) LoggerFactory.getLogger(ColoursChangeValidator.class);
+		ListAppender<ILoggingEvent> listAppender = new ListAppender<>();
+		listAppender.start();
+		logger.addAppender(listAppender);
+		return listAppender;
 	}
 }
 
