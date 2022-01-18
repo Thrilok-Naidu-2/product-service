@@ -37,8 +37,7 @@ public class SSLContextCustomizer {
             setSystemTrustManager(mergedTrustManager);
             System.setProperty("javax.net.ssl.keyStorePassword", System.getenv("JAVAX_NET_SSL_KEYSTOREPASSWORD"));
             System.setProperty("javax.net.ssl.keyStore", System.getenv("/etc/tls/keystore.jks"));
-        } catch (NoSuchAlgorithmException | KeyManagementException | KeyStoreException |
-                CertificateException | IOException e) {
+        } catch (NoSuchAlgorithmException | KeyManagementException | KeyStoreException | CertificateException | IOException e) {
             e.printStackTrace();
         }
 
