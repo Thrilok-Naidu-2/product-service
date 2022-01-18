@@ -36,7 +36,7 @@ public class SSLContextCustomizer {
             X509TrustManager mergedTrustManager = createMergedTrustManager(atlasMongoDbTrustManager, ibmMqTrustManager);
             setSystemTrustManager(mergedTrustManager);
             System.setProperty("javax.net.ssl.keyStorePassword", System.getenv("JAVAX_NET_SSL_KEYSTOREPASSWORD"));
-            System.setProperty("javax.net.ssl.keyStore", System.getenv("/etc/tls/keystore.jks"));
+            System.setProperty("javax.net.ssl.keyStore", System.getenv("JAVAX_NET_SSL_KEYSTORE_PATH"));
         } catch (NoSuchAlgorithmException | KeyManagementException | KeyStoreException | CertificateException | IOException e) {
             e.printStackTrace();
         }
@@ -49,7 +49,7 @@ public class SSLContextCustomizer {
 
     private X509TrustManager getIbmMqTrustManager() throws FileNotFoundException, KeyStoreException, IOException,
             NoSuchAlgorithmException, CertificateException {
-        try (InputStream cert = new FileInputStream("/etc/tls/truststore.jks")) {
+        try (InputStream cert = new FileInputStream(System.getenv("JAVAX_NET_SSL_TRUSTSTORE_PATH"))) {
             KeyStore myTrustStore = KeyStore.getInstance("jks");
             myTrustStore.load(cert, System.getenv("JAVAX_NET_SSL_TRUSTSTOREPASSWORD").toCharArray());
             return findDefaultTrustManager(myTrustStore);
