@@ -95,7 +95,7 @@ resource "newrelic_alert_policy" "newrelic_pagerDuty_policy" {
 # Template for Alert condition
 resource "newrelic_nrql_alert_condition" "alert" {
   for_each = var.alerts
-  policy_id                      = try(local.emailChannels[each.key]!=""?newrelic_alert_policy.newrelic_email_policy[0].id:newrelic_alert_policy.newrelic_default_policy.id,
+  policy_id                      = try(local.emailChannels[each.key]!=""?newrelic_alert_policy.newrelic_email_policy[index(local.uniqueEmailChannels,local.emailChannels[each.key])].id:newrelic_alert_policy.newrelic_default_policy.id,
                                           try(local.jiraChannels[each.key]=="jira"?newrelic_alert_policy.newrelic_jira_policy[0].id:newrelic_alert_policy.newrelic_default_policy.id,
                                           try(local.pagerDutyChannels[each.key]=="pagerDuty"?newrelic_alert_policy.newrelic_pagerDuty_policy[0].id:newrelic_alert_policy.newrelic_default_policy.id,
                                           newrelic_alert_policy.newrelic_default_policy.id)))
