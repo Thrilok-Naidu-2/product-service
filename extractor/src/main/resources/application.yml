@@ -77,13 +77,13 @@ events:
   trigger:
     attributes: status,productType
 mq:
-  host1: 10.105.61.41
-  host2: 10.105.61.42
+  host1: a2esa101-dev.ets.apps.mnscorpdev.net
+  host2: a2esa102-dev.ets.apps.mnscorpdev.net
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
-  queue-manager1: AZMQES01
-  queue-manager2: AZMQES02
-  channel: CONNECT.SVRCONN
+  queue-manager1: A2ESA101
+  queue-manager2: A2ESA102
+  channel: ETS.APP.SVRCONN
   username: admin
   receive-timeout: 10000
 
@@ -226,10 +226,10 @@ kafka:
     group: dev_refdata_delta_event_product_group_1
 
 mq:
-  host1: 10.105.61.41
-  host2: 10.105.61.42
-  queue-manager1: AZMQES01
-  queue-manager2: AZMQES02
+  host1: a2esa101-dev.ets.apps.mnscorpdev.net
+  host2: a2esa102-dev.ets.apps.mnscorpdev.net
+  queue-manager1: A2ESA101
+  queue-manager2: A2ESA102
   port: 9414
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
 
