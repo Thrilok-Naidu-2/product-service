@@ -59,7 +59,7 @@ locals {
       query = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND level='WARN' AND message LIKE '%Reference data bulk update of product has exceeded the threshold percentage. Product update count%' facet message SINCE 1 day ago TIMESERIES"
       description = "{{tag.message}}"
       channels = {
-        prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, DL-TCS-IDC-DS-SUPPORT@marks-and-spencer.com, TCSPOSSupport@mnscorp.net, grp-esdataservcies@mnscorp.onmicrosoft.com"
+        prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, DL-TCS-IDC-DS-SUPPORT@marks-and-spencer.com, TCSPOSSupport@mnscorp.net, grp-dl-tcsgmdistributionsupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
       }
     }
     "Reference data delta has exceeded the threshold percentage of db" = {
@@ -68,7 +68,7 @@ locals {
       query = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND level='WARN' AND message LIKE '%Reference data delta has exceeded the threshold percentage. Reference data update count%' facet message SINCE 1 day ago TIMESERIES"
       description = "{{tag.message}}"
       channels = {
-        prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, DL-TCS-IDC-DS-SUPPORT@marks-and-spencer.com, TCSPOSSupport@mnscorp.net, grp-esdataservcies@mnscorp.onmicrosoft.com"
+        prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, DL-TCS-IDC-DS-SUPPORT@marks-and-spencer.com, TCSPOSSupport@mnscorp.net, grp-dl-tcsgmdistributionsupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
       }
     }
 
