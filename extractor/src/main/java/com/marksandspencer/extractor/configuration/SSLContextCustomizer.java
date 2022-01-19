@@ -103,7 +103,7 @@ public class SSLContextCustomizer {
 
     private void setSystemTrustManager(X509TrustManager mergedTrustManager)
             throws NoSuchAlgorithmException, KeyManagementException {
-        SSLContext sslContext = SSLContext.getInstance("TLS");
+        SSLContext sslContext = SSLContext.getInstance(System.getProperty("spring.data.mongodb.tls.version", "TLSv1.2"));
         sslContext.init(null, new TrustManager[] { mergedTrustManager }, null);
 
         SSLContext.setDefault(sslContext);
