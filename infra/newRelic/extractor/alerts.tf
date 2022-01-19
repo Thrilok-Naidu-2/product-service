@@ -56,19 +56,19 @@ locals {
     "Reference data bulk update of product has exceeded the threshold percentage" = {
       title = "Reference data bulk update of product has exceeded the threshold percentage"
       widget_type = "widget_line"
-      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' AND message LIKE '%Reference data bulk update of product has exceeded the threshold percentage%' SINCE 1 day ago TIMESERIES"
+      query = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND level='WARN' AND message LIKE '%Reference data bulk update of product has exceeded the threshold percentage. Product update count%' facet message SINCE 1 day ago TIMESERIES"
+      description = "{{tag.message}}"
       channels = {
-        stage = "jira"
-        prod = "pagerDuty"
+        prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, DL-TCS-IDC-DS-SUPPORT@marks-and-spencer.com, TCSPOSSupport@mnscorp.net, grp-esdataservcies@mnscorp.onmicrosoft.com"
       }
     }
     "Reference data delta has exceeded the threshold percentage of db" = {
       title = "Reference data delta has exceeded the threshold percentage of db"
       widget_type = "widget_line"
-      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' AND message LIKE '%Reference data delta has exceeded the threshold percentage%' SINCE 1 day ago TIMESERIES"
+      query = "FROM Log SELECT count(message) WHERE ${local.filter_service} AND level='WARN' AND message LIKE '%Reference data delta has exceeded the threshold percentage. Reference data update count%' facet message SINCE 1 day ago TIMESERIES"
+      description = "{{tag.message}}"
       channels = {
-        stage = "jira"
-        prod = "pagerDuty"
+        prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, DL-TCS-IDC-DS-SUPPORT@marks-and-spencer.com, TCSPOSSupport@mnscorp.net, grp-esdataservcies@mnscorp.onmicrosoft.com"
       }
     }
 
