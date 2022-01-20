@@ -16,8 +16,8 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @EnableAutoConfiguration(exclude = KafkaAutoConfiguration.class)
 public class ExtractorApplication {
 
-	public static void main(final String[] args) {
-		SSLContextCustomizer.getInstance().customize();
+	public static void main(final String[] args) throws  Exception {
+		SSLContextCustomizer.getInstance().customise();
 		SpringApplication.run(ExtractorApplication.class, args);
 	}
 }
