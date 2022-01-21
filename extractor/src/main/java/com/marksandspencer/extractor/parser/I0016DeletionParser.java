@@ -62,7 +62,7 @@ public class I0016DeletionParser {
         }
     }
 
-    public List<Product> parseMessageForUpcRemovedProducts(final I0016Message i0016Message) {
+    /*public List<Product> parseMessageForUpcRemovedProducts(final I0016Message i0016Message) {
         try {
             final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
             final List<Product> products = articles.stream().filter(this::isArticleUpcRemovedAndNotInDeletedStatus).map(article -> parseArticleToDelete(i0016Message, article)).collect(Collectors.toList());
@@ -70,16 +70,16 @@ public class I0016DeletionParser {
         } catch (Exception e) {
             throw e;
         }
-    }
+    }*/
 
-    private boolean isArticleUpcRemovedAndNotInDeletedStatus(final I0016Message.Article article) {
+    /*private boolean isArticleUpcRemovedAndNotInDeletedStatus(final I0016Message.Article article) {
         try {
             return !ParserUtils.articleHasUpcBarcode(article) && !ParserUtils.articleShouldBeDeletedByStatus(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory());
         } catch (ValidationException validationException) {
             logger.info(validationException.getMessage());
             return false;
         }
-    }
+    }*/
 
     private Product parseArticleToDelete(final I0016Message message, final I0016Message.Article article) {
         Product product = new Product();

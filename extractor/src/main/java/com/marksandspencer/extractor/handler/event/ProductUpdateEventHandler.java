@@ -1,26 +1,18 @@
 package com.marksandspencer.extractor.handler.event;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.event.EventTypeEnum;
 import com.marksandspencer.extractor.domain.event.ProductCloudEventType;
 import com.marksandspencer.extractor.domain.event.ProductChange;
 import com.marksandspencer.extractor.domain.event.ProductChangeEventData;
 import com.marksandspencer.extractor.domain.event.ProductAttributeChangeEventData;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.event.ChangeEventTrigger;
 import com.marksandspencer.helper.product.Utils;
-import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
 import com.marksandspencer.kafkaeventhub.domain.enums.CloudEventSpecVersion;
 import com.marksandspencer.kafkaeventhub.domain.enums.DataContentType;
 import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
-import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
-import com.marksandspencer.kafkaeventhub.domain.event.EventTrigger;
-import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
-import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
 import com.marksandspencer.kafkaeventhub.service.KafkaCloudEventService;
-import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Change;
@@ -50,7 +42,6 @@ public class ProductUpdateEventHandler {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 
-    private static final String PRODUCT_UPDATE_TRIGGER = "SAP Message";
 
     private static final String URI_PART_FOR_CLOUD_EVENT_SOURCE = "/api/products/v1";
 
@@ -62,7 +53,6 @@ public class ProductUpdateEventHandler {
 
     private final URI cloudEventSoureUri;
 
-    private final String eventUriPart;
 
     @Value("#{'${events.trigger.attributes}'.split(',')}")
     private List<String> eventTriggerAttributes;
@@ -80,8 +70,6 @@ public class ProductUpdateEventHandler {
     @Value("${kafkaeventhub.productChangeEvents}")
     private boolean sendProductChangeEvents;
 
-    @Value("${kafkaeventhub.attributeChangeUpdateEvents}")
-    private boolean sendAttributeChangeEvents;
 
     @Value("${kafkaeventhub.cloudevent.kafka.topic}")
     private String statusChangeEventTopic;
@@ -98,39 +86,26 @@ public class ProductUpdateEventHandler {
     @Value("${schemaRef.productSchema}")
     private String productSchema;
 
-    private final KafkaEventIntegrityService eventIntegrityService;
-
-    private final KafkaEventHubService kafkaEventHubService;
 
     private final KafkaCloudEventService kafkaCloudEventService;
 
 
-    public ProductUpdateEventHandler(@Value("${kafka.handler.baseProductUrl}") String baseUri,
-                                     @Autowired KafkaEventIntegrityService eventIntegrityService,
-                                     @Autowired KafkaEventHubService kafkaEventHubService,
-                                     @Autowired KafkaCloudEventService kafkaCloudEventService) {
+    public ProductUpdateEventHandler(@Autowired KafkaCloudEventService kafkaCloudEventService) {
         cloudEventSoureUri = URI.create(URI_PART_FOR_CLOUD_EVENT_SOURCE);
-        eventUriPart = baseUri + URI_PART_FOR_CLOUD_EVENT_SUBJECT;
-        this.eventIntegrityService = eventIntegrityService;
-        this.kafkaEventHubService = kafkaEventHubService;
         this.kafkaCloudEventService = kafkaCloudEventService;
     }
 
     public void process(final Product product, final Product existingProduct) {
-        if (sendStatusChangeEvents || sendAttributeChangeEvents) {
+        if (sendStatusChangeEvents) {
             Map<String, String> changedAttributesMap = extractChangedAttributes(product, existingProduct);
             if (changedAttributesMap.size() > 0) {
-                if (sendStatusChangeEvents && changedAttributesMap.containsKey(STATUS)) {
+                if (changedAttributesMap.containsKey(STATUS)) {
                     Map<String, String> statusChangeMap = new HashMap<String, String>(1);
                     statusChangeMap.put(STATUS, changedAttributesMap.get(STATUS));
                     changedAttributesMap.remove(STATUS);
                     CloudEvent cloudEvent = buildCloudEvent(product, existingProduct, ProductCloudEventType.getForAttibuteName(STATUS));
                     this.kafkaCloudEventService.emitCloudEvent(cloudEvent, statusChangeEventTopic, false);
                     logger.info("Emitted status change event with id {}", cloudEvent.getCloudEventId());
-                    emitUpdateEvent(product, buildUpdateEvent(product, statusChangeMap));
-                }
-                if (changedAttributesMap.size() > 0 && sendAttributeChangeEvents) {
-                    emitUpdateEvent(product, buildUpdateEvent(product, changedAttributesMap));
                 }
             }
         }
@@ -334,56 +309,6 @@ public class ProductUpdateEventHandler {
             Collections.sort(product.getSuppliers());
         }
         return product;
-    }
-
-    public EventMetaData buildUpdateEvent(Product product, Map changedAttributes) {
-
-
-        //TODO - if changed attributes then create the ProductUpdateEvent - which now must become a more generic EventMetaData object from kafka-eventhub-framework
-
-        EventMetaData eventMetaData = new EventMetaData();
-
-        EventTrigger eventTrigger = new EventTrigger();
-        eventTrigger.setSourceTriggerId(product.getMessageId());
-        eventTrigger.setTrigger(PRODUCT_UPDATE_TRIGGER);
-        eventTrigger.setTriggerTimestamp(String.valueOf(product.getLastUpdatedSource()));
-        eventTrigger.setMessageOffset(Integer.parseInt(product.getOffset()));
-
-        eventMetaData.setChangedAttributes(changedAttributes);
-        eventMetaData.setId(product.getProductId());
-        eventMetaData.setUrl(eventUriPart + product.getProductId());
-        eventMetaData.setEventTrigger(eventTrigger);
-
-        return eventMetaData;
-
-    }
-
-
-    protected void emitUpdateEvent(Product product, final EventMetaData eventMetaData) {
-
-        try {
-            String eventType = EventEnums.NOT_DEFINED.value();
-            if (product.getAssortmentListType().equals(ProductEnums.AssortmentListType.C_AND_H)) {
-                eventType = EventEnums.PRODUCT_C_AND_H.value();
-            } else if (product.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
-                eventType = EventEnums.PRODUCT_FOODS.value();
-            }
-            emitEventIfMostRecent(eventMetaData, eventType, ChangeTypeEnums.UPDATE);
-
-        } catch (Exception e) {
-            logger.error("Error Thrown in Event Hub " + e.getMessage());
-        }
-
-    }
-
-    private void emitEventIfMostRecent(final EventMetaData eventMetaData, final String eventType, final ChangeTypeEnums changeType) throws Exception {
-        final EventHistory eventTypeHistory = eventIntegrityService.getEventHistory(eventType);
-        if (eventIntegrityService.isEventToSend(eventMetaData, changeType, eventTypeHistory)) {
-            kafkaEventHubService.sendEvent(eventMetaData, eventType, changeType);
-            eventIntegrityService.updateEventHistory(eventMetaData, eventType, eventTypeHistory, changeType);
-        } else {
-            logger.info("Not sending event as it is a duplicate");
-        }
     }
 
     private Map<String, String> extractChangedAttributes(Product product, Product existingProduct) {

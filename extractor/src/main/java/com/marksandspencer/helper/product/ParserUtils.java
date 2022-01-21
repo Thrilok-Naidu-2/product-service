@@ -15,7 +15,6 @@ import java.util.List;
 
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 import static org.apache.commons.lang3.StringUtils.isBlank;
-import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 /*
  * Utility File to hold all common business methods
@@ -90,16 +89,6 @@ public class ParserUtils {
                 && message.getPayload().getArticleHeader() != null
                 && message.getPayload().getArticleHeader().getArticles() != null
                 && message.getPayload().getArticleHeader().getArticles().size() > 0;
-    }
-
-    public static boolean articleHasUpcBarcode(final I0016Message.Article article) {
-        final List<I0016Message.Uom> uomList = article.getUomList();
-        return uomList != null && uomList.stream().anyMatch(ParserUtils::uomHasUpcBarcode);
-    }
-
-    private static boolean uomHasUpcBarcode(final I0016Message.Uom uom) {
-        final List<I0016Message.Ean> eanList = uom.getEan();
-        return eanList != null && eanList.stream().anyMatch(ean -> isNotBlank(ean.getIntlArticleNo()) && UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST.contains(ean.getIntlArticleNoCat()));
     }
 
     /**
