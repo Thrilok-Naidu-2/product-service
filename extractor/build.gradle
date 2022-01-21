@@ -18,10 +18,10 @@ jar {
 
 dependencies {
 
-    implementation "com.ibm:com.ibm.mqjms"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework:spring-jms"
     implementation "org.springframework.kafka:spring-kafka"
+    implementation "com.ibm.mq:com.ibm.mq.allclient:9.0.4.0"
     implementation "com.marksandspencer:common-utils:1.4.2"
     implementation "com.marksandspencer:kafka-eventhub-framework:1.1.8"
     implementation "com.thoughtworks.xstream:xstream:1.4.15"
@@ -30,10 +30,6 @@ dependencies {
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
     implementation "org.javers:javers-core:6.1.1"
 
-    runtimeOnly "com.ibm:com.ibm.mq.jmqi"
-    runtimeOnly "com.ibm:dhbcore"
-    runtimeOnly "com.ibm:com.ibm.mq"
-    runtimeOnly "com.ibm:com.ibm.mq.headers"
     runtimeOnly "javax.jms:javax.jms-api:2.0.1"
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 
