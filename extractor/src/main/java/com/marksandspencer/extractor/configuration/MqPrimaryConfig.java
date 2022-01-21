@@ -19,6 +19,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 import javax.jms.ConnectionFactory;
 import javax.jms.JMSException;
 import javax.jms.Session;
+import javax.net.ssl.SSLContext;
 import java.util.function.Consumer;
 
 @Configuration
@@ -65,16 +66,16 @@ public class MqPrimaryConfig {
 
 
     @Bean("jmsTemplate1")
-	public JmsTemplate jmsTemplate1() throws JMSException {
+	public JmsTemplate jmsTemplate1(SSLContext sslContext) throws JMSException {
 		final JmsTemplate template = new JmsTemplate();
-		template.setConnectionFactory(mqQueueConnectionFactory1());
+		template.setConnectionFactory(mqQueueConnectionFactory1(sslContext));
 		return template;
 	}
 
 
 	@Bean("ConnectionFactory1")
 	@Primary
-	public MQQueueConnectionFactory mqQueueConnectionFactory1() throws JMSException {
+	public MQQueueConnectionFactory mqQueueConnectionFactory1(SSLContext sslContext) throws JMSException {
 		MQQueueConnectionFactory mqQueueConnectionFactory = new MQQueueConnectionFactory();
 		mqQueueConnectionFactory.setHostName(host1);
 		mqQueueConnectionFactory.setCCSID(1208);
@@ -83,6 +84,8 @@ public class MqPrimaryConfig {
 		mqQueueConnectionFactory.setQueueManager(queueManager1);
 		mqQueueConnectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
 		mqQueueConnectionFactory.setSSLCipherSuite(sSLCipherSuite);
+		mqQueueConnectionFactory.setSSLSocketFactory(sslContext.getSocketFactory());
+
 
 
 		return mqQueueConnectionFactory;

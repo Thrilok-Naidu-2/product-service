@@ -33,6 +33,7 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import javax.net.ssl.SSLContext;
 import java.util.Arrays;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
@@ -105,6 +106,11 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	ValidationJsonUtils validationJsonUtils() {
 		return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
+	}
+
+	@Bean
+	public SSLContext sslContext() throws Exception {
+		return SSLContextCustomizer.getInstance().getcustomizedSSLContext();
 	}
 
 	@Bean
