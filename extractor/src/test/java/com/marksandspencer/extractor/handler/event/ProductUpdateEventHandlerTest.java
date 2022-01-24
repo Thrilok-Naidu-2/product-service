@@ -13,7 +13,6 @@ import com.marksandspencer.kafkaeventhub.service.KafkaCloudEventService;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -31,16 +30,6 @@ public class ProductUpdateEventHandlerTest {
     private static final String EVENT_TRIGGER_ATTRIBUTES = "eventTriggerAttributes";
 
     private static final List<String> EVENT_TRIGGER_VALUES;
-
-    private static final String STATUS = "status";
-
-    private static final String STATUS_05 = "05";
-
-    private static final String OFFSET = "50";
-
-    private static final String DUMMY_PRODUCT_ID = "1234567";
-
-    private static final String DUMMY_MESSAGE_ID = "afc74b2342d911e8a3cb00001a760314";
 
     private static final Product EXISTING_PRODUCT = ProductFactory.getExistingProduct();
 
