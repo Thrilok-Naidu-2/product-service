@@ -15,6 +15,7 @@ import com.mongodb.MongoClientSettings;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.thoughtworks.xstream.XStream;
+import nl.altindag.ssl.SSLFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
@@ -34,6 +35,7 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import javax.net.ssl.SSLContext;
+import java.nio.file.Paths;
 import java.util.Arrays;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
@@ -110,7 +112,15 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	@Bean
 	public SSLContext sslContext() throws Exception {
-		return SSLContextCustomizer.getInstance().getcustomizedSSLContext();
+		String jksFilePath = System.getenv("JAVAX_NET_SSL_TRUSTSTORE_PATH");
+		char[] password = (System.getenv("JAVAX_NET_SSL_TRUSTSTOREPASSWORD")).toCharArray();
+		SSLFactory sslFactory = SSLFactory.builder()
+				.withIdentityMaterial(Paths.get(jksFilePath), password,"jks")
+				.withDefaultTrustMaterial()
+				.withTrustMaterial(Paths.get(jksFilePath), password,"jks")
+				.withProtocols("TLSv1.2")
+				.build();
+		return sslFactory.getSslContext();
 	}
 
 	@Bean
