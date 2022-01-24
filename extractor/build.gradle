@@ -29,6 +29,7 @@ dependencies {
     implementation "org.codehaus.groovy:groovy:3.0.8"
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
     implementation "org.javers:javers-core:6.1.1"
+    implementation 'io.github.hakky54:sslcontext-kickstart:7.2.0'
 
     runtimeOnly "javax.jms:javax.jms-api:2.0.1"
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
