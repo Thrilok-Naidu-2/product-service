@@ -115,9 +115,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		String jksFilePath = System.getenv("JAVAX_NET_SSL_TRUSTSTORE_PATH");
 		char[] password = (System.getenv("JAVAX_NET_SSL_TRUSTSTOREPASSWORD")).toCharArray();
 		SSLFactory sslFactory = SSLFactory.builder()
-				.withIdentityMaterial(Paths.get(jksFilePath), password,"jks")
+				.withIdentityMaterial(Paths.get(jksFilePath), password, "jks")
 				.withDefaultTrustMaterial()
-				.withTrustMaterial(Paths.get(jksFilePath), password,"jks")
+				.withTrustMaterial(Paths.get(jksFilePath), password, "jks")
 				.withProtocols("TLSv1.2")
 				.build();
 		return sslFactory.getSslContext();
