@@ -147,15 +147,4 @@ public class ProductUpdateEventHandlerTest {
         List<ChangeEventTrigger> changedField = productUpdateEventHandler.findChangedFields(PRODUCT_ORDER, EXISTING_PRODUCT);
         assertTrue(changedField.isEmpty());
     }
-
-    Product buildProduct() {
-        Product product = new Product();
-        product.setProductId(DUMMY_PRODUCT_ID);
-        product.setStatus(STATUS_05);
-        product.setLastUpdatedSource(Instant.now());
-        product.setMessageId(DUMMY_MESSAGE_ID);
-        product.setOffset(OFFSET);
-        return product;
-
-    }
 }
