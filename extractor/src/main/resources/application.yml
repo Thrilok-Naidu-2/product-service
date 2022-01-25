@@ -40,8 +40,6 @@ kafka:
   concurrency: 2
   acks: all
   maxrequest-size: "25000000"
-  handler:
-    baseProductUrl: product-service-local.dev.platform.mnscorp.net
   referenceDataDeltaEvent:
     topic: ProductRefDataDeltaEvent
     enabled: true
@@ -66,8 +64,6 @@ kafkaeventhub:
     delay: 60000
   sendEvents: true
   statusChangeUpdateEvents: true
-  attributeChangeUpdateEvents: false
-  deleteEvents: true
   bomsChangeEvents: true
   productChangeEvents: true
   # comma separated attribute names of Product (JSON) domain object
@@ -188,8 +184,6 @@ referenceDataDelta:
 kafkaeventhub:
   sendEvents: true
   statusChangeUpdateEvents: true
-  attributeChangeUpdateEvents: true
-  deleteEvents: true
   bomsChangeEvents: true
   productChangeEvents: true
 ---
@@ -218,8 +212,6 @@ kafka:
     topic: I0016_dev
     group: dev_productextractor_15
   concurrency: 2
-  handler:
-    baseProductUrl: product-service.dev.platform.mnscorp.net
   referenceDataDeltaEvent:
     topic: ProductRefDataDeltaEvent_dev
     enabled: true
