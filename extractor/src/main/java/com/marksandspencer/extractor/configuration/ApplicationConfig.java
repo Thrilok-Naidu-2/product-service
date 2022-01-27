@@ -16,6 +16,7 @@ import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.thoughtworks.xstream.XStream;
 import nl.altindag.ssl.SSLFactory;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
@@ -110,20 +111,23 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
 	}
 
+
 	@Bean
 	public SSLContext sslContext() throws Exception {
-		String truststorePath = System.getenv("JAVAX_NET_SSL_TRUSTSTORE_PATH");
-		char[] truststorePassword = (System.getenv("JAVAX_NET_SSL_TRUSTSTOREPASSWORD")).toCharArray();
 		String keystorePath = System.getenv("JAVAX_NET_SSL_KEYSTORE_PATH");
-		char[] keystorePassword = (System.getenv("JAVAX_NET_SSL_KEYSTOREPASSWORD")).toCharArray();
-
-		SSLFactory sslFactory = SSLFactory.builder()
-				.withIdentityMaterial(Paths.get(keystorePath), keystorePassword, "jks")
-				.withDefaultTrustMaterial()
-				.withTrustMaterial(Paths.get(truststorePath), truststorePassword, "jks")
-				.withProtocols("TLSv1.2")
-				.build();
-		return sslFactory.getSslContext();
+		String keystorePassword = System.getenv("JAVAX_NET_SSL_KEYSTOREPASSWORD");
+		String truststorePath = System.getenv("JAVAX_NET_SSL_TRUSTSTORE_PATH");
+		String truststorePassword = System.getenv("JAVAX_NET_SSL_TRUSTSTOREPASSWORD");
+		var sslFactorBuilder = SSLFactory.builder();
+		if (StringUtils.isNotBlank(keystorePath) && StringUtils.isNotBlank(keystorePassword)) {
+			sslFactorBuilder.withIdentityMaterial(Paths.get(keystorePath), keystorePassword.toCharArray(), "jks");
+		}
+		sslFactorBuilder.withDefaultTrustMaterial();
+		if (StringUtils.isNotBlank(truststorePath) && StringUtils.isNotBlank(truststorePassword)) {
+			sslFactorBuilder.withTrustMaterial(Paths.get(truststorePath), truststorePassword.toCharArray(), "jks");
+		}
+		sslFactorBuilder.withProtocols("TLSv1.2");
+		return sslFactorBuilder.build().getSslContext();
 	}
 
 	@Bean

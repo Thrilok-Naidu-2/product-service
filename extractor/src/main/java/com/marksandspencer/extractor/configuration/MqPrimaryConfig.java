@@ -10,10 +10,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
 import org.springframework.jms.annotation.EnableJms;
 import org.springframework.jms.config.DefaultJmsListenerContainerFactory;
-import org.springframework.jms.connection.CachingConnectionFactory;
-import org.springframework.jms.connection.JmsTransactionManager;
 import org.springframework.jms.core.JmsTemplate;
-import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 import javax.jms.ConnectionFactory;
@@ -78,34 +75,17 @@ public class MqPrimaryConfig {
 	public MQQueueConnectionFactory mqQueueConnectionFactory1(SSLContext sslContext) throws JMSException {
 		MQQueueConnectionFactory mqQueueConnectionFactory = new MQQueueConnectionFactory();
 		mqQueueConnectionFactory.setHostName(host1);
+		mqQueueConnectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
 		mqQueueConnectionFactory.setCCSID(1208);
 		mqQueueConnectionFactory.setChannel(channel);
 		mqQueueConnectionFactory.setPort(port);
 		mqQueueConnectionFactory.setQueueManager(queueManager1);
-		mqQueueConnectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
 		mqQueueConnectionFactory.setSSLCipherSuite(sSLCipherSuite);
 		mqQueueConnectionFactory.setSSLSocketFactory(sslContext.getSocketFactory());
 
 
 
 		return mqQueueConnectionFactory;
-	}
-
-	@Bean
-	@Primary
-	public CachingConnectionFactory cachingConnectionFactory(MQQueueConnectionFactory mqQueueConnectionFactory) {
-		CachingConnectionFactory cachingConnectionFactory = new CachingConnectionFactory();
-		cachingConnectionFactory.setTargetConnectionFactory(mqQueueConnectionFactory);
-		cachingConnectionFactory.setSessionCacheSize(500);
-		cachingConnectionFactory.setReconnectOnException(true);
-		return cachingConnectionFactory;
-	}
-
-	@Bean
-	public PlatformTransactionManager transactionManager(CachingConnectionFactory cachingConnectionFactory) {
-		JmsTransactionManager jmsTransactionManager = new JmsTransactionManager();
-		jmsTransactionManager.setConnectionFactory(cachingConnectionFactory);
-		return jmsTransactionManager;
 	}
 
 	@Bean
