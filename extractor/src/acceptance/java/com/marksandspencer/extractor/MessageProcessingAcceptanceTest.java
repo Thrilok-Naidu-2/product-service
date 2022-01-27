@@ -3,7 +3,6 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.exception.ValidationException;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
-import com.marksandspencer.extractor.domain.event.EventEnums;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
@@ -22,7 +21,6 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
-import com.marksandspencer.extractor.factory.events.EventHistoryFactory;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
@@ -31,13 +29,8 @@ import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
-import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
 import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
-import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
-import com.marksandspencer.kafkaeventhub.domain.eventintegrity.EventHistory;
-import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
 import com.marksandspencer.kafkaeventhub.service.KafkaCloudEventService;
-import com.marksandspencer.kafkaeventhub.service.KafkaEventIntegrityService;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import org.junit.jupiter.api.AfterEach;
@@ -79,9 +72,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.times;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -202,9 +193,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String UPCA_ZD = "00000015";
 
-    private static final EventHistory EVENT_HISTORY = EventHistoryFactory.buildEventHistory();
-
-    private static final String KAFKA_EVENT_HUB_EXCEPTION_MESSAGE = "Unexpected Exception thrown calling kafka eventhub";
+    private static final String KAFKA_CLOUD_EVENT_EXCEPTION_MESSAGE = "Error occurred while sending cloud event";
 
     private static final String FILE_NAME_PRODUCT_EAN_ZF = "sample-product_ean_ZF.xml";
 
@@ -294,11 +283,6 @@ public class MessageProcessingAcceptanceTest {
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
-    @MockBean(name = "kafkaEventHubService")
-    KafkaEventHubService kafkaEventHubService;
-
-    @MockBean(name = "eventIntegrityService")
-    KafkaEventIntegrityService eventIntegrityService;
 
     @MockBean
     private KafkaCloudEventService kafkaCloudEventService;
@@ -501,97 +485,20 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldSendUpdateEvent() throws InterruptedException {
-        givenEventsHaveBeenSentBefore(false);
+        productUpdateEventHandler.setSendProductChangeEvents(false);
+        productUpdateEventHandler.setSendBomsChangeEvents(false);
+        productUpdateEventHandler.setSendStatusChangeEvents(true);
         addMessageFromFile(FILE_NAME_STATUS_04);
         addMessageFromFile(FILE_NAME_STATUS_05);
 
         processMessagesIntoProducts();
 
         assertNumberOfRepositoryUpdates(1);
-        //TODO - assert that the eventhub has been called
-        try {
-            verify(kafkaEventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_C_AND_H.value()), eq(ChangeTypeEnums.UPDATE));
-        } catch (Exception e) {
-            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
-        }
-    }
-
-    @Test
-    public void shouldNotSendDuplicateUpdateEvent() throws InterruptedException {
-        givenEventsHaveBeenSentBefore(true);
-        addMessageFromFile(FILE_NAME_STATUS_04);
-        addMessageFromFile(FILE_NAME_STATUS_05);
-
-        processMessagesIntoProducts();
 
         try {
-            verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
+            verify(kafkaCloudEventService).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
         } catch (Exception e) {
-            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
-        }
-    }
-
-    @Test
-    public void shouldSendUpcDeleteEvent() throws InterruptedException {
-        givenEventsHaveBeenSentBefore(false);
-
-
-        addMessageFromFile(FILE_NAME_PRODUCT);
-        addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
-
-        processMessagesIntoProducts();
-
-        try {
-            verify(kafkaEventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_UPC_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
-        } catch (Exception e) {
-            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
-        }
-    }
-
-    @Test
-    public void shouldSendDeleteEvent() throws InterruptedException {
-        givenEventsHaveBeenSentBefore(false);
-
-        addMessageFromFile(FILE_NAME_PRODUCT);
-        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
-
-        processMessagesIntoProducts();
-
-        try {
-            verify(kafkaEventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
-        } catch (Exception e) {
-            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
-        }
-    }
-
-    @Test
-    public void shouldSendDeleteEventForNotExistingArticleWithStatus8() throws InterruptedException {
-        givenEventsHaveBeenSentBefore(false);
-
-        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
-
-        processMessagesIntoProducts();
-
-        try {
-            verify(kafkaEventHubService).sendEvent(any(EventMetaData.class), eq(EventEnums.PRODUCT_DELETE_EVENT.value()), eq(ChangeTypeEnums.DELETE));
-        } catch (Exception e) {
-            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
-        }
-    }
-
-    @Test
-    public void shouldNotSendDuplicateDeleteEvent() throws InterruptedException {
-        givenEventsHaveBeenSentBefore(true);
-
-        addMessageFromFile(FILE_NAME_PRODUCT);
-        addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
-
-        processMessagesIntoProducts();
-
-        try {
-            verify(kafkaEventHubService, never()).sendEvent(any(EventMetaData.class), any(), any());
-        } catch (Exception e) {
-            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_CLOUD_EVENT_EXCEPTION_MESSAGE);
         }
     }
 
@@ -1032,7 +939,7 @@ public class MessageProcessingAcceptanceTest {
         try {
             verify(kafkaCloudEventService, times(2)).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
         } catch (Exception e) {
-            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_CLOUD_EVENT_EXCEPTION_MESSAGE);
         }
     }
 
@@ -1050,7 +957,7 @@ public class MessageProcessingAcceptanceTest {
         try {
             verify(kafkaCloudEventService, times(2)).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
         } catch (Exception e) {
-            fail(KAFKA_EVENT_HUB_EXCEPTION_MESSAGE);
+            fail(KAFKA_CLOUD_EVENT_EXCEPTION_MESSAGE);
         }
     }
 
@@ -1231,10 +1138,4 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(assortmentType, productDeleted.getAssortmentListType().value());
 
     }
-
-    private void givenEventsHaveBeenSentBefore(final boolean arePreviouslySentEvents) {
-        when(eventIntegrityService.getEventHistory(any())).thenReturn(EVENT_HISTORY);
-        when(eventIntegrityService.isEventToSend(any(), any(), any())).thenReturn(!arePreviouslySentEvents);
-    }
-
 }

@@ -87,18 +87,6 @@ public class I0016DeletionParserTest {
         assertResponseContainsExpectedProductValues(deletedProducts.get(0), "08");
     }
 
-    @Test
-    public void testParsingMessageForUPCRemovedProduct() {
-
-        setMessageCreationStatus(CREATION_STATUS_TO_SAVE);
-
-        setUPCEmpty();
-
-        parseMessageForUpcRemovedProduct();
-
-        assertResponseContainsExpectedProductValues(deletedProducts.get(0), "05");
-    }
-
     private I0016Message createBareMinimumI0016Message() {
         final I0016Message message = new I0016Message();
         final I0016Message.Payload payload = new I0016Message.Payload();
@@ -147,10 +135,6 @@ public class I0016DeletionParserTest {
 
     private void parseMessageForDeletedProduct() {
         deletedProducts = i0016DeletionParser.parseMessageForDeletedProducts(message);
-    }
-
-    private void parseMessageForUpcRemovedProduct() {
-        deletedProducts = i0016DeletionParser.parseMessageForUpcRemovedProducts(message);
     }
 
     private void setMessageCreationStatus(final String creationStatus) {
