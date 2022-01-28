@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
+import org.springframework.jms.annotation.EnableJms;
 import org.springframework.jms.config.DefaultJmsListenerContainerFactory;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
@@ -15,9 +16,11 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 import javax.jms.ConnectionFactory;
 import javax.jms.JMSException;
 import javax.jms.Session;
+import javax.net.ssl.SSLContext;
 import java.util.function.Consumer;
 
 @Configuration
+@EnableJms
 @EnableTransactionManagement
 @Profile({"!acceptanceTest"})
 public class MqPrimaryConfig {
@@ -45,6 +48,9 @@ public class MqPrimaryConfig {
 	@Value("${mq.receive-timeout}")
 	private long receiveTimeout;
 
+	@Value("${mq.sSLCipherSuite}")
+	private String sSLCipherSuite;
+
 	@Bean
 	public DefaultJmsListenerContainerFactory defaultJmsListenerContainerFactory1(@Qualifier("ConnectionFactory1") ConnectionFactory mqQueueConnectionFactory1) {
 		DefaultJmsListenerContainerFactory factory = new DefaultJmsListenerContainerFactory();
@@ -57,16 +63,16 @@ public class MqPrimaryConfig {
 
 
     @Bean("jmsTemplate1")
-	public JmsTemplate jmsTemplate1() throws JMSException {
+	public JmsTemplate jmsTemplate1(SSLContext sslContext) throws JMSException {
 		final JmsTemplate template = new JmsTemplate();
-		template.setConnectionFactory(mqQueueConnectionFactory1());
+		template.setConnectionFactory(mqQueueConnectionFactory1(sslContext));
 		return template;
 	}
 
 
 	@Bean("ConnectionFactory1")
 	@Primary
-	public MQQueueConnectionFactory mqQueueConnectionFactory1() throws JMSException {
+	public MQQueueConnectionFactory mqQueueConnectionFactory1(SSLContext sslContext) throws JMSException {
 		MQQueueConnectionFactory mqQueueConnectionFactory = new MQQueueConnectionFactory();
 		mqQueueConnectionFactory.setHostName(host1);
 		mqQueueConnectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
@@ -74,6 +80,9 @@ public class MqPrimaryConfig {
 		mqQueueConnectionFactory.setChannel(channel);
 		mqQueueConnectionFactory.setPort(port);
 		mqQueueConnectionFactory.setQueueManager(queueManager1);
+		mqQueueConnectionFactory.setSSLCipherSuite(sSLCipherSuite);
+		mqQueueConnectionFactory.setSSLSocketFactory(sslContext.getSocketFactory());
+
 
 
 		return mqQueueConnectionFactory;
