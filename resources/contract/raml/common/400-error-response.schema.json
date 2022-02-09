@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "title": "BadRequestError",
+  "type": "object",
+  "properties": {
+      "errors": {
+          "type": "array",
+          "items": {
+              "properties": {
+                  "key": {
+                      "type": "string"
+                  },
+                  "message": {
+                      "type": "string"
+                  }
+              }
+          }
+      }
+  }
+}
