@@ -22,6 +22,9 @@ spring:
       properties:
         max.poll.interval.ms: 10000
         session.timeout.ms: 45000
+    listener:
+      idle-event-interval: 5
+      concurrency: 2
   main:
     allow-bean-definition-overriding: true
   security:
@@ -99,9 +102,6 @@ spring:
       buffer-memory: 33554432
       compression-type: gzip
       retries: 3
-    listener:
-      idle-event-interval: 5
-      concurrency: 2
     properties:
       security:
         protocol: SASL_SSL

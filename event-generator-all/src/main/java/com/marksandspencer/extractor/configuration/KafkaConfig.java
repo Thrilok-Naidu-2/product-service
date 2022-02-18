@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.configuration;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import com.marksandspencer.extractor.kafka.Listener;
-import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.kafka.KafkaProperties;
 import org.springframework.context.annotation.Bean;
@@ -40,8 +39,7 @@ public class KafkaConfig {
 
     @Bean
     public ConsumerFactory<String, String> consumerFactory() {
-        ConsumerFactory<String, String> kafkaConsumerFactory = new DefaultKafkaConsumerFactory<>(consumerConfigs());
-        return kafkaConsumerFactory;
+        return new DefaultKafkaConsumerFactory(consumerConfigs());
     }
 
     @Bean
