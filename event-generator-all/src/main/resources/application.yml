@@ -116,7 +116,7 @@ security:
 kafka:
   timeout: 10000
   source-event-topic: gts-es-ds-product-raw_events-pvt
-  group: gts-es-ds-product_event_generator-consumer
+  group: gts-es-ds-product_event_generator-consumer_1
   concurrency: 2
   dest-event-topic: gts-es-ds-product-full_doc_events
   handler:
