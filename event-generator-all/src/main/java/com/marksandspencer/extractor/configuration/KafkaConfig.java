@@ -40,8 +40,7 @@ public class KafkaConfig {
 
     @Bean
     public ConsumerFactory<String, String> consumerFactory() {
-        ConsumerFactory<String, String> kafkaConsumerFactory = new DefaultKafkaConsumerFactory<>(consumerConfigs(),
-                new StringDeserializer(), new StringDeserializer());
+        ConsumerFactory<String, String> kafkaConsumerFactory = new DefaultKafkaConsumerFactory<>(consumerConfigs());
         return kafkaConsumerFactory;
     }
 
