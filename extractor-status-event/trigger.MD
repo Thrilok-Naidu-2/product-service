@@ -8,3 +8,4 @@
 * ESS-1354 Verifying dev deployment
 * Triggering Deployment
 * Triggering deployment
+* MFS-6248
