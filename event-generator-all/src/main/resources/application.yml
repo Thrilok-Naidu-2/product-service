@@ -25,6 +25,8 @@ spring:
     listener:
       idle-event-interval: 5
       concurrency: 2
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
   main:
     allow-bean-definition-overriding: true
   security:
@@ -54,7 +56,7 @@ logging:
 kafka:
   timeout: 10000
   source-event-topic: gts-es-ds-product-raw_events-pvt
-  group: gts-es-ds-product_event_generator-consumer_1
+  group: gts-es-ds-product_event_generator-consumer-1
   dest-event-topic: gts-es-ds-product-full_doc_events
   concurrency: 2
   handler:
@@ -115,7 +117,7 @@ security:
 kafka:
   timeout: 10000
   source-event-topic: gts-es-ds-product-raw_events-pvt
-  group: gts-es-ds-product_event_generator-consumer_1
+  group: gts-es-ds-product_event_generator-consumer-1
   concurrency: 2
   dest-event-topic: gts-es-ds-product-full_doc_events
   handler:
