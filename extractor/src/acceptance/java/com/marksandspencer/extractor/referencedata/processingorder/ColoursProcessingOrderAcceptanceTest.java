@@ -6,10 +6,11 @@ import com.marksandspencer.extractor.referencedata.processingorder.testclass.Del
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 
-@EnableAutoConfiguration
+@EnableAutoConfiguration(exclude = KafkaAutoConfiguration.class)
 public class ColoursProcessingOrderAcceptanceTest extends AbstractProcessingOrderAcceptanceTest<ColourGroup> {
 
 	private static final String I0022_COLOUR_DEFAULT = "referencedata/persistence/colour/messages/I0022-colour-default.xml";

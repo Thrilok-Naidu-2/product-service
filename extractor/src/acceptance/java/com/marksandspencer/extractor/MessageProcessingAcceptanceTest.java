@@ -308,6 +308,7 @@ public class MessageProcessingAcceptanceTest {
         System.setProperty("elasticSearchUrl", "");
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
         System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("kafkaeventhub.sendEvents", "true");
     }
 
     @BeforeEach

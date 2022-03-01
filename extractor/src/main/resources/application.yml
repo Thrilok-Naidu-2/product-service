@@ -20,6 +20,7 @@ spring:
       kafkaEventHistoryCollectionName: KafkaEventHistory
       maxConnectionIdleTimeInMs: 1740000
       auto-index-creation: true
+
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -31,33 +32,34 @@ logging:
       root: ERROR
       com.marksandspencer: INFO
       product-service-extractor-aop: off
+
+spring.autoconfigure.exclude: org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
   i0016:
-    topic: I0016
-    group: local_prodex_03
+    topic: gts-es-ds-i0016-pvt
+    group: gts-es-ds-product_ext_i0016-consumer-1
   concurrency: 2
   acks: all
   maxrequest-size: "25000000"
   referenceDataDeltaEvent:
-    topic: ProductRefDataDeltaEvent
+    topic: gts-es-ds-product_ref_data-delta_events-pvt
     enabled: true
-    group: local_refdata_delta_event_product_group_1
+    group: gts-es-ds-product_ext_ref_data-consumer-1
 scheduler:
   delay:
     failedReferenceDataDeltaEventReprocessor: 3600000
   cron:
     currentVersionUpdater: "0 0 0 * * ?" #Runs every day at 00:00
 
-spring.autoconfigure.exclude: org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
-
 kafkaeventhub:
   cloudevent:
     kafka:
-      topic: eventhub
-      bomsEventTopic: es_events_product_boms
-      changeEventTopic: es_events_product_change
+      topic: gts-es-ds-product-status_change_events
+      bomsEventTopic: gts-es-ds-product-bom_change_events
+      changeEventTopic: gts-es-ds-product-change_events
   kafka:
     topic: eventhub
   scheduler:
@@ -141,7 +143,7 @@ spring:
       version: 4.0.2
 kafka:
   referenceDataDeltaEvent:
-    topic: ProductRefDataDeltaEvent
+    topic: gts-es-ds-product_ref_data-delta_events-pvt
     enabled: false
 
 ---
@@ -161,7 +163,7 @@ spring:
       version: 4.0.2
 kafka:
   referenceDataDeltaEvent:
-    topic: ProductRefDataDeltaEvent
+    topic: gts-es-ds-product_ref_data-delta_events-pvt
     enabled: false
 
 mq:
@@ -181,7 +183,7 @@ referenceDataDelta:
   maxProductChangePercentage: 2147483647 #Integer.MAX_VALUE
 
 kafkaeventhub:
-  sendEvents: true
+  sendEvents: false
   statusChangeUpdateEvents: true
   bomsChangeEvents: true
   productChangeEvents: true
@@ -197,24 +199,24 @@ spring:
       username: esuser
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_v7
-      productDeletedCollectionName: ProductDeleted_v7
+      collectionName: Product_conf_test
+      productDeletedCollectionName: ProductDeleted_conf_test
       replicaset: dev-es-azure-eun-0001-shard-0
 
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
+  bootstrap-server: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
   timeout: 10000
   i0016:
-    topic: I0016_dev
-    group: dev_productextractor_15
+    topic: gts-es-ds-i0016-pvt
+    group: gts-es-ds-product_ext_i0016-consumer-1
   concurrency: 2
   referenceDataDeltaEvent:
-    topic: ProductRefDataDeltaEvent_dev
+    topic: gts-es-ds-product_ref_data-delta_events-pvt
     enabled: true
-    group: dev_refdata_delta_event_product_group_1
+    group: gts-es-ds-product_ext_ref_data-consumer-1
 
 mq:
   host1: a2esa101-dev.ets.apps.mnscorpdev.net
