@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;
@@ -33,7 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@EnableAutoConfiguration
+@EnableAutoConfiguration(exclude = KafkaAutoConfiguration.class)
 public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<PrimarySizeCategory> {
 
 	private static final String I0022_PRIMARY_SIZE_DEFAULT = "referencedata/update/size/primary/messages/I022-primary-size-default.xml";
@@ -528,7 +529,7 @@ public class PrimarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdate
 	}
 
 	private void assertPrimarySizeValuesForProduct(String productId, int position, String descriptionText) {
-		Product defaultProduct = productRepository.findById(productId).get();
+		Product defaultProduct = productRepository.findByProductId(productId);
 
 		Product.Size size = defaultProduct.getSize();
 

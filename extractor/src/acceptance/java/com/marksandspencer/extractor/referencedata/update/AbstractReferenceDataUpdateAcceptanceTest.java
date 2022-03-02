@@ -32,7 +32,7 @@ import java.util.concurrent.TimeUnit;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-@TestPropertySource(properties = {"kafka.referenceDataDeltaEvent.enabled=true"})
+@TestPropertySource(properties = {"kafka.referenceDataDeltaEvent.enabled=true", "kafkaeventhub.sendEvents=false"})
 public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends ProductReferenceData> extends AbstractReferenceDataAcceptanceTest<T> {
 
 	@Value("${kafka.i0016.topic}")

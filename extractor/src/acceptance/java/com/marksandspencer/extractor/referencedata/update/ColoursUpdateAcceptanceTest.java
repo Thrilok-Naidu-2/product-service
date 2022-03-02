@@ -22,6 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;
@@ -36,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@EnableAutoConfiguration
+@EnableAutoConfiguration(exclude = KafkaAutoConfiguration.class)
 public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<ColourGroup> {
 
 	private static final String I0022_COLOUR_DEFAULT = "referencedata/update/colour/messages/I0022-colour-default.xml";
@@ -487,7 +488,7 @@ public class ColoursUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcce
 	}
 
 	private void assertColourDescriptionForProduct(String productId, String colourCode, String descriptionText) {
-		Product defaultProduct = productRepository.findById(productId).get();
+		Product defaultProduct = productRepository.findByProductId(productId);
 
 		List<Colour> colours = defaultProduct.getColours();
 		assertEquals(1, colours.size());

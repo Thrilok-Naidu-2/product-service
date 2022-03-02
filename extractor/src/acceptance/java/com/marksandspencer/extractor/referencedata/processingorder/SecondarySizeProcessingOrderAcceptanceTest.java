@@ -6,9 +6,10 @@ import com.marksandspencer.extractor.referencedata.processingorder.testclass.Sec
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
-@EnableAutoConfiguration
+@EnableAutoConfiguration(exclude = KafkaAutoConfiguration.class)
 public class SecondarySizeProcessingOrderAcceptanceTest extends AbstractProcessingOrderAcceptanceTest<SecondarySizeCategory> {
 
 	private static final String I0022_SECONDARY_SIZE_DEFAULT = "referencedata/persistence/size/secondary/messages/I022-secondary-size-default.xml";
