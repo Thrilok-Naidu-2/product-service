@@ -6,6 +6,30 @@ spring:
     user:
       name: mfs
       roles: USER
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      max-request-size: 25000000
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      heartbeat-interval: 10000
+      max-poll-records: 10
+      properties:
+        max.poll.interval.ms: 10000
+        session.timeout.ms: 45000
+    listener:
+      idle-event-interval: 5
+      concurrency: 2
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
   main:
     allow-bean-definition-overriding: true
   config:
@@ -24,19 +48,15 @@ spring:
 logging:
   level:
     root: ERROR
-    com.marksandspencer: debug
+    com.marksandspencer: info
     product-service-extractor-send-status-event-aop: off
 kafka:
-  bootstrap-server: localhost:9092
   timeout: 10000
-  topic: I0016
-  group: local_prodex_03
-  concurrency: 2
-  acks: all
-  maxrequest-size: "25000000"
+  topic: gts-es-ds-i0016-pvt
+  group: gts-es-ds-product_ext_send_status_evt-consumer-1
   sendEvents: true
   statusEvent:
-    topic: ProductStatusEvent
+    topic: gts-es-ds-product-first_live_status_change_events-pvt
     enabled: true
 scheduler:
   delay:
@@ -109,17 +129,28 @@ spring:
       replicaset: dev-es-azure-eun-0001-shard-0
       port: 27017
 
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    producer:
+      buffer-memory: 33554432
+      compression-type: gzip
+      retries: 3
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0016_dev
-  group: dev_productstatusextractor_2
+  topic: gts-es-ds-i0016-pvt
+  group: gts-es-ds-product_ext_send_status_evt-consumer-1
   concurrency: 2
   statusEvent:
-    topic: ProductStatusEvent_dev_1
+    topic: gts-es-ds-product-first_live_status_change_events-pvt
     enabled: true
 
 baseProductUrl: product-service.dev.platform.mnscorp.net
