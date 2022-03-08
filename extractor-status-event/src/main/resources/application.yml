@@ -8,6 +8,23 @@ spring:
     user:
       name: mfs
       roles: USER
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      heartbeat-interval: 10000
+      max-poll-records: 10
+      properties:
+        max.poll.interval.ms: 10000
+        session.timeout.ms: 45000
+    listener:
+      idle-event-interval: 5
+      concurrency: 2
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
   config:
     import: optional:classpath:application-credentials.yml
   data:
@@ -31,11 +48,9 @@ logging:
 logging.level.com.marksandspencer: info
 logging.level.product-service-extractor-status-event-aop: off
 kafka:
-  bootstrap-server: localhost:9092
   timeout: 10000
-  topic: ProductStatusEvent_local
-  group: local_product_extractor_status_event
-  concurrency: 2
+  topic: gts-es-ds-product-first_live_status_change_events-pvt
+  group: gts-es-ds-product_ext_status_evt-consumer-1
   handler:
     baseProductUrl: product-service-local.dev.platform.mnscorp.net
 
@@ -99,15 +114,25 @@ spring:
       replicaset: dev-es-azure-eun-0001-shard-0
       port: 27017
 
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    producer:
+      buffer-memory: 33554432
+      compression-type: gzip
+      retries: 3
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: ProductStatusEvent_dev_1
-  group: dev_product_extractor_status_event_5
-  concurrency: 2
+  topic: gts-es-ds-product-first_live_status_change_events-pvt
+  group: gts-es-ds-product_ext_status_evt-consumer-1
   handler:
      baseProductUrl: product-service.dev.platform.mnscorp.net
 

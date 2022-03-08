@@ -8,9 +8,11 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
+import org.springframework.stereotype.Service;
 
 import java.util.concurrent.CountDownLatch;
 
+@Service
 public class Listener {
 
     @Autowired
@@ -24,7 +26,7 @@ public class Listener {
 
     private CountDownLatch latch = new CountDownLatch(1);
 
-    @KafkaListener(topics = "${kafka.topic}")
+    @KafkaListener(id = "${kafka.group}", topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             kafkaMessageHandler.process(record);
