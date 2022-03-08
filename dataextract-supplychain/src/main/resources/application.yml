@@ -68,7 +68,7 @@ eventhub:
 dataextract:
   kubernetes:
     podName: product-service-parallel-dataextract-supplychain
-    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.4
+    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.73
     service:  product-service
     namespace:  esi-dev
     configFileName: dev-esi-kubeconfig.yaml
@@ -78,8 +78,10 @@ kafka:
   maxrequest-size: 1048576
   acks: 1
   concurrency: 1
-  bootstrap-server: localhost:9092
-  events-topic: es_events_dataextract_function_local_v1x00
+  bootstrap-server: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+  events-topic: gts-es-ds-product_supplychain-dex_fn_events
+  securityProtocol: SASL_SSL
+  saslMechanism: PLAIN
 
 management:
   endpoint:

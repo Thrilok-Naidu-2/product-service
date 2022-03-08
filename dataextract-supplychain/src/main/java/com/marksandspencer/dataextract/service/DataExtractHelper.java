@@ -103,6 +103,11 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("transactionId", UUID.randomUUID().toString());
         kubeEnvironmentVariable.put("query", productRequest.getDbQuery());
         kubeEnvironmentVariable.put("allowDiskUse", productRequest.getAllowDiskUse());
+
+        kubeEnvironmentVariable.put("securityProtocol", kafkaConfig.getSecurityProtocol());
+        kubeEnvironmentVariable.put("saslMechanism", kafkaConfig.getSaslMechanism());
+        kubeEnvironmentVariable.put("jaasConfig", kafkaConfig.getJaasConfig());
+
         return kubeEnvironmentVariable;
     }
 
