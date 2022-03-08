@@ -51,10 +51,16 @@ public class KafkaConfig {
         return bootstrapServer;
     }
 
-    public String getSecurityProtocol() { return securityProtocol; }
+    public String getSecurityProtocol() {
+        return securityProtocol;
+    }
 
-    public String getSaslMechanism() { return saslMechanism; }
+    public String getSaslMechanism() {
+        return saslMechanism;
+    }
 
-    public String getJaasConfig() { return jaasConfig; }
+    public String getJaasConfig() {
+        return jaasConfig;
+    }
 
 }
