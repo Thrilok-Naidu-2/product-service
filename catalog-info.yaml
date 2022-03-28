@@ -61,6 +61,21 @@ spec:
 apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
+  name: product-webservice-firstlive
+  description: Definitions, schema and onboarding for Product Firstlive REST APIs
+  annotations:
+    mnscorp.net/apigee-mg-onboarding-creds-path: 'https://github.com/DigitalInnovation/service-whisks/blob/master/infra/apigee/edge/resources/developerAppCredentials.csv'
+spec:
+  type: openapi
+  lifecycle: production
+  owner: Data-Services
+  system: Product
+  definition:
+    $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/stage/webservice-firstlive-openapi.json
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
   name: product-events
   description: Definitions, schema and onboarding for Product change events.
   tags:
