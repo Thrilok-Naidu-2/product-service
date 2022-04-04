@@ -56,10 +56,10 @@ springfox:
   documentation:
     swaggerUi:
       enabled: false
-      baseUrl: /api/productsfirstlive/v1
+      baseUrl: /api/products/v1/firstlive
     openApi:
       v3:
-        path: /api/productsfirstlive/v1/api-docs
+        path: /api/products/v1/firstlive/api-docs
 
 ---
 spring:
