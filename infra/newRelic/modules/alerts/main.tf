@@ -40,7 +40,7 @@ resource "newrelic_alert_channel" "newrelic_jira_channel" {
     payload_type   = "application/json"
     headers        = { Authorization = var.jiraAuth }
     payload_string = <<EOF
-{"fields": {"project": {"key": "ESS"},"summary": "Issue in ${var.service} ${var.application} in ${var.env}","description": "$CONDITION_NAME \n $INCIDENT_URL","issuetype": {"name": "Issue"}}}
+{"fields": {"project": {"key": "MFS"},"summary": "Issue in ${var.service} ${var.application} in ${var.env}","description": "$CONDITION_NAME \n $INCIDENT_URL","issuetype": {"name": "Issue"}}}
 EOF
   }
 }
