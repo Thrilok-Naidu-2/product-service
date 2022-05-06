@@ -10,7 +10,7 @@ locals {
     }
     "ERROR at webservice" = {
       title = "ERROR at webservice"
-      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' SINCE 1 week ago TIMESERIES"
+      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' AND stack_trace NOT LIKE '%HttpRequestMethodNotSupportedException%' SINCE 1 week ago TIMESERIES"
       threshold = 5
       threshold_duration = 120
     }
