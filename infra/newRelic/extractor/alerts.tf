@@ -19,6 +19,14 @@ locals {
         prod = "jira"
       }
     }
+     "ERROR at Webservice" = {
+      title = "ERROR at Webservice"
+      widget_type = "widget_line"
+      query = "FROM Log SELECT count(*) WHERE app='product-service-webservice-aop' AND namespace_name='esi-stage' AND status_code>400"
+      channels = {
+        dev = "jira"
+      }
+    }
     "CommitFailedException" = {
       title = "CommitFailedException"
       widget_type = "widget_line"
