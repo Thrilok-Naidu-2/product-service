@@ -19,14 +19,6 @@ locals {
         prod = "jira"
       }
     }
-    "ERROR at Extractor" = {
-      title = "ERROR at Extractor"
-      widget_type = "widget_line"
-      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND status>400 AND logger_name NOT LIKE 'com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor' SINCE 1 day ago TIMESERIES"
-      channels = {
-        dev = "jira"
-      }
-    }
     "CommitFailedException" = {
       title = "CommitFailedException"
       widget_type = "widget_line"
