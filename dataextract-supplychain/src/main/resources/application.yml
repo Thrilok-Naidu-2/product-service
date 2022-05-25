@@ -68,7 +68,7 @@ eventhub:
 dataextract:
   kubernetes:
     podName: product-service-parallel-dataextract-supplychain
-    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.73
+    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.99
     service:  product-service
     namespace:  esi-dev
     configFileName: dev-esi-kubeconfig.yaml
@@ -88,7 +88,6 @@ management:
     prometheus:
       enabled: true
     health:
-      show-details: always
       enabled: true
   endpoints:
     enabled-by-default: false
