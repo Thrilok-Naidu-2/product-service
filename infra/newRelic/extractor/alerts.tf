@@ -26,6 +26,7 @@ locals {
       channels = {
         dev = "grp-esdataservcies@mnscorp.onmicrosoft.com"
       }
+    }
     "CommitFailedException" = {
       title = "CommitFailedException"
       widget_type = "widget_line"
@@ -58,8 +59,8 @@ locals {
       description = "{{tag.message}}"
       channels = {
         prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com"
-        }
-     }
+      }
+    }
     "Reference data bulk update of product has exceeded the threshold percentage" = {
       title = "Reference data bulk update of product has exceeded the threshold percentage"
       widget_type = "widget_line"
@@ -78,7 +79,6 @@ locals {
         prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, DL-TCS-IDC-DS-SUPPORT@marks-and-spencer.com, TCSPOSSupport@mnscorp.net, grp-dl-tcsgmdistributionsupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
       }
     }
-
   }
-
 }
+
