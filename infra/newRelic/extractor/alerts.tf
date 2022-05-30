@@ -16,15 +16,7 @@ locals {
       widget_type = "widget_line"
       query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' AND logger_name NOT LIKE 'com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor' SINCE 1 day ago TIMESERIES"
       channels = {
-        prod = "jira"
-      }
-    }
-    "ERROR at Webservice" = {
-      title = "ERROR at Webservice"
-      widget_type = "widget_line"
-      query = "FROM Log SELECT count(*) WHERE app='product-service-webservice-aop' AND namespace_name='esi-stage' AND status_code>400"
-      channels = {
-        dev = "grp-esdataservcies@mnscorp.onmicrosoft.com"
+        prod = "grp-esdataservcies@mnscorp.onmicrosoft.com"
       }
     }
     "CommitFailedException" = {
