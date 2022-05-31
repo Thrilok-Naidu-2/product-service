@@ -16,7 +16,7 @@ locals {
       widget_type = "widget_line"
       query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' AND logger_name NOT LIKE 'com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor' SINCE 1 day ago TIMESERIES"
       channels = {
-        prod = "jira"
+        prod = "grp-esdataservcies@mnscorp.onmicrosoft.com"
       }
     }
     "CommitFailedException" = {
@@ -51,8 +51,8 @@ locals {
       description = "{{tag.message}}"
       channels = {
         prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com"
-        }
-     }
+      }
+    }
     "Reference data bulk update of product has exceeded the threshold percentage" = {
       title = "Reference data bulk update of product has exceeded the threshold percentage"
       widget_type = "widget_line"
@@ -71,7 +71,5 @@ locals {
         prod = "grp-dl-it-itoperations-sapbuyandmovesupport@mnscorp.onmicrosoft.com, DL-TCS-IDC-DS-SUPPORT@marks-and-spencer.com, TCSPOSSupport@mnscorp.net, grp-dl-tcsgmdistributionsupport@mnscorp.onmicrosoft.com, grp-esdataservcies@mnscorp.onmicrosoft.com"
       }
     }
-
   }
-
 }
