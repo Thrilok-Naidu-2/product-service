@@ -1,7 +1,7 @@
 name: product-service-extractor-test-pr
 on:
   push:
-    branches: MFS-6374
+    branches: [MFS-6374]
     paths:
       - 'extractor/**'
       - '!extractor/deployed-versions/**'
