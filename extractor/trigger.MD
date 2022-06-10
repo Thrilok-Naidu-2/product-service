@@ -33,6 +33,7 @@
 * triggering build for staging 
 * triggering build for Dev
 * retriggering build in dev
+* triggering new build
 * to redeploy on dev
 * to redeploy on dev as PR failed
 * trigger new build
@@ -48,3 +49,4 @@
 * triggering new build
 * triggering new build
 * triggering new build
+
