@@ -30,7 +30,7 @@ subprojects {
                 username nexusUsername
                 password nexusPassword
             }
-            url  "${nexusUrl}/repository/maven-releases/"
+            url  "${nexusUrl}/DigitalInnovation/service-whisk/"
         }
     }
 }
