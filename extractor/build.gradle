@@ -23,7 +23,7 @@ dependencies {
     implementation "org.springframework.kafka:spring-kafka"
     implementation "com.ibm.mq:com.ibm.mq.allclient:9.0.4.0"
     implementation "com.marksandspencer:common-utils:1.4.2"
-    implementation "com.marksandspencer:kafka-eventhub-framework:1.1.11"
+    implementation "com.marksandspencer:kafka-eventhub-framework:1.1.14"
     implementation "com.thoughtworks.xstream:xstream:1.4.15"
     implementation "commons-collections:commons-collections:3.2.2"
     implementation "org.codehaus.groovy:groovy:3.0.8"
