@@ -24,10 +24,12 @@ jobs:
         run: |
           echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo ""
-          echo $APPLICATION_CREDENTIAL | base64 -d > /tmp/application-credentials.yml
+          echo "$APPLICATION_CREDENTIALS" > /tmp/application-creds.yml
+          sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
+          cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo ""
         env:
-          APPLICATION_CREDENTIAL: ${{secrets.APPLICATION_CREDENTIAL_EXTRACTOR}}
+          APPLICATION_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR}}
 
       - name: ========== Run Unit Test Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
