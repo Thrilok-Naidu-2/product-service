@@ -27,7 +27,7 @@ dependencies {
     implementation "com.thoughtworks.xstream:xstream:1.4.15"
     implementation "commons-collections:commons-collections:3.2.2"
     implementation "org.codehaus.groovy:groovy:3.0.8"
-    implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
+    implementation "com.github.java-json-tools:json-schema-validator:2.2.11"
     implementation "org.javers:javers-core:6.1.1"
     implementation 'io.github.hakky54:sslcontext-kickstart:7.2.0'
 
