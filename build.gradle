@@ -27,10 +27,10 @@ subprojects {
         }
         maven{
             credentials {
-                username nexusUsername
-                password nexusPassword
+                username repoManagerUsername
+                password repoManagerPassword
             }
-            url  "${nexusUrl}/DigitalInnovation/service-whisk/"
+            url  "${repoManagerUrl}/DigitalInnovation/service-whisks/"
         }
     }
 }

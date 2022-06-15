@@ -48,10 +48,10 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: test
-          build_arguments: -PnexusPassword=$NEXUS_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dcom.ibm.mq.cfg.useIBMCipherMappings=false -Dmq.sSLCipherSuite=TLS_RSA_WITH_AES_256_CBC_SHA256 
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dcom.ibm.mq.cfg.useIBMCipherMappings=false -Dmq.sSLCipherSuite=TLS_RSA_WITH_AES_256_CBC_SHA256
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
-          NEXUS_SECRET: ${{secrets.PAT_GITHUB}}
+          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
           GRADLE_OPTS: -Dorg.gradle.native=false
 
       #==========================================================================================
@@ -67,11 +67,11 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: acceptanceTest
-          build_arguments: -PnexusPassword=$NEXUS_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
           GRADLE_USER_HOME: ../git-repo/.gradle
-          NEXUS_SECRET: ${{secrets.PAT_GITHUB}}
+          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
           GRADLE_OPTS: -Dorg.gradle.native=false
 
       - name: get test reports if any of the PR unit/acceptance tests fails
