@@ -43,6 +43,9 @@ spec:
      - product-webservice-firstlive
      #- product-dataextract-openapi
      - product-events
+     - product-bom-events
+     - product-change-events
+     - product-status-events
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
@@ -88,3 +91,48 @@ spec:
   owner: data-services
   definition:
     $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/stage/events-async.yaml
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: product-bom-events
+  description: Definitions, schema and onboarding for Product bom change events.
+  tags:
+    - change-event-schema
+spec:
+  type: asyncapi
+  lifecycle: production
+  system: Product
+  owner: data-services
+  definition:
+    $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/stage/product-bom-events.yaml
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: product-change-events
+  description: Definitions, schema and onboarding for Product change events.
+  tags:
+    - change-event-schema
+spec:
+  type: asyncapi
+  lifecycle: production
+  system: Product
+  owner: data-services
+  definition:
+    $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/stage/product-change-events.yaml
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: product-status-events
+  description: Definitions, schema and onboarding for Product status change events.
+  tags:
+    - change-event-schema
+spec:
+  type: asyncapi
+  lifecycle: production
+  system: Product
+  owner: data-services
+  definition:
+    $text: https://github.com/DigitalInnovation/product-service/blob/openapi-docs/stage/product-status-events.yaml
