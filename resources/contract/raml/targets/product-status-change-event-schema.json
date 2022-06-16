@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Universally unique id.",
+      "type": "string"
+    },
+    "datacontenttype": {
+      "description": "Content type of the data attribute.",
+      "type": "string",
+      "default": "application/json"
+    },
+    "source": {
+      "description": "Source API and its version",
+      "type": "string"
+    },
+    "specversion": {
+      "description": "The version of the CloudEvents specification which the event uses.",
+      "type": "string"
+    },
+    "subject": {
+      "description": "URI to the original data for which the event is generated.",
+      "type": "string"
+    },
+    "time": {
+      "description": "Timestamp of when the occurrence happened.",
+      "type": "string"
+    },
+    "type": {
+      "description": "Describes the type of event",
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "description": "The change event payload.",
+      "properties": {
+        "productid": {
+          "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG, L) Mapping I0016/ArticleHeader/Article/ArticleNo",
+          "type": "string",
+          "maxLength": 18
+        },
+        "assortmentlisttype": {
+          "description": "Defines whether the article is foods, ClothingAndHome or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = ClothingAndHome, B=Food, C=Outlet",
+          "type": "string",
+          "enum": [
+            "ClothingAndHome",
+            "Foods",
+            "Outlet",
+            "NotDefined"
+          ]
+        },
+        "changedfield": {
+          "description": "Lists the attributes that have changed for the Product. Can be used to filter. boms will appear as a single element in the array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "status"
+            ]
+          }
+        },
+        "oldValue": {
+          "description": "Old value of the changed field.",
+          "type": "string"
+        },
+        "newValue": {
+          "description": "New value of the changed field.",
+          "type": "string"
+        },
+        "changetype": {
+          "description":"Type of change event Create, Update and Delete.",
+          "type": "string",
+          "enum": [
+            "CREATE",
+            "UPDATE",
+            "DELETE"
+          ]
+        }
+      },
+      "required": [
+        "productid",
+        "assortmentlisttype",
+        "changedfield",
+        "oldvalue",
+        "newvalue",
+        "changetype"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "id",
+    "source",
+    "specversion",
+    "type"
+  ],
+  "additionalProperties": true
+}
