@@ -102,7 +102,9 @@ jobs:
         run: |
           echo "Triggering integration test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo ""
-          echo $APPLICATION_CREDENTIALS | base64 -d > /tmp/application-credentials.yml
+          echo "$APPLICATION_CREDENTIALS" > /tmp/application-creds.yml
+          sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
+          cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
         env:
           APPLICATION_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR}}
 
