@@ -52,12 +52,10 @@
         },
         "changedfield": {
           "description": "Lists the attributes that have changed for the Product. Can be used to filter. boms will appear as a single element in the array",
-          "items": {
-            "type": "string",
-            "enum": [
-              "status"
-            ]
-          }
+          "type": "string",
+          "enum": [
+            "status"
+          ]
         },
         "oldValue": {
           "description": "Old value of the changed field.",
