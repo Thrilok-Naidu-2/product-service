@@ -131,8 +131,8 @@ security:
   azureConn: false
 
 schemaRef:
-  bomsSchema: https://github.com/DigitalInnovation/product-service/blob/master/resources/contract/raml/targets/product-change-event-schema.json
-  productSchema: https://github.com/DigitalInnovation/product-service/blob/master/resources/contract/raml/targets/product-change-event-schema.json
+  bomsSchema: https://github.com/DigitalInnovation/product-service/blob/master/resources/contract/raml/targets/Target_Product_BOM.json
+  productSchema: https://github.com/DigitalInnovation/product-service/blob/master/resources/contract/raml/targets/Target_Basic_Product.json
 ---
 spring:
   config:
