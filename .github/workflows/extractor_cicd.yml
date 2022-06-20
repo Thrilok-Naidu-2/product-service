@@ -248,13 +248,13 @@ jobs:
         with:
           application_name: ${{env.APP_NAME}}
           run_dependency_scan: false
-          dependency_scan_token: ${{ secrets.SNYK_TOKEN }}
+#          dependency_scan_token: ${{ secrets.SNYK_TOKEN }}
 
           run_sast_scan: false
-          sast_release_id: ${{ secrets.FOD_RELEASE_ID }}
-          sast_api_key: ${{ secrets.FOD_API_KEY}}cd ..
+#          sast_release_id: ${{ secrets.FOD_RELEASE_ID }}
+#          sast_api_key: ${{ secrets.FOD_API_KEY}}cd ..
 
-          sast_api_secret: ${{ secrets.FOD_API_SECRET}}
+#          sast_api_secret: ${{ secrets.FOD_API_SECRET}}
           download_sast_scan_result: true
 
           run_container_scan: true
