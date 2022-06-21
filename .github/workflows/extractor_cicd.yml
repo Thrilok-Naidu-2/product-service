@@ -155,8 +155,8 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           cq_host_url: https://sonarcloud.io
-          cq_project_key: DigitalInnovation_${{env.SERVICE_NAME}}-service
-          cq_project_name: ${{env.SERVICE_NAME}}-service
+          cq_project_key: DigitalInnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
+          cq_project_name: DigitalInnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_token: ${{ secrets.SONAR_TOKEN }}
           cq_scan_arguments: -Dsonar.organization=digitalinnovation -PprojVersion=$APP_VERSION -PrepoManagerPassword=$REPO_MANAGER_SECRET
         env:
@@ -251,10 +251,10 @@ jobs:
           dependency_scan_token: ${{ secrets.SNYK_TOKEN }}
 
           run_sast_scan: false
-          #          sast_release_id: ${{ secrets.FOD_RELEASE_ID }}
-          #          sast_api_key: ${{ secrets.FOD_API_KEY}}cd ..
+          sast_release_id: ${{ secrets.FOD_RELEASE_ID }}
+          sast_api_key: ${{ secrets.FOD_API_KEY}}cd ..
 
-          #          sast_api_secret: ${{ secrets.FOD_API_SECRET}}
+          sast_api_secret: ${{ secrets.FOD_API_SECRET}}
           download_sast_scan_result: true
 
           run_container_scan: true
