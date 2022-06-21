@@ -131,8 +131,8 @@ security:
   azureConn: false
 
 schemaRef:
-  bomsSchema: https://product-service-console-stage.dev.platform.mnscorp.net/#docs/type/#744
-  productSchema: https://product-service-console-stage.dev.platform.mnscorp.net/#docs/type/#1721
+  bomsSchema: https://github.com/DigitalInnovation/product-service/blob/master/resources/contract/raml/targets/Target_Product_BOM.json
+  productSchema: https://github.com/DigitalInnovation/product-service/blob/master/resources/contract/raml/targets/Target_Basic_Product.json
 ---
 spring:
   config:
