@@ -2,7 +2,7 @@ name: product-service-extractor-cicd
 on:
   push:
     branches:
-      - MFS-6374
+      - master
     paths:
       - 'extractor/**'
       - '!extractor/deployed-versions/**'
