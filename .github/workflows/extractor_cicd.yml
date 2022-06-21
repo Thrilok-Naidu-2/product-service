@@ -13,6 +13,7 @@ on:
 
 env:
   APP_NAME: extractor
+  APP_TYPE: extractor
   SERVICE_NAME: product
   TAG_PREFIX: EXTRACTOR
 jobs:
@@ -155,8 +156,8 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           cq_host_url: https://sonarcloud.io
-          cq_project_key: DigitalInnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
-          cq_project_name: DigitalInnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
+          cq_project_key: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
+          cq_project_name: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_token: ${{ secrets.SONAR_TOKEN }}
           cq_scan_arguments: -Dsonar.organization=digitalinnovation -PprojVersion=$APP_VERSION -PrepoManagerPassword=$REPO_MANAGER_SECRET
         env:
@@ -319,7 +320,7 @@ jobs:
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}}
           echo $APP_VERSION > /tmp/release
           cat /tmp/release
-          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_NAME}} -k $REPO_MANAGER_SECRET -a "$APPLICATION_CREDENTIALS" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
         env:
           REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
           APPLICATION_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR}}
