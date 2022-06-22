@@ -9,6 +9,7 @@ on:
 env:
   SERVICE_NAME: product
   APP_NAME: extractor
+  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR}}
 
 
 jobs:
@@ -24,7 +25,7 @@ jobs:
         run: |
           echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo ""
-          echo "$APPLICATION_CREDENTIALS" > /tmp/application-creds.yml
+          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo ""
@@ -41,7 +42,7 @@ jobs:
       - name: ========== Run Unit Test Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
         with:
-          build_file_path: ./git-repo/extractor
+          build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
           jdk_version: 11
@@ -60,7 +61,7 @@ jobs:
         id: acceptanceTest
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
         with:
-          build_file_path: ./git-repo/extractor
+          build_file_path: ./git-repo//${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
           jdk_version: 11
