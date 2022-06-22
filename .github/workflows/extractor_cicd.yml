@@ -7,7 +7,6 @@ on:
       - 'extractor/**'
       - '!extractor/deployed-versions/**'
       - '!extractor/src/acceptance/**'
-      - '!extractor/src/integration/**'
       - '!extractor/src/test/**'
 
 
@@ -16,6 +15,7 @@ env:
   APP_TYPE: extractor
   SERVICE_NAME: product
   TAG_PREFIX: EXTRACTOR
+  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR}}
 jobs:
   initialize:
     runs-on: ubuntu-latest
@@ -47,7 +47,7 @@ jobs:
         run: |
           echo "Triggering unit and acceptance test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo ""
-          echo "$APPLICATION_CREDENTIALS" > /tmp/application-creds.yml
+          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo ""
@@ -72,7 +72,7 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: test acceptanceTest
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dspring.config.import=optional:/tmp/application-credentials.yml -Dcom.ibm.mq.cfg.useIBMCipherMappings=false -Dmq.sSLCipherSuite=TLS_RSA_WITH_AES_256_CBC_SHA256
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dcom.ibm.mq.cfg.useIBMCipherMappings=false -Dmq.sSLCipherSuite=TLS_RSA_WITH_AES_256_CBC_SHA256
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
           GRADLE_USER_HOME: ../git-repo/.gradle
@@ -103,11 +103,9 @@ jobs:
         run: |
           echo "Triggering integration test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo ""
-          echo "$APPLICATION_CREDENTIALS" > /tmp/application-creds.yml
+          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
-        env:
-          APPLICATION_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR}}
 
       - name: ========== Run Integration Test Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
@@ -123,7 +121,6 @@ jobs:
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
-          DEV_KUBECONFIG: ${{secrets.KUBE_CONFIG_ESI_DEV}}
 
       - name: get test reports if the integration test fails
         if: ${{ failure() }}
@@ -253,7 +250,7 @@ jobs:
 
           run_sast_scan: false
           sast_release_id: ${{ secrets.FOD_RELEASE_ID }}
-          sast_api_key: ${{ secrets.FOD_API_KEY}}cd ..
+          sast_api_key: ${{ secrets.FOD_API_KEY}}
 
           sast_api_secret: ${{ secrets.FOD_API_SECRET}}
           download_sast_scan_result: true
@@ -323,7 +320,6 @@ jobs:
           git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
         env:
           REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
-          APPLICATION_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR}}
           KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_ESI_DEV}}
           APP_VERSION: ${{needs.build-and-push-image.outputs.LATEST_VERSION}}
 
