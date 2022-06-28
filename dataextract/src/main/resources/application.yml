@@ -167,11 +167,11 @@ dataextract:
     namespace: esi-dev
     configFileName: dev-esi-kubeconfig.yaml
     resourceRequest:
-      cpu: 300m
-      memory: 800Mi
+      cpu: 100m
+      memory: 256Mi
     resourceLimit:
-      cpu: 800m
-      memory: 2000Mi
+      cpu: 500m
+      memory: 512Mi
 
 storage:
   blob:
