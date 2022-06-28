@@ -151,7 +151,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: esuser
+      username: esdevuser
       database: dev-es-0001-mock
       authentication-database: admin
       collectionName: Product_Test
@@ -207,7 +207,7 @@ spring:
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esuser
+      username: esdevuser
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_EnumConversion
@@ -278,7 +278,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: esuser
+      username: esdevuser
       database: dev-es-0001-mock
       authentication-database: admin
       collectionName: Product_Test

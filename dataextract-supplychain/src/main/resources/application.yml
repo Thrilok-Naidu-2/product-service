@@ -134,7 +134,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: esuser
+      username: esdevuser
       database: dev-es-0001-mock
       collectionName: Product_Test
       authentication-database: admin
@@ -171,7 +171,7 @@ spring:
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esuser
+      username: esdevuser
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_09
@@ -204,7 +204,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: esuser
+      username: esdevuser
       database: dev-es-0001-mock
       collectionName: Product_Test
       authentication-database: admin

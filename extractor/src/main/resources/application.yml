@@ -203,7 +203,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       port: 27017
-      username: esuser
+      username: esdevuser
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_conf_test
