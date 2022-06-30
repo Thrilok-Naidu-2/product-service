@@ -54,7 +54,6 @@ jobs:
           echo "$JAVAX_NET_SSL_KEYSTORE" | base64 -d > /tmp/keystore.jks
           echo "$JAVAX_NET_SSL_TRUSTSTORE" | base64 -d > /tmp/truststore.jks
         env:
-          APPLICATION_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR}}
           JAVAX_NET_SSL_KEYSTORE_PATH: /tmp/keystore.jks
           JAVAX_NET_SSL_KEYSTORE: ${{secrets.DEV_QM_KEYSTORE}}
           JAVAX_NET_SSL_KEYSTOREPASSWORD: ${{secrets.DEV_QM_KEYSTORE_PASSWORD}}
