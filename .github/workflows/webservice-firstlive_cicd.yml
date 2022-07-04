@@ -2,7 +2,7 @@ name: product-service-webservice-firstlive-cicd
 on:
   push:
     branches:
-      - MFS-6374
+      - master
     paths:
       - 'webservice-firstlive/**'
       - '!webservice-firstlive/deployed-versions/**'
@@ -268,7 +268,7 @@ jobs:
         with:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
-          ref: refs/heads/MFS-6374
+          ref: refs/heads/master
           token: ${{secrets.PAT_GITHUB}}
       - run: ls -lart
 
