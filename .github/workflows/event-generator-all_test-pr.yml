@@ -8,7 +8,7 @@ on:
 
 env:
   SERVICE_NAME: product
-  APP_NAME: extractor
+  APP_NAME: event-generator-all
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EVENT_GENERATOR_ALL}}
 
 
