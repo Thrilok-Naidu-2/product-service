@@ -105,7 +105,7 @@ spring:
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esuser
+      username: esdevuser
       database: dev-es-0001
       authentication-database: admin
       collectionName: StatusEventEntity_v5

@@ -151,7 +151,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: esuser
+      username: esdevuser
       database: dev-es-0001-mock
       authentication-database: admin
       collectionName: Product_Test
@@ -167,11 +167,11 @@ dataextract:
     namespace: esi-dev
     configFileName: dev-esi-kubeconfig.yaml
     resourceRequest:
-      cpu: 300m
-      memory: 800Mi
+      cpu: 100m
+      memory: 256Mi
     resourceLimit:
-      cpu: 800m
-      memory: 2000Mi
+      cpu: 500m
+      memory: 512Mi
 
 storage:
   blob:
@@ -207,7 +207,7 @@ spring:
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esuser
+      username: esdevuser
       database: dev-es-0001
       authentication-database: admin
       collectionName: Product_EnumConversion
@@ -278,7 +278,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: esuser
+      username: esdevuser
       database: dev-es-0001-mock
       authentication-database: admin
       collectionName: Product_Test
