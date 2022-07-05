@@ -4,12 +4,12 @@ on:
     branches:
       - master
     paths:
-      - '-event-generator-all/deployed-versions/stage.txt'
+      - 'event-generator-all/deployed-versions/stage.txt'
 
 
 env:
   SERVICE_NAME: product
-  APP_NAME: -event-generator-all
+  APP_NAME: event-generator-all
   APP_TYPE: extractor
   NEWRELIC_APP_NAME: product-service-event-generator-all-n-stage
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EVENT_GENERATOR_ALL}}
