@@ -1,7 +1,7 @@
 plugins {
     id "java"
     id "org.springframework.boot"                           version "2.4.13"
-    id "io.spring.dependency-management"                    version "1.0.10.RELEASE"
+    id "io.spring.dependency-management"                    version "1.0.11.RELEASE"
     id "com.marksandspencer.acceptance-test"                version "2.0.0"
     id "com.marksandspencer.integration-test"               version "2.0.0"
     id "com.marksandspencer.backward-compatibility-test"    version "2.0.0"
@@ -120,7 +120,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
         runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
 
-        acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.4"
+        acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.0.2"
 
     }
 
