@@ -22,8 +22,10 @@ public interface ProductRepository extends MongoRepository<Product, String>, Pro
 
 	Product findByProductId(String productId);
 
+	@Query(value = "{'productId': {$eq : ?0}}")
 	ProductWithDeliveryData findDeliveryDataByProductId(String productId);
 
+	@Query(value = "{'productId': {$in : ?0}}")
 	List<ProductWithDeliveryData> findDeliveryDataByProductIdIn(List<String> productIds);
 
 	List<Product> findByProductIdIn(List<String> productIds);
