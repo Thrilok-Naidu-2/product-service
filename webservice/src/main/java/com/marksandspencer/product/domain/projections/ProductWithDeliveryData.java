@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.marksandspencer.product.domain.DeliveryData;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Field;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder({
@@ -17,7 +16,6 @@ public class ProductWithDeliveryData {
 
 	@JsonProperty
 	@Id
-	@Field(value = "_id")
 	private String productId;
 
 	@JsonUnwrapped
