@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.exception.KafkaException;
 import com.thoughtworks.xstream.XStream;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
@@ -27,10 +28,13 @@ public class KafkaMessageParser {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", Objects.toString(record.offset()));
             MDC.put("partition", Objects.toString(record.partition()));
-            //logger.info("Reading message from Kafka");
+            logger.info("Reading message from Kafka");
             I0016Message i0016Message = unmarshal((String) record.value());
             //logger.info("Message successfully read from Kafka");
             return i0016Message;
+        } catch (KafkaException e) {
+            logger.error("Kafka Exception Error");
+            throw e;
         } catch (Exception e) {
             logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
             throw e;
