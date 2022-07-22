@@ -76,6 +76,10 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		reconcileSingleOrSalesSetArticles(singleOrSSarticleListFromSap, singleOrSalesSetArticleListFromMongo, dataIntegrityResult, getFullSingleOrSSArticleFromSap(mdInterface));
 		reconcileVariantArticles(variantArticleListFromSap, varArticleListFromMongo, dataIntegrityResult, getFullVariantArticleFromSap(mdInterface));
 		reconcileStatusOfDeletedArticles(dataIntegrityResult, mdInterface);
+
+		if (!dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().isEmpty() || !dataIntegrityResult.getAdditionalVarArticlesInSap().isEmpty()) {
+			logger.warn("Missing IDocs : {}", dataIntegrityResult);
+		}
 		return dataIntegrityResult;
 	}
 
