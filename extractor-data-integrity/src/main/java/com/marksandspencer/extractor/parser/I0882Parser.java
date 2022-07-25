@@ -104,7 +104,7 @@ public class I0882Parser {
 				dataIntegrityResult.setOffset(MDC.get("offset"));
 				logger.info("DataIntegrityResult Created");
 
-				if (!dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().isEmpty() || !dataIntegrityResult.getAdditionalVarArticlesInSap().isEmpty()) {
+				if (!CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap()) || !CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalVarArticlesInSap())) {
 					logger.warn("Missing IDocs : {}", dataIntegrityResult.getSourceTransactionId());
 				}
 			}
