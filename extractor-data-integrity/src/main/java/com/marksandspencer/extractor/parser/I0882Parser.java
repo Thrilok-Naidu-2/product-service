@@ -103,6 +103,10 @@ public class I0882Parser {
 				dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
 				dataIntegrityResult.setOffset(MDC.get("offset"));
 				logger.info("DataIntegrityResult Created");
+
+				if (!dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().isEmpty() || !dataIntegrityResult.getAdditionalVarArticlesInSap().isEmpty()) {
+					logger.warn("Missing IDocs : {}", dataIntegrityResult.getSourceTransactionId());
+				}
 			}
 			//do not save if interfacetype is not I0016
 			logger.warn("Ignoring message as interface type is not valid for product {} ", mdInterface.getInterfaceName());
