@@ -13,7 +13,7 @@ env:
   APP_NAME: webservice-firstlive
   APP_TYPE: webservice
   NEWRELIC_APP_NAME: product-service-webservice-firstlive-n-stage
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_WEBSERVICE}}
+  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_WEBSERVICE_FIRSTLIVE}}
 
 jobs:
   deploy-to-kube-stage:
