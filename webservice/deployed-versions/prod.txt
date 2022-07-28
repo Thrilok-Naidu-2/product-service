@@ -2,7 +2,7 @@
 # Modifying this file will trigger a redeployment of the app in production. Proceed with caution.
 #
 # Previous tag:
-# 2.0.11
+# 2.0.25
 # Deploy tag:
-2.0.25
+2.0.45
 
