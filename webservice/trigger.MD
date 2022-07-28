@@ -44,3 +44,4 @@
 * ESS-1354 Verifying dev deployment
 * Trigger for Gradle properties updates
 * triggering new build
+* triggering new build
