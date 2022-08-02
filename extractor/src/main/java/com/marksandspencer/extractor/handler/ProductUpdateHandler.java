@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -43,7 +44,6 @@ public class ProductUpdateHandler {
 
 	public void processMessage(final I0016Message message) {
 		MDC.put("parentArticleNo", message.getPayload().getArticleHeader().getParentArticleNo());
-//		String parentArticleNo = message.getPayload().getArticleHeader().getParentArticleNo();
 		final List<Product> products = getProductsFromMessage(message);
 		products.forEach(this::processProduct);
 	}
@@ -62,6 +62,7 @@ public class ProductUpdateHandler {
 
 	protected void processProduct(final Product product) {
 		String parentArticleNo = MDC.get("parentArticleNo");
+		parentArticlewithDeleteStatus = new ArrayList<>();
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE, product.getAssortmentListType().toString());
 		try {
@@ -77,10 +78,8 @@ public class ProductUpdateHandler {
 					logger.info("Product: " + product.getProductId() + " is already part of Deleted Product");
 				} else {
 					logger.info("Product: " + product.getProductId() + " and its status is changed from 08 to " + product.getStatus() + " which is not valid to be processed since it is already part of Deleted Product");
-					System.out.println("parentArticlewithDeleteStatus::::" + parentArticlewithDeleteStatus);
 					if (!parentArticlewithDeleteStatus.contains(parentArticleNo)) {
 						parentArticlewithDeleteStatus.add(parentArticleNo);
-						System.out.println("parentArticleNo::::" + parentArticleNo);
 						logger.warn("Product: " + parentArticleNo + " and its status is changed from 08 to " + product.getStatus() + " which is not valid to be processed since it is already part of Deleted Product");
 					}
 				}
