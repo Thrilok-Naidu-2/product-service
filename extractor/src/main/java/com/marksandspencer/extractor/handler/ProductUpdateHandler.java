@@ -44,6 +44,7 @@ public class ProductUpdateHandler {
 
 	public void processMessage(final I0016Message message) {
 		MDC.put("parentArticleNo", message.getPayload().getArticleHeader().getParentArticleNo());
+		parentArticlewithDeleteStatus = new ArrayList<>();
 		final List<Product> products = getProductsFromMessage(message);
 		products.forEach(this::processProduct);
 	}
@@ -62,7 +63,6 @@ public class ProductUpdateHandler {
 
 	protected void processProduct(final Product product) {
 		String parentArticleNo = MDC.get("parentArticleNo");
-		parentArticlewithDeleteStatus = new ArrayList<>();
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE, product.getAssortmentListType().toString());
 		try {
