@@ -173,5 +173,9 @@ public class ProductUpdateHandler {
 	public void setI0016UpdateParser(final I0016UpdateParser i0016UpdateParser) {
 		this.i0016UpdateParser = i0016UpdateParser;
 	}
+
+	public void setParentArticlewithDeleteStatus(List<String> parentArticlewithDeleteStatus) {
+		this.parentArticlewithDeleteStatus = parentArticlewithDeleteStatus;
+	}
 }
 
