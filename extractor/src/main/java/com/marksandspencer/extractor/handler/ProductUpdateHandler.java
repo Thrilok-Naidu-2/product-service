@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -39,7 +40,11 @@ public class ProductUpdateHandler {
 	@Autowired
 	private ProductDeletedRepository productDeletedRepository;
 
+	List<String> parentArticlewithDeleteStatus;
+
 	public void processMessage(final I0016Message message) {
+		MDC.put("parentArticleNo", message.getPayload().getArticleHeader().getParentArticleNo());
+		parentArticlewithDeleteStatus = new ArrayList<>();
 		final List<Product> products = getProductsFromMessage(message);
 		products.forEach(this::processProduct);
 	}
@@ -57,6 +62,7 @@ public class ProductUpdateHandler {
 	}
 
 	protected void processProduct(final Product product) {
+		String parentArticleNo = MDC.get("parentArticleNo");
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, product.getProductId());
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_ASSORTMENTLISTTYPE, product.getAssortmentListType().toString());
 		try {
@@ -71,7 +77,11 @@ public class ProductUpdateHandler {
 				if (product.getStatus().equals("08")) {
 					logger.info("Product: " + product.getProductId() + " is already part of Deleted Product");
 				} else {
-					logger.warn("Product: " + product.getProductId() + " and its status is changed from 08 to " + product.getStatus() + " which is not valid to be processed since it is already part of Deleted Product");
+					logger.info("Product: " + product.getProductId() + " and its status is changed from 08 to " + product.getStatus() + " which is not valid to be processed since it is already part of Deleted Product");
+					if (!parentArticlewithDeleteStatus.contains(parentArticleNo)) {
+						parentArticlewithDeleteStatus.add(parentArticleNo);
+						logger.warn("Product: " + parentArticleNo + " and its status is changed from 08 to " + product.getStatus() + " which is not valid to be processed since it is already part of Deleted Product");
+					}
 				}
 			} else {
 				final Product existingProduct = productRepository.findByProductId(product.getProductId());
@@ -162,6 +172,10 @@ public class ProductUpdateHandler {
 
 	public void setI0016UpdateParser(final I0016UpdateParser i0016UpdateParser) {
 		this.i0016UpdateParser = i0016UpdateParser;
+	}
+
+	public void setParentArticlewithDeleteStatus(List<String> parentArticlewithDeleteStatus) {
+		this.parentArticlewithDeleteStatus = parentArticlewithDeleteStatus;
 	}
 }
 

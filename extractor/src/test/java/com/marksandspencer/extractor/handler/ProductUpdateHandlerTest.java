@@ -87,6 +87,7 @@ public class ProductUpdateHandlerTest {
 	@Test
 	public void testHandlerIfDeletedProductIsAvailable() throws Exception {
 		when(productDeletedRepository.findByProductId(PRODUCT.getProductId())).thenReturn(EXISTING_DELETED_PRODUCT);
+		productUpdateHandler.setParentArticlewithDeleteStatus(new ArrayList<>());
 		productUpdateHandler.processProduct(PRODUCT);
 
 		verify(productRepository , never()).save(PRODUCT);

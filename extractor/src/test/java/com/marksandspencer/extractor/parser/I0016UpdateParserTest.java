@@ -2824,7 +2824,7 @@ public class I0016UpdateParserTest {
 
 		//asserting log level as WARN to alert SAP team if status changes to 01/02 from 03-07
 		assertEquals(Level.WARN, logsList.get(0).getLevel());
-		assertEquals("Product: 000000898 not saved due to status change from 05 to 02", logsList.get(0).getMessage());
+		assertEquals("Product: 000000000021200085 not saved due to status change from 05 to 02", logsList.get(0).getMessage());
 	}
 
 	ListAppender<ILoggingEvent> startAppender() {
