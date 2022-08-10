@@ -55,6 +55,13 @@ kafka:
   topic: gts-es-ds-i0882-pvt
   group: gts-es-ds-product_data_integrity-consumer
 
+ksqlDB:
+  host: pksqlc-pjrx2.northeurope.azure.confluent.cloud
+  port: 443
+  executeQuery:
+    maxResultRows: 1000000
+  productFullDocumentEventStream: PRODUCT_EVENTS
+
 server:
   port: 8080
 

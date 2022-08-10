@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.ArticleFromSap;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.DeletedProduct;
 import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.kafka.ksql.ProductFullDocEventPullQuery;
 import com.marksandspencer.extractor.repository.DeletedProductRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
@@ -14,6 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -35,6 +37,9 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 	@Autowired
 	DeletedProductRepository deletedProductRepository;
+
+	@Value("${product.dataintegrity.shouldEnableEventStreamRecon:false}")
+	public boolean shouldEnableEventStreamRecon;
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -76,8 +81,10 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		reconcileSingleOrSalesSetArticles(singleOrSSarticleListFromSap, singleOrSalesSetArticleListFromMongo, dataIntegrityResult, getFullSingleOrSSArticleFromSap(mdInterface));
 		reconcileVariantArticles(variantArticleListFromSap, varArticleListFromMongo, dataIntegrityResult, getFullVariantArticleFromSap(mdInterface));
 		reconcileStatusOfDeletedArticles(dataIntegrityResult, mdInterface);
+		reconcileEventsDetails(mdInterface, startTime, endTime, dataIntegrityResult);
 		return dataIntegrityResult;
 	}
+
 
 	private void reconcileSingleOrSalesSetArticles(final List<String> articleListFromSap, final List<String> articleListFromMongo, final DataIntegrityResult dataIntegrityResult, final List<Product> fullSingleOrSSListFromSap) {
 		logger.info("Count of variant articles in Mongo {}", articleListFromMongo.size());
@@ -152,6 +159,8 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> difference = new ArrayList<>(iDocsListFromSap);
 		difference.removeAll(iDocsListFromMongo);
 
+		List<String> missingProductEvents = new ArrayList<>();
+
 		int count = iDocsListFromSap.stream().mapToInt(s -> (int) iDocsListFromMongo.stream().filter(s::equals).count()).sum();
 
 		fullArticleListFromSap.stream().filter(articleFromSap -> articleFromSap.getArticles().isEmpty()).map(ArticleFromSap::getIdocNumber).forEach(difference::remove);
@@ -173,7 +182,42 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		dataIntegrityResult.setAdditionalIDocsInSap(difference);
 	}
 
+	private void reconcileEventsDetails(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
+		List<String> missingProductEvents = new ArrayList<>();
+		List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getSapArticles).collect(Collectors.toList());
+
+		List<String> productsListFromSap = fullArticleListFromSap.stream().map(object  -> Objects.toString(object,null)).collect(Collectors.toList());
+
+		if (shouldEnableEventStreamRecon) {
+			long windowStart = startTime.toEpochMilli();
+			long windowEnd = endTime.toEpochMilli();
+			List<String> streamData = ProductFullDocEventPullQuery.getProductFullDocEvents(windowStart, windowEnd);
+			missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
+			dataIntegrityResult.setMissingProductEvents(missingProductEvents);
+			dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
+		}
+	}
+
 	private static ArticleFromSap getArticles(I0882Message.MdInterfaceItem mdInterfaceItem) {
+		ArticleFromSap article = new ArticleFromSap();
+		List<String> articlesList = new ArrayList<>();
+
+		article.setIdocNumber(mdInterfaceItem.getiDocNum());
+		article.setCreatedTimeStamp(DataReconciliationHelper.getInstantForDateTime(mdInterfaceItem.getiDocCreationDate() + mdInterfaceItem.getiDocCreationTime(), "yyyyMMddHHmmss"));
+		if (STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()) && ParserUtils.isArticleCategoryValidToProcess(mdInterfaceItem.getArticleCategory())) {
+			articlesList.add(mdInterfaceItem.getArticleNumber());
+			article.setArticles(articlesList);
+		} else if (null != mdInterfaceItem.getMdArtVariants()) {
+			article.setIdocNumber(mdInterfaceItem.getiDocNum());
+			articlesList = mdInterfaceItem.getMdArtVariants().stream().filter(mdArtVariant -> STATUS_CODES_AVAILABLE.contains(mdArtVariant.getCreationStatus())).map(I0882Message.MdArtVariant::getVariantArticle).collect(Collectors.toList());
+			article.setArticles(articlesList);
+		} else {
+			article.setArticles(Collections.EMPTY_LIST);
+		}
+		return article;
+	}
+
+	private static ArticleFromSap getSapArticles(I0882Message.MdInterfaceItem mdInterfaceItem) {
 		ArticleFromSap article = new ArticleFromSap();
 		List<String> articlesList = new ArrayList<>();
 
@@ -304,6 +348,15 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 			}
 		}
 		return StringUtils.EMPTY;
+	}
+
+	private List<String> retrieveMissingProductEventsInEs(List<String> productsListFromSap, List<String> streamData) {
+		List<String> missingProductEventsInEs = new ArrayList<>();
+		final List<String> distinctProductListFromSap = productsListFromSap.stream().distinct().collect(Collectors.toList());
+		distinctProductListFromSap.removeAll(streamData);
+		missingProductEventsInEs = distinctProductListFromSap;
+		logger.debug("Missing Product Event Ids : " + missingProductEventsInEs);
+		return missingProductEventsInEs;
 	}
 }
 

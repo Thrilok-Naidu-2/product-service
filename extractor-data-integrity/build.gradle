@@ -14,6 +14,16 @@ jar {
     }
 }
 
+repositories {
+    jcenter()
+    maven() {
+        url "https://ksqldb-maven.s3.amazonaws.com/maven/"
+    }
+    maven() {
+        url "https://packages.confluent.io/maven/"
+    }
+}
+
 dependencies {
 
     implementation "org.springframework.kafka:spring-kafka"
@@ -21,6 +31,12 @@ dependencies {
     implementation "com.marksandspencer:common-utils:1.3.2"
     implementation "com.thoughtworks.xstream:xstream:1.4.15"
     implementation "org.apache.commons:commons-lang3"
+    implementation ("io.confluent.ksql:ksqldb-api-client:0.26.0") {
+        exclude group: 'org.slf4j', module: 'slf4j-api'
+        exclude group: 'org.slf4j', module: 'slf4j-log4j12' }
+    implementation ("io.confluent.ksql:ksqldb-udf:0.26.0") {
+        exclude group: 'org.slf4j', module: 'slf4j-api'
+        exclude group: 'org.slf4j', module: 'slf4j-log4j12' }
 
     testImplementation "org.springframework.kafka:spring-kafka-test"
 
