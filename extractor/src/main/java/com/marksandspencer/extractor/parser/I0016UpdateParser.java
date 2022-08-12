@@ -94,6 +94,8 @@ public class I0016UpdateParser {
     @Autowired
     private ProductRepository productRepository;
 
+    List<String> parentArticlewithInvalidStatus;
+
 
 
     @Autowired
@@ -104,8 +106,10 @@ public class I0016UpdateParser {
 
     public List<Product> parseMessage(final I0016Message i0016Message) {
         try {
+            String parentArticleNo = i0016Message.getPayload().getArticleHeader().getParentArticleNo();
+            parentArticlewithInvalidStatus = new ArrayList<>();
             final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
-            final List<Product> products = articles.stream().filter(this::isArticleToUpdate).map(article -> parseArticle(i0016Message, article)).collect(Collectors.toList());
+            final List<Product> products = articles.stream().filter(article -> isArticleToUpdate(article, parentArticleNo)).map(article -> parseArticle(i0016Message, article)).collect(Collectors.toList());
             return products;
         } catch (Exception e) {
             logger.error("Articles could not be parsed", e);
@@ -1181,7 +1185,7 @@ public class I0016UpdateParser {
         return StringUtils.isBlank(article.getPrimSizeRange()) &&  StringUtils.isBlank(article.getPrimarySizeIndex())  && StringUtils.isBlank(article.getSecSizeRange()) && StringUtils.isBlank(article.getSecondarySizeIndex());
     }
 
-    private boolean isArticleToUpdate(final I0016Message.Article article) {
+    private boolean isArticleToUpdate(final I0016Message.Article article, String parentArticleNo) {
         MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, article.getArticleNo());
         Product existingProductInDB = productRepository.findByProductId(article.getArticleNo());
         try {
@@ -1189,7 +1193,14 @@ public class I0016UpdateParser {
                 return true;
             }
         } catch (InvalidStatusChangeException invalidStatusChangeException) {
-            logger.warn(invalidStatusChangeException.getMessage());
+            if (!parentArticlewithInvalidStatus.contains(parentArticleNo)) {
+
+                parentArticlewithInvalidStatus.add(parentArticleNo);
+
+                logger.warn("Product: " + parentArticleNo + " not saved due to status change from " + existingProductInDB.getStatus() + " to " + article.getCreationStatus());
+            }
+
+            logger.info(invalidStatusChangeException.getMessage());
         } catch (ValidationException validationException) {
             logger.info(validationException.getMessage());
         }
