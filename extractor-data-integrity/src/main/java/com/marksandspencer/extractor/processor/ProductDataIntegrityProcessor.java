@@ -41,9 +41,13 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	@Value("${product.dataintegrity.shouldEnableEventStreamRecon:false}")
 	public boolean shouldEnableEventStreamRecon;
 
+	public static String dateFormat = "yyyyMMddHHmmss";
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
+
+	public static final List<String> DELETE_STATUS_CODE = new ArrayList<>(Arrays.asList("08"));
 
 	public ProductDataIntegrityProcessor(final ProductRepository productRepository) {
 		this.productRepository = productRepository;
@@ -184,15 +188,22 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 	private void reconcileEventsDetails(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 		List<String> missingProductEvents = new ArrayList<>();
+		List<String> missingDeleteEvents = new ArrayList<>();
 		List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getSapArticles).collect(Collectors.toList());
+		//checks for articles with valid status
 
-		List<String> productsListFromSap = fullArticleListFromSap.stream().map(object  -> Objects.toString(object,null)).collect(Collectors.toList());
+		List<ArticleFromSap> deletedArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getDeletedSapArticles).collect(Collectors.toList());
+
+		List<String> productsListFromSap = fullArticleListFromSap.stream().map(object  -> Objects.toString(object, null)).collect(Collectors.toList());
+
+		List<String> delProductsListFromSap = deletedArticleListFromSap.stream().map(object  -> Objects.toString(object, null)).collect(Collectors.toList());
 
 		if (shouldEnableEventStreamRecon) {
 			long windowStart = startTime.toEpochMilli();
 			long windowEnd = endTime.toEpochMilli();
 			List<String> streamData = ProductFullDocEventPullQuery.getProductFullDocEvents(windowStart, windowEnd);
 			missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
+			missingDeleteEvents = retrieveMissingProductEventsInEs(delProductsListFromSap, streamData);
 			dataIntegrityResult.setMissingProductEvents(missingProductEvents);
 			dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
 		}
@@ -222,7 +233,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> articlesList = new ArrayList<>();
 
 		article.setIdocNumber(mdInterfaceItem.getiDocNum());
-		article.setCreatedTimeStamp(DataReconciliationHelper.getInstantForDateTime(mdInterfaceItem.getiDocCreationDate() + mdInterfaceItem.getiDocCreationTime(), "yyyyMMddHHmmss"));
+		article.setCreatedTimeStamp(DataReconciliationHelper.getInstantForDateTime(mdInterfaceItem.getiDocCreationDate() + mdInterfaceItem.getiDocCreationTime(), dateFormat));
 		if (STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()) && ParserUtils.isArticleCategoryValidToProcess(mdInterfaceItem.getArticleCategory())) {
 			articlesList.add(mdInterfaceItem.getArticleNumber());
 			article.setArticles(articlesList);
@@ -234,6 +245,25 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 			article.setArticles(Collections.EMPTY_LIST);
 		}
 		return article;
+	}
+
+	private static ArticleFromSap getDeletedSapArticles(I0882Message.MdInterfaceItem mdInterfaceItem) {
+		ArticleFromSap deletedArticle = new ArticleFromSap();
+		List<String> deletedArticlesList = new ArrayList<>();
+
+		deletedArticle.setIdocNumber(mdInterfaceItem.getiDocNum());
+		deletedArticle.setCreatedTimeStamp(DataReconciliationHelper.getInstantForDateTime(mdInterfaceItem.getiDocCreationDate() + mdInterfaceItem.getiDocCreationTime(), dateFormat));
+		if (DELETE_STATUS_CODE.contains(mdInterfaceItem.getCreationStatus()) && ParserUtils.isArticleCategoryValidToProcess(mdInterfaceItem.getArticleCategory())) {
+			deletedArticlesList.add(mdInterfaceItem.getArticleNumber());
+			deletedArticle.setArticles(deletedArticlesList);
+//		} else if (null != mdInterfaceItem.getMdArtVariants()) {
+//			article.setIdocNumber(mdInterfaceItem.getiDocNum());
+//			articlesList = mdInterfaceItem.getMdArtVariants().stream().filter(mdArtVariant -> STATUS_CODES_AVAILABLE.contains(mdArtVariant.getCreationStatus())).map(I0882Message.MdArtVariant::getVariantArticle).collect(Collectors.toList());
+//			article.setArticles(articlesList);
+		} else {
+			deletedArticle.setArticles(Collections.EMPTY_LIST);
+		}
+		return deletedArticle;
 	}
 
 	private List<String> getVariantArticles(List<I0882Message.MdArtVariant> artVariantList) {
