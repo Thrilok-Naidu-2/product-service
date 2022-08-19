@@ -77,6 +77,12 @@ public class DataIntegrityResult {
 	private int missingProductEventsCount;
 
 	@JsonProperty
+	private List<String> missingDeleteEvents;
+
+	@JsonProperty
+	private int missingDeleteProductEventsCount;
+
+	@JsonProperty
 	@Indexed(name = "lastUpdated_1", background = true)
 	@LastModifiedDate
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -229,7 +235,7 @@ public class DataIntegrityResult {
 		return missingProductEvents;
 	}
 
-	public void setMissingProductEvents(List<String> missingSupplierEvents) {
+	public void setMissingProductEvents(List<String> missingProductEvents) {
 		this.missingProductEvents = missingProductEvents;
 	}
 
@@ -237,10 +243,25 @@ public class DataIntegrityResult {
 		return missingProductEventsCount;
 	}
 
-	public void setMissingProductEventsCount(int missingSupplierEvents) {
+	public void setMissingProductEventsCount(int missingProductEvents) {
 		this.missingProductEventsCount = missingProductEventsCount;
 	}
 
+	public List<String> getMissingDeleteProductEvents() {
+		return missingDeleteEvents;
+	}
+
+	public void setMissingDeleteProductEvents(List<String> missingDeleteEvents) {
+		this.missingProductEvents = missingProductEvents;
+	}
+
+	public int getMissingDeleteProductEventsCount() {
+		return missingDeleteProductEventsCount;
+	}
+
+	public void setMissingDeleteProductEventsCount(int missingDeleteProductEventsCount) {
+		this.missingProductEventsCount = missingDeleteProductEventsCount;
+	}
 
 	@Override
 	public String toString() {
@@ -257,6 +278,8 @@ public class DataIntegrityResult {
 				+ ", iDocCountInSap='" + iDocCountInSap + '\''
 				+ ", missingEvents='" + missingProductEvents + '\''
 				+ ", missingEventsCount='" + missingProductEventsCount + '\''
+				+ ", missingDeletedEvents=' " + missingDeleteEvents + '\''
+				+ ", missingDeletedEventsCount=' " + missingDeleteProductEventsCount + '\''
 				+ ", additionalIDocsInSap=" + additionalIDocsInSap
 				+ ", additionalVarArticlesInSap=" + additionalVarArticlesInSap
 				+ ", deletedSingleOrSSArticles=" + deletedSingleOrSSArticles

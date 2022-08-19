@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.ArticleFromSap;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.DeletedProduct;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.kafka.ksql.ProductFullDocEventPullQuery;
+import com.marksandspencer.extractor.kafka.ksql.ProductValidEventPullQuery;
 import com.marksandspencer.extractor.repository.DeletedProductRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
@@ -201,11 +201,13 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		if (shouldEnableEventStreamRecon) {
 			long windowStart = startTime.toEpochMilli();
 			long windowEnd = endTime.toEpochMilli();
-			List<String> streamData = ProductFullDocEventPullQuery.getProductFullDocEvents(windowStart, windowEnd);
+			List<String> streamData = ProductValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
 			missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
-			missingDeleteEvents = retrieveMissingProductEventsInEs(delProductsListFromSap, streamData);
+			missingDeleteEvents = retrieveDeletedProductEventsInEs(delProductsListFromSap, streamData);
 			dataIntegrityResult.setMissingProductEvents(missingProductEvents);
 			dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
+			dataIntegrityResult.setMissingDeleteProductEvents(missingDeleteEvents);
+			dataIntegrityResult.setMissingDeleteProductEventsCount(missingDeleteEvents.size());
 		}
 	}
 
@@ -388,5 +390,13 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		logger.debug("Missing Product Event Ids : " + missingProductEventsInEs);
 		return missingProductEventsInEs;
 	}
-}
 
+	private List<String> retrieveDeletedProductEventsInEs(List<String> delProductsListFromSap, List<String> streamData) {
+		List<String> missingDeleteProdEventsInEs = new ArrayList<>();
+		final List<String> distinctProductListFromSap = delProductsListFromSap.stream().distinct().collect(Collectors.toList());
+		distinctProductListFromSap.removeAll(streamData);
+		missingDeleteProdEventsInEs = distinctProductListFromSap;
+		logger.debug("Missing Product Event Ids : " + missingDeleteProdEventsInEs);
+		return missingDeleteProdEventsInEs;
+	}
+}
