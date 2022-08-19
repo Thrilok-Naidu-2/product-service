@@ -20,8 +20,9 @@ spring:
       database: regDB
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
-      dataExtractStatusCollectionName: DataExtractStatus
+      dataExtractStatusCollectionName: DexFunctionDataExtractStatus
       maxConnectionIdleTimeInMs: 1740000
+      auto-index-creation: true
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
