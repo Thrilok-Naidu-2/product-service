@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DuplicateKeyException;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -96,13 +97,25 @@ public class DataExtractStatusHelper {
 		if (dataExtractStatus == null) {
 			dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null, transactionId);
 		}
+		setExtractValues(dataExtractStatus, status, blobName, zippedBlobName, transactionId);
+
+		try {
+			dataExtractStatusRepository.save(dataExtractStatus);
+		} catch (DuplicateKeyException ex) {
+			dataExtractStatus = getDataExtractStatusByRequestUrl(extractName, urlCheck);
+			setExtractValues(dataExtractStatus, status, blobName, zippedBlobName, transactionId);
+			dataExtractStatusRepository.save(dataExtractStatus);
+		}
+
+		return dataExtractStatus;
+	}
+
+	private void setExtractValues(DataExtractStatus dataExtractStatus, ExtractStatus status, String blobName, String zippedBlobName, String transactionId) {
 		dataExtractStatus.setExtractStatus(status);
 		dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
 		dataExtractStatus.setBlobName(blobName);
 		dataExtractStatus.setZippedBlobName(zippedBlobName);
-		dataExtractStatusRepository.save(dataExtractStatus);
-
-		return dataExtractStatus;
+		dataExtractStatus.setTransactionId(transactionId);
 	}
 
 	private String getBlobName(String timestamp, String extractName, final String transactionId , final String extension) {

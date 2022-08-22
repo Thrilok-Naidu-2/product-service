@@ -16,8 +16,9 @@ spring:
       host: localhost:27017
       database: regDB
       collectionName: Product
-      dataExtractStatusCollectionName: DataExtractStatus
+      dataExtractStatusCollectionName: DexFunctionDataExtractStatus
       maxConnectionIdleTimeInMs: 1740000
+      auto-index-creation: true
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -68,7 +69,7 @@ eventhub:
 dataextract:
   kubernetes:
     podName: product-service-parallel-dataextract-supplychain
-    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.99
+    image:  ghcr.io/digitalinnovation/service-whisks/service-whisks-dataextractfunction:2.0.102
     service:  product-service
     namespace:  esi-dev
     configFileName: dev-esi-kubeconfig.yaml
