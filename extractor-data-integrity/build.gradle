@@ -39,6 +39,7 @@ dependencies {
         exclude group: 'org.slf4j', module: 'slf4j-log4j12' }
 
     testImplementation "org.springframework.kafka:spring-kafka-test"
+    integrationTestImplementation "com.marksandspencer:common-test-utils:2.0.2"
 
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 }
@@ -53,5 +54,9 @@ bootJar {
 }
 
 test {
+    useJUnitPlatform()
+}
+
+integrationTest {
     useJUnitPlatform()
 }

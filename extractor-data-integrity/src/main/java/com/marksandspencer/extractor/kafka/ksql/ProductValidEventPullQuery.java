@@ -17,15 +17,15 @@ public class ProductValidEventPullQuery {
     @Value("${ksqlDB.productFullDocumentEventStream}")
     private static String productFullDocumentEventStream;
 
-    public static final String PULL_QUERY_SQL_1 = "SELECT PRODUCTID FROM ";
+    public static final String PULL_QUERY_SQL_1 = "SELECT DATA->PRODUCTID, DATA->STATUS FROM ";
 
     public static final String PULL_QUERY_SQL_2 = " WHERE ROWTIME > ";
 
     public static final String PULL_QUERY_SQL_3 = " AND ROWTIME < ";
 
-    public static final String PULL_QUERY_SQL_VALID = "data->STATUS IN ('03' , '04' , '05', '06' , '07')" ;
+    public static final String PULL_QUERY_SQL_VALID = "DATA->STATUS IN ('03' , '04' , '05', '06' , '07')" ;
 
-    public static final String PULL_QUERY_SQL_DEL = "data->STATUS = '08'" ;
+    public static final String PULL_QUERY_SQL_DEL = "DATA->STATUS = '08'" ;
 
     public static final String PULL_QUERY_SQL_4 = ";";
 

@@ -85,14 +85,13 @@ public class DownstreamIntegrationTest {
     public void setUpData() throws ExecutionException, InterruptedException {
 
         List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put("productId", "000000060539106001").put("id","1"),
-                new KsqlObject().put("productId", "000000060539106002").put("id","2"),
-                new KsqlObject().put("productId", "000000060539106003").put("id","3"),
-                new KsqlObject().put("productId", "000000060539106004").put("id","4"),
-                new KsqlObject().put("productId", "000000060539106005").put("id","5"),
-                new KsqlObject().put("productId", "000000060539106006").put("id","6"),
-                new KsqlObject().put("productId", "000000060539106007").put("id","7"),
-                new KsqlObject().put("productId", "000000060539106008").put("id","8"));
+                new KsqlObject().put("PRODUCTID", "000000060539106001").put("STATUS","05"),
+                new KsqlObject().put("PRODUCTID", "000000060539106002").put("STATUS","05"),
+                new KsqlObject().put("PRODUCTID", "000000060539106003").put("STATUS","05"),
+                new KsqlObject().put("PRODUCTID", "000000060539106004").put("STATUS","05"),
+                new KsqlObject().put("PRODUCTID", "000000060539106005").put("STATUS","05"),
+                new KsqlObject().put("PRODUCTID", "000000060539106006").put("STATUS","05"),
+                new KsqlObject().put("PRODUCTID", "000000060539106007").put("STATUS","05"));
         insert(rows).join();
         Thread.sleep(5000);
     }

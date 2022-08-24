@@ -86,12 +86,16 @@
                                 <VARIANT>000000060539106007</VARIANT>
                                 <VAR_BSTAT>05</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000060539106008</VARIANT>
+                                <VAR_BSTAT>05</VAR_BSTAT>
+                            </Z1MD_ART_VARKEY>
                         </Z1MD_INTERFACEITEM>
-                        <Z1MD_ARTICLE_STATS SEGMENT="1">
-                            <GENERIC_ART_CNT>187</GENERIC_ART_CNT>
-                            <VAR_ARTCNT>2695</VAR_ARTCNT>
-                            <SINGLE_SS_ART_COUNT>28</SINGLE_SS_ART_COUNT>
-                        </Z1MD_ARTICLE_STATS>
+<!--                        <Z1MD_ARTICLE_STATS SEGMENT="1">-->
+<!--                            <GENERIC_ART_CNT>187</GENERIC_ART_CNT>-->
+<!--                            <VAR_ARTCNT>2695</VAR_ARTCNT>-->
+<!--                            <SINGLE_SS_ART_COUNT>28</SINGLE_SS_ART_COUNT>-->
+<!--                        </Z1MD_ARTICLE_STATS>-->
                     </Z1MD_INTERFACE>
                 </Z1MD_HEADER_FP>
             </IDOC>
