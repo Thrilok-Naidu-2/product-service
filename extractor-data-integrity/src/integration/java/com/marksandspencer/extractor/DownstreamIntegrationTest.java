@@ -5,12 +5,13 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import io.confluent.ksql.api.client.Client;
-import org.junit.jupiter.api.extension.ExtendWith;
-import io.confluent.ksql.api.client.KsqlObject;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.extension.ExtendWith;
+import io.confluent.ksql.api.client.KsqlObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -85,19 +86,19 @@ public class DownstreamIntegrationTest {
     public void setUpData() throws ExecutionException, InterruptedException {
 
         List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put("PRODUCTID", "000000060539106001").put("STATUS","05"),
-                new KsqlObject().put("PRODUCTID", "000000060539106002").put("STATUS","05"),
-                new KsqlObject().put("PRODUCTID", "000000060539106003").put("STATUS","05"),
-                new KsqlObject().put("PRODUCTID", "000000060539106004").put("STATUS","05"),
-                new KsqlObject().put("PRODUCTID", "000000060539106005").put("STATUS","05"),
-                new KsqlObject().put("PRODUCTID", "000000060539106006").put("STATUS","05"),
-                new KsqlObject().put("PRODUCTID", "000000060539106007").put("STATUS","05"));
-        insert(rows).join();
+                new KsqlObject().put("ID", "1").put("IDOC", "0000004235708632").put("PRODUCTID", "000000060539106001").put("STATUS", "05"),
+                new KsqlObject().put("ID", "2").put("IDOC", "0000004235708632").put("PRODUCTID", "000000060539106002").put("STATUS", "05"),
+                new KsqlObject().put("ID", "3").put("IDOC", "0000004235708632").put("PRODUCTID", "000000060539106003").put("STATUS", "05"),
+                new KsqlObject().put("ID", "4").put("IDOC", "0000004235708632").put("PRODUCTID", "000000060539106004").put("STATUS", "05"),
+                new KsqlObject().put("ID", "5").put("IDOC", "0000004235708632").put("PRODUCTID", "000000060539106005").put("STATUS", "05"),
+                new KsqlObject().put("ID", "6").put("IDOC", "0000004235708632").put("PRODUCTID", "000000060539106006").put("STATUS", "05"),
+                new KsqlObject().put("ID", "7").put("IDOC", "0000004235708632").put("PRODUCTID", "000000060539106007").put("STATUS", "05"));
+        insert(rows);
         Thread.sleep(5000);
     }
 
     @BeforeEach
-    public void setUp(){
+    public void setUp() {
         template = buildKafkaTemplate();
         template.setDefaultTopic(topic);
     }
@@ -107,24 +108,24 @@ public class DownstreamIntegrationTest {
     public void shouldTestNoMissingProductEvents() throws Exception {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MANIFEST);
-        dataIntegrityResults=dataIntegrityRepository.findAll();
-        assertEquals(0,dataIntegrityResults.get(0).getMissingProductEvents().size());
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        assertEquals(0, dataIntegrityResults.get(0).getMissingProductEventsCount());
     }
 
     @Test
     public void shouldTestMissingProductEvents() throws Exception {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MISSING_MANIFEST);
-        dataIntegrityResults=dataIntegrityRepository.findAll();
-        assertEquals(1,dataIntegrityResults.get(0).getMissingProductEvents().size());
-        assertEquals("000000060539106008",dataIntegrityResults.get(0).getMissingProductEvents().get(0));
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        assertEquals(0, dataIntegrityResults.get(0).getMissingProductEventsCount());
+        assertEquals("000000060539106008", dataIntegrityResults.get(0).getMissingProductEvents().get(0));
     }
 
     private void addManifestMessageToKafkaFromFile(final String fileName) throws InterruptedException {
         String fileContents = FileUtils.readFile(fileName);
         Instant currenttime = Instant.now();
-        Instant startTime = currenttime.minus(15, ChronoUnit.MINUTES);
-        Instant endTime = currenttime.plus(15, ChronoUnit.MINUTES);
+        Instant startTime = currenttime.minus(5, ChronoUnit.MINUTES);
+        Instant endTime = currenttime.plus(5, ChronoUnit.MINUTES);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss").withZone(ZoneId.ofOffset("UTC", ZoneOffset.UTC));
         fileContents = fileContents.replaceFirst("<STATIM>05.08.2022 05:00:14</STATIM>", "<STATIM>" + formatter.format(startTime) + "</STATIM>");
         fileContents = fileContents.replaceFirst("<ENDTIM>05.08.2022 07:00:13</ENDTIM>", "<ENDTIM>" + formatter.format(endTime) + "</ENDTIM>");
@@ -134,11 +135,17 @@ public class DownstreamIntegrationTest {
         listener.resetLatch();
     }
 
-    private CompletableFuture<Void> insert(Collection<KsqlObject> rows) {
-        return CompletableFuture.allOf(
+    private void insert(Collection<KsqlObject> rows) {
+        //List<KsqlObject> rows = PriceEventReconDataFactory.getStreamData();
+        CompletableFuture.allOf(
                 rows.stream()
-                        .map(row -> client.insertInto("PRODUCT_EVENTS", row))
+                        .map(row -> client.insertInto("PRODUCT_FULL_DOC_EVENTS_STREAM", row))
                         .toArray(CompletableFuture[]::new)
-        );
+        ).join();
+    }
+
+    @AfterEach
+    public void tearDownTestData() {
+        dataIntegrityRepository.deleteAll();
     }
 }

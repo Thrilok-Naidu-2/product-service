@@ -146,9 +146,8 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       username: esdevuser
-      database: dev-es-0001
+      database: dev-es-0001-test
       authentication-database: admin
-      productCollectionName: Product_11
       replicaset: dev-es-azure-eun-0001-shard-0
   kafka:
     bootstrap-servers: localhost:9092

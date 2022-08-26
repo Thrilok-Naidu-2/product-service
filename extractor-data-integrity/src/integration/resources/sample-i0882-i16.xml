@@ -86,6 +86,7 @@
                                 <VARIANT>000000060539106007</VARIANT>
                                 <VAR_BSTAT>05</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
+                        </Z1MD_INTERFACEITEM>
                     </Z1MD_INTERFACE>
                 </Z1MD_HEADER_FP>
             </IDOC>

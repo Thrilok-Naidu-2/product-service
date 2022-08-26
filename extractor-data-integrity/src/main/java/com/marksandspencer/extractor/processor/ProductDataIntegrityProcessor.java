@@ -37,9 +37,9 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 	@Autowired
 	DeletedProductRepository deletedProductRepository;
-
-	@Value("${product.dataintegrity.shouldEnableEventStreamRecon:false}")
-	public boolean shouldEnableEventStreamRecon;
+//
+//	@Value("${product.dataintegrity.shouldEnableEventStreamRecon:true}")
+//	public boolean shouldEnableEventStreamRecon;
 
 	public static String dateFormat = "yyyyMMddHHmmss";
 
@@ -198,17 +198,16 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		List<String> delProductsListFromSap = deletedArticleListFromSap.stream().map(object  -> Objects.toString(object, null)).collect(Collectors.toList());
 
-		if (shouldEnableEventStreamRecon) {
-			long windowStart = startTime.toEpochMilli();
-			long windowEnd = endTime.toEpochMilli();
-			List<String> streamData = ProductValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
-			missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
-			missingDeleteEvents = retrieveDeletedProductEventsInEs(delProductsListFromSap, streamData);
-			dataIntegrityResult.setMissingProductEvents(missingProductEvents);
-			dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
-			dataIntegrityResult.setMissingDeleteProductEvents(missingDeleteEvents);
-			dataIntegrityResult.setMissingDeleteProductEventsCount(missingDeleteEvents.size());
-		}
+		long windowStart = startTime.toEpochMilli();
+		long windowEnd = endTime.toEpochMilli();
+		List<String> streamData = ProductValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
+		missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
+		missingDeleteEvents = retrieveDeletedProductEventsInEs(delProductsListFromSap, streamData);
+		dataIntegrityResult.setMissingProductEvents(missingProductEvents);
+		dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
+		dataIntegrityResult.setMissingDeleteProductEvents(missingDeleteEvents);
+		dataIntegrityResult.setMissingDeleteProductEventsCount(missingDeleteEvents.size());
+
 	}
 
 	private static ArticleFromSap getArticles(I0882Message.MdInterfaceItem mdInterfaceItem) {
