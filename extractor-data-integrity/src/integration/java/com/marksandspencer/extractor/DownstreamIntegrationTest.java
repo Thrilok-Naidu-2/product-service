@@ -38,8 +38,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
@@ -137,10 +137,14 @@ public class DownstreamIntegrationTest {
 
     private void insert(Collection<KsqlObject> rows) {
         //List<KsqlObject> rows = PriceEventReconDataFactory.getStreamData();
+//        CompletableFuture.allOf(
+//                rows.stream()
+//                        .map(row -> client.insertInto("PRODUCT_FULL_DOC_EVENTS_STREAM", row))
+//                        .toArray(CompletableFuture[]::new)
+//        ).join();
         CompletableFuture.allOf(
                 rows.stream()
-                        .map(row -> client.insertInto("PRODUCT_FULL_DOC_EVENTS_STREAM", row))
-                        .toArray(CompletableFuture[]::new)
+                        .map(row -> client.insertInto("PRODUCT_FULL_DOC_EVENTS_STREAM", row)).toArray(CompletableFuture[]::new)
         ).join();
     }
 
