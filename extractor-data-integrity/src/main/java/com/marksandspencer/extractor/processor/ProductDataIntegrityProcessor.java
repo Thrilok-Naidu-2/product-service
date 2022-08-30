@@ -15,7 +15,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -40,6 +39,8 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 //
 //	@Value("${product.dataintegrity.shouldEnableEventStreamRecon:true}")
 //	public boolean shouldEnableEventStreamRecon;
+
+	ProductValidEventPullQuery productValidEventPullQuery;
 
 	public static String dateFormat = "yyyyMMddHHmmss";
 
@@ -200,7 +201,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		long windowStart = startTime.toEpochMilli();
 		long windowEnd = endTime.toEpochMilli();
-		List<String> streamData = ProductValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
+		List<String> streamData = productValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
 		missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
 		missingDeleteEvents = retrieveDeletedProductEventsInEs(delProductsListFromSap, streamData);
 		dataIntegrityResult.setMissingProductEvents(missingProductEvents);

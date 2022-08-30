@@ -2,6 +2,8 @@ package com.marksandspencer.extractor.kafka.ksql;
 
 import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.Row;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 
@@ -16,6 +18,8 @@ public class ProductValidEventPullQuery {
 
     @Value("${ksqlDB.productFullDocumentEventStream}")
     private String productFullDocumentEventStream;
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public  final String PULL_QUERY_SQL_1 = "SELECT PRODUCTID, STATUS FROM ";
 
@@ -43,9 +47,9 @@ public class ProductValidEventPullQuery {
             List<Row> streamData = client.executeQuery(pullQuerySql, properties).get();
             streamDataMap = streamData.stream().map(row -> row.asObject()).map(obj1 -> obj1.getString(PRODUCT_ID)).collect(Collectors.toList());
         } catch (ExecutionException | InterruptedException e) {
-            //logger.error("Event recon failed", e);
+            logger.error("Event recon failed", e);
         }
-        //logger.info("streamDataMap size:" + streamDataMap.size());
+        logger.info("streamDataMap size:" + streamDataMap.size());
         return streamDataMap;
     }
 
@@ -58,9 +62,9 @@ public class ProductValidEventPullQuery {
             List<Row> streamData = client.executeQuery(pullQuerySql, properties).get();
             streamDataMap = streamData.stream().map(row -> row.asObject()).map(obj1 -> obj1.getString(PRODUCT_ID)).collect(Collectors.toList());
         } catch (ExecutionException | InterruptedException e) {
-            //logger.error("Event recon failed", e);
+            logger.error("Event recon failed", e);
         }
-        //logger.info("streamDataMap size:" + streamDataMap.size());
+        logger.info("streamDataMap size:" + streamDataMap.size());
         return streamDataMap;
     }
 }
