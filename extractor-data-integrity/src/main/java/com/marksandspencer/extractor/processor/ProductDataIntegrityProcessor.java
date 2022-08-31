@@ -204,7 +204,8 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		long windowEnd = endTime.toEpochMilli();
 		List<String> streamData = productValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
 		missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
-		missingDeleteEvents = retrieveDeletedProductEventsInEs(delProductsListFromSap, streamData);
+		List<String> streamDelData = productValidEventPullQuery.getDeletedProductsEvents(windowStart, windowEnd);
+		missingDeleteEvents = retrieveDeletedProductEventsInEs(delProductsListFromSap, streamDelData);
 		dataIntegrityResult.setMissingProductEvents(missingProductEvents);
 		dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
 		dataIntegrityResult.setMissingDeleteProductEvents(missingDeleteEvents);

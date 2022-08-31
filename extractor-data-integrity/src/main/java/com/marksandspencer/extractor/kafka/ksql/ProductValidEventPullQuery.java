@@ -42,7 +42,7 @@ public class ProductValidEventPullQuery {
 
     public List<String> getValidProductsEvents(long startTime, long endTime) {
         String pullQuerySql = new StringBuilder(pullQuerySql1).append(productFullDocumentEventStream).append(pullQuerySql2).append(startTime)
-                .append(pullQuerySql3).append(endTime).append(" WHERE ").append(pullQuerySqlValid).append(pullQuerySql4).toString();
+                .append(pullQuerySql3).append(endTime).append(pullQuerySqlValid).append(pullQuerySql4).toString();
         List<String> streamDataMap = new ArrayList<>();
         try {
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
