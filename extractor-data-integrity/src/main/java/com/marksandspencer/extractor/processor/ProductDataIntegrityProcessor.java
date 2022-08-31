@@ -40,7 +40,8 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 //	@Value("${product.dataintegrity.shouldEnableEventStreamRecon:true}")
 //	public boolean shouldEnableEventStreamRecon;
 
-	ProductValidEventPullQuery productValidEventPullQuery;
+	@Autowired
+	private ProductValidEventPullQuery productValidEventPullQuery;
 
 	public static String dateFormat = "yyyyMMddHHmmss";
 
