@@ -112,8 +112,8 @@ public class DownstreamIntegrationTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-       // assertEquals(1, dataIntegrityResults.get(0).getMissingProductEventsCount());
-        assertEquals("000000021124274002", dataIntegrityResults.get(0).getMissingProductEvents());
+        assertEquals(1, dataIntegrityResults.get(0).getMissingProductEventsCount());
+        assertEquals("000000021124274003", dataIntegrityResults.get(0).getMissingProductEvents());
     }
 
     private void addManifestMessageToKafkaFromFile(final String fileName) throws InterruptedException {
