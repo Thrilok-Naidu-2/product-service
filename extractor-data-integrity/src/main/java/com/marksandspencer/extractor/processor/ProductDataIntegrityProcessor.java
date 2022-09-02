@@ -83,6 +83,8 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getArticles).collect(Collectors.toList());
 
+		//List<String> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(item-> item.getArticleNumber()).collect(Collectors.toList());
+
 		reconcileIDocDetails(mdInterface, iDocsListFromMongo, iDocsListFromSap, fullArticleListFromSap, dataIntegrityResult);
 		reconcileSingleOrSalesSetArticles(singleOrSSarticleListFromSap, singleOrSalesSetArticleListFromMongo, dataIntegrityResult, getFullSingleOrSSArticleFromSap(mdInterface));
 		reconcileVariantArticles(variantArticleListFromSap, varArticleListFromMongo, dataIntegrityResult, getFullVariantArticleFromSap(mdInterface));
@@ -191,12 +193,14 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	private void reconcileEventsDetails(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 		List<String> missingProductEvents = new ArrayList<>();
 		List<String> missingDeleteEvents = new ArrayList<>();
-		List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getSapArticles).collect(Collectors.toList());
+		//List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getSapArticles).collect(Collectors.toList());
+		final List<String> productsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getArticleNumber()).distinct().collect(Collectors.toList());
+
 		//checks for articles with valid status
 
 		List<ArticleFromSap> deletedArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getDeletedSapArticles).collect(Collectors.toList());
 
-		List<String> productsListFromSap = fullArticleListFromSap.stream().map(object  -> Objects.toString(object, null)).collect(Collectors.toList());
+		//List<String> productsListFromSap = fullArticleListFromSap.stream().map(object  -> Objects.toString(object, null)).collect(Collectors.toList());
 
 		List<String> delProductsListFromSap = deletedArticleListFromSap.stream().map(object  -> Objects.toString(object, null)).collect(Collectors.toList());
 
@@ -387,6 +391,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	private List<String> retrieveMissingProductEventsInEs(List<String> productsListFromSap, List<String> streamData) {
 		List<String> missingProductEventsInEs = new ArrayList<>();
 		final List<String> distinctProductListFromSap = productsListFromSap.stream().distinct().collect(Collectors.toList());
+
 		distinctProductListFromSap.removeAll(streamData);
 		missingProductEventsInEs = distinctProductListFromSap;
 		logger.debug("Missing Product Event Ids : " + missingProductEventsInEs);

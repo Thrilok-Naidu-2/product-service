@@ -47,9 +47,9 @@ public class ProductValidEventPullQuery {
         try {
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
             List<Row> streamData = client.executeQuery(pullQuerySql, properties).get();
-            logger.info("Raw stream data: " +streamData.toString());
+            logger.info("Raw stream data: " + streamData.toString());
             streamDataMap = streamData.stream().map(row -> row.asObject()).map(obj1 -> obj1.getString(productId)).collect(Collectors.toList());
-            logger.info("Raw stream data map: " +streamData.toString());
+            logger.info("Raw stream data map: " + streamData.toString());
         } catch (ExecutionException | InterruptedException e) {
             logger.error("Event recon failed", e);
         }
