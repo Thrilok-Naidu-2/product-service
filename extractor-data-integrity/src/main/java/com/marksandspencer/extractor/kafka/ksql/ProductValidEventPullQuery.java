@@ -31,7 +31,7 @@ public class ProductValidEventPullQuery {
 
     public  final String pullQuerySqlValid = " AND STATUS IN ('03' , '04' , '05', '06' , '07') " ;
 
-    public  final String pullQuerySqlDel = "STATUS = '08' " ;
+    public  final String pullQuerySqlDel = " AND STATUS = '08' " ;
 
     public  final String pullQuerySql4 = ";";
 
@@ -53,7 +53,7 @@ public class ProductValidEventPullQuery {
         } catch (ExecutionException | InterruptedException e) {
             logger.error("Event recon failed", e);
         }
-        logger.info("streamDataMap size:" + streamDataMap.size());
+        logger.info("Deleted streamDataMap size:" + streamDataMap.size());
         return streamDataMap;
     }
 
@@ -68,7 +68,7 @@ public class ProductValidEventPullQuery {
         } catch (ExecutionException | InterruptedException e) {
             logger.error("Event recon failed", e);
         }
-        logger.info("streamDataMap size:" + streamDataMap.size());
+        logger.info("Deleted streamDataMap size:" + streamDataMap.size());
         return streamDataMap;
     }
 }

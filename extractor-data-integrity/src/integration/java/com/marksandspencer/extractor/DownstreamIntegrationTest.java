@@ -12,6 +12,8 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import io.confluent.ksql.api.client.KsqlObject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -30,10 +32,7 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.util.List;
-import java.util.Map;
-import java.util.Arrays;
-import java.util.Collection;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -49,6 +48,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class DownstreamIntegrationTest {
 
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Value("${kafka.topic}")
     private String topic;
@@ -104,7 +104,8 @@ public class DownstreamIntegrationTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        assertEquals(0, dataIntegrityResults.get(0).getMissingProductEventsCount());
+        logger.info("Data integrity result is :  " + dataIntegrityResults.get(0).getMissingProductEvents().toString());
+        assertEquals(0, dataIntegrityResults.get(0).getMissingProductEvents().size());
     }
 
     @Test
@@ -112,8 +113,11 @@ public class DownstreamIntegrationTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
+        logger.info("Data integrity result is :  " + dataIntegrityResults.get(0).getMissingProductEvents().toString());
         assertEquals(1, dataIntegrityResults.get(0).getMissingProductEventsCount());
-        assertEquals("000000021124274003", dataIntegrityResults.get(0).getMissingProductEvents());
+        List<String> resultArray = new ArrayList<>();
+        resultArray.add("000000021124274002");
+        assertEquals(resultArray, (dataIntegrityResults.get(0).getMissingProductEvents()));
     }
 
     private void addManifestMessageToKafkaFromFile(final String fileName) throws InterruptedException {
