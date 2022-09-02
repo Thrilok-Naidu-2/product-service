@@ -23,7 +23,7 @@ public class ProductValidEventPullQuery {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public  final String pullQuerySql1 = "SELECT PRODUCTID, STATUS FROM ";
+    public  final String pullQuerySql1 = "SELECT PRODUCTID FROM ";
 
     public  final String pullQuerySql2 = " WHERE ROWTIME > ";
 

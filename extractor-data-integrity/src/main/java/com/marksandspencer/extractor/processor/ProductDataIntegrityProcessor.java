@@ -195,7 +195,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> missingDeleteEvents = new ArrayList<>();
 		//List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getSapArticles).collect(Collectors.toList());
 		final List<String> productsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getArticleNumber()).distinct().collect(Collectors.toList());
-
+		logger.info("productsListFromSap -should have product id : " + productsListFromSap);
 		//checks for articles with valid status
 
 		List<ArticleFromSap> deletedArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductDataIntegrityProcessor::getDeletedSapArticles).collect(Collectors.toList());
