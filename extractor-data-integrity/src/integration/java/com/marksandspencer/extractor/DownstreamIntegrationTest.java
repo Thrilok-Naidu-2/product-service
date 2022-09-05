@@ -73,6 +73,11 @@ public class DownstreamIntegrationTest {
 
     private static final String PRODUCT_EVENTS_MISSING_MANIFEST = "sample-i0882-i16_missing.xml";
 
+    private static final String PRODUCT_DELETE_EVENTS_MANIFEST = "sample-i0882-i16_delete.xml";
+
+    private static final String PRODUCT_DELETE_EVENTS_MISS_MANIFEST = "sample-i0882-i16_delete_missing.xml";
+
+
     @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
 
@@ -87,7 +92,9 @@ public class DownstreamIntegrationTest {
 
         List<KsqlObject> rows = Arrays.asList(
                 new KsqlObject().put("ID", "1").put("IDOC", "0000004278072246").put("PRODUCTID", "000000021124272001").put("STATUS", "05"),
-                new KsqlObject().put("ID", "2").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274001").put("STATUS", "05"));
+                new KsqlObject().put("ID", "2").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274001").put("STATUS", "05"),
+                new KsqlObject().put("ID", "3").put("IDOC", "0000004278072246").put("PRODUCTID", "000000021124272005").put("STATUS", "08"),
+                new KsqlObject().put("ID", "4").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274006").put("STATUS", "08"));
         insert(rows);
         Thread.sleep(5000);
     }
@@ -105,7 +112,7 @@ public class DownstreamIntegrationTest {
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
         logger.info("Data integrity result is :  " + dataIntegrityResults.get(0).getMissingProductEvents().toString());
-        assertEquals(0, dataIntegrityResults.get(0).getMissingProductEvents().size());
+        assertEquals(0, dataIntegrityResults.get(0).getMissingProductEventsCount()); //().size());
     }
 
     @Test
@@ -114,17 +121,35 @@ public class DownstreamIntegrationTest {
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
         logger.info("Data integrity result is :  " + dataIntegrityResults.get(0).getMissingProductEvents().toString());
-        assertEquals(1, dataIntegrityResults.get(0).getMissingProductEventsCount());
+        assertEquals(1, dataIntegrityResults.get(0).getMissingProductEvents().size());
         List<String> resultArray = new ArrayList<>();
         resultArray.add("000000021124274002");
         assertEquals(resultArray, (dataIntegrityResults.get(0).getMissingProductEvents()));
     }
 
+    @Test
+    public void shouldTestNoMissingDeleteEvents() throws Exception {
+        Thread.sleep(5000);
+        addManifestMessageToKafkaFromFile(PRODUCT_DELETE_EVENTS_MANIFEST);
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        logger.info("Data integrity result for delete is :  " + dataIntegrityResults.get(0).getMissingDeleteProductEvents().toString());
+        assertEquals(0, dataIntegrityResults.get(0).getMissingDeleteProductEvents().size());
+    }
+
+    @Test
+    public void shouldTestMissingDeleteEvents() throws Exception {
+        Thread.sleep(5000);
+        addManifestMessageToKafkaFromFile(PRODUCT_DELETE_EVENTS_MISS_MANIFEST);
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        logger.info("Data integrity result for delete is :  " + dataIntegrityResults.get(0).getMissingDeleteProductEvents().toString());
+        assertEquals(1, dataIntegrityResults.get(0).getMissingDeleteProductEvents().size());
+    }
+
     private void addManifestMessageToKafkaFromFile(final String fileName) throws InterruptedException {
         String fileContents = FileUtils.readFile(fileName);
         Instant currenttime = Instant.now();
-        Instant startTime = currenttime.minus(5, ChronoUnit.MINUTES);
-        Instant endTime = currenttime.plus(5, ChronoUnit.MINUTES);
+        Instant startTime = currenttime.minus(2, ChronoUnit.MINUTES);
+        Instant endTime = currenttime.plus(2, ChronoUnit.MINUTES);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss").withZone(ZoneId.ofOffset("UTC", ZoneOffset.UTC));
         fileContents = fileContents.replaceFirst("<STATIM>29.08.2022 00:00:12</STATIM>", "<STATIM>" + formatter.format(startTime) + "</STATIM>");
         fileContents = fileContents.replaceFirst("<ENDTIM>29.08.2022 01:00:14</ENDTIM>", "<ENDTIM>" + formatter.format(endTime) + "</ENDTIM>");

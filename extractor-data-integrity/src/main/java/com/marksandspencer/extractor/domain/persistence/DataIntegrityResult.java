@@ -243,7 +243,7 @@ public class DataIntegrityResult {
 		return missingProductEventsCount;
 	}
 
-	public void setMissingProductEventsCount(int missingProductEvents) {
+	public void setMissingProductEventsCount(int missingProductEventsCount) {
 		this.missingProductEventsCount = missingProductEventsCount;
 	}
 
@@ -252,7 +252,7 @@ public class DataIntegrityResult {
 	}
 
 	public void setMissingDeleteProductEvents(List<String> missingDeleteEvents) {
-		this.missingProductEvents = missingProductEvents;
+		this.missingDeleteEvents = missingDeleteEvents;
 	}
 
 	public int getMissingDeleteProductEventsCount() {
@@ -260,7 +260,7 @@ public class DataIntegrityResult {
 	}
 
 	public void setMissingDeleteProductEventsCount(int missingDeleteProductEventsCount) {
-		this.missingProductEventsCount = missingDeleteProductEventsCount;
+		this.missingDeleteProductEventsCount = missingDeleteProductEventsCount;
 	}
 
 	@Override
