@@ -68,6 +68,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		final List<String> singleOrSSarticleListFromSap = retrieveSingleOrSSarticleIdsFromSap(mdInterface);
 
+
 		final List<String> variantArticleListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
 
 		List<String> fullArticleList = new ArrayList<>(singleOrSSarticleListFromSap);
@@ -192,12 +193,15 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> missingProductEvents = new ArrayList<>();
 		List<String> missingDeleteEvents = new ArrayList<>();
 
-		final List<String> productsListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
+		List<String> productsListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
+		final List<String> singleProductsListFromSap = retrieveSingleOrSSarticleIdsFromSap(mdInterface);
+
+		productsListFromSap.addAll(singleProductsListFromSap);
 
 		logger.info("productsListFromSap -should have product id : " + productsListFromSap);
 		//checks for articles with valid status
 
-		List<String> deletedArticleListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
+		List<String> deletedArticleListFromSap = retrieveDeletedArticleIdsFromSap(mdInterface);
 
 		List<String> delProductsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getVendorId()).distinct().collect(Collectors.toList());
 
@@ -324,6 +328,14 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	private List<String> retrieveSingleOrSSarticleIdsFromMongo(List<Product> productList) {
 		return productList.stream().filter(product -> isProductCategorySingleOrSalesSetAndValidToProcess(product))
 				.map(item -> item.getProductId())
+				.distinct()
+				.collect(Collectors.toList());
+	}
+
+	private List<String> retrieveDeletedArticleIdsFromSap(final I0882Message.MdInterface mdInterface) {
+		return mdInterface.getMdInterfaceItems().stream().filter(ParserUtils.isItemGenericArticle().negate())
+				.filter(mdInterfaceItem -> DELETE_STATUS_CODE.contains(mdInterfaceItem.getCreationStatus()))
+				.map(item -> item.getArticleNumber())
 				.distinct()
 				.collect(Collectors.toList());
 	}
