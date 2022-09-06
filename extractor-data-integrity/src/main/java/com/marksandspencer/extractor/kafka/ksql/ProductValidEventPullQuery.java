@@ -65,7 +65,7 @@ public class ProductValidEventPullQuery {
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
             List<Row> streamData = client.executeQuery(pullQuerySql, properties).get();
             streamDataMap = streamData.stream().map(row -> row.asObject()).map(obj1 -> obj1.getString(productId)).collect(Collectors.toList());
-        } catch (ExecutionException | InterruptedException e) {
+        } catch (Exception e) {
             logger.error("Event recon failed", e);
         }
         logger.info("Deleted streamDataMap size:" + streamDataMap.size());

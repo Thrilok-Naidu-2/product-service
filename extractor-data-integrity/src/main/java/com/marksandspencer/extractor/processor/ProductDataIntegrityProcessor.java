@@ -15,6 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -37,8 +38,8 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	@Autowired
 	DeletedProductRepository deletedProductRepository;
 
-//	@Value("${product.dataintegrity.shouldEnableEventStreamRecon:true}")
-//	public boolean shouldEnableEventStreamRecon;
+	@Value("${product.dataintegrity.shouldEnableEventStreamRecon:true}")
+	public boolean shouldEnableEventStreamRecon;
 
 	@Autowired
 	private ProductValidEventPullQuery productValidEventPullQuery;
@@ -195,14 +196,14 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		final List<String> singleProductsListFromSap = retrieveSingleOrSSarticleIdsFromSap(mdInterface);
 		productsListFromSap.addAll(singleProductsListFromSap);
 
-		logger.info("productsListFromSap -should have product id : " + productsListFromSap);
+		logger.info("productsListFromSap - should have product id : " + productsListFromSap);
 		//checks for articles with valid status
 
 		List<String> deletedArticleListFromSap = retrieveVarDelArticleIdsFromSap(mdInterface);
 		List<String> singleDelProductsListFromSap = retrieveSingleDelArticleIdsFromSap(mdInterface);
 		deletedArticleListFromSap.addAll(singleDelProductsListFromSap);
 
-		logger.info("Delete records from SAP : " +deletedArticleListFromSap);
+		logger.info("Delete records from SAP : " + deletedArticleListFromSap);
 		long windowStart = startTime.toEpochMilli();
 		long windowEnd = endTime.toEpochMilli();
 		List<String> streamData = productValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
@@ -210,7 +211,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> streamDelData = productValidEventPullQuery.getDeletedProductsEvents(windowStart, windowEnd);
 		missingDeleteEvents = retrieveDeletedProductEventsInEs(deletedArticleListFromSap, streamDelData);
 
-		logger.info("Returned value of missing delete event ids : " +missingDeleteEvents);
+		logger.info("Returned value of missing delete event ids : " + missingDeleteEvents);
 		dataIntegrityResult.setMissingProductEvents(missingProductEvents);
 		dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
 		dataIntegrityResult.setMissingDeleteProductEvents(missingDeleteEvents);
@@ -376,7 +377,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> missingProductEventsInEs = new ArrayList<>();
 		final List<String> distinctProductListFromSap = productsListFromSap.stream().distinct().collect(Collectors.toList());
 		logger.info( "distinctProductListFromSap in processor is " + distinctProductListFromSap);
-		logger.info(" streamData in processor is " +streamData );
+		logger.info(" streamData in processor is " + streamData );
 		distinctProductListFromSap.removeAll(streamData);
 		missingProductEventsInEs = distinctProductListFromSap;
 		logger.info("Missing Product Event Ids : " + missingProductEventsInEs);
@@ -386,7 +387,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	private List<String> retrieveDeletedProductEventsInEs(List<String> delProductsListFromSap, List<String> streamDelData) {
 		List<String> missingDeleteProdEventsInEs = new ArrayList<>();
 		final List<String> distinctDelProductListFromSap = delProductsListFromSap.stream().distinct().collect(Collectors.toList());
-		logger.info(" Delete records from SAP is " +distinctDelProductListFromSap );
+		logger.info(" Delete records from SAP is " + distinctDelProductListFromSap );
 		logger.info("Delete Stream Data : " + streamDelData);
 		distinctDelProductListFromSap.removeAll(streamDelData);
 		missingDeleteProdEventsInEs = distinctDelProductListFromSap;
