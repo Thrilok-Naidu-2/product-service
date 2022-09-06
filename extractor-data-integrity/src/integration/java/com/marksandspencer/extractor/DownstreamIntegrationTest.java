@@ -113,7 +113,7 @@ public class DownstreamIntegrationTest {
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
         logger.info("Data integrity result is :  " + dataIntegrityResults.get(0).getMissingProductEvents().toString());
-        assertEquals(0, dataIntegrityResults.get(0).getMissingProductEventsCount()); //().size());
+        assertEquals(0, dataIntegrityResults.get(0).getMissingProductEventsCount());
     }
 
     @Test
