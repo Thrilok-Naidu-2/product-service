@@ -189,33 +189,35 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	}
 
 	private void reconcileEventsDetails(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
-		List<String> missingProductEvents = new ArrayList<>();
-		List<String> missingDeleteEvents = new ArrayList<>();
+		if (shouldEnableEventStreamRecon) {
+			List<String> missingProductEvents = new ArrayList<>();
+			List<String> missingDeleteEvents = new ArrayList<>();
 
-		List<String> productsListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
-		final List<String> singleProductsListFromSap = retrieveSingleOrSSarticleIdsFromSap(mdInterface);
-		productsListFromSap.addAll(singleProductsListFromSap);
+			List<String> productsListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
+			final List<String> singleProductsListFromSap = retrieveSingleOrSSarticleIdsFromSap(mdInterface);
+			productsListFromSap.addAll(singleProductsListFromSap);
 
-		logger.debug("productsListFromSap - should have product id : " + productsListFromSap);
-		//checks for articles with valid status
+			logger.debug("productsListFromSap - should have product id : " + productsListFromSap);
+			//checks for articles with valid status
 
-		List<String> deletedArticleListFromSap = retrieveVarDelArticleIdsFromSap(mdInterface);
-		List<String> singleDelProductsListFromSap = retrieveSingleDelArticleIdsFromSap(mdInterface);
-		deletedArticleListFromSap.addAll(singleDelProductsListFromSap);
+			List<String> deletedArticleListFromSap = retrieveVarDelArticleIdsFromSap(mdInterface);
+			List<String> singleDelProductsListFromSap = retrieveSingleDelArticleIdsFromSap(mdInterface);
+			deletedArticleListFromSap.addAll(singleDelProductsListFromSap);
 
-		logger.debug("Delete records from SAP : " + deletedArticleListFromSap);
-		long windowStart = startTime.toEpochMilli();
-		long windowEnd = endTime.toEpochMilli();
-		List<String> streamData = productValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
-		missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
-		List<String> streamDelData = productValidEventPullQuery.getDeletedProductsEvents(windowStart, windowEnd);
-		missingDeleteEvents = retrieveDeletedProductEventsInEs(deletedArticleListFromSap, streamDelData);
+			logger.debug("Delete records from SAP : " + deletedArticleListFromSap);
+			long windowStart = startTime.toEpochMilli();
+			long windowEnd = endTime.toEpochMilli();
+			List<String> streamData = productValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
+			missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
+			List<String> streamDelData = productValidEventPullQuery.getDeletedProductsEvents(windowStart, windowEnd);
+			missingDeleteEvents = retrieveDeletedProductEventsInEs(deletedArticleListFromSap, streamDelData);
 
-		logger.debug("Returned value of missing delete event ids : " + missingDeleteEvents);
-		dataIntegrityResult.setMissingProductEvents(missingProductEvents);
-		dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
-		dataIntegrityResult.setMissingDeleteProductEvents(missingDeleteEvents);
-		dataIntegrityResult.setMissingDeleteProductEventsCount(missingDeleteEvents.size());
+			logger.debug("Returned value of missing delete event ids : " + missingDeleteEvents);
+			dataIntegrityResult.setMissingProductEvents(missingProductEvents);
+			dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
+			dataIntegrityResult.setMissingDeleteProductEvents(missingDeleteEvents);
+			dataIntegrityResult.setMissingDeleteProductEventsCount(missingDeleteEvents.size());
+		}
 	}
 
 	private static ArticleFromSap getArticles(I0882Message.MdInterfaceItem mdInterfaceItem) {
