@@ -196,14 +196,14 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		final List<String> singleProductsListFromSap = retrieveSingleOrSSarticleIdsFromSap(mdInterface);
 		productsListFromSap.addAll(singleProductsListFromSap);
 
-		logger.info("productsListFromSap - should have product id : " + productsListFromSap);
+		logger.debug("productsListFromSap - should have product id : " + productsListFromSap);
 		//checks for articles with valid status
 
 		List<String> deletedArticleListFromSap = retrieveVarDelArticleIdsFromSap(mdInterface);
 		List<String> singleDelProductsListFromSap = retrieveSingleDelArticleIdsFromSap(mdInterface);
 		deletedArticleListFromSap.addAll(singleDelProductsListFromSap);
 
-		logger.info("Delete records from SAP : " + deletedArticleListFromSap);
+		logger.debug("Delete records from SAP : " + deletedArticleListFromSap);
 		long windowStart = startTime.toEpochMilli();
 		long windowEnd = endTime.toEpochMilli();
 		List<String> streamData = productValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
@@ -211,7 +211,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		List<String> streamDelData = productValidEventPullQuery.getDeletedProductsEvents(windowStart, windowEnd);
 		missingDeleteEvents = retrieveDeletedProductEventsInEs(deletedArticleListFromSap, streamDelData);
 
-		logger.info("Returned value of missing delete event ids : " + missingDeleteEvents);
+		logger.debug("Returned value of missing delete event ids : " + missingDeleteEvents);
 		dataIntegrityResult.setMissingProductEvents(missingProductEvents);
 		dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
 		dataIntegrityResult.setMissingDeleteProductEvents(missingDeleteEvents);
@@ -376,22 +376,21 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	private List<String> retrieveMissingProductEventsInEs(List<String> productsListFromSap, List<String> streamData) {
 		List<String> missingProductEventsInEs = new ArrayList<>();
 		final List<String> distinctProductListFromSap = productsListFromSap.stream().distinct().collect(Collectors.toList());
-		logger.info( "distinctProductListFromSap in processor is " + distinctProductListFromSap);
-		logger.info(" streamData in processor is " + streamData );
+		logger.debug( "distinctProductListFromSap in processor is " + distinctProductListFromSap);
+		logger.debug(" streamData in processor is " + streamData );
 		distinctProductListFromSap.removeAll(streamData);
 		missingProductEventsInEs = distinctProductListFromSap;
-		logger.info("Missing Product Event Ids : " + missingProductEventsInEs);
+		logger.debug("Missing Product Event Ids : " + missingProductEventsInEs);
 		return missingProductEventsInEs;
 	}
 
 	private List<String> retrieveDeletedProductEventsInEs(List<String> delProductsListFromSap, List<String> streamDelData) {
 		List<String> missingDeleteProdEventsInEs = new ArrayList<>();
 		final List<String> distinctDelProductListFromSap = delProductsListFromSap.stream().distinct().collect(Collectors.toList());
-		logger.info(" Delete records from SAP is " + distinctDelProductListFromSap );
-		logger.info("Delete Stream Data : " + streamDelData);
+		logger.debug(" Delete records from SAP is " + distinctDelProductListFromSap );
+		logger.debug("Delete Stream Data : " + streamDelData);
 		distinctDelProductListFromSap.removeAll(streamDelData);
 		missingDeleteProdEventsInEs = distinctDelProductListFromSap;
-		logger.info("Missing Deleted Product Event Ids : " + missingDeleteProdEventsInEs);
 		return missingDeleteProdEventsInEs;
 	}
 }
