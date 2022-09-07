@@ -41,6 +41,7 @@ public class DataIntegrityHandler {
 
 	private void processDataIntegrityResult(final DataIntegrityResult result) {
 		try {
+			//Add warn log before saving to list missing events in logs - alerts are set based on it
 			dataIntegrityRepository.save(result);
 			logger.info("Successfully saved record");
 		} catch (Exception e) {

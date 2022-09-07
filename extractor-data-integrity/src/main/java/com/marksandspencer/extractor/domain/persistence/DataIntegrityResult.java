@@ -71,6 +71,18 @@ public class DataIntegrityResult {
 	private List<DeletedProduct> deletedVarArticles;
 
 	@JsonProperty
+	private List<String> missingProductEvents;
+
+	@JsonProperty
+	private int missingProductEventsCount;
+
+	@JsonProperty
+	private List<String> missingDeleteEvents;
+
+	@JsonProperty
+	private int missingDeleteProductEventsCount;
+
+	@JsonProperty
 	@Indexed(name = "lastUpdated_1", background = true)
 	@LastModifiedDate
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -219,6 +231,38 @@ public class DataIntegrityResult {
 		this.varArticleCountInSap = varArticleCountInSap;
 	}
 
+	public List<String> getMissingProductEvents() {
+		return missingProductEvents;
+	}
+
+	public void setMissingProductEvents(List<String> missingProductEvents) {
+		this.missingProductEvents = missingProductEvents;
+	}
+
+	public int getMissingProductEventsCount() {
+		return missingProductEventsCount;
+	}
+
+	public void setMissingProductEventsCount(int missingProductEventsCount) {
+		this.missingProductEventsCount = missingProductEventsCount;
+	}
+
+	public List<String> getMissingDeleteProductEvents() {
+		return missingDeleteEvents;
+	}
+
+	public void setMissingDeleteProductEvents(List<String> missingDeleteEvents) {
+		this.missingDeleteEvents = missingDeleteEvents;
+	}
+
+	public int getMissingDeleteProductEventsCount() {
+		return missingDeleteProductEventsCount;
+	}
+
+	public void setMissingDeleteProductEventsCount(int missingDeleteProductEventsCount) {
+		this.missingDeleteProductEventsCount = missingDeleteProductEventsCount;
+	}
+
 	@Override
 	public String toString() {
 		return "DataIntegrityResult{"
@@ -232,6 +276,10 @@ public class DataIntegrityResult {
 				+ ", singleOrSSArticleCountInSap='" + singleOrSSArticleCountInSap + '\''
 				+ ", iDocCountInMongo='" + iDocCountInMongo + '\''
 				+ ", iDocCountInSap='" + iDocCountInSap + '\''
+				+ ", missingEvents='" + missingProductEvents + '\''
+				+ ", missingEventsCount='" + missingProductEventsCount + '\''
+				+ ", missingDeletedEvents=' " + missingDeleteEvents + '\''
+				+ ", missingDeletedEventsCount=' " + missingDeleteProductEventsCount + '\''
 				+ ", additionalIDocsInSap=" + additionalIDocsInSap
 				+ ", additionalVarArticlesInSap=" + additionalVarArticlesInSap
 				+ ", deletedSingleOrSSArticles=" + deletedSingleOrSSArticles
@@ -264,6 +312,7 @@ public class DataIntegrityResult {
 		public void setStatus(String status) {
 			this.status = status;
 		}
+
 
 		@Override
 		public String toString() {
