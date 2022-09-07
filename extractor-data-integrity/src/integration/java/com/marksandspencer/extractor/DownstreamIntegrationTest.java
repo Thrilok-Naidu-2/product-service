@@ -34,7 +34,6 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -88,7 +87,7 @@ public class DownstreamIntegrationTest {
     }
 
     @BeforeAll
-    public void setUpData() throws ExecutionException, InterruptedException {
+    public void setUpData() throws Exception {
 
         List<KsqlObject> rows = Arrays.asList(
                 new KsqlObject().put("ID", "1").put("IDOC", "0000004278072246").put("PRODUCTID", "000000021124272001").put("STATUS", "05"),
@@ -146,7 +145,7 @@ public class DownstreamIntegrationTest {
         assertEquals(1, dataIntegrityResults.get(0).getMissingDeleteProductEvents().size());
     }
 
-    private void addManifestMessageToKafkaFromFile(final String fileName) throws InterruptedException {
+    private void addManifestMessageToKafkaFromFile(final String fileName) throws Exception {
         String fileContents = FileUtils.readFile(fileName);
         Instant currenttime = Instant.now();
         Instant startTime = currenttime.minus(2, ChronoUnit.MINUTES);

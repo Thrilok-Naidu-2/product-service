@@ -60,7 +60,7 @@ ksqlDB:
   port: 443
   executeQuery:
     maxResultRows: 1000000
-  productFullDocumentEventStream: PRODUCT_EVENTS
+  productFullDocumentEventStream: PRODUCT_FULL_DOC_EVENTS_STREAM
 
 server:
   port: 8080

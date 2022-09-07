@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.Collections;
-import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
 @Component
@@ -50,7 +49,7 @@ public class ProductValidEventPullQuery {
             logger.info("Raw stream data: " + streamData.toString());
             streamDataMap = streamData.stream().map(row -> row.asObject()).map(obj1 -> obj1.getString(productId)).collect(Collectors.toList());
             logger.info("Raw stream data map: " + streamData.toString());
-        } catch (ExecutionException | InterruptedException e) {
+        } catch (Exception e) {
             logger.error("Event recon failed", e);
         }
         logger.info("Deleted streamDataMap size:" + streamDataMap.size());
