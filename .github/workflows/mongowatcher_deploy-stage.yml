@@ -10,7 +10,7 @@ on:
 env:
   SERVICE_NAME: product
   SERVICE_TYPE: mongowatcher
-  APP_NAME: mongowatcher
+  APP_NAME: mongowatcher-stage
   APP_TYPE: mongowatcher
   NEWRELIC_APP_NAME: product-service-mongowatcher-n-stage
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_MONGOWATCHER}}
