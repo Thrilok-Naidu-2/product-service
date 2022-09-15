@@ -107,9 +107,10 @@ public class I0882Parser {
 				if (!CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap()) || !CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalVarArticlesInSap())) {
 					logger.warn("Missing IDocs : {}", dataIntegrityResult.getSourceTransactionId());
 				}
+			} else {
+				//do not save if interfacetype is not I0016
+				logger.warn("Ignoring message as interface type is not valid for product {} ", mdInterface.getInterfaceName());
 			}
-			//do not save if interfacetype is not I0016
-			logger.warn("Ignoring message as interface type is not valid for product {} ", mdInterface.getInterfaceName());
 		} catch (Exception e) {
 			logger.error("Exception occured while processing Idoc " + sourceTransactionId + e);
 			throw e;
