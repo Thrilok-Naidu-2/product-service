@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.kafka.ksql;
 
+import com.marksandspencer.extractor.domain.persistence.EventArticleListFromSap;
 import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.Row;
 import org.slf4j.Logger;
@@ -22,7 +23,7 @@ public class ProductValidEventPullQuery {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public  final String pullQuerySql1 = "SELECT PRODUCTID FROM ";
+    public  final String pullQuerySql1 = "SELECT PRODUCTID , IDOC FROM ";
 
     public  final String pullQuerySql2 = " WHERE ROWTIME > ";
 
@@ -36,24 +37,39 @@ public class ProductValidEventPullQuery {
 
     public  final String productId = "PRODUCTID";
 
+    public final String idoc = "IDOC";
+
     @Autowired
     public Client client;
 
-    public List<String> getValidProductsEvents(long startTime, long endTime) {
+    Map<String, String> streamDataMap1 = new HashMap<>();
+
+    public Map<String, String> getValidProductsEvents(long startTime, long endTime) {
         String pullQuerySql = new StringBuilder(pullQuerySql1).append(productFullDocumentEventStream).append(pullQuerySql2).append(startTime)
                 .append(pullQuerySql3).append(endTime).append(pullQuerySqlValid).append(pullQuerySql4).toString();
         List<String> streamDataMap = new ArrayList<>();
         try {
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
             List<Row> streamData = client.executeQuery(pullQuerySql, properties).get();
+
+
+            streamDataMap1 = streamData.stream().map(row -> row.asObject()).collect(
+                    Collectors.toMap(
+                                    obj -> obj.getString(productId),
+                                    obj -> obj.getString(idoc)
+                                            ));
+
             logger.info("Raw stream data: " + streamData.toString());
-            streamDataMap = streamData.stream().map(row -> row.asObject()).map(obj1 -> obj1.getString(productId)).collect(Collectors.toList());
+//            streamDataMap = streamData.stream().map(row -> row.asObject())
+//                    .map( obj1 -> obj1.getString(idoc))
+//                    .collect(Collectors.toList());
+
             logger.info("Raw stream data map: " + streamData.toString());
         } catch (Exception e) {
             logger.error("Event recon failed", e);
         }
-        logger.info("Deleted streamDataMap size:" + streamDataMap.size());
-        return streamDataMap;
+        logger.info("Valid streamDataMap size:" + streamDataMap.size());
+       return streamDataMap1;
     }
 
     public List<String> getDeletedProductsEvents(long startTime, long endTime) {
