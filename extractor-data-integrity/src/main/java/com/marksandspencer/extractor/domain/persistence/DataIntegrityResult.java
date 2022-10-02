@@ -15,6 +15,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 
 @Document(collection = "product-data-integrity-admin")
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -71,13 +72,13 @@ public class DataIntegrityResult {
 	private List<DeletedProduct> deletedVarArticles;
 
 	@JsonProperty
-	private List<String> missingProductEvents;
+	private Map<String,String> missingProductEvents;
 
 	@JsonProperty
 	private int missingProductEventsCount;
 
 	@JsonProperty
-	private List<String> missingDeleteEvents;
+	private Map<String,String> missingDeleteEvents;
 
 	@JsonProperty
 	private int missingDeleteProductEventsCount;
@@ -231,11 +232,11 @@ public class DataIntegrityResult {
 		this.varArticleCountInSap = varArticleCountInSap;
 	}
 
-	public List<String> getMissingProductEvents() {
+	public Map<String,String> getMissingProductEvents() {
 		return missingProductEvents;
 	}
 
-	public void setMissingProductEvents(List<String> missingProductEvents) {
+	public void setMissingProductEvents(Map<String,String> missingProductEvents) {
 		this.missingProductEvents = missingProductEvents;
 	}
 
@@ -247,11 +248,11 @@ public class DataIntegrityResult {
 		this.missingProductEventsCount = missingProductEventsCount;
 	}
 
-	public List<String> getMissingDeleteProductEvents() {
+	public  Map<String,String> getMissingDeleteProductEvents() {
 		return missingDeleteEvents;
 	}
 
-	public void setMissingDeleteProductEvents(List<String> missingDeleteEvents) {
+	public void setMissingDeleteProductEvents( Map<String,String> missingDeleteEvents) {
 		this.missingDeleteEvents = missingDeleteEvents;
 	}
 

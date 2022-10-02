@@ -51,33 +51,27 @@
                         <IDOCTP>ZMDB_ARTMAS05</IDOCTP>
                         <CIMTYP>ZMDB_ARTMAS05</CIMTYP>
                         <DIRECT>1</DIRECT>
-                        <IDOC_COUNT>2</IDOC_COUNT>
+                        <IDOC_COUNT>3</IDOC_COUNT>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
-                            <IDOC_NO>0000004278072246</IDOC_NO>
-                            <CREDAT>20220829</CREDAT>
-                            <CRETIM>002930</CRETIM>
-                            <ARTL_CAT>01-Generic article</ARTL_CAT>
-                            <ARTICLE>000000000021124272</ARTICLE>
-                            <Z1MD_ART_VARKEY SEGMENT="1">
-                                <VARIANT>000000021124272005</VARIANT>
-                                <VAR_BSTAT>08</VAR_BSTAT>
-                            </Z1MD_ART_VARKEY>
+                            <IDOC_NO>0000004291030555</IDOC_NO>
+                            <CREDAT>20220905</CREDAT>
+                            <CRETIM>001424</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060600655</ARTICLE>
+                            <BSTAT>05</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
-                            <IDOC_NO>0000004278072379</IDOC_NO>
-                            <CREDAT>20220829</CREDAT>
-                            <CRETIM>002951</CRETIM>
-                            <ARTL_CAT>01-Generic article</ARTL_CAT>
-                            <ARTICLE>000000000021124274</ARTICLE>
-                            <Z1MD_ART_VARKEY SEGMENT="1">
-                                <VARIANT>000000021124274006</VARIANT>
-                                <VAR_BSTAT>08</VAR_BSTAT>
-                            </Z1MD_ART_VARKEY>
+                            <IDOC_NO>0000004291030556</IDOC_NO>
+                            <CREDAT>20220905</CREDAT>
+                            <CRETIM>001424</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060600660</ARTICLE>
+                            <BSTAT>05</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_ARTICLE_STATS SEGMENT="1">
-                            <GENERIC_ART_CNT>2</GENERIC_ART_CNT>
-                            <VAR_ARTCNT>2</VAR_ARTCNT>
-                            <SINGLE_SS_ART_COUNT>0</SINGLE_SS_ART_COUNT>
+                            <GENERIC_ART_CNT>0</GENERIC_ART_CNT>
+                            <VAR_ARTCNT>0</VAR_ARTCNT>
+                            <SINGLE_SS_ART_COUNT>2</SINGLE_SS_ART_COUNT>
                         </Z1MD_ARTICLE_STATS>
                     </Z1MD_INTERFACE>
                 </Z1MD_HEADER_FP>

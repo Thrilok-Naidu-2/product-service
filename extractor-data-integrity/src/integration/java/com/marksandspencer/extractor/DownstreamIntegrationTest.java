@@ -94,7 +94,11 @@ public class DownstreamIntegrationTest {
                 new KsqlObject().put("ID", "2").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274001").put("STATUS", "05"),
                 new KsqlObject().put("ID", "3").put("IDOC", "0000004291030533").put("PRODUCTID", "000000000060600653").put("STATUS", "05"),
                 new KsqlObject().put("ID", "4").put("IDOC", "0000004278072246").put("PRODUCTID", "000000021124272005").put("STATUS", "08"),
-                new KsqlObject().put("ID", "5").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274006").put("STATUS", "08"));
+                new KsqlObject().put("ID", "5").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274006").put("STATUS", "08"),
+                new KsqlObject().put("ID", "6").put("IDOC", "0000004291030534").put("PRODUCTID", "000000000060600658").put("STATUS", "05"),
+                new KsqlObject().put("ID", "7").put("IDOC", "0000004291030555").put("PRODUCTID", "000000000060600655").put("STATUS", "08"),
+                new KsqlObject().put("ID", "8").put("IDOC", "0000004291030555").put("PRODUCTID", "000000000060600660").put("STATUS", "08"));
+
         insert(rows);
         Thread.sleep(5000);
     }
@@ -107,11 +111,11 @@ public class DownstreamIntegrationTest {
 
 
     @Test
-    public void shouldTestNoMissingProductEvents() throws Exception {
+    public void shouldTestNoMissingProductSSEvents() throws Exception {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        logger.info("Data integrity result is :  " + dataIntegrityResults.get(0).getMissingProductEvents().toString());
+//        logger.info("Data integrity result is :  " + dataIntegrityResults.get(0).getMissingProductEvents().toString());
         assertEquals(0, dataIntegrityResults.get(0).getMissingProductEventsCount());
     }
 
@@ -167,8 +171,8 @@ public class DownstreamIntegrationTest {
         ).join();
     }
 
-    @AfterEach
-    public void tearDownTestData() {
-        dataIntegrityRepository.deleteAll();
-    }
+//    @AfterEach
+//    public void tearDownTestData() {
+//        dataIntegrityRepository.deleteAll();
+//    }
 }
