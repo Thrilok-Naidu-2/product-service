@@ -11,6 +11,7 @@ import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.kafka.common.protocol.types.Field;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -196,9 +197,9 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 			Map<String,String>  missingDeleteEvents = new HashMap<>();
 
 		//	List<String> productsListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
-		//	Map<String,String> productsListFromSap = retrieveVariantEventIdsFromSap(mdInterface);
-			Map<String,String> productsListFromSap = retrieveSingleOrSSEventIdsFromSap(mdInterface);
-		//	productsListFromSap.putAll(singleProductsListFromSap);
+			Map<String,String> productsListFromSap = retrieveVariantEventIdsFromSap(mdInterface);
+			Map<String,String> singleProductsListFromSap = retrieveSingleOrSSEventIdsFromSap(mdInterface);
+			productsListFromSap.putAll(singleProductsListFromSap);
 
 
 			logger.debug("productsListFromSap - should have product id : " + productsListFromSap);
@@ -246,7 +247,9 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	}
 
 	private List<String> getVariantArticles(List<I0882Message.MdArtVariant> artVariantList) {
-		return artVariantList.stream().filter(mdArtVariant -> STATUS_CODES_AVAILABLE.contains(mdArtVariant.getCreationStatus())).map(mdArtVariant -> mdArtVariant.getVariantArticle()).collect(Collectors.toList());
+		return artVariantList.stream().
+				filter(mdArtVariant -> STATUS_CODES_AVAILABLE.contains(mdArtVariant.getCreationStatus()))
+				.map(mdArtVariant -> mdArtVariant.getVariantArticle()).collect(Collectors.toList());
 	}
 
 	private List<String> getDelVariantArticles(List<I0882Message.MdArtVariant> artVariantList) {
@@ -291,21 +294,29 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.collect(Collectors.toList());
 	}
 
-//	private  Map<String, String>  retrieveVariantEventIdsFromSap(final I0882Message.MdInterface mdInterface) {
-//		return mdInterface.getMdInterfaceItems().stream()
-//		        .filter(mdInterfaceItem -> STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()))
-//				.distinct()
-//				.collect(Collectors.toMap(item -> item.getMdArtVariants(), item-> item.getiDocNum()));
-//
-//	}
-
 	private Map<String, String> retrieveVariantEventIdsFromSap(final I0882Message.MdInterface mdInterface) {
-		return mdInterface.getMdInterfaceItems().stream().filter(ParserUtils.isItemGenericArticle().negate())
-				.filter(mdInterfaceItem -> STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()))
-				.distinct()
-				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getArticleNumber , I0882Message.MdInterfaceItem::getiDocNum));
+		String appendval = "000";
+		List<String> keys = retrieveVariantArticleIdsFromSap(mdInterface);
+		//logger.info("Retrieved SAP variant ids" +keys);
+		Map<String, String> variantEventDetails = new HashMap<>();
+		Map<String, String> idoclist = getIdocList(mdInterface);
+		//logger.info("idoc list of variant articles" +idoclist);
+		for (String i : keys) {
+			String newkey= i.substring(0,i.length()-3);
+			newkey=appendval+newkey;
+			logger.info("Value of newkey is " +newkey);
+			variantEventDetails.put(i,idoclist.get(newkey));
+		}
+		return variantEventDetails;
+	}
 
-		//(item -> item.getMdArtVariants().toString(), item-> item.getiDocNum()));
+	private Map<String, String> getIdocList(final I0882Message.MdInterface mdInterface){
+		Map<String, String> idocList = mdInterface.getMdInterfaceItems()
+				.stream()
+				.distinct()
+				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getArticleNumber
+						, I0882Message.MdInterfaceItem::getiDocNum));
+		return idocList;
 	}
 
 	private Map<String, String> retrieveSingleOrSSEventIdsFromSap(final I0882Message.MdInterface mdInterface) {
@@ -313,15 +324,14 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.stream()
 				.filter(ParserUtils.isItemGenericArticle().negate())
 				.filter(mdInterfaceItem -> STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()))
-				//.map(item -> item.getArticleNumber())
-				//.flatMap(Map::stream)
 				.distinct()
 				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getArticleNumber
 						, I0882Message.MdInterfaceItem::getiDocNum));
 	}
 
 	private List<String> retrieveVariantArticleIdsFromSap(final I0882Message.MdInterface mdInterface) {
-		return mdInterface.getMdInterfaceItems().stream().map(I0882Message.MdInterfaceItem::getMdArtVariants)
+		return mdInterface.getMdInterfaceItems().stream()
+				.map(I0882Message.MdInterfaceItem::getMdArtVariants)
 				.filter(Objects::nonNull)
 				.map(artVariantList -> getVariantArticles(artVariantList))
 				.flatMap(List::stream)
@@ -338,20 +348,18 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.collect(Collectors.toList());
 	}
 
-	private List<String> retrieveSingleDelArticleIdsFromSap(final I0882Message.MdInterface mdInterface) {
-		return mdInterface.getMdInterfaceItems().stream().filter(ParserUtils.isItemGenericArticle().negate())
-				.filter(mdInterfaceItem -> DELETE_STATUS_CODE.contains(mdInterfaceItem.getCreationStatus()))
-				.map(item -> item.getArticleNumber())
-				.distinct()
-				.collect(Collectors.toList());
-	}
+//	private List<String> retrieveSingleDelArticleIdsFromSap(final I0882Message.MdInterface mdInterface) {
+//		return mdInterface.getMdInterfaceItems().stream().filter(ParserUtils.isItemGenericArticle().negate())
+//				.filter(mdInterfaceItem -> DELETE_STATUS_CODE.contains(mdInterfaceItem.getCreationStatus()))
+//				.map(item -> item.getArticleNumber())
+//				.distinct()
+//				.collect(Collectors.toList());
+//	}
 
 	private Map<String, String> retrieveSingleDelEventIdsFromSap(final I0882Message.MdInterface mdInterface) {
 		return mdInterface.getMdInterfaceItems().stream()
 				.filter(ParserUtils.isItemGenericArticle().negate())
 				.filter(mdInterfaceItem -> DELETE_STATUS_CODE.contains(mdInterfaceItem.getCreationStatus()))
-//.map(item -> item.getArticleNumber())
-				//.flatMap(Map::stream)
 				.distinct()
 				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getArticleNumber
 						, I0882Message.MdInterfaceItem::getiDocNum));
