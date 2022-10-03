@@ -76,6 +76,7 @@ public class DownstreamIntegrationTest {
 
     private static final String PRODUCT_DELETE_EVENTS_MISS_MANIFEST = "sample-i0882-i16_delete_missing.xml";
 
+    private static final String PRODUCT_CNH_EVENTS = "sample-i0882-i16-cnh.xml";
 
     @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
@@ -95,7 +96,8 @@ public class DownstreamIntegrationTest {
                 new KsqlObject().put("ID", "3").put("IDOC", "0000004291030533").put("PRODUCTID", "000000000060600653").put("STATUS", "05"),
                 new KsqlObject().put("ID", "4").put("IDOC", "0000004278072246").put("PRODUCTID", "000000021124272005").put("STATUS", "08"),
                 new KsqlObject().put("ID", "5").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274006").put("STATUS", "08"));
-
+        //        new KsqlObject().put("ID", "6").put("IDOC", "0000004278072246").put("PRODUCTID", "000000020026058001").put("STATUS", "05"),
+        //        new KsqlObject().put("ID", "7").put("IDOC", "0000004278072379").put("PRODUCTID", "000000060194664009").put("STATUS", "05"));
         insert(rows);
         Thread.sleep(5000);
     }
@@ -144,6 +146,15 @@ public class DownstreamIntegrationTest {
         dataIntegrityResults = dataIntegrityRepository.findAll();
         logger.info("Data integrity result for delete is :  " + dataIntegrityResults.get(0).getMissingDeleteProductEvents().toString());
         assertEquals(1, dataIntegrityResults.get(0).getMissingDeleteProductEvents().size());
+    }
+
+    @Test
+    public void shouldTestCnHEvents() throws Exception {
+        Thread.sleep(5000);
+        addManifestMessageToKafkaFromFile(PRODUCT_CNH_EVENTS);
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+//        logger.info("Data integrity result is :  " + dataIntegrityResults.get(0).getMissingProductEvents().toString());
+        assertEquals(0, dataIntegrityResults.get(0).getMissingProductEventsCount());
     }
 
     private void addManifestMessageToKafkaFromFile(final String fileName) throws Exception {

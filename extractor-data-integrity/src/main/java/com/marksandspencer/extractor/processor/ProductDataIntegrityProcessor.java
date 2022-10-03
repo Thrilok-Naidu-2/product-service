@@ -11,7 +11,6 @@ import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.kafka.common.protocol.types.Field;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +27,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.Optional;
+
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -43,6 +44,9 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 	@Value("${product.dataintegrity.shouldEnableEventStreamRecon:true}")
 	public boolean shouldEnableEventStreamRecon;
+
+	@Value("${product.dataintegrity.shouldEnableEventStreamRecon:true}")
+	public boolean restrictToFoodsEvents;
 
 	@Autowired
 	private ProductValidEventPullQuery productValidEventPullQuery;
@@ -360,23 +364,6 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.collect(Collectors.toList());
 	}
 
-//	private List<String> retrieveVarDelArticleIdsFromSap(final I0882Message.MdInterface mdInterface) {
-//		return mdInterface.getMdInterfaceItems().stream().map(I0882Message.MdInterfaceItem::getMdArtVariants)
-//				.filter(Objects::nonNull)
-//				.map(artVariantList -> getDelVariantArticles(artVariantList))
-//				.flatMap(List::stream)
-//				.distinct()
-//				.collect(Collectors.toList());
-//	}
-
-//	private List<String> retrieveSingleDelArticleIdsFromSap(final I0882Message.MdInterface mdInterface) {
-//		return mdInterface.getMdInterfaceItems().stream().filter(ParserUtils.isItemGenericArticle().negate())
-//				.filter(mdInterfaceItem -> DELETE_STATUS_CODE.contains(mdInterfaceItem.getCreationStatus()))
-//				.map(item -> item.getArticleNumber())
-//				.distinct()
-//				.collect(Collectors.toList());
-//	}
-
 	private Map<String, String> retrieveVariantDelEventIdsFromSap(final I0882Message.MdInterface mdInterface) {
 		String appendval = "000";
 		List<String> keys = retrieveVarDelArticleIdsFromSap(mdInterface);
@@ -479,11 +466,26 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 	private Map<String, String> retrieveMissingProductEventsInEs(Map<String, String> productsListFromSap, Map<String, String> streamData) {
 		Map<String, String> missingProductEventsInEs = new HashMap<>();
-		logger.info("Values from Stream:" +String.valueOf(streamData));
-		logger.info("Product list from SAP" +productsListFromSap);
-		streamData.forEach((k,v) -> productsListFromSap.remove(k,v));
+		logger.info("Values from Stream:" + String.valueOf(streamData));
+		logger.info("Product list from SAP" + productsListFromSap);
+		streamData.forEach((k, v) -> productsListFromSap.remove(k, v));
 		missingProductEventsInEs = productsListFromSap;
 		logger.info("Missing Product Event Ids : " + missingProductEventsInEs);
+		if(restrictToFoodsEvents == true) {
+			for (var entry : missingProductEventsInEs.entrySet()) {
+				Optional<Product> productInDb = productRepository.findById(entry.getKey());
+				if (productInDb.isPresent()) {
+					logger.info("product is" + productInDb.get().getProductId());
+					if (productInDb.get().getAssortmentListType().equals("ClothingAndHome")) {
+						missingProductEventsInEs.remove(entry.getKey());
+					}
+				}
+				else {
+					logger.info("product not found");
+				}
+			}
+		}
+		logger.info("missingProductEventsInEs : " +missingProductEventsInEs);
 		return missingProductEventsInEs;
 	}
 

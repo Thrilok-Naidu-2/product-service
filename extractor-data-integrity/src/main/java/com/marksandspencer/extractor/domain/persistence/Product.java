@@ -49,6 +49,17 @@ public class Product {
 	@JsonProperty
 	private ProductCategory productCategory;
 
+	@JsonProperty
+	private String assortmentListType;
+
+	public String getAssortmentListType() {
+		return assortmentListType;
+	}
+
+	public void setAssortmentListType(String assortmentListType) {
+		this.assortmentListType = assortmentListType;
+	}
+
 	public ProductCategory getProductCategory() {
 		return productCategory;
 	}
