@@ -72,7 +72,7 @@ public class DownstreamIntegrationTest {
 
     private static final String PRODUCT_EVENTS_MISSING_MANIFEST = "sample-i0882-i16_missing.xml";
 
-    private static final String PRODUCT_DELETE_EVENTS_MANIFEST = "sample-i0882-i16_delete.xml";
+    private static final String PRODUCT_DELETE_EVENTS_MANIFEST = "sample-i0882-i16_delete_all.xml";
 
     private static final String PRODUCT_DELETE_EVENTS_MISS_MANIFEST = "sample-i0882-i16_delete_missing.xml";
 
@@ -94,10 +94,7 @@ public class DownstreamIntegrationTest {
                 new KsqlObject().put("ID", "2").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274001").put("STATUS", "05"),
                 new KsqlObject().put("ID", "3").put("IDOC", "0000004291030533").put("PRODUCTID", "000000000060600653").put("STATUS", "05"),
                 new KsqlObject().put("ID", "4").put("IDOC", "0000004278072246").put("PRODUCTID", "000000021124272005").put("STATUS", "08"),
-                new KsqlObject().put("ID", "5").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274006").put("STATUS", "08"),
-                new KsqlObject().put("ID", "6").put("IDOC", "0000004291030534").put("PRODUCTID", "000000000060600658").put("STATUS", "05"),
-                new KsqlObject().put("ID", "7").put("IDOC", "0000004291030555").put("PRODUCTID", "000000000060600655").put("STATUS", "08"),
-                new KsqlObject().put("ID", "8").put("IDOC", "0000004291030555").put("PRODUCTID", "000000000060600660").put("STATUS", "08"));
+                new KsqlObject().put("ID", "5").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274006").put("STATUS", "08"));
 
         insert(rows);
         Thread.sleep(5000);
@@ -126,8 +123,8 @@ public class DownstreamIntegrationTest {
         dataIntegrityResults = dataIntegrityRepository.findAll();
         logger.info("Data integrity result is :  " + dataIntegrityResults.get(0).getMissingProductEvents().toString());
         assertEquals(1, dataIntegrityResults.get(0).getMissingProductEvents().size());
-        List<String> resultArray = new ArrayList<>();
-        resultArray.add("000000021124274002");
+        Map<String,String> resultArray = new HashMap<>();
+        resultArray.put("000000021124274002", "0000004278072379");
         assertEquals(resultArray, (dataIntegrityResults.get(0).getMissingProductEvents()));
     }
 
@@ -171,8 +168,8 @@ public class DownstreamIntegrationTest {
         ).join();
     }
 
-//    @AfterEach
-//    public void tearDownTestData() {
-//        dataIntegrityRepository.deleteAll();
-//    }
+    @AfterEach
+    public void tearDownTestData() {
+        dataIntegrityRepository.deleteAll();
+    }
 }
