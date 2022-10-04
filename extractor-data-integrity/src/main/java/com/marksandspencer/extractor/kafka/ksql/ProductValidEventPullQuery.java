@@ -8,7 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.stream.Collectors;
 
 @Component
@@ -51,9 +55,9 @@ public class ProductValidEventPullQuery {
 
             streamDataMap1 = streamData.stream().map(row -> row.asObject()).collect(
                     Collectors.toMap(
-                                    obj -> obj.getString(productId),
-                                    obj -> obj.getString(idoc)
-                                            ));
+                            obj -> obj.getString(productId),
+                            obj -> obj.getString(idoc)
+                    ));
 
             logger.info("Raw Valid stream data: " + streamDataMap1.toString());
 //            streamDataMap = streamData.stream().map(row -> row.asObject())
@@ -65,7 +69,7 @@ public class ProductValidEventPullQuery {
             logger.error("Event recon failed", e);
         }
         logger.info("Valid streamDataMap size:" + streamDataMap1.size());
-       return streamDataMap1;
+        return streamDataMap1;
     }
 
 
@@ -73,7 +77,7 @@ public class ProductValidEventPullQuery {
 
     public Map<String, String> getDeletedProductsEvents(long startTime, long endTime) {
         String pullQuerySql = new StringBuilder(pullQuerySql1).append(productFullDocumentEventStream).append(pullQuerySql2).append(startTime)
-               .append(pullQuerySql3).append(endTime).append(pullQuerySqlDel).append(pullQuerySql4).toString();
+                .append(pullQuerySql3).append(endTime).append(pullQuerySqlDel).append(pullQuerySql4).toString();
         //List<String> streamDataMap = new ArrayList<>();
         try {
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");

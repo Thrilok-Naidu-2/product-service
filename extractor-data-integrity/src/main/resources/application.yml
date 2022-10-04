@@ -141,12 +141,14 @@ kafka:
 spring:
   config:
     activate:
-      on-profile: test
+      on-profile: integrationTest
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       username: esdevuser
       database: dev-es-0001-test
+      productCollectionName: product-v16
+      deletedProductCollectionName: DeletedProduct
       authentication-database: admin
       replicaset: dev-es-azure-eun-0001-shard-0
   kafka:

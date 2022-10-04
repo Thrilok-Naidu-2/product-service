@@ -72,13 +72,13 @@ public class DataIntegrityResult {
 	private List<DeletedProduct> deletedVarArticles;
 
 	@JsonProperty
-	private Map<String,String> missingProductEvents;
+	private Map<String, String> missingProductEvents;
 
 	@JsonProperty
 	private int missingProductEventsCount;
 
 	@JsonProperty
-	private Map<String,String> missingDeleteEvents;
+	private Map<String, String> missingDeleteEvents;
 
 	@JsonProperty
 	private int missingDeleteProductEventsCount;
@@ -232,11 +232,11 @@ public class DataIntegrityResult {
 		this.varArticleCountInSap = varArticleCountInSap;
 	}
 
-	public Map<String,String> getMissingProductEvents() {
+	public Map<String, String> getMissingProductEvents() {
 		return missingProductEvents;
 	}
 
-	public void setMissingProductEvents(Map<String,String> missingProductEvents) {
+	public void setMissingProductEvents(Map<String, String> missingProductEvents) {
 		this.missingProductEvents = missingProductEvents;
 	}
 
@@ -248,11 +248,11 @@ public class DataIntegrityResult {
 		this.missingProductEventsCount = missingProductEventsCount;
 	}
 
-	public  Map<String,String> getMissingDeleteProductEvents() {
+	public  Map<String, String> getMissingDeleteProductEvents() {
 		return missingDeleteEvents;
 	}
 
-	public void setMissingDeleteProductEvents( Map<String,String> missingDeleteEvents) {
+	public void setMissingDeleteProductEvents( Map<String, String> missingDeleteEvents) {
 		this.missingDeleteEvents = missingDeleteEvents;
 	}
 

@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Map;
@@ -197,34 +198,34 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 	private void reconcileEventsDetails(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 		if (shouldEnableEventStreamRecon) {
-			Map<String,String> missingProductEvents = new HashMap<>();
-			Map<String,String>  missingDeleteEvents = new HashMap<>();
+			Map<String, String> missingProductEvents = new HashMap<>();
+			Map<String, String> missingDeleteEvents = new HashMap<>();
 
-		//	List<String> productsListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
-			Map<String,String> productsListFromSap = retrieveVariantEventIdsFromSap(mdInterface);
-			Map<String,String> singleProductsListFromSap = retrieveSingleOrSSEventIdsFromSap(mdInterface);
+			//	List<String> productsListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
+			Map<String, String> productsListFromSap = retrieveVariantEventIdsFromSap(mdInterface);
+			Map<String, String> singleProductsListFromSap = retrieveSingleOrSSEventIdsFromSap(mdInterface);
 			productsListFromSap.putAll(singleProductsListFromSap);
 
 			logger.debug("productsListFromSap - should have product id : " + productsListFromSap);
 			//checks for articles with valid status
-			Map<String,String> deletedArticleListFromSap = new HashMap<>();
-			Map<String,String> singleDelProductsListFromSap = new HashMap<>();
+			Map<String, String> deletedArticleListFromSap = new HashMap<>();
+			Map<String, String> singleDelProductsListFromSap = new HashMap<>();
 
 			deletedArticleListFromSap = retrieveVariantDelEventIdsFromSap(mdInterface);
-			logger.info("deletedArticleListFromSap: " +deletedArticleListFromSap);
+			logger.info("deletedArticleListFromSap: " + deletedArticleListFromSap);
 			singleDelProductsListFromSap = retrieveSingleDelEventIdsFromSap(mdInterface);
-			logger.info("singleDelProductsListFromSap: " +singleDelProductsListFromSap);
+			logger.info("singleDelProductsListFromSap: " + singleDelProductsListFromSap);
 
 			deletedArticleListFromSap.putAll(singleDelProductsListFromSap);
 
 			logger.debug("Delete records from SAP : " + deletedArticleListFromSap);
 			long windowStart = startTime.toEpochMilli();
 			long windowEnd = endTime.toEpochMilli();
-			Map<String,String> streamData = productValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
+			Map<String, String> streamData = productValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
 			//missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
 			missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
 
-			Map<String,String> streamDelData = productValidEventPullQuery.getDeletedProductsEvents(windowStart, windowEnd);
+			Map<String, String> streamDelData = productValidEventPullQuery.getDeletedProductsEvents(windowStart, windowEnd);
 			missingDeleteEvents = retrieveDeletedProductEventsInEs(deletedArticleListFromSap, streamDelData);
 
 			logger.debug("Returned value of missing delete event ids : " + missingDeleteEvents);
@@ -255,14 +256,14 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	}
 
 	private List<String> getVariantArticles(List<I0882Message.MdArtVariant> artVariantList) {
-		return artVariantList.stream().
-				filter(mdArtVariant -> STATUS_CODES_AVAILABLE.contains(mdArtVariant.getCreationStatus()))
+		return artVariantList.stream()
+				.filter(mdArtVariant -> STATUS_CODES_AVAILABLE.contains(mdArtVariant.getCreationStatus()))
 				.map(mdArtVariant -> mdArtVariant.getVariantArticle()).collect(Collectors.toList());
 	}
 
 	private List<String> getVariantDelArticles(List<I0882Message.MdArtVariant> artVariantList) {
-		return artVariantList.stream().
-				filter(mdArtVariant -> DELETE_STATUS_CODE.contains(mdArtVariant.getCreationStatus()))
+		return artVariantList.stream()
+				.filter(mdArtVariant -> DELETE_STATUS_CODE.contains(mdArtVariant.getCreationStatus()))
 				.map(mdArtVariant -> mdArtVariant.getVariantArticle()).collect(Collectors.toList());
 	}
 
@@ -316,21 +317,20 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		Map<String, String> idoclist = getIdocList(mdInterface);
 		//logger.info("idoc list of variant articles" +idoclist);
 		for (String i : keys) {
-			String newkey= i.substring(0,i.length()-3);
-			newkey=appendval+newkey;
-			logger.info("Value of newkey is " +newkey);
-			variantEventDetails.put(i,idoclist.get(newkey));
+			String newkey = i.substring(0, i.length() - 3);
+			newkey = appendval + newkey;
+			logger.info("Value of newkey is " + newkey);
+			variantEventDetails.put(i, idoclist.get(newkey));
 		}
 		return variantEventDetails;
 	}
 
-	private Map<String, String> getIdocList(final I0882Message.MdInterface mdInterface){
+	private Map<String, String> getIdocList(final I0882Message.MdInterface mdInterface) {
 		Map<String, String> idocList = mdInterface.getMdInterfaceItems()
 				.stream()
-			//	.filter(mdInterfaceItem -> STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()))
+				//	.filter(mdInterfaceItem -> STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()))
 				.distinct()
-				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getArticleNumber
-						, I0882Message.MdInterfaceItem::getiDocNum));
+				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getArticleNumber, I0882Message.MdInterfaceItem::getiDocNum));
 		return idocList;
 	}
 
@@ -340,8 +340,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.filter(ParserUtils.isItemGenericArticle().negate())
 				.filter(mdInterfaceItem -> STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()))
 				.distinct()
-				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getArticleNumber
-						, I0882Message.MdInterfaceItem::getiDocNum));
+				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getArticleNumber, I0882Message.MdInterfaceItem::getiDocNum));
 	}
 
 	private List<String> retrieveVariantArticleIdsFromSap(final I0882Message.MdInterface mdInterface) {
@@ -372,21 +371,20 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		Map<String, String> idoclist = getVariantDelIdocList(mdInterface);
 		//logger.info("idoc list of variant articles" +idoclist);
 		for (String i : keys) {
-			String newkey= i.substring(0,i.length()-3);
-			newkey=appendval+newkey;
-			logger.info("Value of newkey is " +newkey);
-			variantEventDetails.put(i,idoclist.get(newkey));
+			String newkey = i.substring(0, i.length() - 3);
+			newkey = appendval + newkey;
+			logger.info("Value of newkey is " + newkey);
+			variantEventDetails.put(i, idoclist.get(newkey));
 		}
 		return variantEventDetails;
 	}
 
-	private Map<String, String> getVariantDelIdocList(final I0882Message.MdInterface mdInterface){
+	private Map<String, String> getVariantDelIdocList(final I0882Message.MdInterface mdInterface) {
 		Map<String, String> idocList = mdInterface.getMdInterfaceItems()
 				.stream()
 				//.filter(mdInterfaceItem -> DELETE_STATUS_CODE.contains(mdInterfaceItem.getCreationStatus()))
 				.distinct()
-				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getArticleNumber
-						, I0882Message.MdInterfaceItem::getiDocNum));
+				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getArticleNumber, I0882Message.MdInterfaceItem::getiDocNum));
 		return idocList;
 	}
 
@@ -396,8 +394,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.filter(ParserUtils.isItemGenericArticle().negate())
 				.filter(mdInterfaceItem -> DELETE_STATUS_CODE.contains(mdInterfaceItem.getCreationStatus()))
 				.distinct()
-				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getArticleNumber
-						, I0882Message.MdInterfaceItem::getiDocNum));
+				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getArticleNumber, I0882Message.MdInterfaceItem::getiDocNum));
 	}
 
 	private List<String> retrieveSingleOrSSarticleIdsFromMongo(List<Product> productList) {
@@ -470,32 +467,47 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		logger.info("Product list from SAP" + productsListFromSap);
 		streamData.forEach((k, v) -> productsListFromSap.remove(k, v));
 		missingProductEventsInEs = productsListFromSap;
+		//finalmissingProductEventsInEs=missingProductEventsInEs;
 		logger.info("Missing Product Event Ids : " + missingProductEventsInEs);
-		if(restrictToFoodsEvents == true) {
-			for (var entry : missingProductEventsInEs.entrySet()) {
+		if (restrictToFoodsEvents == true) {
+			Iterator<Map.Entry<String, String>> iterator = missingProductEventsInEs.entrySet().iterator();
+			while (iterator.hasNext()) {
+				Map.Entry<String, String> entry = iterator.next();
+//			for (var entry : productsListFromSap.entrySet()) {
 				Optional<Product> productInDb = productRepository.findById(entry.getKey());
 				if (productInDb.isPresent()) {
-					logger.info("product is" + productInDb.get().getProductId());
 					if (productInDb.get().getAssortmentListType().equals("ClothingAndHome")) {
-						missingProductEventsInEs.remove(entry.getKey());
+						logger.info("Key to remove is " + entry.getKey());
+						iterator.remove();
 					}
-				}
-				else {
-					logger.info("product not found");
 				}
 			}
 		}
-		logger.info("missingProductEventsInEs : " +missingProductEventsInEs);
+		logger.info("missingProductEventsInEs : " + missingProductEventsInEs);
 		return missingProductEventsInEs;
 	}
 
 	private Map<String, String> retrieveDeletedProductEventsInEs(Map<String, String> delProductsListFromSap, Map<String, String> streamDelData) {
 		Map<String, String> missingDeleteProdEventsInEs = new HashMap<>();
-		logger.info(" Delete records from SAP is " + delProductsListFromSap );
+		logger.info(" Delete records from SAP is " + delProductsListFromSap);
 		logger.info("Delete Stream Data : " + streamDelData);
-		streamDelData.forEach((k,v) -> delProductsListFromSap.remove(k,v));
+		streamDelData.forEach((k, v) -> delProductsListFromSap.remove(k, v));
 		//distinctDelProductListFromSap.removeAll(streamDelData);
 		missingDeleteProdEventsInEs = delProductsListFromSap;
+
+		if (!(missingDeleteProdEventsInEs.isEmpty())) {
+			Iterator<Map.Entry<String, String>> iterator = missingDeleteProdEventsInEs.entrySet().iterator();
+			while (iterator.hasNext()) {
+				Map.Entry<String, String> entry = iterator.next();
+				Optional<DeletedProduct> productInDeleteDb = deletedProductRepository.findById(entry.getKey());
+				if (productInDeleteDb.isPresent()) {
+					{
+						logger.info("Article is in deleted collection" + entry.getKey());
+						iterator.remove();
+					}
+				}
+			}
+		}
 		return missingDeleteProdEventsInEs;
 	}
 }

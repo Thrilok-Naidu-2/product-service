@@ -74,9 +74,20 @@
                                 <VAR_BSTAT>08</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                         </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000004278072380</IDOC_NO>
+                            <CREDAT>20220829</CREDAT>
+                            <CRETIM>002951</CRETIM>
+                            <ARTL_CAT>01-Generic article</ARTL_CAT>
+                            <ARTICLE>000000000020005656</ARTICLE>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020005656004</VARIANT>
+                                <VAR_BSTAT>08</VAR_BSTAT>
+                            </Z1MD_ART_VARKEY>
+                        </Z1MD_INTERFACEITEM>
                         <Z1MD_ARTICLE_STATS SEGMENT="1">
-                            <GENERIC_ART_CNT>2</GENERIC_ART_CNT>
-                            <VAR_ARTCNT>2</VAR_ARTCNT>
+                            <GENERIC_ART_CNT>3</GENERIC_ART_CNT>
+                            <VAR_ARTCNT>3</VAR_ARTCNT>
                             <SINGLE_SS_ART_COUNT>0</SINGLE_SS_ART_COUNT>
                         </Z1MD_ARTICLE_STATS>
                     </Z1MD_INTERFACE>
