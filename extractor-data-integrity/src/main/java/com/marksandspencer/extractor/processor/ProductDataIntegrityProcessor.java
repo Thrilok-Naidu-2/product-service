@@ -98,7 +98,9 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		reconcileSingleOrSalesSetArticles(singleOrSSarticleListFromSap, singleOrSalesSetArticleListFromMongo, dataIntegrityResult, getFullSingleOrSSArticleFromSap(mdInterface));
 		reconcileVariantArticles(variantArticleListFromSap, varArticleListFromMongo, dataIntegrityResult, getFullVariantArticleFromSap(mdInterface));
 		reconcileStatusOfDeletedArticles(dataIntegrityResult, mdInterface);
-		reconcileEventsDetails(mdInterface, startTime, endTime, dataIntegrityResult);
+		if (shouldEnableEventStreamRecon) {
+			reconcileEventsDetails(mdInterface, startTime, endTime, dataIntegrityResult);
+		}
 		return dataIntegrityResult;
 	}
 
@@ -198,39 +200,39 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	}
 
 	private void reconcileEventsDetails(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
-		if (shouldEnableEventStreamRecon) {
-			Map<String, String> missingProductEvents = new HashMap<>();
-			List<String> missingDeleteEvents = new ArrayList<>();
 
-			//	List<String> productsListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
-			Map<String, String> productsListFromSap = retrieveVariantEventIdsFromSap(mdInterface);
-			Map<String, String> singleProductsListFromSap = retrieveSingleOrSSEventIdsFromSap(mdInterface);
-			productsListFromSap.putAll(singleProductsListFromSap);
+		Map<String, String> missingProductEvents = new HashMap<>();
+		List<String> missingDeleteEvents = new ArrayList<>();
 
-			logger.debug("Count of valid products List From Sap: " + productsListFromSap.size());
-			//checks for articles with valid status
+		//	List<String> productsListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
+		Map<String, String> productsListFromSap = retrieveVariantEventIdsFromSap(mdInterface);
+		Map<String, String> singleProductsListFromSap = retrieveSingleOrSSEventIdsFromSap(mdInterface);
+		productsListFromSap.putAll(singleProductsListFromSap);
 
-			Map<String, String> deletedArticleListFromSap = new HashMap<>();
-			Map<String, String> singleDelProductsListFromSap = new HashMap<>();
-			deletedArticleListFromSap = retrieveVariantDelEventIdsFromSap(mdInterface);
-			singleDelProductsListFromSap = retrieveSingleDelEventIdsFromSap(mdInterface);
-			deletedArticleListFromSap.putAll(singleDelProductsListFromSap);
-			logger.debug("Count of deleted Article List From Sap: " + deletedArticleListFromSap.size());
+		logger.debug("Count of valid products List From Sap: " + productsListFromSap.size());
+		//checks for articles with valid status
 
-			long windowStart = startTime.toEpochMilli();
-			long windowEnd = endTime.toEpochMilli();
-			Map<String, String> streamData = productValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
-			missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
-			logger.debug("Count of missing valid product events are " + missingProductEvents.size());
-			Map<String, String> streamDelData = productValidEventPullQuery.getDeletedProductsEvents(windowStart, windowEnd);
+		Map<String, String> deletedArticleListFromSap = new HashMap<>();
+		Map<String, String> singleDelProductsListFromSap = new HashMap<>();
+		deletedArticleListFromSap = retrieveVariantDelEventIdsFromSap(mdInterface);
+		singleDelProductsListFromSap = retrieveSingleDelEventIdsFromSap(mdInterface);
+		deletedArticleListFromSap.putAll(singleDelProductsListFromSap);
+		logger.debug("Count of deleted Article List From Sap: " + deletedArticleListFromSap.size());
 
-			missingDeleteEvents = retrieveDeletedProductEventsInEs(deletedArticleListFromSap, streamDelData, windowStart, windowEnd);
-			logger.debug("Count of missing delete event ids : " + missingDeleteEvents.size());
-			dataIntegrityResult.setMissingProductEvents(missingProductEvents);
-			dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
-			dataIntegrityResult.setMissingDeleteProductEvents(missingDeleteEvents);
-			dataIntegrityResult.setMissingDeleteProductEventsCount(missingDeleteEvents.size());
-		}
+		long windowStart = startTime.toEpochMilli();
+		long windowEnd = endTime.toEpochMilli();
+		Map<String, String> streamData = productValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
+		missingProductEvents = retrieveMissingProductEventsInEs(productsListFromSap, streamData);
+		logger.debug("Count of missing valid product events are " + missingProductEvents.size());
+		Map<String, String> streamDelData = productValidEventPullQuery.getDeletedProductsEvents(windowStart, windowEnd);
+
+		missingDeleteEvents = retrieveDeletedProductEventsInEs(deletedArticleListFromSap, streamDelData, windowStart, windowEnd);
+		logger.debug("Count of missing delete event ids : " + missingDeleteEvents.size());
+		dataIntegrityResult.setMissingProductEvents(missingProductEvents);
+		dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
+		dataIntegrityResult.setMissingDeleteProductEvents(missingDeleteEvents);
+		dataIntegrityResult.setMissingDeleteProductEventsCount(missingDeleteEvents.size());
+
 	}
 
 	private static ArticleFromSap getArticles(I0882Message.MdInterfaceItem mdInterfaceItem) {
@@ -484,9 +486,11 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		try {
 			if (!(missingDeleteProdEventsInEs.isEmpty())) {
 				List<Product> validDeleteProductList = deletedProductRepository.findProductByLastUpdatedSourceBetweenAndProductId(startTime, endTime, validMissingDeleteKeyList);
-				//logger.info("validDeleteProductList from db in the time range" +validDeleteProductList );
-				//logger.info ("time range : " +startTime + " " +endTime);
-				validMissingDeleteKeyList.removeAll(validDeleteProductList);
+				logger.info("validDeleteProductList from db in the time range" + validDeleteProductList );
+				logger.info("time range : " + startTime + " " + endTime);
+				List<String> validDeleteProductIdList = new ArrayList<>();
+				validDeleteProductList.forEach(a -> validDeleteProductIdList.add(a.getProductId()));
+				validMissingDeleteKeyList.removeAll(validDeleteProductIdList);
 			}
 		} catch (Exception e) {
 			logger.info("Exception in accessing deleted products" + e.toString());
