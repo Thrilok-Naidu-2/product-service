@@ -23,12 +23,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
-import java.util.Optional;
 import java.util.Set;
 
 import java.util.function.Function;
@@ -453,24 +451,6 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		streamData.forEach((k, v) -> productsListFromSap.remove(k, v));
 		missingProductEventsInEs = productsListFromSap;
 		logger.debug("Count of CnH and Foods Missing Product Event Ids : " + missingProductEventsInEs);
-		if (restrictToFoodsEvents) {
-			Iterator<Map.Entry<String, String>> iterator = missingProductEventsInEs.entrySet().iterator();
-			while (iterator.hasNext()) {
-				Map.Entry<String, String> entry = iterator.next();
-				try {
-					Optional<Product> productInDb = productRepository.findById(entry.getKey());
-					if (productInDb.get() != null) {
-						if (!(productInDb.get().getAssortmentListType().equals("Foods"))) {
-							//logger.info("CnH Key to remove is " + entry.getKey());
-							iterator.remove();
-						}
-					}
-				} catch (Exception e) {
-					logger.info("Exception in checking assortment list type" + e.toString());
-				}
-			}
-		}
-		logger.debug("Count of Foods missingProductEventsInEs : " + missingProductEventsInEs.size());
 		return missingProductEventsInEs;
 	}
 
@@ -485,9 +465,12 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		try {
 			if (!(missingDeleteProdEventsInEs.isEmpty())) {
-				List<Product> validDeleteProductList = deletedProductRepository.findProductByLastUpdatedSourceBetweenAndProductId(startTime, endTime, validMissingDeleteKeyList);
+				Instant startTimeIns = Instant.ofEpochMilli(startTime);
+				Instant endTimeIns = Instant.ofEpochMilli(endTime);
+				List<DeletedProduct> validDeleteProductList = deletedProductRepository.findProductByLastUpdatedSourceBetweenAndProductId(startTimeIns, endTimeIns, validMissingDeleteKeyList);
 				logger.info("validDeleteProductList from db in the time range" + validDeleteProductList );
 				logger.info("time range : " + startTime + " " + endTime);
+
 				List<String> validDeleteProductIdList = new ArrayList<>();
 				validDeleteProductList.forEach(a -> validDeleteProductIdList.add(a.getProductId()));
 				validMissingDeleteKeyList.removeAll(validDeleteProductIdList);
