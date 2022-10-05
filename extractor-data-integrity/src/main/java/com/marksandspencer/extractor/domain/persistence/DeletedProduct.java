@@ -5,6 +5,8 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
+import java.time.Instant;
+
 @Document(collection = "#{@applicationConfig.getDeletedProductCollectionName()}")
 public class DeletedProduct {
 
@@ -15,6 +17,17 @@ public class DeletedProduct {
 
     @JsonProperty
     private String status;
+
+    @JsonProperty
+    private Instant lastUpdatedSource;
+
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
+    }
+
+    public void setLastUpdatedSource(Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
+    }
 
     public String getProductId() {
         return productId;

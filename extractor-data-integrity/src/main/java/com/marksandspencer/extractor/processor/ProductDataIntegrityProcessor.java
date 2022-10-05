@@ -29,6 +29,7 @@ import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.Optional;
+import java.util.Set;
 
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -199,7 +200,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	private void reconcileEventsDetails(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 		if (shouldEnableEventStreamRecon) {
 			Map<String, String> missingProductEvents = new HashMap<>();
-			Map<String, String> missingDeleteEvents = new HashMap<>();
+			List<String> missingDeleteEvents = new ArrayList<>();
 
 			//	List<String> productsListFromSap = retrieveVariantArticleIdsFromSap(mdInterface);
 			Map<String, String> productsListFromSap = retrieveVariantEventIdsFromSap(mdInterface);
@@ -223,7 +224,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 			logger.debug("Count of missing valid product events are " + missingProductEvents.size());
 			Map<String, String> streamDelData = productValidEventPullQuery.getDeletedProductsEvents(windowStart, windowEnd);
 
-			missingDeleteEvents = retrieveDeletedProductEventsInEs(deletedArticleListFromSap, streamDelData);
+			missingDeleteEvents = retrieveDeletedProductEventsInEs(deletedArticleListFromSap, streamDelData, windowStart, windowEnd);
 			logger.debug("Count of missing delete event ids : " + missingDeleteEvents.size());
 			dataIntegrityResult.setMissingProductEvents(missingProductEvents);
 			dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
@@ -450,14 +451,14 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		streamData.forEach((k, v) -> productsListFromSap.remove(k, v));
 		missingProductEventsInEs = productsListFromSap;
 		logger.debug("Count of CnH and Foods Missing Product Event Ids : " + missingProductEventsInEs);
-		if (restrictToFoodsEvents == true) {
+		if (restrictToFoodsEvents) {
 			Iterator<Map.Entry<String, String>> iterator = missingProductEventsInEs.entrySet().iterator();
 			while (iterator.hasNext()) {
 				Map.Entry<String, String> entry = iterator.next();
 				try {
 					Optional<Product> productInDb = productRepository.findById(entry.getKey());
 					if (productInDb.get() != null) {
-						if (productInDb.get().getAssortmentListType().equals("ClothingAndHome")) {
+						if (!(productInDb.get().getAssortmentListType().equals("Foods"))) {
 							//logger.info("CnH Key to remove is " + entry.getKey());
 							iterator.remove();
 						}
@@ -471,28 +472,26 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		return missingProductEventsInEs;
 	}
 
-	private Map<String, String> retrieveDeletedProductEventsInEs(Map<String, String> delProductsListFromSap, Map<String, String> streamDelData) {
+	private List<String> retrieveDeletedProductEventsInEs(Map<String, String> delProductsListFromSap, Map<String, String> streamDelData , long startTime, long endTime) {
 		Map<String, String> missingDeleteProdEventsInEs = new HashMap<>();
 		streamDelData.forEach((k, v) -> delProductsListFromSap.remove(k, v));
 		missingDeleteProdEventsInEs = delProductsListFromSap;
+		//logger.info("Missing delete records : " +missingDeleteProdEventsInEs);
+		Set<String> keySet = missingDeleteProdEventsInEs.keySet();
+		List<String> validMissingDeleteKeyList = new ArrayList<String>(keySet);
+		//logger.info("Missing delete records keylist: " +validMissingDeleteKeyList);
+
 		try {
 			if (!(missingDeleteProdEventsInEs.isEmpty())) {
-				Iterator<Map.Entry<String, String>> iterator = missingDeleteProdEventsInEs.entrySet().iterator();
-				while (iterator.hasNext()) {
-					Map.Entry<String, String> entry = iterator.next();
-					Optional<DeletedProduct> productInDeleteDb = deletedProductRepository.findById(entry.getKey());
-					if (productInDeleteDb.isPresent()) {
-						{
-							//logger.info("Article is in deleted collection" + entry.getKey());
-							iterator.remove();
-						}
-					}
-				}
+				List<Product> validDeleteProductList = deletedProductRepository.findProductByLastUpdatedSourceBetweenAndProductId(startTime, endTime, validMissingDeleteKeyList);
+				//logger.info("validDeleteProductList from db in the time range" +validDeleteProductList );
+				//logger.info ("time range : " +startTime + " " +endTime);
+				validMissingDeleteKeyList.removeAll(validDeleteProductList);
 			}
 		} catch (Exception e) {
 			logger.info("Exception in accessing deleted products" + e.toString());
 		}
-		logger.debug("Count of Foods missingProductEventsInEs : " + missingDeleteProdEventsInEs.size());
-		return missingDeleteProdEventsInEs;
+		logger.debug("Count of Foods missingProductEventsInEs : " + validMissingDeleteKeyList.size());
+		return validMissingDeleteKeyList;
 	}
 }
