@@ -58,13 +58,6 @@ public class ProductValidEventPullQuery {
                             obj -> obj.getString(productId),
                             obj -> obj.getString(idoc)
                     ));
-
-            logger.info("Raw Valid stream data: " + streamDataMap1.toString());
-//            streamDataMap = streamData.stream().map(row -> row.asObject())
-//                    .map( obj1 -> obj1.getString(idoc))
-//                    .collect(Collectors.toList());
-
-            logger.info("Raw Valid stream data map: " + streamDataMap1.toString());
         } catch (Exception e) {
             logger.error("Event recon failed", e);
         }
@@ -78,7 +71,6 @@ public class ProductValidEventPullQuery {
     public Map<String, String> getDeletedProductsEvents(long startTime, long endTime) {
         String pullQuerySql = new StringBuilder(pullQuerySql1).append(productFullDocumentEventStream).append(pullQuerySql2).append(startTime)
                 .append(pullQuerySql3).append(endTime).append(pullQuerySqlDel).append(pullQuerySql4).toString();
-        //List<String> streamDataMap = new ArrayList<>();
         try {
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
             List<Row> streamData = client.executeQuery(pullQuerySql, properties).get();
@@ -89,33 +81,10 @@ public class ProductValidEventPullQuery {
                             obj -> obj.getString(productId),
                             obj -> obj.getString(idoc)
                     ));
-
-            logger.info("Raw Valid stream data: " + streamDataMap1.toString());
-//            streamDataMap = streamData.stream().map(row -> row.asObject())
-//                    .map( obj1 -> obj1.getString(idoc))
-//                    .collect(Collectors.toList());
-
-            logger.info("Raw Valid stream data map: " + streamDataMap1.toString());
         } catch (Exception e) {
             logger.error("Event recon failed", e);
         }
-        logger.info("Valid streamDataMap size:" + streamDataMap1.size());
+        logger.info("Delete streamDataMap size:" + streamDataMap1.size());
         return streamDataMap1;
     }
-
-
-//    public List<String> getDeletedProductsEvents(long startTime, long endTime) {
-//        String pullQuerySql = new StringBuilder(pullQuerySql1).append(productFullDocumentEventStream).append(pullQuerySql2).append(startTime)
-//                .append(pullQuerySql3).append(endTime).append(pullQuerySqlDel).append(pullQuerySql4).toString();
-//        List<String> streamDataMap = new ArrayList<>();
-//        try {
-//            Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
-//            List<Row> streamData = client.executeQuery(pullQuerySql, properties).get();
-//            streamDataMap = streamData.stream().map(row -> row.asObject()).map(obj1 -> obj1.getString(productId)).collect(Collectors.toList());
-//        } catch (Exception e) {
-//            logger.error("Event recon failed", e);
-//        }
-//        logger.info("Deleted streamDataMap size:" + streamDataMap.size());
-//        return streamDataMap;
-//    }
 }
