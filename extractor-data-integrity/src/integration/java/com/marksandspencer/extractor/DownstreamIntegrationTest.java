@@ -42,7 +42,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-@ActiveProfiles("test")
+@ActiveProfiles("integrationTest")
 @EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class DownstreamIntegrationTest {
@@ -72,10 +72,11 @@ public class DownstreamIntegrationTest {
 
     private static final String PRODUCT_EVENTS_MISSING_MANIFEST = "sample-i0882-i16_missing.xml";
 
-    private static final String PRODUCT_DELETE_EVENTS_MANIFEST = "sample-i0882-i16_delete.xml";
+    private static final String PRODUCT_DELETE_EVENTS_MANIFEST = "sample-i0882-i16_delete_all.xml";
 
     private static final String PRODUCT_DELETE_EVENTS_MISS_MANIFEST = "sample-i0882-i16_delete_missing.xml";
 
+    private static final String PRODUCT_CNH_EVENTS = "sample-i0882-i16-cnh.xml";
 
     @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
@@ -107,11 +108,10 @@ public class DownstreamIntegrationTest {
 
 
     @Test
-    public void shouldTestNoMissingProductEvents() throws Exception {
+    public void shouldTestNoMissingProductSSEvents() throws Exception {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        logger.info("Data integrity result is :  " + dataIntegrityResults.get(0).getMissingProductEvents().toString());
         assertEquals(0, dataIntegrityResults.get(0).getMissingProductEventsCount());
     }
 
@@ -120,10 +120,9 @@ public class DownstreamIntegrationTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        logger.info("Data integrity result is :  " + dataIntegrityResults.get(0).getMissingProductEvents().toString());
         assertEquals(1, dataIntegrityResults.get(0).getMissingProductEvents().size());
-        List<String> resultArray = new ArrayList<>();
-        resultArray.add("000000021124274002");
+        Map<String,String> resultArray = new HashMap<>();
+        resultArray.put("000000021124274002", "0000004278072379");
         assertEquals(resultArray, (dataIntegrityResults.get(0).getMissingProductEvents()));
     }
 
@@ -141,7 +140,7 @@ public class DownstreamIntegrationTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCT_DELETE_EVENTS_MISS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        logger.info("Data integrity result for delete is :  " + dataIntegrityResults.get(0).getMissingDeleteProductEvents().toString());
+        //Update lastUpdatedSource to current utc of test data - productId 000000021124274007, else assertion will return 0
         assertEquals(1, dataIntegrityResults.get(0).getMissingDeleteProductEvents().size());
     }
 

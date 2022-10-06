@@ -77,6 +77,10 @@
                                 <VARIANT>000000021124274007</VARIANT>
                                 <VAR_BSTAT>08</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000021124274008</VARIANT>
+                                <VAR_BSTAT>08</VAR_BSTAT>
+                            </Z1MD_ART_VARKEY>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_ARTICLE_STATS SEGMENT="1">
                             <GENERIC_ART_CNT>2</GENERIC_ART_CNT>

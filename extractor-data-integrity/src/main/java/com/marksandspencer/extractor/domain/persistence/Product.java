@@ -49,6 +49,17 @@ public class Product {
 	@JsonProperty
 	private ProductCategory productCategory;
 
+	@JsonProperty
+	private String assortmentListType;
+
+	public String getAssortmentListType() {
+		return assortmentListType;
+	}
+
+	public void setAssortmentListType(String assortmentListType) {
+		this.assortmentListType = assortmentListType;
+	}
+
 	public ProductCategory getProductCategory() {
 		return productCategory;
 	}
@@ -102,12 +113,13 @@ public class Product {
 				&& Objects.equals(getProductId(), product.getProductId())
 				&& Objects.equals(getLastUpdatedSource(), product.getLastUpdatedSource())
 				&& Objects.equals(getStatus(), product.getStatus())
-				&& getProductCategory() == product.getProductCategory();
+				&& getProductCategory() == product.getProductCategory()
+				&& getAssortmentListType() == product.getAssortmentListType();
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(getSourceTransactionId(), getProductId(), getLastUpdatedSource(), getStatus(), getProductCategory());
+		return Objects.hash(getSourceTransactionId(), getProductId(), getLastUpdatedSource(), getStatus(), getProductCategory(), getAssortmentListType());
 	}
 
 	@Override
@@ -117,7 +129,8 @@ public class Product {
 				+ ", productId='" + productId + '\''
 				+ ", lastUpdatedSource=" + lastUpdatedSource
 				+ ", status='" + status + '\''
-				+ ", productCategory=" + productCategory
+				+ ", productCategory=" + productCategory + '\''
+				+ ", assortmentListType=" + assortmentListType
 				+ '}';
 	}
 }
