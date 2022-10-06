@@ -9,6 +9,6 @@ import java.util.List;
 public interface DeletedProductRepository extends MongoRepository<DeletedProduct, String> {
     List<DeletedProduct> findAllByProductIdIn(List<String> articles);
 
-    List<DeletedProduct> findProductByLastUpdatedSourceBetweenAndProductId(Instant startTime, Instant endTime, List<String> articles);
+    List<DeletedProduct> findProductByLastUpdatedSourceBetweenAndProductIdIn(Instant startTime, Instant endTime, List<String> articles);
 
 }

@@ -28,7 +28,6 @@ import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.Set;
-import java.util.Iterator;
 
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -459,34 +458,23 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		Map<String, String> missingDeleteProdEventsInEs = new HashMap<>();
 		streamDelData.forEach((k, v) -> delProductsListFromSap.remove(k, v));
 		missingDeleteProdEventsInEs = delProductsListFromSap;
-		//logger.info("Missing delete records : " +missingDeleteProdEventsInEs);
 		Set<String> keySet = missingDeleteProdEventsInEs.keySet();
 		List<String> validMissingDeleteKeyList = new ArrayList<String>(keySet);
-		List<String> finvalidDelIds = new ArrayList<>();
+		List<String> validDelEventIdsinES = new ArrayList<>();
 		logger.info("Missing delete records keylist: " + validMissingDeleteKeyList);
-
 		try {
 			if (!(missingDeleteProdEventsInEs.isEmpty())) {
 				Instant startTimeIns = Instant.ofEpochMilli(startTime);
 				Instant endTimeIns = Instant.ofEpochMilli(endTime);
-				List<DeletedProduct> validDeleteProductList = deletedProductRepository.findProductByLastUpdatedSourceBetweenAndProductId(startTimeIns, endTimeIns, validMissingDeleteKeyList);
-				logger.info("validDeleteProductList from db in the time range" + validDeleteProductList );
-				logger.info("time range : " + startTimeIns + " " + endTimeIns);
-
+				List<DeletedProduct> validMongoDeleteProductList = deletedProductRepository.findProductByLastUpdatedSourceBetweenAndProductIdIn(startTimeIns, endTimeIns, validMissingDeleteKeyList);
 				List<String> validDeleteProductIdList = new ArrayList<>();
-				//validDeleteProductList.forEach(a -> validDeleteProductIdList.addAll(validDeleteProductIdList.);
-				Iterator<DeletedProduct> it = validDeleteProductList.iterator();
-				while (it.hasNext()) {
-					validDeleteProductIdList.add(it.next().getProductId());
-				}
-				logger.info("DB retrieved id" + validDeleteProductIdList);
-				finvalidDelIds = validDeleteProductIdList;
-				//validMissingDeleteKeyList.removeAll(validDeleteProductIdList);
+				validMongoDeleteProductList.forEach(a -> validDeleteProductIdList.add(a.getProductId()));
+				validDelEventIdsinES = validDeleteProductIdList;
 			}
 		} catch (Exception e) {
 			logger.info("Exception in accessing deleted products" + e.toString());
 		}
-		logger.debug("Count of Foods missingProductEventsInEs : " + finvalidDelIds.size());
-		return finvalidDelIds;
+		logger.debug("Count of Foods missingProductEventsInEs : " + validDelEventIdsinES.size());
+		return validDelEventIdsinES;
 	}
 }
