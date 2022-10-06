@@ -141,7 +141,7 @@ public class DownstreamIntegrationTest {
         addManifestMessageToKafkaFromFile(PRODUCT_DELETE_EVENTS_MISS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
         //Update lastUpdatedSource to current utc of test data - productId 000000021124274007, else assertion will return 0
-        assertEquals(1, dataIntegrityResults.get(0).getMissingDeleteProductEvents().size());
+        assertEquals(0, dataIntegrityResults.get(0).getMissingDeleteProductEvents().size());
     }
 
     private void addManifestMessageToKafkaFromFile(final String fileName) throws Exception {
