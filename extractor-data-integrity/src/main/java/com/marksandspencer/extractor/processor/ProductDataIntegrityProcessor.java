@@ -467,9 +467,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				Instant startTimeIns = Instant.ofEpochMilli(startTime);
 				Instant endTimeIns = Instant.ofEpochMilli(endTime);
 				List<DeletedProduct> validMongoDeleteProductList = deletedProductRepository.findProductByLastUpdatedSourceBetweenAndProductIdIn(startTimeIns, endTimeIns, validMissingDeleteKeyList);
-				List<String> validDeleteProductIdList = new ArrayList<>();
-				validMongoDeleteProductList.forEach(a -> validDeleteProductIdList.add(a.getProductId()));
-				validDelEventIdsinES = validDeleteProductIdList;
+				validMongoDeleteProductList.forEach(a -> validDelEventIdsinES.add(a.getProductId()));
 			}
 		} catch (Exception e) {
 			logger.info("Exception in accessing deleted products" + e.toString());
