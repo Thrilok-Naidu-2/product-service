@@ -1,0 +1,159 @@
+{
+  "nrql_conditions": [
+    {
+      "id": 25960427,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjU5NjA0Mjc",
+      "type": "static",
+      "name": "Active product status changed to invalid status",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 300,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(message) WHERE app='product-service-extractor' AND namespace_name='esi-prod' AND container_name NOT LIKE '%parallel%' AND level='WARN' AND message LIKE '%Product:%not saved due to status change from%to%' facet productId"
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 120,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "{{tag.productId}}"
+    }
+  ]
+}
+
+#############################################################
+
+
+{
+  "nrql_conditions": [
+    {
+      "id": 25960425,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjU5NjA0MjU",
+      "type": "static",
+      "name": "Reference data bulk update of product has exceeded the threshold percentage",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 300,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(message) WHERE app='product-service-extractor' AND namespace_name='esi-prod' AND level='WARN' AND message LIKE '%Reference data bulk update of product has exceeded the threshold percentage. Product update count%' "
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 120,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      }
+    },
+    {
+      "id": 25960429,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjU5NjA0Mjk",
+      "type": "static",
+      "name": "Reference data delta has exceeded the threshold percentage of db",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 300,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(message) WHERE app='product-service-extractor' AND namespace_name='esi-prod' AND level='WARN' AND message LIKE '%Reference data delta has exceeded the threshold percentage. Reference data update count%' "
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 120,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      }
+    }
+  ]
+}
+
+
+
+#####################################################
+
+
+{
+"nrql_conditions": [
+{
+"id": 25960422,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjU5NjA0MjI",
+"type": "static",
+"name": "Deleted Product Status changed",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 300,
+"terms": [
+{
+"duration": "2",
+"operator": "above",
+"threshold": "0.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "FROM Log SELECT count(message) WHERE app='product-service-extractor' AND namespace_name='esi-prod' AND container_name NOT LIKE '%parallel%' AND message LIKE '%Product:%and its status is changed from 08 to%which is not valid to be processed since it is already part of Deleted Product%' "
+},
+"signal": {
+"aggregation_window": "120",
+"aggregation_method": "CADENCE",
+"aggregation_delay": 120,
+"fill_option": "static",
+"fill_value": "0.0",
+"slide_by": 60
+},
+"expiration": {
+"expiration_duration": 120,
+"open_violation_on_expiration": false,
+"close_violations_on_expiration": false
+}
+}
+]
+}

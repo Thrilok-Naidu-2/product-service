@@ -1,0 +1,232 @@
+{
+  "nrql_conditions": [
+    {
+      "id": 25960423,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjU5NjA0MjM",
+      "type": "static",
+      "name": "Missing Product Info Sans Site",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 2592000,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) WHERE app='product-service-extractor' AND namespace_name='esi-prod' AND level='WARN' AND message LIKE '%Failing attribute%' AND message NOT like '%Site%' "
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "Missing Product Info Sans Site"
+    },
+    {
+      "id": 25960426,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjU5NjA0MjY",
+      "type": "static",
+      "name": "Invalid I0016 XML Message",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 2592000,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) WHERE app='product-service-extractor' AND namespace_name='esi-prod' AND level='ERROR' AND message LIKE '%Listener could not process i0016 message%' "
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "Invalid I0016 XML Message"
+    },
+    {
+      "id": 25960428,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjU5NjA0Mjg",
+      "type": "static",
+      "name": "CommitFailedException",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 2592000,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) WHERE app='product-service-extractor' AND namespace_name='esi-prod' AND level='ERROR' AND message LIKE '%CommitFailedException%' "
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "CommitFailedException"
+    }
+  ]
+}
+
+##########################################################################
+
+{
+"nrql_conditions": [
+{
+"id": 25960424,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjU5NjA0MjQ",
+"type": "static",
+"name": "ERROR at Extractor",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 300,
+"terms": [
+{
+"duration": "2",
+"operator": "above",
+"threshold": "0.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "FROM Log SELECT count(*) WHERE app='product-service-extractor' AND namespace_name='esi-prod' AND level='ERROR' AND logger_name NOT LIKE 'com.marksandspencer.extractor.handler.referencedata.lookup.extractor.SizesLookupDataExtractor' "
+},
+"signal": {
+"aggregation_window": "120",
+"aggregation_method": "CADENCE",
+"aggregation_delay": 0,
+"fill_option": "static",
+"fill_value": "0.0",
+"slide_by": 60
+},
+"expiration": {
+"expiration_duration": 120,
+"open_violation_on_expiration": false,
+"close_violations_on_expiration": false
+},
+"description": "ERROR at Extractor"
+}
+]
+}
+
+###########################################################
+
+{
+"nrql_conditions": [
+{
+"id": 27057948,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjcwNTc5NDg",
+"type": "static",
+"name": "Condition for Deleted Product Status changed",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 300,
+"terms": [
+{
+"duration": "3",
+"operator": "above",
+"threshold": "0.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "FROM Log SELECT count(message) WHERE app = 'product-service-extractor' AND container_name NOT LIKE '%parallel%' AND message LIKE '%Product:%and its status is changed from 08 to%which is not valid to be processed since it is already part of Deleted Product%'"
+},
+"signal": {
+"aggregation_window": "60",
+"aggregation_method": "CADENCE",
+"aggregation_delay": 120,
+"fill_option": "none",
+"slide_by": 30
+},
+"expiration": {
+"expiration_duration": 120,
+"open_violation_on_expiration": false,
+"close_violations_on_expiration": false
+}
+}
+]
+}
+
+##################################################################
+
+
+{
+"nrql_conditions": [
+{
+"id": 27057996,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjcwNTc5OTY",
+"type": "static",
+"name": "Condition for Active product status changed to invalid status",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 300,
+"terms": [
+{
+"duration": "5",
+"operator": "above",
+"threshold": "1.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "FROM Log SELECT count(*) WHERE app='product-service-extractor' AND namespace_name='esi-prod' AND container_name NOT LIKE '%parallel%' AND level='WARN' AND message LIKE '%Product:%not saved due to status change from%to%'"
+},
+"signal": {
+"aggregation_window": "120",
+"aggregation_method": "CADENCE",
+"aggregation_delay": 120,
+"fill_option": "none",
+"slide_by": 30
+},
+"expiration": {
+"expiration_duration": 600,
+"open_violation_on_expiration": false,
+"close_violations_on_expiration": false
+}
+}
+]
+}
