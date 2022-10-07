@@ -230,3 +230,73 @@
 }
 ]
 }
+
+
+################################################
+
+{
+"nrql_conditions": [
+{
+"id": 27057208,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjcwNTcyMDg",
+"type": "static",
+"name": "Condition for Reference data bulk update of product has exceeded the threshold percentage",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 259200,
+"terms": [
+{
+"duration": "2",
+"operator": "above",
+"threshold": "1.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "FROM Log SELECT count(message) WHERE app='product-service-extractor'AND level='WARN' AND message LIKE '%Reference data bulk update of product has exceeded the threshold percentage. Product update count%'"
+},
+"signal": {
+"aggregation_window": "60",
+"aggregation_method": "CADENCE",
+"aggregation_delay": 120,
+"fill_option": "none"
+}
+}
+]
+}
+
+###############################################################
+
+
+{
+"nrql_conditions": [
+{
+"id": 27057346,
+"entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjcwNTczNDY",
+"type": "static",
+"name": "Condition for Reference data delta has exceeded the threshold percentage of db",
+"enabled": true,
+"value_function": "single_value",
+"violation_time_limit_seconds": 259200,
+"terms": [
+{
+"duration": "2",
+"operator": "above",
+"threshold": "1.0",
+"time_function": "any",
+"priority": "critical"
+}
+],
+"nrql": {
+"query": "FROM Log SELECT count(message) WHERE app = 'product-service-extractor' AND level='WARN' AND namespace_name='esi-prod' and message like '%Reference data bulk update of product has exceeded the threshold percentage. Product update count:%'"
+},
+"signal": {
+"aggregation_window": "60",
+"aggregation_method": "CADENCE",
+"aggregation_delay": 120,
+"fill_option": "none"
+}
+}
+]
+}
