@@ -22,8 +22,6 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
-  Profiles:
-    active: dev
 server:
   shutdown: graceful
 logging:

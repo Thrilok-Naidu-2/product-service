@@ -17,7 +17,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,7 +48,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
-@Disabled
 public class ProductSearchAcceptanceTest {
 
 	private static final String ID_1 = "000000021200085001";
@@ -747,27 +745,36 @@ public class ProductSearchAcceptanceTest {
 		final ValidatableResponse contentRoot = response.root("products.listing.content");
 		contentRoot.body("size()", is(productList.size()));
 
-		int i = 0;
-		for (Product product : productList) {
-			contentRoot.body("[%d].productId", withArgs(i), is(product.getProductId()));
-			if (product.getProductDescriptions() != null) {
-				contentRoot.body("[%d].productDescriptions.textDesc", withArgs(i), is(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
-			}
-			contentRoot.body("[%d].productType", withArgs(i), is(product.getProductType().value()));
-			contentRoot.body("[%d].lastUpdatedSource", withArgs(i), is(product.getLastUpdatedSource().toString()));
-			contentRoot.body("[%d].barcodes.UPC", withArgs(i), is(product.getBarcodes().getUpc()));
-			contentRoot.body("[%d].barcodes.EAN13", withArgs(i), is(product.getBarcodes().getEan13()));
-			contentRoot.body("[%d].barcodes.EAN8", withArgs(i), is(product.getBarcodes().getEan8()));
-			contentRoot.body("[%d].barcodes.SHORTCODE", withArgs(i), is(product.getBarcodes().getShortCode()));
-			contentRoot.body("[%d].barcodes.UPCA", withArgs(i), is(product.getBarcodes().getUpcA()));
+		for (int i = 0; i < productList.size(); i++) {
+			int failedAssertionCount = 0;
+			int succeededAssertionCount = 0;
+			for (Product product : productList) {
+				try {
+					contentRoot.body("[%d].productId", withArgs(i), is(product.getProductId()));
+					if (product.getProductDescriptions() != null) {
+						contentRoot.body("[%d].productDescriptions.textDesc", withArgs(i), is(product.getProductDescriptions().stream().map(ProductDescription::getTextDesc).collect(Collectors.toList())));
+					}
+					contentRoot.body("[%d].productType", withArgs(i), is(product.getProductType().value()));
+					contentRoot.body("[%d].lastUpdatedSource", withArgs(i), is(product.getLastUpdatedSource().toString()));
+					contentRoot.body("[%d].barcodes.UPC", withArgs(i), is(product.getBarcodes().getUpc()));
+					contentRoot.body("[%d].barcodes.EAN13", withArgs(i), is(product.getBarcodes().getEan13()));
+					contentRoot.body("[%d].barcodes.EAN8", withArgs(i), is(product.getBarcodes().getEan8()));
+					contentRoot.body("[%d].barcodes.SHORTCODE", withArgs(i), is(product.getBarcodes().getShortCode()));
+					contentRoot.body("[%d].barcodes.UPCA", withArgs(i), is(product.getBarcodes().getUpcA()));
 
-			if (product.getStrokeNumber() != null) {
-				contentRoot.body("[%d].strokeNumber", withArgs(i), is(product.getStrokeNumber()));
+					if (product.getStrokeNumber() != null) {
+						contentRoot.body("[%d].strokeNumber", withArgs(i), is(product.getStrokeNumber()));
+					}
+					if (product.getColourCode() != null) {
+						contentRoot.body("[%d].colourCode", withArgs(i), is(product.getColourCode()));
+					}
+					++succeededAssertionCount;
+				} catch (AssertionError ae) {
+					++failedAssertionCount;
+				}
 			}
-			if (product.getColourCode() != null) {
-				contentRoot.body("[%d].colourCode", withArgs(i), is(product.getColourCode()));
-			}
-			i++;
+			assertThat(succeededAssertionCount, is(1));
+			assertThat(failedAssertionCount, is(productList.size() - 1));
 		}
 	}
 

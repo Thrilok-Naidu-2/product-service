@@ -12,7 +12,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +22,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.Arrays;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -43,7 +42,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
-@Disabled
 public class ProductGroupingAcceptanceTest {
 
     private static final String ID_1 = "000000021200085001";
@@ -117,9 +115,9 @@ public class ProductGroupingAcceptanceTest {
      */
     private int initialData;
 
-    private Map<String, Product> newlyCreatedProducts = new HashMap<>();
+    private Map<String, Product> newlyCreatedProducts = new LinkedHashMap<>();
 
-    private Map<String, Object> parameters = new HashMap<>();
+    private Map<String, Object> parameters = new LinkedHashMap<>();
 
     private HierarchyLevel8Values body = new HierarchyLevel8Values();
 
@@ -127,11 +125,11 @@ public class ProductGroupingAcceptanceTest {
 
     private static final int GROUPING_NESTED_LEVEL = 2;
 
-    private HashMap<Integer, String> expectedGroupings = new HashMap<>();
+    private Map<Integer, String> expectedGroupings = new LinkedHashMap<>();
 
-    private HashMap<String, List<String>> expectedGroups = new HashMap<>();
+    private Map<String, List<String>> expectedGroups = new LinkedHashMap<>();
 
-    private HashMap<String, HashMap<String, List<String>>> expectedNestedGroups = new HashMap<>();
+    private Map<String, Map<String, List<String>>> expectedNestedGroups = new LinkedHashMap<>();
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
@@ -343,9 +341,9 @@ public class ProductGroupingAcceptanceTest {
     }
 
     private void expectGroup(final String topGrouping, final String nestedGrouping, final List<String> ids) {
-        HashMap<String, List<String>> nestedGroups = expectedNestedGroups.get(topGrouping);
+        Map<String, List<String>> nestedGroups = expectedNestedGroups.get(topGrouping);
         if (nestedGroups == null) {
-            nestedGroups = new HashMap<>();
+            nestedGroups = new LinkedHashMap<>();
         }
         nestedGroups.put(nestedGrouping, ids);
         expectedNestedGroups.put(topGrouping, nestedGroups);
@@ -392,13 +390,23 @@ public class ProductGroupingAcceptanceTest {
 
         final ValidatableResponse groups = response.root(groupingAttribute);
 
-        int i = 0;
-        for (String expectedGroup : expectedGroups.keySet()) {
-            final List<String> expectedGroupValues = expectedGroups.get(expectedGroup);
-            groups.body("[%d].%s", withArgs(i, groupingAttribute), is(expectedGroup));
-            groups.body("[%d].productIds", withArgs(i), containsInAnyOrder(expectedGroupValues.toArray(new String[expectedGroupValues.size()])));
-            i++;
+        for (int i = 0; i < expectedGroups.size(); i++) {
+            int failedAssertionCount = 0;
+            int succeededAssertionCount = 0;
+            for (Map.Entry<String, List<String>> expectedGroupEntry : expectedGroups.entrySet()) {
+                final List<String> expectedGroupValues = expectedGroupEntry.getValue();
+                try {
+                    groups.body("[%d].%s", withArgs(i, groupingAttribute), is(expectedGroupEntry.getKey()));
+                    groups.body("[%d].productIds", withArgs(i), containsInAnyOrder(expectedGroupValues.toArray(new String[expectedGroupValues.size()])));
+                    ++succeededAssertionCount;
+                } catch (AssertionError ae) {
+                    ++failedAssertionCount;
+                }
+            }
+            assertThat(succeededAssertionCount, is(1));
+            assertThat(failedAssertionCount, is(expectedGroups.size() - 1));
         }
+
     }
 
     private void assertResponseHasExpectedNestedGroups(final ValidatableResponse response) {
@@ -407,19 +415,19 @@ public class ProductGroupingAcceptanceTest {
         response.body("%s.size()", withArgs(groupingAttribute), is(expectedNestedGroups.size()));
 
         final String responseString = response.extract().response().body().asString();
-        final List<HashMap<String, Object>> actualGroups = from(responseString).getList(groupingAttribute);
+        final List<Map<String, Object>> actualGroups = from(responseString).getList(groupingAttribute);
         // for each top-level group...
         actualGroups.forEach(actualGroup -> assertNestedGroupsAreExpected(actualGroup));
     }
 
-    private void assertNestedGroupsAreExpected(final HashMap<String, Object> group) {
+    private void assertNestedGroupsAreExpected(final Map<String, Object> group) {
         final String groupingAttribute = expectedGroupings.get(GROUPING_TOP_LEVEL);
         final String nestedGroupingAttribute = expectedGroupings.get(GROUPING_NESTED_LEVEL);
 
         final String grouping = (String) group.get(groupingAttribute);
         // grab the expected nested groups for the group values
-        final HashMap<String, List<String>> expectedNestedGroupsForGrouping = expectedNestedGroups.get(grouping);
-        final List<HashMap<String, Object>> actualNestedGroupsForGrouping = (List<HashMap<String, Object>>) group.get(nestedGroupingAttribute);
+        final Map<String, List<String>> expectedNestedGroupsForGrouping = expectedNestedGroups.get(grouping);
+        final List<Map<String, Object>> actualNestedGroupsForGrouping = (List<Map<String, Object>>) group.get(nestedGroupingAttribute);
         // check we have the same number of nested groups
         assertThat(actualNestedGroupsForGrouping.size(), is(expectedNestedGroupsForGrouping.size()));
 
@@ -427,7 +435,7 @@ public class ProductGroupingAcceptanceTest {
         actualNestedGroupsForGrouping.forEach(actualNestedGroup -> assertNestedGroupIsExpected(nestedGroupingAttribute, actualNestedGroup, expectedNestedGroupsForGrouping));
     }
 
-    private void assertNestedGroupIsExpected(final String grouping, final HashMap<String, Object> group, final HashMap<String, List<String>> expectedGroups) {
+    private void assertNestedGroupIsExpected(final String grouping, final Map<String, Object> group, final Map<String, List<String>> expectedGroups) {
         final String groupValue = (String) group.get(grouping);
         final List<String> expectedProductIds = expectedGroups.get(groupValue);
         final List<String> actualProductIds = (List<String>) group.get(LABEL_IDS);
