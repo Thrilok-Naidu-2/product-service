@@ -12,7 +12,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,7 +35,7 @@ import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
-import static org.hamcrest.Matchers.equalToIgnoringWhiteSpace;
+import static org.hamcrest.Matchers.equalToCompressingWhiteSpace;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.is;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -45,7 +44,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
-@Disabled
 public class ProductMultipleGroupingAcceptTest {
 
 	private static final String ID_1 = "000000021200085001";
@@ -413,7 +411,7 @@ public class ProductMultipleGroupingAcceptTest {
 						.then()
 						.statusCode(status)
 						.body(matchesJsonSchemaInClasspath(SUCCESS_RESPONSE_JSON_SCHEMA))
-						.header("Content-Type", equalToIgnoringWhiteSpace("application" + contentType + "json"));
+						.header("Content-Type", equalToCompressingWhiteSpace("application" + contentType + "json"));
 	}
 
 	private void assertResponseHasExpectedGroups(final ValidatableResponse response) {
@@ -422,13 +420,30 @@ public class ProductMultipleGroupingAcceptTest {
 
 		final ValidatableResponse groups = response.root(groupingAttribute);
 
-		int i = 0;
+		for (int i = 0; i < expectedGroups.size(); i++) {
+			int failedAssertionCount = 0;
+			int succeededAssertionCount = 0;
+			for (Map.Entry<String, List<String>> expectedGroupEntry : expectedGroups.entrySet()) {
+				final List<String> expectedGroupValues = expectedGroupEntry.getValue();
+				try {
+					groups.body("[%d].%s", withArgs(i, groupingAttribute), is(expectedGroupEntry.getKey()));
+					groups.body("[%d].productIds", withArgs(i), containsInAnyOrder(expectedGroupValues.toArray(new String[expectedGroupValues.size()])));
+					++succeededAssertionCount;
+				} catch (AssertionError ae) {
+					++failedAssertionCount;
+				}
+			}
+			assertThat(succeededAssertionCount, is(1));
+			assertThat(failedAssertionCount, is(expectedGroups.size() - 1));
+		}
+
+/*		int i = 0;
 		for (String expectedGroup : expectedGroups.keySet()) {
 			final List<String> expectedGroupValues = expectedGroups.get(expectedGroup);
 			groups.body("[%d].%s", withArgs(i, groupingAttribute), is(expectedGroup));
 			groups.body("[%d].productIds", withArgs(i), containsInAnyOrder(expectedGroupValues.toArray(new String[expectedGroupValues.size()])));
 			i++;
-		}
+		}*/
 	}
 
 	private void assertResponseHasExpectedNestedGroups(final ValidatableResponse response) {

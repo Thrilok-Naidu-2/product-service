@@ -23,13 +23,13 @@ public class DatabaseConfig {
 	@Value("${spring.data.mongodb.protocol}")
 	private String protocol;
 
-	@Value("${spring.data.mongodb.username}")
+	@Value("${spring.data.mongodb.username:}")
 	private String username;
 
-	@Value("${spring.data.mongodb.password}")
+	@Value("${spring.data.mongodb.password:}")
 	private String password;
 
-	@Value("${spring.data.mongodb.replicaset}")
+	@Value("${spring.data.mongodb.replicaset:}")
 	private String replicaSet;
 
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
