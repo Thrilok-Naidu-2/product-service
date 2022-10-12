@@ -145,6 +145,8 @@ public class MessageProcessingAcceptanceTest  {
 	private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductEvent) throws InterruptedException, IOException {
 		//Assert event is sent when the new message is received
 		assertNotNull(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0), "Product Event not sent");
+		assertNotNull(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).headers());
+		assertEquals(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).headers().lastHeader("assortmentListType").value(), "Foods");
 		ProductEvent productEvent = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).value(), ProductEvent.class);
 		assertEventData(productEvent);
 
