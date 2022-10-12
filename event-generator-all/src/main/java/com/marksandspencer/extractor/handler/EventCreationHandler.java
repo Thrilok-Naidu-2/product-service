@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.extractor.domain.event.ProductEvent;
 import com.marksandspencer.extractor.domain.kafka.Product;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
@@ -41,17 +40,11 @@ public class EventCreationHandler {
 
         Product product = rawProductEvent.getFullDocument();
 
-        if (product.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
-
-            final ProductEvent productEvent = buildEvent(rawProductEvent);
-            try {
-                kafkaMessageSender.sendMessage(productEvent);
-            } catch (Exception e) {
-                logger.error("Error occurred while sending Product Event", productEvent.toString());
-            }
-        } else {
-            logger.info("Not generating event as it is not a foods product");
-
+        final ProductEvent productEvent = buildEvent(rawProductEvent);
+        try {
+            kafkaMessageSender.sendMessage(productEvent);
+        } catch (Exception e) {
+            logger.error("Error occurred while sending Product Event", productEvent.toString());
         }
 
     }
