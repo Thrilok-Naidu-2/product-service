@@ -55,7 +55,6 @@ public class Listener {
         } finally {
             executor.shutdown();
             MDC.clear();
-            //acknowledgment.acknowledge();
         }
     }
 
