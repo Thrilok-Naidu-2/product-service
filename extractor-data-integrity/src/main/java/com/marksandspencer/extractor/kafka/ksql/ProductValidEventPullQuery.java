@@ -42,22 +42,25 @@ public class ProductValidEventPullQuery {
     @Autowired
     public Client client;
 
-    Map<String, String> streamDataMap1 = new HashMap<>();
+    Map<String, List<String>> streamDataMap1 = new HashMap<>();
 
-    public Map<String, String> getValidProductsEvents(long startTime, long endTime) {
+    public Map<String, List<String>> getValidProductsEvents(long startTime, long endTime) {
         String pullQuerySql = new StringBuilder(pullQuerySql1).append(productFullDocumentEventStream).append(pullQuerySql2).append(startTime)
                 .append(pullQuerySql3).append(endTime).append(pullQuerySqlValid).append(pullQuerySql4).toString();
         List<String> streamDataMap = new ArrayList<>();
         try {
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
             List<Row> streamData = client.executeQuery(pullQuerySql, properties).get();
-
-
             streamDataMap1 = streamData.stream().map(row -> row.asObject()).collect(
-                    Collectors.toMap(
-                            obj -> obj.getString(productId),
-                            obj -> obj.getString(idoc)
-                    ));
+                    Collectors
+                            .groupingBy(
+                                    obj -> obj.getString(idoc),
+                                    Collectors
+                                            .mapping(
+                                                    obj1 -> obj1.getString(productId),
+                                                    Collectors
+                                                            .toList())));
+
         } catch (Exception e) {
             logger.error("Event recon failed", e);
         }
@@ -65,10 +68,7 @@ public class ProductValidEventPullQuery {
         return streamDataMap1;
     }
 
-
-
-
-    public Map<String, String> getDeletedProductsEvents(long startTime, long endTime) {
+    public Map<String, List<String>> getDeletedProductsEvents(long startTime, long endTime) {
         String pullQuerySql = new StringBuilder(pullQuerySql1).append(productFullDocumentEventStream).append(pullQuerySql2).append(startTime)
                 .append(pullQuerySql3).append(endTime).append(pullQuerySqlDel).append(pullQuerySql4).toString();
         try {
@@ -77,10 +77,14 @@ public class ProductValidEventPullQuery {
 
 
             streamDataMap1 = streamData.stream().map(row -> row.asObject()).collect(
-                    Collectors.toMap(
-                            obj -> obj.getString(productId),
-                            obj -> obj.getString(idoc)
-                    ));
+                    Collectors
+                            .groupingBy(
+                                    obj -> obj.getString(idoc),
+                                    Collectors
+                                            .mapping(
+                                                    obj1 -> obj1.getString(productId),
+                                                    Collectors
+                                                            .toList())));
         } catch (Exception e) {
             logger.error("Event recon failed", e);
         }

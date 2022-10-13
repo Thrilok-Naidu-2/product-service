@@ -121,8 +121,8 @@ public class DownstreamIntegrationTest {
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
         assertEquals(1, dataIntegrityResults.get(0).getMissingProductEvents().size());
-        Map<String,String> resultArray = new HashMap<>();
-        resultArray.put("000000021124274002", "0000004278072379");
+        Map<String,List<String>> resultArray = new HashMap<>();
+        resultArray.put("0000004278072379", Collections.singletonList("000000021124274002"));
         assertEquals(resultArray, (dataIntegrityResults.get(0).getMissingProductEvents()));
     }
 
