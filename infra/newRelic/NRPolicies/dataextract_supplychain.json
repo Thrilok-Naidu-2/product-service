@@ -1,0 +1,109 @@
+{
+  "nrql_conditions": [
+    {
+      "id": 22100923,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjIxMDA5MjM",
+      "type": "static",
+      "name": "ERROR at Dataextract-supplychain",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 2592000,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) where app='dataextract-supplyChain-service' AND namespace_name='esi-prod' AND level='ERROR' AND message NOT LIKE '%restarting%' "
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "ERROR at Dataextract-supplychain"
+    },
+    {
+      "id": 22100924,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjIxMDA5MjQ",
+      "type": "static",
+      "name": "Dataextract-supplychain upload failed",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 2592000,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) where app='dataextract-supplyChain-service' AND namespace_name='esi-prod' AND (message LIKE '%Exception while uploading the json file%' OR message LIKE '%Exception while uploading the zipped json file%') "
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "Dataextract-supplychain upload failed"
+    },
+    {
+      "id": 23232367,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjMyMzIzNjc",
+      "type": "static",
+      "name": "RESTART at Dataextract",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 2592000,
+      "terms": [
+        {
+          "duration": "10",
+          "operator": "above",
+          "threshold": "1.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) where app='dataextract-supplyChain-service' AND namespace_name='esi-prod' AND level='ERROR' AND message LIKE '%restarting%' "
+      },
+      "signal": {
+        "aggregation_window": "600",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 600,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "RESTART at Dataextract"
+    }
+  ]
+}
