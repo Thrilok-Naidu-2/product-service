@@ -166,8 +166,8 @@ public class DownstreamIntegrationTest {
         ).join();
     }
 
-    @AfterEach
-    public void tearDownTestData() {
-        dataIntegrityRepository.deleteAll();
-    }
+//    @AfterEach
+//    public void tearDownTestData() {
+//        dataIntegrityRepository.deleteAll();
+//    }
 }
