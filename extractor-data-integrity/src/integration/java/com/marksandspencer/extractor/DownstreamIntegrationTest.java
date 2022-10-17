@@ -96,7 +96,7 @@ public class DownstreamIntegrationTest {
                 new KsqlObject().put("ID", "3").put("IDOC", "0000004291030533").put("PRODUCTID", "000000000060600653").put("STATUS", "05"),
                 new KsqlObject().put("ID", "4").put("IDOC", "0000004278072246").put("PRODUCTID", "000000021124272005").put("STATUS", "08"),
                 new KsqlObject().put("ID", "5").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274006").put("STATUS", "08"),
-                new KsqlObject().put("ID", "6").put("IDOC", "0000004278072380").put("PRODUCTID", "000000020005656004").put("STATUS", "08"));
+                new KsqlObject().put("ID", "6").put("IDOC", "0000004278072380").put("PRODUCTID", "000000020005656004").put("STATUS", "05"));
         insert(rows);
         Thread.sleep(5000);
     }
@@ -121,9 +121,14 @@ public class DownstreamIntegrationTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        assertEquals(1, dataIntegrityResults.get(0).getMissingProductEvents().size());
+        assertEquals(3, dataIntegrityResults.get(0).getMissingProductEvents().size());
         Map<String,List<String>> resultArray = new HashMap<>();
         resultArray.put("0000004278072379", Collections.singletonList("000000021124274002"));
+        resultArray.put("0000004278072290", Collections.singletonList("000000021124279001"));
+        List<String> missingValues = new ArrayList<>();
+        missingValues.add("000000021124288001");
+        missingValues.add("000000021124288002");
+        resultArray.put("0000004278072288", missingValues);
         assertEquals(resultArray, (dataIntegrityResults.get(0).getMissingProductEvents()));
     }
 
@@ -141,8 +146,9 @@ public class DownstreamIntegrationTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCT_DELETE_EVENTS_MISS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        //Update lastUpdatedSource to current utc of test data - productId 000000021124274007, else assertion will return 0
-        assertEquals(0, dataIntegrityResults.get(0).getMissingDeleteProductEvents().size());
+        //Update lastUpdatedSource to current utc of test data - productId 000000021124274007, else assertion will return show 1 missing event instead of 2
+        logger.info("Data integrity result for delete is :  " + dataIntegrityResults.get(0).getMissingDeleteProductEvents().toString());
+        assertEquals(1, dataIntegrityResults.get(0).getMissingDeleteProductEvents().size());
     }
 
     private void addManifestMessageToKafkaFromFile(final String fileName) throws Exception {
