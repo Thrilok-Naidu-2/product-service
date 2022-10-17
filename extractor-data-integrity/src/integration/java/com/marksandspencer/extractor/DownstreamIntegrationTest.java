@@ -96,7 +96,6 @@ public class DownstreamIntegrationTest {
                 new KsqlObject().put("ID", "3").put("IDOC", "0000004291030533").put("PRODUCTID", "000000000060600653").put("STATUS", "05"),
                 new KsqlObject().put("ID", "4").put("IDOC", "0000004278072246").put("PRODUCTID", "000000021124272005").put("STATUS", "08"),
                 new KsqlObject().put("ID", "5").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274006").put("STATUS", "08"),
-               // new KsqlObject().put("ID", "6").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274007").put("STATUS", "08"),
                 new KsqlObject().put("ID", "6").put("IDOC", "0000004278072380").put("PRODUCTID", "000000020005656004").put("STATUS", "08"));
         insert(rows);
         Thread.sleep(5000);
