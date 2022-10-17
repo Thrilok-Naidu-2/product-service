@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.Set;
 
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -435,24 +436,37 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 	private Map<String, List<String>> retrieveMissingProductEventsInEs(Map<String, List<String>> productsListFromSap, Map<String, List<String>> streamData) {
 		Map<String, List<String>> missingProductEventsInEs = new HashMap<>();
-		for (String idocKey:productsListFromSap.keySet()) {
+		List<String> streamnsapIdocs = new ArrayList<>();
+		Set<String> idocFromSapSet = productsListFromSap.keySet();
+		List<String> idocFromSap = new ArrayList<>(idocFromSapSet);
+		for (String idocKey:idocFromSap) {
 			List<String> valueList = productsListFromSap.get(idocKey);
 			for (String streamIdoc:streamData.keySet()) {
-				if (streamIdoc.equals(idocKey)) {
+				if (idocKey.equals(streamIdoc)) {
 					List<String> streamValue = streamData.get(streamIdoc);
 					valueList.removeAll(streamValue);
 					if (!valueList.isEmpty()) {
 						missingProductEventsInEs.put(idocKey, valueList);
 					}
+					streamnsapIdocs.add(idocKey);
 				}
 			}
+		}
+		idocFromSap.removeAll(streamnsapIdocs);
+		for (String idocKey:idocFromSap) {
+			List<String> valueList = productsListFromSap.get(idocKey);
+			missingProductEventsInEs.put(idocKey, valueList);
 		}
 		return missingProductEventsInEs;
 	}
 
 	private List<String> retrieveDeletedProductEventsInEs(Map<String, List<String>> delProductsListFromSap, Map<String, List<String>> streamDelData , long startTime, long endTime) {
 		List<String> validMissingDelEventIdsinES = new ArrayList<>();
+		List<String> streamnsapIdocs = new ArrayList<>();
+		Set<String> idocFromSapSet = delProductsListFromSap.keySet();
+		List<String> idocFromSap = new ArrayList<>(idocFromSapSet);
 		for (String idocKey:delProductsListFromSap.keySet()) {
+			logger.info("delete status idocs : " + idocKey);
 			List<String> valueList = delProductsListFromSap.get(idocKey);
 			for (String streamIdoc:streamDelData.keySet()) {
 				if (streamIdoc.equals(idocKey)) {
@@ -468,8 +482,14 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 							logger.info("Exception in accessing deleted products" + e);
 						}
 					}
+					streamnsapIdocs.add(idocKey);
 				}
 			}
+		}
+		idocFromSap.removeAll(streamnsapIdocs);
+		for (String idocKey:idocFromSap) {
+			List<String> valueList = delProductsListFromSap.get(idocKey);
+			validMissingDelEventIdsinES.addAll(valueList);
 		}
 		return validMissingDelEventIdsinES;
 	}
