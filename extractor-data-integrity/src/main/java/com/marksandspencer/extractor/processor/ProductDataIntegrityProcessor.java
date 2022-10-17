@@ -202,7 +202,6 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		Map<String, List<String>> validvariantListFromSAP = retrieveAllVarEventIdsFromSap(mdInterface);
 		Map<String, List<String>> singleProductsListFromSap = retrieveSingleOrSSEventIdsFromSap(mdInterface);
-
 		validvariantListFromSAP.putAll(singleProductsListFromSap);
 
 		Map<String, List<String>> deletedArticleListFromSap = new HashMap<String, List<String>>();
@@ -305,7 +304,6 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 						I0882Message.MdInterfaceItem::getMdArtVariants));
 		Map<String, List<String>> variantMap = new HashMap<String, List<String>>();
 		for (String keys : varMapObject.keySet()) {
-			logger.info("Idoc numbers are : " + keys);
 			List<String> varIdList = new ArrayList<>();
 			for (I0882Message.MdArtVariant val:  varMapObject.get(keys)) {
 				if (STATUS_CODES_AVAILABLE.contains(val.getCreationStatus())) {
@@ -322,7 +320,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		return mdInterface.getMdInterfaceItems()
 				.stream()
 				.filter(ParserUtils.isItemGenericArticle().negate())
-				.filter(p -> p.getMdArtVariants() != null)
+				.filter(p -> p.getArticleNumber() != null)
 				.filter(mdInterfaceItem -> STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()))
 				.distinct()
 				.collect(Collectors.groupingBy(I0882Message.MdInterfaceItem::getiDocNum,
