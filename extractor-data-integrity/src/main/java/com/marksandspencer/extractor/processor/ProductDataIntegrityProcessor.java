@@ -440,8 +440,6 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		Set<String> idocFromSapSet = productsListFromSap.keySet();
 		List<String> idocFromSap = new ArrayList<>(idocFromSapSet);
 		for (String idocKey:idocFromSap) {
-			boolean flag = false;
-			logger.info("idockeys are : " + idocKey);
 			List<String> valueList = productsListFromSap.get(idocKey);
 			for (String streamIdoc:streamData.keySet()) {
 				if (idocKey.equals(streamIdoc)) {
