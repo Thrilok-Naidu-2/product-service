@@ -50,8 +50,7 @@ public class EventCreationHandler {
             } catch (Exception e) {
                 logger.error("Error occurred while sending Product Event for Foods", productEvent.toString());
             }
-        }
-        else {
+        } else {
             try {
                 kafkaMessageSender.sendMessage(productEvent);
             } catch (Exception e) {
