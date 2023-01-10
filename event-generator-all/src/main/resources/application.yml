@@ -89,6 +89,8 @@ management:
 
 security:
   azureConn: false
+eventFilters:
+  include-cnh-articles: true
 
 ---
 
