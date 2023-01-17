@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor;
+package com.marksandspencer.eventgenerator;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -46,7 +46,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
-@ActiveProfiles("test")
 @ExtendWith(SpringExtension.class)
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class MessageProcessingAcceptanceTest  {
@@ -60,7 +59,7 @@ public class MessageProcessingAcceptanceTest  {
 	private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
 	private static final String OUTPUT_EVENT_SCHEMA = "product-firstlive-event-sample.json";
-	
+
 	@RegisterExtension
 	public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
@@ -88,7 +87,7 @@ public class MessageProcessingAcceptanceTest  {
 	@BeforeAll
 	public static void doFirst() {
 		System.setProperty("appender", "logstashConsoleAppender");
-		System.setProperty("elasticSearchUrl", "");
+		System.setProperty("elasticearchUrl", "");
 		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 	}
 
