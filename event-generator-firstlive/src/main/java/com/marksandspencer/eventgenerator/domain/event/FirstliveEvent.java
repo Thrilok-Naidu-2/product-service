@@ -1,6 +1,8 @@
 package com.marksandspencer.eventgenerator.domain.event;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -19,6 +21,7 @@ public class FirstliveEvent {
     private String subject;
 
     @JsonProperty
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
     private Instant time;
 
     @JsonProperty
