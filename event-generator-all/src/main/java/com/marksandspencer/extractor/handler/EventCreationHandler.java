@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.handler;
 
+import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import com.marksandspencer.extractor.domain.event.ProductEvent;
 import com.marksandspencer.extractor.domain.kafka.Product;
 import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
@@ -7,6 +8,7 @@ import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -26,6 +28,8 @@ public class EventCreationHandler {
 
     private static final String SUBJECT = "/api/products/v1/id/";
 
+    @Value("${eventFilters.include-cnh-articles}")
+    boolean includeCnhArticle;
 
     private static final String SPEC_VERSION = "1.0";
 
@@ -39,12 +43,20 @@ public class EventCreationHandler {
     public void process(final RawProductEvent rawProductEvent) {
 
         Product product = rawProductEvent.getFullDocument();
-
         final ProductEvent productEvent = buildEvent(rawProductEvent);
-        try {
-            kafkaMessageSender.sendMessage(productEvent);
-        } catch (Exception e) {
-            logger.error("Error occurred while sending Product Event", productEvent.toString());
+        if (!includeCnhArticle && product.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
+            try {
+                kafkaMessageSender.sendMessage(productEvent);
+            } catch (Exception e) {
+                logger.error("Error occurred while sending Product Event for Foods", productEvent.toString());
+            }
+        } else if (includeCnhArticle) {
+            try {
+                kafkaMessageSender.sendMessage(productEvent);
+            } catch (Exception e) {
+                logger.error("Error occurred while sending Product Event", productEvent.toString());
+            }
+
         }
 
     }
