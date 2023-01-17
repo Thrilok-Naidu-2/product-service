@@ -60,8 +60,7 @@ public class MessageProcessingAcceptanceTest  {
 	private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
 	private static final String OUTPUT_EVENT_SCHEMA = "product-firstlive-event-sample.json";
-
-
+	
 	@RegisterExtension
 	public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
