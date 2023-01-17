@@ -72,13 +72,13 @@ public class MessageProcessingAcceptanceTest  {
 	private int kafkaTimeout;
 
 	@Value("${kafka.dest-event-topic}")
-	private String promotionOutputEventTopic;
+	private String productFirstliveOutputEventTopic;
 
 	@Autowired
 	private KafkaMessageParser kafkaMessageParser;
 
 	@Autowired
-	private Listener promotionListener;
+	private Listener listener;
 
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -99,14 +99,14 @@ public class MessageProcessingAcceptanceTest  {
 	}
 
 	@Test
-	public void shouldSendPromotionEvent() throws Exception {
+	public void shouldSendProductFirstliveEvent() throws Exception {
 
 		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-		consumer.subscribe(Collections.singletonList(promotionOutputEventTopic));
+		consumer.subscribe(Collections.singletonList(productFirstliveOutputEventTopic));
 
-		final String promotionInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-		putMessageOnKafka(topic, promotionInputEvent);
-		promotionListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+		final String productFirstliveInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+		putMessageOnKafka(topic, productFirstliveInputEvent);
+		listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 		Thread.sleep(1000);
 
 		final int giveUp = 1;
@@ -139,10 +139,10 @@ public class MessageProcessingAcceptanceTest  {
 
 	private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductFirstliveEvent) throws InterruptedException, IOException {
 		//Assert event is sent when the new message is received
-		assertNotNull(receivedProductFirstliveEvent.records(new TopicPartition(promotionOutputEventTopic, 0)).get(0), "Promotion Event not sent");
+		assertNotNull(receivedProductFirstliveEvent.records(new TopicPartition(productFirstliveOutputEventTopic, 0)).get(0), "Product firstlive Event not sent");
 		FirstliveEvent firstliveEvent = new ObjectMapper()
 				.registerModule(new JavaTimeModule())
-				.readValue(receivedProductFirstliveEvent.records(new TopicPartition(promotionOutputEventTopic, 0)).get(0).value(), FirstliveEvent.class);
+				.readValue(receivedProductFirstliveEvent.records(new TopicPartition(productFirstliveOutputEventTopic, 0)).get(0).value(), FirstliveEvent.class);
 		assertEventData(firstliveEvent);
 
 	}
