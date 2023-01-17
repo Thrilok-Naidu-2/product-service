@@ -1,0 +1,26 @@
+{
+  "id": "8263C12423000000012B022C0100296E5A10047AF84B82B15940858F8B4759CF2BF192463C5F6964003C62393335653134362D383733392D343362632D396165342D656363623734666631656463000004",
+  "datacontenttype": "application/json",
+  "source": "/api/products/v1",
+  "specversion": "1.0",
+  "subject": "/api/products/v1/firstlive/id/111111111100011124",
+  "time": "2023-01-13T09:28:03Z",
+  "type": "enterpriseservices.product.all",
+  "data": {
+    "id": "b935e146-8739-43bc-9ae4-eccb74ff1edc",
+    "productId": "111111111100011124",
+    "statusActiveDate": "2017-03-14T13:23:03Z",
+    "status": "05",
+    "assortmentListType": "ClothingAndHome",
+    "version": [
+      {
+        "version": 0,
+        "barcodes": {
+          "upc": [
+            "06478636"
+          ]
+        }
+      }
+    ]
+  }
+}

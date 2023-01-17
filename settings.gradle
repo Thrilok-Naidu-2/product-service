@@ -41,6 +41,7 @@ include 'extractor-send-status-event'
 include 'dataextract-firstlive'
 include 'webservice-firstlive'
 include 'event-generator-all'
+include 'event-generator-firstlive'
 
 
 rootProject.name = "product-service"
