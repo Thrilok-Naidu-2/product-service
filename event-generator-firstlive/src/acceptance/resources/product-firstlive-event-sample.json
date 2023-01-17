@@ -7,7 +7,7 @@
   "time": "2023-01-13T09:28:03Z",
   "type": "enterpriseservices.product.all",
   "data": {
-    "id": "b935e146-8739-43bc-9ae4-eccb74ff1edc",
+    "_id": "b935e146-8739-43bc-9ae4-eccb74ff1edc",
     "productId": "111111111100011124",
     "statusActiveDate": "2017-03-14T13:23:03Z",
     "status": "05",
