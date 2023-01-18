@@ -12,7 +12,7 @@ env:
   APP_NAME: mongowatcher-firstlive
   APP_TYPE: mongowatcher
   TAG_PREFIX: MONGOWATCHER
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_MONGOWATCHER_FIRSTLIVE}}
+  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_MONGOWATCHER}}
 
 jobs:
   deploy-to-kube-dev:
