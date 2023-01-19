@@ -35,7 +35,7 @@ public class EventCreationHandler {
     }
 
     public void process(final RawEvent rawEvent) {
-        if(rawEvent.getFullDocument().getStatus().equals("05")) { // condition added similar to firstlive webservice and dataextract
+        if (rawEvent.getFullDocument().getStatus().equals("05")) { // condition added similar to firstlive webservice and dataextract
             final FirstliveEvent firstliveEvent = buildEvent(rawEvent);
             try {
 
@@ -44,8 +44,9 @@ public class EventCreationHandler {
             } catch (Exception e) {
                 logger.error("Error occurred while sending Product Firstlive Event {}", firstliveEvent.toString());
             }
-        } else
+        } else {
             logger.info("Ignored. Status is not 05");
+        }
     }
 
     public FirstliveEvent buildEvent(RawEvent rawEvent) {
