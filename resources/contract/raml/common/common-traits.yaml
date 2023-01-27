@@ -66,7 +66,7 @@ with-common-error-responses-json:
           The client SHOULD NOT repeat the request without modifications.
         body: 
           application/json: 
-            type: common-error-response-json
+            type: 400-error-response-json
             example: |
               { "message": "Bad request" }
       401:
