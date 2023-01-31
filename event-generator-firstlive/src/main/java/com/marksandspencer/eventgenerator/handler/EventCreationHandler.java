@@ -51,12 +51,8 @@ public class EventCreationHandler {
 
     public FirstliveEvent buildEvent(RawEvent rawEvent) {
         FirstliveEvent firstliveEvent = new FirstliveEvent();
-        RawEvent.DocumentKey documentKey = rawEvent.getDocumentKey();
-
-        if (documentKey != null) {
-            String articleId = rawEvent.getFullDocument().getProductId();
-            firstliveEvent.setSubject(SUBJECT + articleId);
-        }
+        String articleId = rawEvent.getFullDocument().getProductId();
+        firstliveEvent.setSubject(SUBJECT + articleId);
         firstliveEvent.setDatacontenttype(CONTENT_TYPE);
         firstliveEvent.setSource(SOURCE);
         firstliveEvent.setSpecversion(SPEC_VERSION);
@@ -66,6 +62,7 @@ public class EventCreationHandler {
         RawEvent.ClusterTime clusterTime = rawEvent.getClusterTime();
         Instant time = Instant.ofEpochMilli(clusterTime.getClusterTimeStamp().getT() * 1000);
         firstliveEvent.setTime(time);
+        firstliveEvent.setType(TYPE);
         com.marksandspencer.eventgenerator.domain.event.Product fullProduct = mapProduct(rawEvent, firstliveEvent);
         firstliveEvent.setData(fullProduct);
 

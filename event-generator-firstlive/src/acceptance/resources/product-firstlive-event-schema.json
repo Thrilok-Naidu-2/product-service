@@ -36,10 +36,6 @@
       "description": "The event payload.",
       "type": "object",
       "properties": {
-        "_id": {
-          "description": "Universally unique id.",
-          "type": "string"
-        },
         "productId": {
           "type": "string",
           "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
@@ -55,9 +51,7 @@
           "type": "string",
           "enum": [
             "ClothingAndHome",
-            "Foods",
-            "Outlet",
-            "NotDefined"
+            "Outlet"
           ]
         },
         "status": {
@@ -65,12 +59,8 @@
           "description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus",
           "maxLength": 3,
           "enum": [
-            "03",
-            "04",
             "05",
-            "06",
-            "07",
-            "ND"
+            "08"
           ]
         },
         "version": {
@@ -88,7 +78,6 @@
                 "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
                 "type": "object",
                 "properties": {
-
                   "shortCode": {
                     "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
                     "type": "array",
@@ -118,7 +107,6 @@
                       "maxLength": 8
                     }
                   },
-
                   "upc": {
                     "description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.",
                     "type": "array",
@@ -127,16 +115,6 @@
                       "type": "string",
                       "minLength": 8,
                       "maxLength": 8
-                    }
-                  },
-                  "upcA": {
-                    "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZD is UPC-A",
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                      "type": "string",
-                      "minLength": 12,
-                      "maxLength": 12
                     }
                   }
                 }
