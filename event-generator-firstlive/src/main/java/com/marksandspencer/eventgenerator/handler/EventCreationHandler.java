@@ -35,7 +35,7 @@ public class EventCreationHandler {
     }
 
     public void process(final RawEvent rawEvent) {
-        if (rawEvent.getFullDocument().getStatus().equals("05")) { // condition added similar to firstlive webservice and dataextract
+        if (rawEvent.getFullDocument().getStatus().equals("08") || rawEvent.getFullDocument().getStatus().equals("05")) { // condition added similar to firstlive webservice and dataextract
             final FirstliveEvent firstliveEvent = buildEvent(rawEvent);
             try {
 
@@ -63,13 +63,10 @@ public class EventCreationHandler {
         RawEvent.IdData idData = rawEvent.getId();
         String id = idData.getData();
         firstliveEvent.setId(id);
-        firstliveEvent.setType(TYPE);
         RawEvent.ClusterTime clusterTime = rawEvent.getClusterTime();
         Instant time = Instant.ofEpochMilli(clusterTime.getClusterTimeStamp().getT() * 1000);
         firstliveEvent.setTime(time);
         com.marksandspencer.eventgenerator.domain.event.Product fullProduct = mapProduct(rawEvent, firstliveEvent);
-
-
         firstliveEvent.setData(fullProduct);
 
         return firstliveEvent;
@@ -85,7 +82,7 @@ public class EventCreationHandler {
         fullProduct.setStatusActiveDate(product.getStatusActiveDate());
         fullProduct.setVersion(product.getVersion());
 
-		return fullProduct;
+        return fullProduct;
     }
 
 

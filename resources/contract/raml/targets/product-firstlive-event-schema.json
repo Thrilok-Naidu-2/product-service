@@ -1,0 +1,152 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Universally unique id.",
+      "type": "string"
+    },
+    "datacontenttype": {
+      "description": "Content type of the data attribute.",
+      "type": "string",
+      "default": "application/json"
+    },
+    "source": {
+      "description": "Source API and its version",
+      "type": "string"
+    },
+    "specversion": {
+      "description": "The version of the CloudEvents specification which the event uses.",
+      "type": "string"
+    },
+    "subject": {
+      "description": "URI to the original data for which the event is generated.",
+      "type": "string"
+    },
+    "time": {
+      "description": "Timestamp of when the occurrence happened.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "type": {
+      "description": "Describes the type of event",
+      "type": "string"
+    },
+    "data": {
+      "description": "The event payload.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
+          "maxLength": 18
+        },
+        "statusActiveDate": {
+          "type": "string",
+          "description": "Mapping I0016/Header/CreatedTimestamp. Date & time in UTC time zone and in ISO 8601 format. Example: 2017-08-31T10:11:12.345Z",
+          "format": "date-time"
+        },
+        "assortmentListType": {
+          "description": "Defines whether the article is foods, Clothing&Home or both. Used to filter. Mapping I0016/ArticleHeader/AssortmentListType. A = C&H, B=Food, C=Outlet",
+          "type": "string",
+          "enum": [
+            "ClothingAndHome",
+            "Foods",
+            "Outlet",
+            "NotDefined"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "description": "Defines the state in the lifecycle of a product. This is also used to identify if the product can be bought and can be date driven. Mapping I0016/ArticleHeader/Article/CreationStatus",
+          "maxLength": 3,
+          "enum": [
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "ND"
+          ]
+        },
+        "version": {
+          "description": "defines consumable product dimensions, barcode and packaging",
+          "type": "array",
+          "items": {
+            "verObj": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "description": "Defines version of the consumable product in case multiple versions are available. If a is record present without dates (foodsUnitWeight segment is not present) set this to Version 0, else  convert repStartDate to an integer and use this as the Version number. Foods also requires a Version 0 even when there is no non-date record, therefore if a non-dated record is not present then copy the record where repStartDate is less than or equal to current date, and repStartDate is the nearest to currentDate to be a Version 0 record.",
+                  "type": "number",
+                  "default": 0
+                },
+                "barcodes": {
+                  "description": "A product may have multiple barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
+                  "type": "object",
+                  "properties": {
+                    "shortCode": {
+                      "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z3 is Short Code",
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
+                        "type": "string"
+                      }
+                    },
+                    "ean13": {
+                      "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13",
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "minLength": 13,
+                        "maxLength": 13
+                      }
+                    },
+                    "ean8": {
+                      "description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. ZB, ZC are EAN 8",
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "minLength": 8,
+                        "maxLength": 8
+                      }
+                    },
+
+                    "upc": {
+                      "description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.",
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "minLength": 8,
+                        "maxLength": 8
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "version"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "productId",
+        "statusActiveDate",
+        "assortmentListType",
+        "status"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "source",
+    "specversion",
+    "type"
+  ]
+}
