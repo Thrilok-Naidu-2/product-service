@@ -38,14 +38,13 @@ public class EventCreationHandler {
         if (rawEvent.getFullDocument().getStatus().equals("08") || rawEvent.getFullDocument().getStatus().equals("05")) { // condition added similar to firstlive webservice and dataextract
             final FirstliveEvent firstliveEvent = buildEvent(rawEvent);
             try {
-
                 kafkaMessageSender.sendMessage(firstliveEvent);
                 logger.info("Event sent successfully");
             } catch (Exception e) {
                 logger.error("Error occurred while sending Product Firstlive Event {}", firstliveEvent.toString());
             }
         } else {
-            logger.info("Ignored. Status is not 05");
+            logger.info("Ignored. Status is not 05 / 08");
         }
     }
 

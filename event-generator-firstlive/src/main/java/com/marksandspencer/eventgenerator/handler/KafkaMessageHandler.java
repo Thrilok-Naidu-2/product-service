@@ -40,10 +40,11 @@ public class KafkaMessageHandler {
 
 	public void process(final RawEvent message) {
 		Product product = message.getFullDocument();
-		logWithEventId(message);
-		logWithProductId(product);
-		eventCreationHandler.process(message);
-
+		if (product != null) {
+			logWithEventId(message);
+			logWithProductId(product);
+			eventCreationHandler.process(message);
+		}
 	}
 
 
