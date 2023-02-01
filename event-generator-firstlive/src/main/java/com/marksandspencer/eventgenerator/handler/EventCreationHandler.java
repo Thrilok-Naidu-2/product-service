@@ -35,7 +35,7 @@ public class EventCreationHandler {
     }
 
     public void process(final RawEvent rawEvent) {
-        if (rawEvent.getFullDocument().getStatus().equals("08") || rawEvent.getFullDocument().getStatus().equals("05")) { // condition added similar to firstlive webservice and dataextract
+        if (rawEvent.getFullDocument().getStatus().equals("08") || rawEvent.getFullDocument().getStatus().equals("05")) { // Events generated only when product status is 05 / 08
             final FirstliveEvent firstliveEvent = buildEvent(rawEvent);
             try {
                 kafkaMessageSender.sendMessage(firstliveEvent);
