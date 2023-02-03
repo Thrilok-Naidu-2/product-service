@@ -35,6 +35,7 @@ securedBy: [mns-apigee, basic]
 protocols: [HTTPS]
 types:
   common-error-response-json: !include common/common-error-response.schema.json
+  400-error-response-json: !include common/400-error-response.schema.json
   BasicProduct:
     type: !include responses/get-product-200.schema.json
     example: !include responses/get-product-200.example.json

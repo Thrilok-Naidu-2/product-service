@@ -1,10 +1,10 @@
 package com.marksandspencer.stack;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.ibm.mq.jms.MQQueueConnectionFactory;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
 import com.marksandspencer.stack.configuration.DatabaseConfig;
-import com.marksandspencer.stack.configuration.MongoConfig;
-import com.marksandspencer.stack.configuration.SecurityConfig;
+import com.marksandspencer.stack.configuration.MqPrimaryConfig;
 import com.marksandspencer.stack.domain.ProductPlaceholder;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.ProductRepository;
@@ -12,10 +12,7 @@ import com.mongodb.BasicDBObject;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.json.JSONException;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
@@ -26,6 +23,7 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
@@ -38,19 +36,22 @@ import java.time.temporal.ChronoUnit;
 import java.util.Collections;
 import java.util.Optional;
 
-import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
-import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
-import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
+import static com.marksandspencer.utils.files.FileUtils.getDocumentFromFile;
+import static com.marksandspencer.utils.files.FileUtils.getJsonFromFile;
+import static com.marksandspencer.utils.files.FileUtils.serialize;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+
 
 @ExtendWith(SpringExtension.class)
-@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
+@DirtiesContext
+@SpringBootTest(classes = {ApplicationConfig.class, DatabaseConfig.class, MqPrimaryConfig.class})
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
-
 
     private static final String EXPECTED_RESULT_MINIMAL_JSON_FILENAME = "expected_result_minimal.json";
 
@@ -92,6 +93,8 @@ public class StackTest {
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
+    private static final String OUTPUT_SCHEMA = "contract/raml/responses/get-product-200.schema.json";
+
     @Value("${wait.time}")
     private int waitTime;
 
@@ -113,6 +116,9 @@ public class StackTest {
     @Autowired
     private HttpUtils httpUtils;
 
+    @Autowired
+    private MQQueueConnectionFactory mqQueueConnectionFactory;
+
     private String baseApiPath;
 
     private JsonNode expected;
@@ -126,13 +132,14 @@ public class StackTest {
     @Autowired
     private MongoTemplate mongoTemplate;
 
+    private static final String SCHEMA_ERROR = "Response Schema mismatch";
 
     @BeforeEach
     public void setup() {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
     }
 
-    @AfterEach
+    @AfterAll
     public void tearDown() {
         productRepository.deleteById(expectedId);
     }
@@ -331,6 +338,7 @@ public class StackTest {
         final JsonNode json = getJsonFromHttpResponse(response);
         //  No extra attributes, and non-strict array ordering
         JSONAssert.assertEquals(expected.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);
+        assertThat(SCHEMA_ERROR, json.toString(), matchesJsonSchemaInClasspath(OUTPUT_SCHEMA));
     }
 
     private boolean isResponseStatusSuccess() {

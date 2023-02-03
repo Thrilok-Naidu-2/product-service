@@ -11,7 +11,7 @@
         <BatchMessageCount>1</BatchMessageCount>
         <BatchRecordCount>1</BatchRecordCount>
         <ns0:IntegrationExtension>
-            <Extension name="" />
+            <Extension name=""/>
             <TableName>EDI_DC40</TableName>
             <Client>400</Client>
             <IDocNum>0000000011600593</IDocNum>
@@ -86,6 +86,7 @@
                 <ChainArtStatusValidFrom>00000000</ChainArtStatusValidFrom>
                 <NetContents>0.000</NetContents>
                 <CompPriceUnit>0</CompPriceUnit>
+                <ContentUnitISO>002</ContentUnitISO>
                 <GrossContents>0.000</GrossContents>
                 <PricingProfile>1</PricingProfile>
                 <GenItemCategoryGroup>NORM</GenItemCategoryGroup>
@@ -116,61 +117,63 @@
                 <PackMatMaxHeight>0.000</PackMatMaxHeight>
                 <QuarantinePeriod>0</QuarantinePeriod>
                 <SegregationCode>00</SegregationCode>
-                <OrderType />
+                <OrderType/>
                 <AlcoholPercentage>0.0</AlcoholPercentage>
                 <Facing>00</Facing>
                 <Front>0</Front>
-                <BarcodeReqInd />
+                <BarcodeReqInd/>
                 <DisplayMethod>U</DisplayMethod>
-                <DisplayOrientation />
+                <DisplayOrientation/>
                 <SuspRevDate>00000000</SuspRevDate>
-                <DeliveryMethod />
-                <DeliveryMethodStartDate />
-                <SubDept />
+                <DeliveryMethod/>
+                <DeliveryMethodStartDate/>
+                <SubDept/>
                 <Stroke>1136</Stroke>
                 <ColourCode>Y0</ColourCode>
-                <ReprocesComplexInd />
+                <ReprocesComplexInd/>
                 <PrimSizeRange>R2</PrimSizeRange>
                 <PrimSizeIndex>01</PrimSizeIndex>
-                <SecSizeRange />
-                <SecSizeIndex />
+                <SecSizeRange/>
+                <SecSizeIndex/>
                 <BuyingRatio>1</BuyingRatio>
                 <CoreNewness>02</CoreNewness>
                 <TillCardInd>1</TillCardInd>
                 <LicensedCharacter>00</LicensedCharacter>
                 <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
                 <MASRange>000</MASRange>
-                <CustomMadeInd />
-                <DesignRefNo />
+                <CustomMadeInd/>
+                <DesignRefNo/>
                 <FlowLineInd>X</FlowLineInd>
                 <CustomsDutyGrp>0.0</CustomsDutyGrp>
-                <LaunchPackId />
+                <LaunchPackId/>
                 <PartPackNo>00000000</PartPackNo>
-                <PartPackMasterComponent />
+                <PartPackMasterComponent/>
                 <PrimSizeDesc>1SIZE</PrimSizeDesc>
-                <SecSizeDesc />
+                <SecSizeDesc/>
                 <TransGroupDesc>Boxed</TransGroupDesc>
                 <PriceBandCatDesc>Better</PriceBandCatDesc>
                 <ColourGrpCode>000008</ColourGrpCode>
                 <CoreNewnessDesc>OLD NEWNESS(DO NOT USE)</CoreNewnessDesc>
                 <BrandDesc>M&amp;S Brand</BrandDesc>
                 <MerchandiseCatDesc>TECH-HOME VIDEO/DVD</MerchandiseCatDesc>
-                <ARMethodNonOutlets />
-                <ARMethodNonOutletsDesc />
-                <ARMethodOutlets />
-                <ARMethodOutletsDesc />
-                <POApproval />
-                <POApprovalDesc />
+                <ARMethodNonOutlets/>
+                <ARMethodNonOutletsDesc/>
+                <ARMethodOutlets/>
+                <ARMethodOutletsDesc/>
+                <POApproval/>
+                <POApprovalDesc/>
                 <SupplyChainType>F02</SupplyChainType>
+                <hazardousMaterialNumber>012</hazardousMaterialNumber>
+                <hazardousMaterialDescription>S</hazardousMaterialDescription>
                 <ExtMerchandiseCatDesc>Home Product</ExtMerchandiseCatDesc>
-                <MasterDisplayGrpCode />
-                <MasterDisplayGrpDesc />
+                <MasterDisplayGrpCode/>
+                <MasterDisplayGrpDesc/>
                 <PartSetQty>00</PartSetQty>
                 <ColourDesc>BLACK</ColourDesc>
-                <EcomExclDesc />
-                <StrokeCategory />
-                <KwInd />
-                <HazChemInd />
+                <EcomExclDesc/>
+                <StrokeCategory/>
+                <KwInd/>
+                <HazChemInd/>
                 <SuspendedDate>20160927</SuspendedDate>
                 <Characteristic>
                     <Function>005</Function>
@@ -375,8 +378,8 @@
                     <MaxDelQuantity>0.000</MaxDelQuantity>
                     <PriceBandCat>Z2</PriceBandCat>
                     <VatablePercentage>0.00</VatablePercentage>
-                    <WEEE1 />
-                    <WEEE2 />
+                    <WEEE1/>
+                    <WEEE2/>
                 </Sales>
                 <Sales>
                     <Function>005</Function>
@@ -401,8 +404,8 @@
                     <MaxDelQuantity>0.000</MaxDelQuantity>
                     <PriceBandCat>Z2</PriceBandCat>
                     <VatablePercentage>0.00</VatablePercentage>
-                    <WEEE1 />
-                    <WEEE2 />
+                    <WEEE1/>
+                    <WEEE2/>
                 </Sales>
                 <POS>
                     <Function>005</Function>
@@ -412,12 +415,12 @@
                     <SellToDateStore>99991231</SellToDateStore>
                     <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
                     <CustNightsLife>0</CustNightsLife>
-                    <UnitType />
-                    <TVLicenseRqd />
+                    <UnitType/>
+                    <TVLicenseRqd/>
                     <CouponAcceptInd>00</CouponAcceptInd>
                     <ServiceWarranty>01</ServiceWarranty>
-                    <EatInInd />
-                    <QtyRepeatLmt />
+                    <EatInInd/>
+                    <QtyRepeatLmt/>
                     <ScalesGroup>2</ScalesGroup>
                 </POS>
                 <POS>
@@ -428,17 +431,17 @@
                     <SellToDateStore>99991231</SellToDateStore>
                     <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
                     <CustNightsLife>0</CustNightsLife>
-                    <UnitType />
-                    <TVLicenseRqd />
+                    <UnitType/>
+                    <TVLicenseRqd/>
                     <CouponAcceptInd>00</CouponAcceptInd>
                     <ServiceWarranty>01</ServiceWarranty>
-                    <EatInInd />
-                    <QtyRepeatLmt />
+                    <EatInInd/>
+                    <QtyRepeatLmt/>
                 </POS>
                 <FoodsUnitWeight>
                     <Function>005</Function>
-                    <Site> </Site>
-                    <LockType> </LockType>
+                    <Site></Site>
+                    <LockType></LockType>
                     <PackNetContent>00100</PackNetContent>
                     <UnitNetWeight>00100</UnitNetWeight>
                     <StartDate>20120802</StartDate>
@@ -611,20 +614,20 @@
                     <TargetStock>0.000</TargetStock>
                     <OrderEndDate>00000000</OrderEndDate>
                     <OrderStartDate>00000000</OrderStartDate>
-                    <AgeRestrictionCode />
-                    <CountLineInd />
-                    <TradingPattern />
-                    <SalesProfile />
-                    <TradingPatternDesc />
-                    <SalesProfileDesc />
-                    <WharehousingData1 />
-                    <WharehousingData2 />
-                    <WharehousingData3 />
-                    <WharehousingData4 />
-                    <WharehousingData5 />
-                    <WharehousingData6 />
-                    <PackagingGrp />
-                    <CatalogueGrp />
+                    <AgeRestrictionCode/>
+                    <CountLineInd/>
+                    <TradingPattern/>
+                    <SalesProfile/>
+                    <TradingPatternDesc/>
+                    <SalesProfileDesc/>
+                    <WharehousingData1/>
+                    <WharehousingData2/>
+                    <WharehousingData3/>
+                    <WharehousingData4/>
+                    <WharehousingData5/>
+                    <WharehousingData6/>
+                    <PackagingGrp/>
+                    <CatalogueGrp/>
                     <EstimationDate>00000000</EstimationDate>
                 </Site>
                 <Site>
@@ -685,20 +688,20 @@
                     <TargetStock>0.000</TargetStock>
                     <OrderEndDate>99991230</OrderEndDate>
                     <OrderStartDate>20100312</OrderStartDate>
-                    <AgeRestrictionCode />
-                    <CountLineInd />
-                    <TradingPattern />
+                    <AgeRestrictionCode/>
+                    <CountLineInd/>
+                    <TradingPattern/>
                     <SalesProfile>2590</SalesProfile>
-                    <TradingPatternDesc />
+                    <TradingPatternDesc/>
                     <SalesProfileDesc>MEALS</SalesProfileDesc>
-                    <WharehousingData1 />
-                    <WharehousingData2 />
-                    <WharehousingData3 />
-                    <WharehousingData4 />
-                    <WharehousingData5 />
-                    <WharehousingData6 />
-                    <PackagingGrp />
-                    <CatalogueGrp />
+                    <WharehousingData1/>
+                    <WharehousingData2/>
+                    <WharehousingData3/>
+                    <WharehousingData4/>
+                    <WharehousingData5/>
+                    <WharehousingData6/>
+                    <PackagingGrp/>
+                    <CatalogueGrp/>
                     <EstimationDate>20161114</EstimationDate>
                 </Site>
             </Article>

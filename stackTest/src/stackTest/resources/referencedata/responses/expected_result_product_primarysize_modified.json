@@ -30,8 +30,8 @@
     "alcoholPercentage": 0
   },
   "size": {
-    "primarySizeDesc": "1.27",
-    "primarySizePosition": 1022
+    "primarySizeDesc": "1.25",
+    "primarySizePosition": 102
   },
   "legacySize": {
     "primarySizeRange": "ZPXX",
@@ -60,7 +60,8 @@
         ]
       },
       "comparativePricing": {
-        "value": -1
+        "value": 0.0,
+        "unitsOfComparison": "002"
       }
     }
   ],
@@ -100,7 +101,9 @@
     "typeCode": true
   },
   "properties": {
-    "customMade": false
+    "customMade": false,
+    "hazardousMaterialNumber": "NotDefined",
+    "hazardousMaterialDescription": "NotDefined"
   },
   "hierarchies": {
     "product": "G8-T0441V",

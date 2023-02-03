@@ -9,6 +9,8 @@
         <PayloadName>ZNCHRMAS01</PayloadName>
         <BatchMessageCount>1</BatchMessageCount>
         <BatchRecordCount>24</BatchRecordCount>
+        <CompPriceUnit>0</CompPriceUnit>
+        <ContentUnitISO>002</ContentUnitISO>
     </ns0:Header>
     <ns0:Payload>
         <ns0:ZMDB_NCHRMAS01>
