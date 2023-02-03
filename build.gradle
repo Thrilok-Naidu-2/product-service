@@ -37,7 +37,7 @@ subprojects {
 
 def newrelicVersion = '7.7.0'
 // These are all java code applications
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","event-generator-all","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive","stackTest"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","event-generator-all","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive","stackTest","event-generator-firstlive"]}){
     // all java
     apply plugin: "application"
     apply plugin: "java"
@@ -95,7 +95,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 // These are all exposed java modules now
 // we use allprojects because we are already in a loop, they are no longer subprojects but each actual project
 //configure(allprojects.findAll {it.name != "stackTest"}) {
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","event-generator-all","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","event-generator-all","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive","event-generator-firstlive"]}){
     // not stack
     apply plugin: "com.google.cloud.tools.jib"
     // these are across all the java apps since concourse will call the tests even if there are none in the project
