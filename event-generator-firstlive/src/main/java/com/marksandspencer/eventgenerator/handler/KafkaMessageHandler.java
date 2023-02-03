@@ -44,8 +44,9 @@ public class KafkaMessageHandler {
 			logWithEventId(message);
 			logWithProductId(product);
 			eventCreationHandler.process(message);
+		} else {
+			logger.info("Ignored. Delete event"); // Here instead of delete event, we give consumers update that product status has become 08.
 		}
-		logger.info("Ignored. Delete event"); // Here instead of delete event, we give consumers update that product status has become 08.
 	}
 
 
