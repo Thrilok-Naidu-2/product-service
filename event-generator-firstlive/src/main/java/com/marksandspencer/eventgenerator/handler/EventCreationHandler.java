@@ -27,7 +27,7 @@ public class EventCreationHandler {
 
     private static final String SPEC_VERSION = "1.0";
 
-    private static final String TYPE = "enterpriseservices.product.all";
+    private static final String TYPE = "enterpriseservices.productfirstlive.all";
 
     @Autowired
     public EventCreationHandler(final KafkaMessageSender kafkaMessageSender) {
