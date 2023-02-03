@@ -5,7 +5,7 @@
   "specversion": "1.0",
   "subject": "/api/products/v1/firstlive/id/111111111100011124",
   "time": "2023-01-13T09:28:03Z",
-  "type": "enterpriseservices.product.all",
+  "type": "enterpriseservices.productfirstlive.all",
   "data": {
     "_id": "b935e146-8739-43bc-9ae4-eccb74ff1edc",
     "productId": "111111111100011124",
