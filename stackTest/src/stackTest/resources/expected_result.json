@@ -21,7 +21,10 @@
     "UPC": "06478636"
   },
   "status": "05",
+  "brandId": "000",
+  "brandDesc": "M&S Brand",
   "assortmentListType": "ClothingAndHome",
+  "priceBandCategoryDesc": "Better",
   "productType": "HardGoods",
   "lastUpdatedSource": "2017-03-14T13:23:03Z",
   "strokeNumber": "1136",
@@ -30,7 +33,7 @@
   "colourCode": "Y0",
   "colourDesc": "BLACK",
   "consumerInformation": {
-    "alcoholPercentage": 0
+    "alcoholPercentage": 0.0
   },
   "size": {
     "primarySizeDesc": "NotDefined",
@@ -68,11 +71,11 @@
     {
       "country": "GB",
       "activationDate": "2016-11-14",
+      "activeForOrderingStart": "2010-03-12",
+      "activeForOrderingEnd": "9999-12-30",
       "salesProfile": "2590",
       "salesProfileDesc": "MEALS",
-      "status": "Inactive",
-      "activeForOrderingStart": "2010-03-12",
-      "activeForOrderingEnd": "9999-12-30"
+      "status": "Inactive"
     }
   ],
   "version": [
@@ -83,12 +86,10 @@
       "width": "0.000",
       "unitsOfDimension": "MMT",
       "volume": "0.000",
-      "unitNetWeight": 100,
-      "drainedWeight": 100,
-      "repStartDate":"2012-08-02",
-      "repEndDate":"9999-12-31",
       "unitsOfVolume": "MMQ",
       "grossWeight": "0.000",
+      "unitNetWeight": 100,
+      "drainedWeight": 100,
       "unitsOfWeight": "KGM",
       "barcodes": {
         "upc": [
@@ -96,8 +97,11 @@
         ]
       },
       "comparativePricing": {
-        "value": 0
-      }
+        "value": 0.0,
+        "unitsOfComparison": "002"
+      },
+      "repStartDate": "2012-08-02",
+      "repEndDate": "9999-12-31"
     },
     {
       "version": 20120802,
@@ -106,12 +110,10 @@
       "width": "0.000",
       "unitsOfDimension": "MMT",
       "volume": "0.000",
-      "unitNetWeight": 100,
-      "drainedWeight": 100,
-      "repStartDate":"2012-08-02",
-      "repEndDate":"9999-12-31",
       "unitsOfVolume": "MMQ",
       "grossWeight": "0.000",
+      "unitNetWeight": 100,
+      "drainedWeight": 100,
       "unitsOfWeight": "KGM",
       "barcodes": {
         "upc": [
@@ -119,8 +121,11 @@
         ]
       },
       "comparativePricing": {
-        "value": 0
-      }
+        "value": 0.0,
+        "unitsOfComparison": "002"
+      },
+      "repStartDate": "2012-08-02",
+      "repEndDate": "9999-12-31"
     }
   ],
   "tax": [
@@ -288,7 +293,9 @@
   "properties": {
     "boxedHanging": "Boxed",
     "customMade": false,
-    "supplyChainType": "F02"
+    "supplyChainType": "F02",
+    "hazardousMaterialNumber": "NotDefined",
+    "hazardousMaterialDescription": "NotDefined"
   },
   "hierarchies": {
     "product": "G8-T0441V",

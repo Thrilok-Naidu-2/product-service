@@ -47,6 +47,7 @@
                 <BaseUoM>EA</BaseUoM>
                 <AssortmentListType>A</AssortmentListType>
                 <CreationStatus>05</CreationStatus>
+                <ContentUnitISO>002</ContentUnitISO>
                 <OrderType />
                 <AlcoholPercentage>0.0</AlcoholPercentage>
                 <BarcodeReqInd />
