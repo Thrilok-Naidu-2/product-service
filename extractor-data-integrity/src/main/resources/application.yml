@@ -18,6 +18,8 @@ spring:
       productCollectionName: Product
       deletedProductCollectionName : DeletedProduct
       maxConnectionIdleTimeInMs: 1740000
+      deletedProductFirstliveCollectionName : StatusEventEntityDeletedProduct_v6
+      productFirstliveCollectionName : StatusEventEntity_v6
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -61,6 +63,7 @@ ksqlDB:
   executeQuery:
     maxResultRows: 1000000
   productFullDocumentEventStream: PRODUCT_FULL_DOC_EVENTS_STREAM
+  productFirstliveFullDocumentEventStream: FIRSTLIVE_FULL_DOC_EVENTS_STREAM
 
 server:
   port: 8080
