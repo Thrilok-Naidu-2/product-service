@@ -41,76 +41,76 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 @ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
 public class ApplicationConfig implements WebMvcConfigurer {
 
-    @Value("${spring.data.mongodb.productCollectionName}")
-    private String productCollectionName;
+	@Value("${spring.data.mongodb.productCollectionName}")
+	private String productCollectionName;
 
-    @Value("${spring.data.mongodb.deletedProductCollectionName}")
-    private String deletedProductCollectionName;
+	@Value("${spring.data.mongodb.deletedProductCollectionName}")
+	private String deletedProductCollectionName;
 
-    @Bean
-    public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
-        return MongoClientSettings
-                .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
-                .applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
-                .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
-                        databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
-                .build();
-    }
+	@Bean
+	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+		return MongoClientSettings
+				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+				.build();
+	}
 
-    @Bean
-    public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
-        return MongoClients.create(mongoClientSettings(databaseConfig));
-    }
+	@Bean
+	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+		return MongoClients.create(mongoClientSettings(databaseConfig));
+	}
 
-    public String getProductCollectionName() {
-        return productCollectionName;
-    }
+	public String getProductCollectionName() {
+		return productCollectionName;
+	}
 
-    public void setProductCollectionName(final String productCollectionName) {
-        this.productCollectionName = productCollectionName;
-    }
+	public void setProductCollectionName(final String productCollectionName) {
+		this.productCollectionName = productCollectionName;
+	}
 
-    public String getDeletedProductCollectionName() {
-        return deletedProductCollectionName;
-    }
+	public String getDeletedProductCollectionName() {
+		return deletedProductCollectionName;
+	}
 
-    public void setDeletedProductCollectionName(String deletedProductCollectionName) {
-        this.deletedProductCollectionName = deletedProductCollectionName;
-    }
+	public void setDeletedProductCollectionName(String deletedProductCollectionName) {
+		this.deletedProductCollectionName = deletedProductCollectionName;
+	}
 
-    @Bean
-    public XStream i0882XStream() {
-        return XStreamFactory.buildXStream(I0882Message.class);
-    }
+	@Bean
+	public XStream i0882XStream() {
+		return XStreamFactory.buildXStream(I0882Message.class);
+	}
 
-    @Override
-    public void addCorsMappings(CorsRegistry registry) {
-        registry
-                .addMapping("/**")
-                .allowedOrigins("*")
-                .allowedMethods("GET", "POST");
-    }
+	@Override
+	public void addCorsMappings(CorsRegistry registry) {
+		registry
+				.addMapping("/**")
+				.allowedOrigins("*")
+				.allowedMethods("GET", "POST");
+	}
 
-    @Bean
-    ValidationJsonUtils validationJsonUtils() {
-        return new ValidationJsonUtils("resource:data-integrity.schema.json");
-    }
+	@Bean
+	ValidationJsonUtils validationJsonUtils() {
+		return new ValidationJsonUtils("resource:data-integrity.schema.json");
+	}
 
-    @Bean
-    public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDatabaseFactory, MongoMappingContext context,
-                                       EnumToStringConverter enumToStringConverter,
-                                       EnumConverterFactory converterFactory,
-                                       ProductEnumMapping enumMap) {
+	@Bean
+	public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDatabaseFactory, MongoMappingContext context,
+									   EnumToStringConverter enumToStringConverter,
+									   EnumConverterFactory converterFactory,
+									   ProductEnumMapping enumMap) {
 
-        enumMap.initializeEnumValues();
+		enumMap.initializeEnumValues();
 
-        MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDatabaseFactory), context);
+		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDatabaseFactory), context);
 
-        mappingMongoConverter.setCustomConversions(new MongoCustomConversions(Arrays.asList(enumToStringConverter, converterFactory)));
+		mappingMongoConverter.setCustomConversions(new MongoCustomConversions(Arrays.asList(enumToStringConverter, converterFactory)));
 
-        MongoTemplate mongoTemplate = new MongoTemplate(mongoDatabaseFactory, mappingMongoConverter);
-        mappingMongoConverter.afterPropertiesSet();
+		MongoTemplate mongoTemplate = new MongoTemplate(mongoDatabaseFactory, mappingMongoConverter);
+		mappingMongoConverter.afterPropertiesSet();
 
-        return mongoTemplate;
-    }
+		return mongoTemplate;
+	}
 }
