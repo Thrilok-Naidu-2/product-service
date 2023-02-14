@@ -29,8 +29,9 @@ public class ProductFirstliveEventsFactory {
 
         productFirstlive1.setProductId("111111111100011124");
         productFirstlive1.setStatus("05");
-        productFirstlive1.setLastUpdatedSource(Instant.parse("2022-08-29T00:10:00.131Z"));
+        productFirstlive1.setLastUpdatedSource(Instant.now());
         productFirstliveList.add(productFirstlive1);
+
 
         return productFirstliveList;
     }
@@ -44,7 +45,7 @@ public class ProductFirstliveEventsFactory {
 
         DeletedFirstliveProduct deletedFirstliveProduct1 = new DeletedFirstliveProduct();
         deletedFirstliveProduct1.setProductId("000000021117401003");
-        deletedFirstliveProduct1.setLastUpdated(Instant.parse("2022-08-29T00:10:00.131Z"));
+        deletedFirstliveProduct1.setLastUpdated(Instant.now());
         productFirstliveDeletedProductList.add(deletedFirstliveProduct1);
 
         return productFirstliveDeletedProductList;
