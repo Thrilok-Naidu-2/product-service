@@ -50,7 +50,7 @@ public class ProductFirstliveValidEventPullQuery {
             List<Row> streamData = ksqlDbClient.executeQuery(pullQuerySqlForActive, properties).get();
             streamDataMap1 = streamData.stream().map(row -> row.asObject()).map(obj1 -> obj1.getString(productId)).collect(Collectors.toList());
         } catch (ExecutionException | InterruptedException e) {
-            logger.error("Event recon failed", e);
+            logger.error("Firstlive active event recon failed", e);
         }
         logger.info("streamDataMap size for firstlive events - Active products : " + streamDataMap1.size());
         return streamDataMap1;
@@ -65,7 +65,7 @@ public class ProductFirstliveValidEventPullQuery {
             List<Row> streamData = ksqlDbClient.executeQuery(pullQuerySqlForDelete, properties).get();
             streamDataMap1 = streamData.stream().map(row -> row.asObject()).map(obj1 -> obj1.getString(productId)).collect(Collectors.toList());
         } catch (ExecutionException | InterruptedException e) {
-            logger.error("Event recon failed", e);
+            logger.error("Firstlive delete event recon failed", e);
         }
         logger.info("streamDataMap size for firstlive events - Delete products : " + streamDataMap1.size());
         return streamDataMap1;
