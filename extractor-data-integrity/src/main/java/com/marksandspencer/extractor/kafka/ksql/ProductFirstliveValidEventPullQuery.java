@@ -49,7 +49,7 @@ public class ProductFirstliveValidEventPullQuery {
         } catch (ExecutionException | InterruptedException e) {
             logger.error("Event recon failed", e);
         }
-        logger.info("streamDataMap size for events - Active products : " + streamDataMap1.size());
+        logger.info("streamDataMap size for firstlive events - Active products : " + streamDataMap1.size());
         return streamDataMap1;
     }
 
@@ -59,12 +59,12 @@ public class ProductFirstliveValidEventPullQuery {
         List<String> streamDataMap1 = new ArrayList<>();
         try {
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
-            List<Row> streamData = ksqlDbClient.executeQuery(pullQuerySqlActive, properties).get();
+            List<Row> streamData = ksqlDbClient.executeQuery(pullQuerySqlForDelete, properties).get();
             streamDataMap1 = streamData.stream().map(row -> row.asObject()).map(obj1 -> obj1.getString(productId)).collect(Collectors.toList());
         } catch (ExecutionException | InterruptedException e) {
             logger.error("Event recon failed", e);
         }
-        logger.info("streamDataMap size for events - Delete products : " + streamDataMap1.size());
+        logger.info("streamDataMap size for firstlive events - Delete products : " + streamDataMap1.size());
         return streamDataMap1;
     }
 }

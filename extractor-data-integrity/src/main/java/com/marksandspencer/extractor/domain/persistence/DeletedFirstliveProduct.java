@@ -11,22 +11,17 @@ import java.time.Instant;
 public class DeletedFirstliveProduct {
 
     @JsonProperty
-    @Id
-    @Field(value = "_id")
     private String productId;
-
-    @JsonProperty
-    private String status;
 
     @JsonProperty
     private Instant lastUpdated;
 
-    public Instant getLastUpdatedSource() {
+    public Instant getLastUpdated() {
         return lastUpdated;
     }
 
-    public void setLastUpdatedSource(Instant lastUpdatedSource) {
-        this.lastUpdated = lastUpdatedSource;
+    public void setLastUpdated(Instant lastUpdated) {
+        this.lastUpdated = lastUpdated;
     }
 
     public String getProductId() {
@@ -37,11 +32,4 @@ public class DeletedFirstliveProduct {
         this.productId = productId;
     }
 
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
 }

@@ -18,7 +18,6 @@ import java.time.Instant;
 public class ProductFirstlive {
 
     @JsonIgnore
-    @Id
     private String eventId;
 
     @JsonProperty
@@ -38,6 +37,22 @@ public class ProductFirstlive {
 
     public void setProductId(String productId) {
         this.productId = productId;
+    }
+
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
+    }
+
+    public void setLastUpdatedSource(Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     @Override

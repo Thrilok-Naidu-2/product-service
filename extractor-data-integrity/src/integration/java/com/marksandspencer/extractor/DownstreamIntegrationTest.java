@@ -1,8 +1,12 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.factory.ProductFirstliveEventsFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
+import com.marksandspencer.extractor.repository.DeletedProductFirstliveRepository;
+import com.marksandspencer.extractor.repository.DeletedProductRepository;
+import com.marksandspencer.extractor.repository.ProductFirstliveRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import io.confluent.ksql.api.client.Client;
 import org.junit.jupiter.api.TestInstance;
@@ -62,6 +66,12 @@ public class DownstreamIntegrationTest {
     private DataIntegrityRepository dataIntegrityRepository;
 
     @Autowired
+    private ProductFirstliveRepository productFirstliveRepository;
+
+    @Autowired
+    private DeletedProductFirstliveRepository deletedProductFirstliveRepository;
+
+    @Autowired
     Client client;
 
     private static KafkaTemplate<DataIntegrityResult, String> template;
@@ -98,6 +108,12 @@ public class DownstreamIntegrationTest {
                 new KsqlObject().put("ID", "5").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274006").put("STATUS", "08"),
                 new KsqlObject().put("ID", "6").put("IDOC", "0000004278072380").put("PRODUCTID", "000000020005656004").put("STATUS", "05"));
         insert(rows);
+        Thread.sleep(5000);
+
+        List<KsqlObject> rows1 = Arrays.asList(
+                new KsqlObject().put("productId", "111111111100011124").put("status", "05"),
+                new KsqlObject().put("productId", "000000021117401003").put("status", "08"));
+        insertToFirstliveStream(rows1);
         Thread.sleep(5000);
     }
 
@@ -151,6 +167,28 @@ public class DownstreamIntegrationTest {
         assertEquals(1, dataIntegrityResults.get(0).getMissingDeleteProductEvents().size());
     }
 
+    @Test
+    public void shouldTestMissingFirstliveEvents() throws Exception {
+        Thread.sleep(5000);
+        productFirstliveRepository.saveAll(ProductFirstliveEventsFactory.buildFirstliveActiveProducts());
+        addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MISSING_MANIFEST);
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        assertEquals(1, dataIntegrityResults.get(0).getMissingFirsliveEvents().size());
+        assertEquals("000000060167984010", dataIntegrityResults.get(0).getMissingFirsliveEvents().get(0));
+
+    }
+
+    @Test
+    public void shouldTestMissingFirstliveDeleteEvents() throws Exception {
+        Thread.sleep(5000);
+        deletedProductFirstliveRepository.saveAll(ProductFirstliveEventsFactory.buildFirstliveDeletedProducts());
+        addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MISSING_MANIFEST);
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        assertEquals(1, dataIntegrityResults.get(0).getMissingDeleteFirstliveEvents().size());
+        assertEquals("000000021147685001", dataIntegrityResults.get(0).getMissingDeleteFirstliveEvents().get(0));
+
+    }
+
     private void addManifestMessageToKafkaFromFile(final String fileName) throws Exception {
         String fileContents = FileUtils.readFile(fileName);
         Instant currenttime = Instant.now();
@@ -173,8 +211,17 @@ public class DownstreamIntegrationTest {
         ).join();
     }
 
+    private void insertToFirstliveStream(Collection<KsqlObject> rows1) {
+        CompletableFuture.allOf(
+                rows1.stream()
+                        .map(row -> client.insertInto("FIRSTLIVE_FULL_DOC_EVENTS_STREAM", row)).toArray(CompletableFuture[]::new)
+        ).join();
+    }
+
     @AfterEach
     public void tearDownTestData() {
         dataIntegrityRepository.deleteAll();
+        productFirstliveRepository.deleteAll();
+        deletedProductFirstliveRepository.deleteAll();
     }
 }
