@@ -46,6 +46,7 @@ spec:
      - product-bom-events
      - product-change-events
      - product-status-events
+     - product-firstlive-events
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API

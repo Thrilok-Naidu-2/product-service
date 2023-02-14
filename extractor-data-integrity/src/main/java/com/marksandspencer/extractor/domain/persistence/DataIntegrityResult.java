@@ -84,12 +84,6 @@ public class DataIntegrityResult {
 	private int missingDeleteProductEventsCount;
 
 	@JsonProperty
-	private List<String> missingFirsliveEvents;
-
-	@JsonProperty
-	private List<String> missingDeleteFirstliveEvents;
-
-	@JsonProperty
 	@Indexed(name = "lastUpdated_1", background = true)
 	@LastModifiedDate
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -156,22 +150,6 @@ public class DataIntegrityResult {
 
 	public void setDeletedVarArticles(List<DeletedProduct> deletedVarArticles) {
 		this.deletedVarArticles = deletedVarArticles;
-	}
-
-	public List<String> getMissingFirsliveEvents() {
-		return missingFirsliveEvents;
-	}
-
-	public void setMissingFirsliveEvents(List<String> missingFirsliveEvents) {
-		this.missingFirsliveEvents = missingFirsliveEvents;
-	}
-
-	public List<String> getMissingDeleteFirstliveEvents() {
-		return missingDeleteFirstliveEvents;
-	}
-
-	public void setMissingDeleteFirstliveEvents(List<String> missingDeleteFirstliveEvents) {
-		this.missingDeleteFirstliveEvents = missingDeleteFirstliveEvents;
 	}
 
 	public Instant getLastUpdated() {
