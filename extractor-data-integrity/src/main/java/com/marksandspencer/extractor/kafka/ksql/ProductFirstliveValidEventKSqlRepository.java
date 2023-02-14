@@ -16,7 +16,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
 @Component
-public class ProductFirstliveValidEventPullQuery {
+public class ProductFirstliveValidEventKSqlRepository {
 
     @Value("${ksqlDB.productFirstliveFullDocumentEventStream}")
     private String productFirstliveFullDocumentEventStream;
