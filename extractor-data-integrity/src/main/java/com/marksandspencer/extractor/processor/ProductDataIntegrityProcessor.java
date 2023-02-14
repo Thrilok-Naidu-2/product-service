@@ -1,7 +1,12 @@
 package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
-import com.marksandspencer.extractor.domain.persistence.*;
+import com.marksandspencer.extractor.domain.persistence.DeletedProduct;
+import com.marksandspencer.extractor.domain.persistence.DeletedFirstliveProduct;
+import com.marksandspencer.extractor.domain.persistence.ProductFirstlive;
+import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ArticleFromSap;
+import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.kafka.ksql.ProductFirstliveValidEventPullQuery;
 import com.marksandspencer.extractor.kafka.ksql.ProductValidEventPullQuery;
 import com.marksandspencer.extractor.repository.DeletedProductFirstliveRepository;
@@ -242,7 +247,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	}
 
 	private void reconcileFirstliveEventsDetails(final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
-		dataIntegrityResult.setMissingFirsliveEvents(reconForFirstliveActiveProducts (startTime, endTime));
+		dataIntegrityResult.setMissingFirsliveEvents(reconForFirstliveActiveProducts(startTime, endTime));
 		dataIntegrityResult.setMissingDeleteFirstliveEvents(reconForFirstliveDeletedProducts(startTime, endTime));
 	}
 
@@ -514,7 +519,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		return validMissingDelEventIdsinES;
 	}
 
-	private List<String> reconForFirstliveActiveProducts (final Instant startTime, final Instant endTime) {
+	private List<String> reconForFirstliveActiveProducts(final Instant startTime, final Instant endTime) {
 		List<String> productFirstliveEventQueryResultActiveProducts = productFirstliveValidEventPullQuery.getFirstliveFullDocEventsActiveProducts(startTime.toEpochMilli(), endTime.toEpochMilli());
 		List<ProductFirstlive> productFirstliveActiveProductsFromMongo =  productFirstliveRepository.findByStatusAndLastUpdatedSourceBetween("05", startTime, endTime);
 		List<String> listOfProductFirstliveActiveProductsFromMongo = productFirstliveActiveProductsFromMongo.stream().map(ProductFirstlive::getProductId).distinct().collect(Collectors.toList());
@@ -523,7 +528,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		return listOfProductFirstliveActiveProductsFromMongo;
 	}
 
-	private List<String> reconForFirstliveDeletedProducts (final Instant startTime, final Instant endTime) {
+	private List<String> reconForFirstliveDeletedProducts(final Instant startTime, final Instant endTime) {
 		List<String> productFirstliveEventQueryResultDeletedProducts = productFirstliveValidEventPullQuery.getFirstliveFullDocEventsDeletedProducts(startTime.toEpochMilli(), endTime.toEpochMilli());
 		List<DeletedFirstliveProduct> productFirstliveDeletedProductsFromMongo =  deletedProductFirstliveRepository.findByLastUpdatedBetween(startTime, endTime);
 		List<String> listOfProductFirstlivedDeletedProductsFromMongo = productFirstliveDeletedProductsFromMongo.stream().map(DeletedFirstliveProduct::getProductId).distinct().collect(Collectors.toList());

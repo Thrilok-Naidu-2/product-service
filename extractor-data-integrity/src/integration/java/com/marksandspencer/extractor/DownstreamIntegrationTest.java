@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.factory.ProductFirstliveEventsFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.extractor.repository.DeletedProductFirstliveRepository;
-import com.marksandspencer.extractor.repository.DeletedProductRepository;
 import com.marksandspencer.extractor.repository.ProductFirstliveRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import io.confluent.ksql.api.client.Client;

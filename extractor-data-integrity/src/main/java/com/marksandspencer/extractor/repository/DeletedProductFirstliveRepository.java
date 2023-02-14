@@ -9,6 +9,6 @@ import java.util.List;
 public interface DeletedProductFirstliveRepository extends MongoRepository<DeletedFirstliveProduct, String> {
 
 
-    List<DeletedFirstliveProduct> findByLastUpdatedBetween (Instant startTime, Instant endTime);
+    List<DeletedFirstliveProduct> findByLastUpdatedBetween(Instant startTime, Instant endTime);
 
 }
