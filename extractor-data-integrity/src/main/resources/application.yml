@@ -34,7 +34,7 @@ spring:
       concurrency: 2
       ack-mode: MANUAL_IMMEDIATE
       poll-timeout: 10000
-  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   aop:
@@ -134,7 +134,7 @@ kafka:
   topic: gts-es-ds-i0882-pvt
   group: gts-es-ds-product_data_integrity-consumer
   handler:
-    baseProductUrl: product-service.dev.platform.mnscorp.net
+     baseProductUrl: product-service.dev.platform.mnscorp.net
 
 ---
 
