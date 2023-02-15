@@ -47,6 +47,12 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.deletedProductCollectionName}")
 	private String deletedProductCollectionName;
 
+	@Value("${spring.data.mongodb.deletedProductFirstliveCollectionName}")
+	private String deletedProductFirstliveCollectionName;
+
+	@Value("${spring.data.mongodb.productFirstliveCollectionName}")
+	private String productFirstliveCollectionName;
+
 	@Bean
 	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
 		return MongoClientSettings
@@ -76,6 +82,22 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	public void setDeletedProductCollectionName(String deletedProductCollectionName) {
 		this.deletedProductCollectionName = deletedProductCollectionName;
+	}
+
+	public String getDeletedProductFirstliveCollectionName() {
+		return deletedProductFirstliveCollectionName;
+	}
+
+	public void setDeletedProductFirstliveCollectionName(String deletedProductFirstliveCollectionName) {
+		this.deletedProductFirstliveCollectionName = deletedProductFirstliveCollectionName;
+	}
+
+	public String getProductFirstliveCollectionName() {
+		return productFirstliveCollectionName;
+	}
+
+	public void setProductFirstliveCollectionName(String productFirstliveCollectionName) {
+		this.productFirstliveCollectionName = productFirstliveCollectionName;
 	}
 
 	@Bean
