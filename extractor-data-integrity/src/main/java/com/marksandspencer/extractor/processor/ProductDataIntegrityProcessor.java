@@ -522,18 +522,24 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	private List<String> reconForFirstliveActiveProducts(final Instant startTime, final Instant endTime) {
 		List<String> productFirstliveEventQueryResultActiveProducts = productFirstliveValidEventKSqlRepository.getFirstliveFullDocEventsActiveProducts(startTime.toEpochMilli(), endTime.toEpochMilli());
 		List<ProductFirstlive> productFirstliveActiveProductsFromMongo =  productFirstliveRepository.findByStatusAndLastUpdatedSourceBetween("05", startTime, endTime);
-		List<String> listOfProductFirstliveActiveProductsFromMongo = productFirstliveActiveProductsFromMongo.stream().map(ProductFirstlive::getProductId).distinct().collect(Collectors.toList());
+		List<String> listOfProductFirstliveActiveProductsFromMongo = new ArrayList<>();
+		listOfProductFirstliveActiveProductsFromMongo = productFirstliveActiveProductsFromMongo.stream().map(ProductFirstlive::getProductId).distinct().collect(Collectors.toList());
 		listOfProductFirstliveActiveProductsFromMongo.removeAll(productFirstliveEventQueryResultActiveProducts);
-		logger.info("Missing Active products in firstlive events: {}", listOfProductFirstliveActiveProductsFromMongo);
+		if (!listOfProductFirstliveActiveProductsFromMongo.isEmpty()) {
+			logger.info("Missing Active products in firstlive events: {}", listOfProductFirstliveActiveProductsFromMongo);
+		}
 		return listOfProductFirstliveActiveProductsFromMongo;
 	}
 
 	private List<String> reconForFirstliveDeletedProducts(final Instant startTime, final Instant endTime) {
 		List<String> productFirstliveEventQueryResultDeletedProducts = productFirstliveValidEventKSqlRepository.getFirstliveFullDocEventsDeletedProducts(startTime.toEpochMilli(), endTime.toEpochMilli());
 		List<DeletedFirstliveProduct> productFirstliveDeletedProductsFromMongo =  deletedProductFirstliveRepository.findByLastUpdatedBetween(startTime, endTime);
-		List<String> listOfProductFirstlivedDeletedProductsFromMongo = productFirstliveDeletedProductsFromMongo.stream().map(DeletedFirstliveProduct::getProductId).distinct().collect(Collectors.toList());
+		List<String> listOfProductFirstlivedDeletedProductsFromMongo = new ArrayList<>();
+		listOfProductFirstlivedDeletedProductsFromMongo = productFirstliveDeletedProductsFromMongo.stream().map(DeletedFirstliveProduct::getProductId).distinct().collect(Collectors.toList());
 		listOfProductFirstlivedDeletedProductsFromMongo.removeAll(productFirstliveEventQueryResultDeletedProducts);
-		logger.info("Missing Deleted products in firstlive events: {}", listOfProductFirstlivedDeletedProductsFromMongo);
+		if (!listOfProductFirstlivedDeletedProductsFromMongo.isEmpty()) {
+			logger.info("Missing Deleted products in firstlive events: {}", listOfProductFirstlivedDeletedProductsFromMongo);
+		}
 		return listOfProductFirstlivedDeletedProductsFromMongo;
 	}
 }
