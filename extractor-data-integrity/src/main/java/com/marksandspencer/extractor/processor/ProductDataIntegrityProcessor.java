@@ -247,7 +247,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	}
 
 	private void reconcileFirstliveEventsDetails(final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
-		dataIntegrityResult.setMissingFirsliveEvents(reconForFirstliveActiveProducts(startTime, endTime));
+		dataIntegrityResult.setMissingFirstliveEvents(reconForFirstliveActiveProducts(startTime, endTime));
 		dataIntegrityResult.setMissingDeleteFirstliveEvents(reconForFirstliveDeletedProducts(startTime, endTime));
 	}
 

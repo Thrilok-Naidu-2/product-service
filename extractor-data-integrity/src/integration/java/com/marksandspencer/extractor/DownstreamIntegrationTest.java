@@ -172,8 +172,8 @@ public class DownstreamIntegrationTest {
         productFirstliveRepository.saveAll(ProductFirstliveEventsFactory.buildFirstliveActiveProducts());
         addManifestMessageToKafkaFromFile(PRODUCT_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        assertEquals(1, dataIntegrityResults.get(0).getMissingFirsliveEvents().size());
-        assertEquals("000000060167984010", dataIntegrityResults.get(0).getMissingFirsliveEvents().get(0));
+        assertEquals(1, dataIntegrityResults.get(0).getMissingFirstliveEvents().size());
+        assertEquals("000000060167984010", dataIntegrityResults.get(0).getMissingFirstliveEvents().get(0));
 
     }
 

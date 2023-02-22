@@ -107,7 +107,7 @@ public class I0882Parser {
 				if (!CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap()) || !CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalVarArticlesInSap())) {
 					logger.warn("Missing IDocs : {}", dataIntegrityResult.getSourceTransactionId());
 				}
-				if (dataIntegrityResult.getMissingFirsliveEvents() != null || (dataIntegrityResult.getMissingDeleteFirstliveEvents() != null)) {
+				if (!CollectionUtils.isEmpty(dataIntegrityResult.getMissingFirstliveEvents()) || !CollectionUtils.isEmpty((dataIntegrityResult.getMissingDeleteFirstliveEvents()))) {
 					logger.warn("Missing Firstlive Events : {}", dataIntegrityResult.getSourceTransactionId());
 				}
 			} else {

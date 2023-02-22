@@ -84,7 +84,7 @@ public class DataIntegrityResult {
 	private int missingDeleteProductEventsCount;
 
 	@JsonProperty
-	private List<String> missingFirsliveEvents;
+	private List<String> missingFirstliveEvents;
 
 	@JsonProperty
 	private List<String> missingDeleteFirstliveEvents;
@@ -158,12 +158,12 @@ public class DataIntegrityResult {
 		this.deletedVarArticles = deletedVarArticles;
 	}
 
-	public List<String> getMissingFirsliveEvents() {
-		return missingFirsliveEvents;
+	public List<String> getMissingFirstliveEvents() {
+		return missingFirstliveEvents;
 	}
 
-	public void setMissingFirsliveEvents(List<String> missingFirsliveEvents) {
-		this.missingFirsliveEvents = missingFirsliveEvents;
+	public void setMissingFirstliveEvents(List<String> missingFirstliveEvents) {
+		this.missingFirstliveEvents = missingFirstliveEvents;
 	}
 
 	public List<String> getMissingDeleteFirstliveEvents() {
