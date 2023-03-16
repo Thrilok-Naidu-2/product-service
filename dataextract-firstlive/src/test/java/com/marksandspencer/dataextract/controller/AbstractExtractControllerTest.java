@@ -14,10 +14,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
-import org.mockito.Matchers;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
@@ -26,6 +26,7 @@ import java.time.Instant;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.startsWith;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -78,12 +79,12 @@ public abstract class AbstractExtractControllerTest {
 
 	@Test
 	public void shouldReturnResponseBasedOnStatus() throws Exception {
-		when(dataExtractService.extractDataByStatus(Matchers.any(StatusEventRequest.class))).thenReturn(dataExtractStatus);
-		when(responseBuilder.createResponse(Matchers.any(DataExtractStatus.class))).thenReturn(DUMMY_RESPONSE);
-		when(responseBuilder.selectStatusCode(Matchers.any(DataExtractStatus.class))).thenReturn(ANY_STATUS_CODE);
+		when(dataExtractService.extractDataByStatus(any(StatusEventRequest.class))).thenReturn(dataExtractStatus);
+		when(responseBuilder.createResponse(any(DataExtractStatus.class))).thenReturn(DUMMY_RESPONSE);
+		when(responseBuilder.selectStatusCode(any(DataExtractStatus.class))).thenReturn(ANY_STATUS_CODE);
 
 		mockMvc
-				.perform(get(getPath()))
+				.perform(get(getPath()).accept(MediaType.APPLICATION_JSON))
 				.andExpect(status().is(ANY_STATUS_CODE.value()))
 				.andExpect(content().json(asJson(DUMMY_RESPONSE)));
 	}
@@ -95,7 +96,7 @@ public abstract class AbstractExtractControllerTest {
 		when(responseBuilder.createErrorResponse(anyString())).thenReturn(ERROR_RESPONSE);
 
 		mockMvc
-				.perform(get(getPath()))
+				.perform(get(getPath()).accept(MediaType.APPLICATION_JSON))
 				.andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
 				.andExpect(content().json(asJson(ERROR_RESPONSE)));
 

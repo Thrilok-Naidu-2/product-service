@@ -6,7 +6,8 @@ import com.marksandspencer.dataextract.logging.SupplyChainConstants;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.ParallelDataExtractService;
-import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.utils.logging.LoggingUtils;
+import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.slf4j.Logger;
@@ -14,6 +15,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.time.Instant;
+import java.util.Arrays;
+
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
@@ -37,6 +40,9 @@ public class ParallelDataExtractServiceImpl implements ParallelDataExtractServic
 
     @Value("${product.dataExtractStatusCheckInterval}")
     private int dataExtractStatusCheckInterval;
+
+    @Value("${product.uuid.key:x-transaction-id}")
+    private String appUuidKey;
 
     public void setDataExtractStatusCheckInterval(int dataExtractStatusCheckInterval) {
         this.dataExtractStatusCheckInterval = dataExtractStatusCheckInterval;
@@ -71,21 +77,24 @@ public class ParallelDataExtractServiceImpl implements ParallelDataExtractServic
     }
 
     private DataExtractStatus startDataExtract(final ProductRequest productRequest) {
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl());
+        final String transactionId = LoggingUtils.retrieveTransactionId(appUuidKey);
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl(), transactionId);
         triggerDataExtract(productRequest, dataExtractStatus);
         return dataExtractStatus;
     }
 
     private DataExtractStatus restartDataExtract(final ProductRequest productRequest, final DataExtractStatus previousDataExtractStatus) {
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl(), previousDataExtractStatus);
+        final String transactionId = LoggingUtils.retrieveTransactionId(appUuidKey);
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productRequest.getUrl(), previousDataExtractStatus, transactionId);
         triggerDataExtract(productRequest, dataExtractStatus);
         return dataExtractStatus;
     }
 
     public void triggerDataExtract(final ProductRequest productRequest, final DataExtractStatus dataExtractStatus) {
         logger.info("Starting Kubernetes client");
-        DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(productRequest, dataExtractStatus.getId());
-        kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
+        DynamicPodAppProperties dynamicPodAppProperties = dataExtractHelper.populateDataExtractVariables(productRequest, dataExtractStatus.getId(), this.appUuidKey, dataExtractStatus.getTransactionId());
+        KubernetesParameters customisedKubeParameters = getCustomisedKubeParameter(productRequest);
+        kubernetesPodService.createKubernetesPod(dynamicPodAppProperties, customisedKubeParameters, Arrays.asList(this.appUuidKey), this.appUuidKey);
         executor.execute(() -> {
             try {
                 logger.info("BeforeSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
@@ -103,4 +112,23 @@ public class ParallelDataExtractServiceImpl implements ParallelDataExtractServic
             }
         });
     }
+
+    private KubernetesParameters getCustomisedKubeParameter(final ProductRequest productRequest) {
+        StringBuilder podNameBuilder = new StringBuilder();
+        podNameBuilder.append(this.kubernetesParameters.getPodName());
+
+        podNameBuilder.append(productRequest.getUrl().contains("delta") ? "-delta" : "-full");
+        return new KubernetesParameters(this.kubernetesParameters.getConfigFileName(),
+                podNameBuilder.toString(),
+                this.kubernetesParameters.getNamespace(),
+                this.kubernetesParameters.getService(),
+                this.kubernetesParameters.getImage(),
+                this.kubernetesParameters.getImagePullSecrets(),
+                this.kubernetesParameters.getConfigFileLocation(),
+                this.kubernetesParameters.getResourceRequest(),
+                this.kubernetesParameters.getResourceLimit(),
+                this.kubernetesParameters.getSecurityContext());
+    }
+
+
 }

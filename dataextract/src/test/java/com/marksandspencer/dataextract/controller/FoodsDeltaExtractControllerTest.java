@@ -16,7 +16,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
+@MockitoSettings(strictness = Strictness.WARN)
 public class FoodsDeltaExtractControllerTest extends AbstractExtractControllerTest {
 
     private static final String FOOD_DELTA_PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract/foods/deltas";

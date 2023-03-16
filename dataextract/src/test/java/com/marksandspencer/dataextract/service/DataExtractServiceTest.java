@@ -3,7 +3,8 @@ package com.marksandspencer.dataextract.service;
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
-import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
+import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -29,7 +30,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
+@MockitoSettings(strictness = Strictness.WARN)
 public class DataExtractServiceTest {
 
     @Mock
@@ -57,6 +58,9 @@ public class DataExtractServiceTest {
     private KubernetesPodService kubernetesPodService;
 
     @Mock
+    private KubernetesParameters kubernetesParameters;
+
+    @Mock
     private Executor executor;
 
     private static final String EXTRACT_NAME = "bomproducts";
@@ -71,6 +75,7 @@ public class DataExtractServiceTest {
     public void setUp() {
         START_TIMESTAMP = Instant.now().minus(1, ChronoUnit.DAYS);
         productRequest = new ProductRequest();
+        productRequest.setUrl("http://dummyurl.com");
         dataExtractStatus = new DataExtractStatus(EXTRACT_NAME , START_TIMESTAMP, null , null, START_TIMESTAMP, transactionId);
     }
 
@@ -79,14 +84,14 @@ public class DataExtractServiceTest {
         when(statusHelper.getDataExtractStatusByRequestUrl(any(), any())).thenReturn(dataExtractStatus);
         final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED, null, null, null);
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
-        when(dataExtractHelper.populateDataExtractVariables(productRequest , dataExtractStatus.getId())).thenReturn(new DataExtractVariables());
+        when(dataExtractHelper.populateDataExtractVariables(productRequest , dataExtractStatus.getId(), "x-transaction-id", null)).thenReturn(new DynamicPodAppProperties());
         dataExtractStatus.setId(statusId);
         when(statusHelper.setExtractionStatusByUrl(any() , any(), any(), any())).thenReturn(status);
 
         final DataExtractStatus returnedStatus = dataExtractService.extractData(productRequest);
 
         verify(statusHelper , times(1) ).setExtractionStatusByUrl(any() , any(), any(), any());
-        verify(kubernetesPodService , times(1)).createKubernetesPod( any() , any());
+        verify(kubernetesPodService , times(1)).createKubernetesPod( any() , any(), any(), any());
     }
 
     @Test

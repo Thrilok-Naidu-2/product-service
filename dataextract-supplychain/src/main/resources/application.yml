@@ -1,6 +1,4 @@
 product:
-  apiKey: DummyKey
-  endpoint: http://localhost
   estimatedTimeToCreateInSec: 10
   dataExtractStatusCheckInterval: 180
   numberOfThreads: 100
@@ -25,6 +23,21 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+
+  kafka:
+    producer:
+      maxrequest-size: 1048576
+      acks: 1
+    listener:
+      concurrency: 1
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    events-topic: gts-es-ds-product_supplychain-dex_fn_events
+    properties:
+      securityProtocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+
+
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
@@ -58,31 +71,14 @@ storage:
         storageAccessPolicyName: deliveryDataExtractSasPolicy
         containerName:  productsupplychainextracts
 
-eventhub:
-  sasKeyName: es
-  storageAccountName: es-dev-eventhub
-  nameSpaceName: es-eventhub
-  eventHubName: es-eventhub
-  consumerGroup:
-    completion: es-dataextractcompletion-consumergroup
-
 dataextract:
   kubernetes:
-    podName: product-service-parallel-dataextract-supplychain
-    image:  ghcr.io/digitalinnovation/service-whisks/service-whisks-dataextractfunction:2.0.102
+    podName: product-dataextract-supplychain
+    image:  ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.901
     service:  product-service
     namespace:  esi-dev
     configFileName: dev-esi-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
-
-kafka:
-  maxrequest-size: 1048576
-  acks: 1
-  concurrency: 1
-  bootstrap-server: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
-  events-topic: gts-es-ds-product_supplychain-dex_fn_events
-  securityProtocol: SASL_SSL
-  saslMechanism: PLAIN
 
 management:
   endpoint:
@@ -105,16 +101,6 @@ management:
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
       exposure:
         include: prometheus, health
-
-springfox:
-  documentation:
-    swaggerUi:
-      enabled: false
-      baseUrl: /api/productssupplychain/dex/v1
-    openApi:
-      v3:
-        path: /api/productssupplychain/dex/v1/api-docs
-
 
 ---
 spring:
@@ -168,38 +154,6 @@ dataextract:
 spring:
   config:
     activate:
-      on-profile: dev
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
-      collectionName: Product_09
-      replicaset: dev-es-azure-eun-0001-shard-0
-      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      port: 27017
-
-storage:
-  blob:
-    resourceContext:
-      parallelSupplyChainExtract:
-        containerName: dev-productsupplychainextracts
-      parallelDeliveryDataExtract:
-        containerName: dev-productsupplychainextracts
-
-security:
-  azureConn: true
-
-dataextract:
-  kubernetes:
-    namespace:  esi-dev
-    configFileName: dev-esi-kubeconfig.yaml
-
----
-spring:
-  config:
-    activate:
       on-profile: statusTest
   data:
     mongodb:
@@ -237,3 +191,35 @@ processing:
 product:
   dataExtractStatusCheckInterval: 180
   numberOfThreads: 100
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      username: esdevuser
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: Product_09
+      replicaset: dev-es-azure-eun-0001-shard-0
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      port: 27017
+
+storage:
+  blob:
+    resourceContext:
+      parallelSupplyChainExtract:
+        containerName: dev-productsupplychainextracts
+      parallelDeliveryDataExtract:
+        containerName: dev-productsupplychainextracts
+
+security:
+  azureConn: true
+
+dataextract:
+  kubernetes:
+    namespace:  esi-dev
+    configFileName: dev-esi-kubeconfig.yaml

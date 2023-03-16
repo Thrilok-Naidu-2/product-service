@@ -3,13 +3,11 @@ package com.marksandspencer.dataextract;
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
-import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.logging.ProductLoggingConstants;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
-import io.restassured.RestAssured;
 import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,14 +21,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.concurrent.TimeUnit;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
@@ -70,16 +67,12 @@ public class FoodExtractStatusTest {
 
 	private String retailRequestUrl;
 
-	@Autowired
-	private UserConfig userConfig;
-
 	protected String getPath() {
 		return baseUrl + port + DATA_EXTRACT_PATH;
 	}
 
 	@BeforeEach
 	public void setup() {
-		setAuthentication();
 		buildTestFixture();
 		retailRequestUrl = getPath();
 		ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
@@ -123,12 +116,6 @@ public class FoodExtractStatusTest {
 				b
 		);
 
-	}
-
-
-	public void setAuthentication() {
-		final UserConfig.User user = userConfig.getUser();
-		RestAssured.authentication = basic(user.getName(), user.getPassword());
 	}
 
 	public void buildTestFixture() {

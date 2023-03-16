@@ -83,7 +83,7 @@ public class ResponseBuilderTest {
     }
 
     private void testOngoingResponseCreation(final ExtractStatus extractStatus) {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, EXTRACT_URL, CURRENT_TIME);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, EXTRACT_URL, CURRENT_TIME, null);
 
         when(parallelDataExtractUtils.getEstimatedTimeToCreateInSec(EXTRACT_TYPE)).thenReturn(3600);
         when(blobManagerJson.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
@@ -97,7 +97,7 @@ public class ResponseBuilderTest {
 
     @Test
     public void createCompletedResponse() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, EXTRACT_URL, CURRENT_TIME);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, EXTRACT_URL, CURRENT_TIME, null);
 
         when(parallelDataExtractUtils.getExtractInterval(EXTRACT_TYPE)).thenReturn(16);
         when(blobManagerJson.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
@@ -111,7 +111,7 @@ public class ResponseBuilderTest {
 
     @Test
     public void createResponseNotImplementedForFailedStatus() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL, CURRENT_TIME);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL, CURRENT_TIME, null);
         Throwable exception = Assertions.assertThrows(NotImplementedException.class, () -> {
             responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE);
         } );

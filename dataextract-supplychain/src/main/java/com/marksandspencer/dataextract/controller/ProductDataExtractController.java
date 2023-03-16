@@ -11,6 +11,7 @@ import com.marksandspencer.dataextract.service.ParallelDataExtractService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.servlet.http.HttpServletRequest;
 
 @RestController
-@RequestMapping(value = "/api/products/v1")
+@RequestMapping(value = "/api/products/v1", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ProductDataExtractController {
 
     private final ParallelDataExtractService parallelDataExtractService;

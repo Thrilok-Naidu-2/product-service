@@ -1,18 +1,8 @@
-product:
-  uuid:
-    key: 'x-transaction-id'
-  apiKey: DummyKey
-  endpoint: http://localhost
-security:
-  azureConn: false
-
 spring:
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
       collectionName: StatusEventEntity_v1
       maxConnectionIdleTimeInMs: 1740000
       dataExtractStatusCollectionName: DataExtractStatus
@@ -74,15 +64,6 @@ management:
       exposure:
         include: prometheus, health
 
-springfox:
-  documentation:
-    swaggerUi:
-      enabled: false
-      baseUrl: /api/productsfirstlive/dex/v1
-    openApi:
-      v3:
-        path: /api/productsfirstlive/dex/v1/api-docs
-
 
 ---
 spring:
@@ -101,8 +82,6 @@ spring:
       on-profile: acceptancetest
   data:
     mongodb:
-      host: localhost
-      port: 27027
       collectionName: StatusEventEntity_v1
   mongodb:
     embedded:
@@ -126,13 +105,7 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
       collectionName: StatusEventEntity_v5
-      replicaset: dev-es-azure-eun-0001-shard-0
-      port: 27017
 
 processing:
   statusEventExtract:
@@ -143,6 +116,4 @@ storage:
     resourceContext:
       statusEventExtract:
         containerName: dev-productextracts
-security:
-  azureConn: true
 ---
