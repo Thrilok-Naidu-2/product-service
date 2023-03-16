@@ -45,6 +45,7 @@
                 <ArticleCategory>02</ArticleCategory>
                 <CreatedOn>20110217</CreatedOn>
                 <BaseUoM>EA</BaseUoM>
+                <ContentUnitISO>002</ContentUnitISO>
                 <AssortmentListType>A</AssortmentListType>
                 <CreationStatus>05</CreationStatus>
                 <OrderType />

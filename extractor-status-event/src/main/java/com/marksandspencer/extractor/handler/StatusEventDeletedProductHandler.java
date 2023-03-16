@@ -39,6 +39,7 @@ public class StatusEventDeletedProductHandler {
 
         if (!isDeletedProductExists(statusEventEntity.getProductId())) {
             saveStatusEventEntityDeletedProduct(statusEventEntity);
+            statusEventRepository.save((statusEventEntity)); // so that the MW picks events when product status changes to 08, which communicates the consumer when any product is deleted
             removeAllDeletedProductStatusEvents(statusEventEntity.getProductId());
             logger.info("StatusEvent entity deleted, product Id " + statusEventEntity.getProductId());
         } else {

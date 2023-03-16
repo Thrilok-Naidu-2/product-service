@@ -88,6 +88,7 @@ configure(subprojects.findAll {!it.name.isEmpty()}) {
     }
 }
 
+
 configure(subprojects.findAll {it.name !in ["stackTest"]}) {
 
     apply plugin: "de.undercouch.download"

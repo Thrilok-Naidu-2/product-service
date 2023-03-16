@@ -1,0 +1,14 @@
+//DDL for streams that were created for product firstlive event recon
+CREATE STREAM FIRSTLIVE_EVENTS (
+    id VARCHAR,
+        data STRUCT<productId VARCHAR,
+            status VARCHAR>)
+ WITH (kafka_topic='gts-es-ds-a2030-product_firstlive-full_doc_events', value_format='JSON');
+
+CREATE STREAM FIRSTLIVE_FULL_DOC_EVENTS_STREAM AS SELECT
+   FE.ID ID,
+   FE.DATA->PRODUCTID PRODUCTID,
+   FE.DATA->STATUS STATUS
+FROM FIRSTLIVE_EVENTS FE
+EMIT CHANGES;
+// Prod stream created with (KAFKA_TOPIC='FIRSTLIVE_FULL_DOC_EVENTS_STREAM', PARTITIONS=1, REPLICAS=3)

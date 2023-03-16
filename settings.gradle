@@ -28,7 +28,6 @@ pluginManagement {
     }
 }
 
-// All gradle modules
 
 include "dataextract"
 include "dataextract-firstlive"
@@ -42,7 +41,6 @@ include "dataextract-supplychain"
 //include "dataextract-firstlive"
 //include "webservice-firstlive"
 
-//include "stackTest"
 
 
 rootProject.name = "product-service"

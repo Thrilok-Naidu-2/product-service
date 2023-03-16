@@ -68,6 +68,8 @@
                 <ARMethodNonOutletsDesc />
                 <ARMethodOutlets />
                 <ARMethodOutletsDesc />
+                <CompPriceUnit>0</CompPriceUnit>
+                <ContentUnitISO>002</ContentUnitISO>
                 <ColourDesc></ColourDesc>
                 <SuspendedDate></SuspendedDate>
                 <ArticleDescription>

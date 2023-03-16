@@ -107,6 +107,9 @@ public class I0882Parser {
 				if (!CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap()) || !CollectionUtils.isEmpty(dataIntegrityResult.getAdditionalVarArticlesInSap())) {
 					logger.warn("Missing IDocs : {}", dataIntegrityResult.getSourceTransactionId());
 				}
+				if (!CollectionUtils.isEmpty(dataIntegrityResult.getMissingFirstliveEvents()) || !CollectionUtils.isEmpty((dataIntegrityResult.getMissingDeleteFirstliveEvents()))) {
+					logger.warn("Missing Firstlive Events : {}", dataIntegrityResult.getSourceTransactionId());
+				}
 			} else {
 				//do not save if interfacetype is not I0016
 				logger.warn("Ignoring message as interface type is not valid for product {} ", mdInterface.getInterfaceName());

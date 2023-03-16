@@ -1,0 +1,153 @@
+product:
+  apiKey: DummyKey
+  endpoint: http://localhost
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      max-request-size: 25000000
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      heartbeat-interval: 10000
+      max-poll-records: 10
+      properties:
+        max.poll.interval.ms: 10000
+        session.timeout.ms: 45000
+    listener:
+      idle-event-interval: 5
+      concurrency: 2
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
+  main:
+    allow-bean-definition-overriding: true
+  security:
+    user:
+      name: mfs
+      roles: USER
+  config:
+    import: optional:classpath:application-credentials.yml
+  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    deserialization:
+      read-date-timestamps-as-nanoseconds: false
+    serialization:
+      write-dates-as-timestamps: false
+
+
+logging:
+  level:
+    root: ERROR
+    com.marksandspencer: info
+    product-service-extractor-event-aop: off
+
+
+kafka:
+  timeout: 10000
+  group: gts-es-ds-product_firstlive_event_generator-consumer-1
+  source-event-topic: gts-es-ds-pvt-a2030-product_firstlive-raw_events
+  dest-event-topic: gts-es-ds-a2030-product_firstlive-full_doc_events
+  concurrency: 2
+
+
+server:
+  port: 8080
+
+management:
+  endpoint:
+    prometheus:
+      enabled: true
+    health:
+      enabled: true
+  endpoints:
+    enabled-by-default: false
+    #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
+    #we have enabled only prometheus which is not applicable for JMX. But kept the configuration to show possible config options.
+    #For more info ref: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints-enabling-endpoints
+    jmx:
+      exposure:
+        exclude: '*'
+    web:
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
+      exposure:
+        include: prometheus, health
+
+security:
+  azureConn: false
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: dev
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    producer:
+      buffer-memory: 33554432
+      compression-type: gzip
+      retries: 3
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+
+security:
+  azureConn: true
+
+kafka:
+  timeout: 10000
+---
+
+spring:
+  config:
+    activate:
+      on-profile: test
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      max-request-size: 25000000
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      heartbeat-interval: 10000
+      max-poll-records: 10
+      properties:
+        max.poll.interval.ms: 10000
+        session.timeout.ms: 45000
+    listener:
+      idle-event-interval: 5
+      concurrency: 2
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
+
+security:
+  azureConn: true
+
+kafka:
+  timeout: 10000
+
+---

@@ -1,14 +1,12 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
-  "title": "Common Error Response in JSON",
+  "title": "CommonError",
+  "description": "Common Error Response in JSON",
   "type": "object",
   "properties": {
     "message": {
       "type": "string"
     }
   },
-  "required": [
-    "message"
-  ],
   "additionalProperties": true
 }

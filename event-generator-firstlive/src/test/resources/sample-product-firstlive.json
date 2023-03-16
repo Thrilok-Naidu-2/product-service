@@ -1,0 +1,19 @@
+{
+  "_id": "b935e146-8739-43bc-9ae4-eccb74ff1edc",
+  "productId": "111111111100011124",
+  "assortmentListType": "ClothingAndHome",
+  "status": "05",
+  "version": [
+    {
+      "version": 0,
+      "barcodes": {
+        "shortCode": [],
+        "ean13": [],
+        "ean8": [],
+        "upc": [
+          "06478636"
+        ]
+      }
+    }
+  ]
+}
