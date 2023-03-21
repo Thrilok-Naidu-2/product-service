@@ -127,8 +127,9 @@ public class ProductExtractConfig {
     public DataExtractHelper productdataExtractHelper(final DataExtractStatusHelper productExtractDataExtractStatusHelper,
                                                       final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
                                                       final EventHubConfig eventHubConfig,
-                                                      final BlobManagerHelper productBlobManagerHelper, KafkaConfig kafkaConfig) {
-        return new DataExtractHelper(productExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, productBlobManagerHelper, kafkaConfig);
+                                                      final BlobManagerHelper productBlobManagerHelper, KafkaConfig kafkaConfig,
+                                                      @Value("${logging.level.root:INFO}") final String logLevel) {
+        return new DataExtractHelper(productExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, productBlobManagerHelper, kafkaConfig, logLevel);
     }
 
     @Bean
