@@ -97,7 +97,7 @@ eventhub:
 dataextract:
   kubernetes:
     podName: product-dataextract
-    image: ghcr.io/digitalinnovation/service-whisks/service-whisks-dataextractfunction:2.0.102
+    image: ghcr.io/digitalinnovation/service-whisks/service-whisks-dataextractfunction:2.0.103
     service: product-service
     namespace: esi-dev
     configFileName: dev-esi-kubeconfig.yaml
