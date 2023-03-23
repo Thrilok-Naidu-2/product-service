@@ -31,19 +31,22 @@ public class DataExtractHelper {
 
 	private KafkaConfig kafkaConfig;
 
-	private String logLevel;
+	private String rootLogLevel;
+
+	private String mnsLogLevel;
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
-							 final BlobManagerHelper blobManagerHelper, KafkaConfig kafkaConfig, String logLevel) {
+							 final BlobManagerHelper blobManagerHelper, KafkaConfig kafkaConfig, String rootLogLevel, String mnsLogLevel) {
 		this.statusHelper = statusHelper ;
 		this.blobAccountConfig = blobAccountConfig;
 		this.databaseConfig = databaseConfig;
 		this.blobManagerHelper = blobManagerHelper;
 		this.eventHubConfig = eventHubConfig;
 		this.kafkaConfig = kafkaConfig;
-		this.logLevel = logLevel;
+		this.rootLogLevel = rootLogLevel;
+		this.mnsLogLevel = mnsLogLevel;
 	}
 
 	/** Creates EnvironmentVariables and populates environment variable to be passed to aci.
@@ -75,7 +78,8 @@ public class DataExtractHelper {
 			environmentVariable.put("collection", databaseConfig.getCollectionName());
 		}
 
-		environmentVariable.put("logging.level.root", this.logLevel);
+		environmentVariable.put("logging.level.root", this.rootLogLevel);
+		environmentVariable.put("logging.level.com.marksandspencer", this.rootLogLevel);
 		environmentVariable.put("dataExtractStatusCollection", databaseConfig.getDataExtractStatusCollectionName());
 		environmentVariable.put("maxConnectionIdleTimeInMs", String.valueOf(databaseConfig.getMaxConnectionIdleTimeInMs()));
 		environmentVariable.put("replicaSet", databaseConfig.getReplicaSet());
