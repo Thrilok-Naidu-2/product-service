@@ -79,7 +79,8 @@ public class DataExtractHelper {
 		}
 
 		environmentVariable.put("logging.level.root", this.rootLogLevel);
-		environmentVariable.put("logging.level.com.marksandspencer", this.rootLogLevel);
+		environmentVariable.put("logging.level.com.marksandspencer", this.mnsLogLevel);
+		
 		environmentVariable.put("dataExtractStatusCollection", databaseConfig.getDataExtractStatusCollectionName());
 		environmentVariable.put("maxConnectionIdleTimeInMs", String.valueOf(databaseConfig.getMaxConnectionIdleTimeInMs()));
 		environmentVariable.put("replicaSet", databaseConfig.getReplicaSet());
