@@ -128,8 +128,8 @@ public class ProductExtractConfig {
                                                       final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
                                                       final EventHubConfig eventHubConfig,
                                                       final BlobManagerHelper productBlobManagerHelper, KafkaConfig kafkaConfig,
-                                                      @Value("${logging.level.root:INFO}") final String logLevel) {
-        return new DataExtractHelper(productExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, productBlobManagerHelper, kafkaConfig, logLevel);
+                                                      @Value("${logging.level.root:ERROR}") final String rootLogLevel, @Value("${logging.level.com.marksandspencer:INFO}") final String mnsLogLevel) {
+        return new DataExtractHelper(productExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, productBlobManagerHelper, kafkaConfig, rootLogLevel, mnsLogLevel);
     }
 
     @Bean
