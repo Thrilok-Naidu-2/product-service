@@ -17,6 +17,7 @@ import org.mockito.quality.Strictness;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Collections;
 import java.util.concurrent.Executor;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
@@ -24,6 +25,7 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PRO
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -86,7 +88,7 @@ public class DataExtractServiceTest {
         final DataExtractStatus returnedStatus = dataExtractService.extractData(productRequest);
 
         verify(statusHelper , times(1) ).setExtractionStatusByUrl(any() , any(), any(), any());
-        verify(kubernetesPodService , times(1)).createKubernetesPod( any() , any());
+        verify(kubernetesPodService , times(1)).createKubernetesPod( any() , any(), Collections.singletonList(anyString()), anyString());
     }
 
     @Test
