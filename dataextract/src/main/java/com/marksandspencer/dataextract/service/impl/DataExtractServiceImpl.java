@@ -97,6 +97,7 @@ public class DataExtractServiceImpl implements DataExtractService {
     }
 
     private void triggerDataExtract(final ProductRequest productAssemblyRequest, final DataExtractStatus dataExtractStatus) {
+
         DynamicPodAppProperties dataExtractVariables = dataExtractHelper.populateDataExtractVariables(productAssemblyRequest, dataExtractStatus.getId());
         kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters, Collections.singletonList("transactionId") , "transactionId" );
         executor.execute(() -> {
