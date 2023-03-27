@@ -97,7 +97,7 @@ public class ProductExtractConfig {
         return securityContext;
     }
 
-        @Bean
+    @Bean
     public List<Toleration> tolerations(@Value("${dataextract.kubernetes.podToleration.key:}") final String key, @Value("${dataextract.kubernetes.podToleration.value:}") final String value,
                                         @Value("${dataextract.kubernetes.podToleration.operator:}") final String operator, @Value("${dataextract.kubernetes.podToleration.effect:}") final String effect) {
         List<Toleration> tolerationList = new ArrayList<>();

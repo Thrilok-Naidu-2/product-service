@@ -6,7 +6,6 @@ import com.marksandspencer.dataextract.logging.ProductLoggingConstants;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
 import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
@@ -15,7 +14,6 @@ import org.apache.commons.logging.LogFactory;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.time.Instant;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.UUID;
 import java.util.concurrent.Executor;
