@@ -7,7 +7,7 @@ import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.BlobManagerHelper;
-import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -54,8 +54,8 @@ public class DataExtractHelper {
 	 * @param statusId MongoId of product dataextractstatus.
 	 * @return EnvironmentVariables
 	 */
-	public DataExtractVariables populateDataExtractVariables(final ProductRequest productRequest, final String statusId) {
-		final DataExtractVariables dxVariables = new DataExtractVariables();
+	public DynamicPodAppProperties populateDataExtractVariables(final ProductRequest productRequest, final String statusId) {
+		final DynamicPodAppProperties dxVariables = new DynamicPodAppProperties();
 		dxVariables.setEnvironmentVariables(populateDataExtractEnvironmentVariables(productRequest, statusId));
 		return dxVariables;
 	}
