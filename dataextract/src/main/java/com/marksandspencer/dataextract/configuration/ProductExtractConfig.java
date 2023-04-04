@@ -19,6 +19,7 @@ import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import com.marksandspencer.utils.serverless.domain.ContainerResource;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.domain.SecurityContext;
+import com.marksandspencer.utils.serverless.domain.Toleration;
 import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.apache.commons.lang3.StringUtils;
@@ -27,6 +28,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.Arrays;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
@@ -93,13 +98,38 @@ public class ProductExtractConfig {
     }
 
     @Bean
+    public List<Toleration> tolerations(@Value("${dataextract.kubernetes.podToleration.key:}") final String key, @Value("${dataextract.kubernetes.podToleration.value:}") final String value,
+                                        @Value("${dataextract.kubernetes.podToleration.operator:}") final String operator, @Value("${dataextract.kubernetes.podToleration.effect:}") final String effect) {
+        List<Toleration> tolerationList = new ArrayList<>();
+        if (!key.isEmpty() && !value.isEmpty() && !operator.isEmpty() && !effect.isEmpty()) {
+            Toleration toleration = new Toleration();
+            toleration.setKey(key);
+            toleration.setValue(value);
+            toleration.setOperator(toleration.getOperator());
+            toleration.setEffect(effect);
+            tolerationList.add(toleration);
+        }
+        return tolerationList;
+    }
+
+    @Bean
+    public Map<String, String> nodeSelector(@Value("${dataextract.kubernetes.nodeSelector.key:}") final String key, @Value("${dataextract.kubernetes.nodeSelector.value:}") final String value) {
+        Map<String, String> nodeSelector = new HashMap<>();
+        if (!key.isEmpty() && !value.isEmpty()) {
+            nodeSelector.put(key, value);
+        }
+        return nodeSelector;
+    }
+
+    @Bean
     public KubernetesParameters kubernetesParameters(@Value("${dataextract.kubernetes.configFileName}") final String configFileName, @Value("${dataextract.kubernetes.podName}") final String podName,
                                                      @Value("${dataextract.kubernetes.imagePullSecrets}") final String imagePullSecrets,
                                                      @Value("${dataextract.kubernetes.namespace}") final String namespace, @Value("${dataextract.kubernetes.service}") final String service,
                                                      @Value("${dataextract.kubernetes.image}") final String image, @Value("${dataextract.kubernetes.configFileLocation}") final String configFileLocation,
-                                                     final ContainerResource resourceRequest, final ContainerResource resourceLimit, final SecurityContext securityContext) {
+                                                     final ContainerResource resourceRequest, final ContainerResource resourceLimit, final SecurityContext securityContext,
+                                                     final Map<String, String> nodeSelector, final List<Toleration> tolerations) {
         String[] imagePullSecretsArray = StringUtils.split(imagePullSecrets, ",");
-        return new KubernetesParameters(configFileName, podName, namespace, service, image, Arrays.asList(imagePullSecretsArray), configFileLocation, resourceRequest, resourceLimit,  securityContext);
+        return new KubernetesParameters(configFileName, podName, namespace, service, image, Arrays.asList(imagePullSecretsArray), configFileLocation, resourceRequest, resourceLimit,  securityContext, nodeSelector, tolerations);
     }
 
 
@@ -126,8 +156,9 @@ public class ProductExtractConfig {
     @Bean
     public DataExtractHelper productdataExtractHelper(final DataExtractStatusHelper productExtractDataExtractStatusHelper,
                                                       final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
-                                                      final BlobManagerHelper productBlobManagerHelper, KafkaConfig kafkaConfig) {
-        return new DataExtractHelper(productExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, productBlobManagerHelper, kafkaConfig);
+                                                      final BlobManagerHelper productBlobManagerHelper, KafkaConfig kafkaConfig,
+                                                      @Value("${logging.level.root:ERROR}") final String rootLogLevel, @Value("${logging.level.com.marksandspencer:INFO}") final String mnsLogLevel) {
+        return new DataExtractHelper(productExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, productBlobManagerHelper, kafkaConfig, rootLogLevel, mnsLogLevel);
     }
 
     @Bean

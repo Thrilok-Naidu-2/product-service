@@ -26,16 +26,6 @@ subprojects {
     }
 }
 
-def newrelicVersion = "8.0.0"
-def nrAgentFileName = "newrelic-agent-" + nrAgentVersion + ".jar"
-def newRelicAgentContainerLocation = "/home/mns/agent"
-def nRAgentTempLocation = buildDir.name + "/agent/"
-
-task downloadNrAgent(type: Download) {
-    src "https://repo1.maven.org/maven2/com/newrelic/agent/java/newrelic-agent/" + nrAgentVersion + "/" + nrAgentFileName
-    dest nRAgentTempLocation + nrAgentFileName
-}
-
 configure(subprojects.findAll {!it.name.isEmpty()}) {
 
     apply plugin: "checkstyle"
@@ -111,6 +101,16 @@ configure(subprojects.findAll {it.name !in ["stackTest"]}) {
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:7.3"
         runtimeOnly "org.aspectj:aspectjweaver:1.9.19"
 
+    }
+    
+    def nrAgentVersion = "8.0.0"
+    def nrAgentFileName = "newrelic-agent-" + nrAgentVersion + ".jar"
+    def newRelicAgentContainerLocation = "/home/mns/agent"
+    def nRAgentTempLocation = buildDir.name + "/agent/"
+
+    task downloadNrAgent(type: Download) {
+         src "https://repo1.maven.org/maven2/com/newrelic/agent/java/newrelic-agent/" + nrAgentVersion + "/" + nrAgentFileName
+         dest nRAgentTempLocation + nrAgentFileName
     }
 
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"

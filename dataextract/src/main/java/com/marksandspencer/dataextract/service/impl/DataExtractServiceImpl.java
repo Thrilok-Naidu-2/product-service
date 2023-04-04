@@ -16,6 +16,8 @@ import org.springframework.beans.factory.annotation.Value;
 
 import java.time.Instant;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.UUID;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
@@ -98,6 +100,7 @@ public class DataExtractServiceImpl implements DataExtractService {
 
         return dataExtractStatus;
     }
+
 
     private void triggerDataExtract(final ProductRequest productRequest, final DataExtractStatus dataExtractStatus) {
         DynamicPodAppProperties dataExtractVariables = dataExtractHelper.populateDataExtractVariables(productRequest, dataExtractStatus.getId(), this.appUuidKey, dataExtractStatus.getTransactionId());

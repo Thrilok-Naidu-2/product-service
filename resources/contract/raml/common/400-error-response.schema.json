@@ -1,20 +1,12 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
-  "title": "BadRequestError",
+  "title": "CommonError",
+  "description": "Common Error Response in JSON",
   "type": "object",
   "properties": {
-      "errors": {
-          "type": "array",
-          "items": {
-              "properties": {
-                  "key": {
-                      "type": "string"
-                  },
-                  "message": {
-                      "type": "string"
-                  }
-              }
-          }
-      }
-  }
+    "message": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
 }

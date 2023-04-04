@@ -28,15 +28,22 @@ public class DataExtractHelper {
 
 	private KafkaConfig kafkaConfig;
 
+	private String rootLogLevel;
+
+	private String mnsLogLevel;
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+
 	public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
-							 final BlobManagerHelper blobManagerHelper, KafkaConfig kafkaConfig) {
+							 final BlobManagerHelper blobManagerHelper, KafkaConfig kafkaConfig, String rootLogLevel, String mnsLogLevel) {
 		this.statusHelper = statusHelper ;
 		this.blobAccountConfig = blobAccountConfig;
 		this.databaseConfig = databaseConfig;
 		this.blobManagerHelper = blobManagerHelper;
 		this.kafkaConfig = kafkaConfig;
+		this.rootLogLevel = rootLogLevel;
+		this.mnsLogLevel = mnsLogLevel;
 	}
 
 	/** Creates EnvironmentVariables and populates environment variable to be passed to aci.
@@ -67,6 +74,10 @@ public class DataExtractHelper {
 		} else {
 			environmentVariable.put("collection", databaseConfig.getCollectionName());
 		}
+
+		environmentVariable.put("logging.level.root", this.rootLogLevel);
+		environmentVariable.put("logging.level.com.marksandspencer", this.mnsLogLevel);
+		
 		environmentVariable.put("dataExtractStatusCollection", databaseConfig.getDataExtractStatusCollectionName());
 		environmentVariable.put("maxConnectionIdleTimeInMs", String.valueOf(databaseConfig.getMaxConnectionIdleTimeInMs()));
 		environmentVariable.put("replicaSet", databaseConfig.getReplicaSet());
@@ -105,4 +116,11 @@ public class DataExtractHelper {
 		return environmentVariable;
 	}
 
+	private String populateTransactionId(DataExtractStatus dataExtractStatus) {
+		var transactionId = Optional.ofNullable(dataExtractStatus)
+				.map(DataExtractStatus::getTransactionId)
+				.orElse(UUID.randomUUID().toString());
+		logger.info("dex_transactionId : {}", transactionId);
+		return transactionId;
+	}
 }
