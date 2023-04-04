@@ -1,5 +1,4 @@
 plugins {
-    id "application"
     id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
     id "org.springframework.boot"                           version "2.7.9"
     id "io.spring.dependency-management"                    version "1.1.0"
@@ -27,7 +26,7 @@ subprojects {
 }
 
 configure(subprojects.findAll {!it.name.isEmpty()}) {
-
+    apply plugin: "application"
     apply plugin: "checkstyle"
     apply plugin: "io.spring.dependency-management"
     apply plugin: "org.springframework.boot"
@@ -80,7 +79,7 @@ configure(subprojects.findAll {!it.name.isEmpty()}) {
 
 
 configure(subprojects.findAll {it.name !in ["stackTest"]}) {
-
+    apply plugin: "application"
     apply plugin: "de.undercouch.download"
     apply plugin: "com.google.cloud.tools.jib"
     repositories {
@@ -97,7 +96,6 @@ configure(subprojects.findAll {it.name !in ["stackTest"]}) {
 
         runtimeOnly "ch.qos.logback:logback-access"
 
-        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:7.3"
         runtimeOnly "org.aspectj:aspectjweaver:1.9.19"
 
