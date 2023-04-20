@@ -4,41 +4,38 @@ import com.marksandspencer.dataextract.configuration.ApplicationConfig;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
 import com.marksandspencer.dataextract.configuration.KafkaConfig;
-import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
-import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
+
+import static com.marksandspencer.utils.logging.LoggingConstants.SELECTED_MDC_KEYS_FOR_THREADS;
 
 public class DataExtractHelper {
 
-    private DataExtractStatusHelper statusHelper;
+    private final DataExtractStatusHelper statusHelper;
 
-    private DatabaseConfig databaseConfig;
+    private final DatabaseConfig databaseConfig;
 
-    private ApplicationConfig applicationConfig;
+    private final ApplicationConfig applicationConfig;
 
-    private BlobAccountConfig blobAccountConfig;
+    private final BlobAccountConfig blobAccountConfig;
 
-    private EventHubConfig eventHubConfig;
+    private final KafkaConfig kafkaConfig;
 
-    private KafkaConfig kafkaConfig;
-
-    private ParallelDataExtractUtils parallelDataExtractUtils;
+    private final ParallelDataExtractUtils parallelDataExtractUtils;
 
 
-    public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
+    public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
                              final ApplicationConfig applicationConfig, final ParallelDataExtractUtils parallelDataExtractUtils, KafkaConfig kafkaConfig) {
         this.statusHelper = statusHelper;
         this.blobAccountConfig = blobAccountConfig;
         this.databaseConfig = databaseConfig;
         this.parallelDataExtractUtils = parallelDataExtractUtils;
         this.applicationConfig = applicationConfig;
-        this.eventHubConfig = eventHubConfig;
         this.kafkaConfig = kafkaConfig;
     }
 
@@ -49,9 +46,9 @@ public class DataExtractHelper {
      * @param statusId statusId
      * @return dxVariables
      */
-    public DataExtractVariables populateDataExtractVariables(final ProductRequest productRequest, final String statusId) {
-        final DataExtractVariables dxVariables = new DataExtractVariables();
-        dxVariables.setEnvironmentVariables(populateDataExtractEnvironmentVariables(productRequest, statusId));
+    public DynamicPodAppProperties populateDataExtractVariables(final ProductRequest productRequest, final String statusId, final String transactionIdKey, final String transactionId) {
+        final DynamicPodAppProperties dxVariables = new DynamicPodAppProperties();
+        dxVariables.setEnvironmentVariables(populateDataExtractEnvironmentVariables(productRequest, statusId, transactionIdKey, transactionId));
         return dxVariables;
     }
 
@@ -62,7 +59,7 @@ public class DataExtractHelper {
      * @param statusId statusId
      * @return kubeEnvironmentVariable
      */
-    public Map<String, String> populateDataExtractEnvironmentVariables(final ProductRequest productRequest, final String statusId) {
+    public Map<String, String> populateDataExtractEnvironmentVariables(final ProductRequest productRequest, final String statusId, final String transactionIdKey, final String transactionId) {
         final Map<String, String> kubeEnvironmentVariable = new HashMap<>();
         final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productRequest.getUrl());
         kubeEnvironmentVariable.put("username", databaseConfig.getUsername());
@@ -87,20 +84,18 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("blobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName(), productRequest.getExtractType()));
         kubeEnvironmentVariable.put("zippedBlobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName(), productRequest.getExtractType()));
 
-        kubeEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
-        kubeEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
-        kubeEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
-        kubeEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
-        kubeEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
-
-        kubeEnvironmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServer());
+        kubeEnvironmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServers());
         kubeEnvironmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
         kubeEnvironmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
         kubeEnvironmentVariable.put("concurrency", kafkaConfig.getConcurrency());
         kubeEnvironmentVariable.put("topic", kafkaConfig.getEventsTopic());
 
+        kubeEnvironmentVariable.put("loggingAppName", "product-dex-supplyChain-function");
         kubeEnvironmentVariable.put("statusId", statusId);
-        kubeEnvironmentVariable.put("transactionId", UUID.randomUUID().toString());
+
+        kubeEnvironmentVariable.put(SELECTED_MDC_KEYS_FOR_THREADS, transactionIdKey);
+        kubeEnvironmentVariable.put(transactionIdKey, transactionId);
+
         kubeEnvironmentVariable.put("query", productRequest.getDbQuery());
         kubeEnvironmentVariable.put("allowDiskUse", productRequest.getAllowDiskUse());
 

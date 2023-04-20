@@ -1,37 +1,33 @@
 plugins {
-    id "org.sonarqube" version "3.0"
+    id "com.marksandspencer.acceptance-test"
 }
-
-mainClassName = "com.marksandspencer.dataextract.Application"
-
-repositories {
-
-    flatDir {
-        dirs "$rootDir/gradle/dependencies/mq"
-    }
+application {
+    mainClass = "com.marksandspencer.dataextract.Application"
 }
 
 jar {
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
     enabled = true
-    archiveBaseName = 'product-dataextract-firstlive-service'
+    archiveBaseName = "product-dataextract-firstlive-service"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Product-DataExtract-FirstLive',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "Product-DataExtract-FirstLive",
+                "Implementation-Version": archiveVersion
 
     }
 }
 
 dependencies {
-    implementation "com.marksandspencer:common-utils:1.4.2"
+    implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
+    implementation "org.springframework.boot:spring-boot-starter-web"
+
+    implementation "com.marksandspencer:common-utils:2.7.9"
     implementation "com.marksandspencer:blob-framework:1.0.8"
-    implementation "commons-io:commons-io:2.9.0"
+    implementation "commons-io:commons-io:2.11.0"
 
-    acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
-    acceptanceTestImplementation "io.rest-assured:rest-assured:3.3.0"
-
-    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
+    acceptanceTestImplementation "io.rest-assured:json-schema-validator"
+    acceptanceTestImplementation "io.rest-assured:rest-assured"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
 }
 
 bootRun {
@@ -43,14 +39,11 @@ bootJar {
     enabled = false
 }
 
-test {
-    useJUnitPlatform()
-}
-
 acceptanceTest {
+    systemProperties = System.properties
     useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
 
-integrationTest {
-    useJUnitPlatform()
-}

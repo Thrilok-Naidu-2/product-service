@@ -1,7 +1,5 @@
 package com.marksandspencer.dataextract.configuration;
 
-
-import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
@@ -10,14 +8,11 @@ import com.mongodb.client.MongoClients;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.data.mongodb.MongoDatabaseFactory;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
-import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.mongodb.core.convert.MongoCustomConversions;
-import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
@@ -28,15 +23,13 @@ public class MongoConfig {
 
     private static final String APPLICATION_NAME = "product-service-dataextract";
 
-    private static final String APPLICATION_NAME_TEST = "product-service-dataextract-test";
-
     @Bean
     public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
         return MongoClientSettings
                 .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
                 .applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
                 .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
-                        databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+                        databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS)).applicationName(APPLICATION_NAME)
                 .build();
     }
 
@@ -45,7 +38,7 @@ public class MongoConfig {
         return MongoClients.create(mongoClientSettings(databaseConfig));
     }
 
-    @Bean
+/*     @Bean
     public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDatabaseFactory, MongoMappingContext context,
                                        EnumToStringConverter enumToStringConverter) {
         MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDatabaseFactory), context);
@@ -53,8 +46,16 @@ public class MongoConfig {
         MongoTemplate mongoTemplate = new MongoTemplate(mongoDatabaseFactory, mappingMongoConverter);
         mappingMongoConverter.afterPropertiesSet();
         return mongoTemplate;
-    }
+    }*/
 
+
+
+    @Bean
+    public MongoCustomConversions customConversions() {
+        List<Converter<?, ?>> converterList = new ArrayList<>(1);
+        converterList.add(new EnumToStringConverter());
+        return new MongoCustomConversions(converterList);
+    }
 }
 
 

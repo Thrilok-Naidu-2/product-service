@@ -1,9 +1,4 @@
-server.port: 8080
 product:
-  uuid:
-    key: 'x-transaction-id'
-  apiKey: DummyKey
-  endpoint: http://localhost
   dataExtractStatusCheckInterval: 180
   numberOfThreads: 100
 
@@ -23,6 +18,15 @@ spring:
       dataExtractStatusCollectionName: DexFunctionDataExtractStatus
       maxConnectionIdleTimeInMs: 1740000
       auto-index-creation: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    events-topic: gts-es-ds-product-dex_fn_events
+    producer:
+      acks: 1
+      maxrequest-size: 1048576
+    listener:
+      concurrency: 1
+
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -30,9 +34,10 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: INFO
-logging.level.product-service-dataextract-aop: off
+  level:
+    root: ERROR
+    com.marksandspencer: INFO
+    product-service-dataextract-aop: OFF
 
 processing:
   productextract:
@@ -86,31 +91,14 @@ storage:
           containerName:  productdeletedextracts
           extractInterval: 16
 
-eventhub:
-  sasKeyName: es
-  storageAccountName: es-dev-eventhub
-  nameSpaceName: es-eventhub
-  eventHubName: es-eventhub
-  consumerGroup:
-    completion: es-dataextractcompletion-consumergroup
-
 dataextract:
   kubernetes:
     podName: product-dataextract
-    image: ghcr.io/digitalinnovation/service-whisks/service-whisks-dataextractfunction:2.0.104
+    image: ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.901
     service: product-service
     namespace: esi-dev
     configFileName: dev-esi-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
-
-kafka:
-  maxrequest-size: 1048576
-  acks: 1
-  concurrency: 1
-  bootstrap-server: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
-  events-topic: gts-es-ds-product-dex_fn_events
-  securityProtocol: SASL_SSL
-  saslMechanism: PLAIN
 
 management:
   endpoint:
@@ -134,15 +122,6 @@ management:
       exposure:
         include: prometheus, health
 
-springfox:
-  documentation:
-    swaggerUi:
-      enabled: false
-      baseUrl: /api/products/dex/v1
-    openApi:
-      v3:
-        path: /api/products/dex/v1/api-docs
-
 ---
 spring:
   config:
@@ -162,7 +141,7 @@ spring:
 
 security:
   azureConn: true
-  
+
 dataextract:
   kubernetes:
     namespace: esi-dev
@@ -200,6 +179,54 @@ storage:
         deletedproducts:
           storageAccessPolicyName: productDeletedExtractSasPolicy
           containerName:  integrationtest-productdeletedextracts
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: statusTest
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaset: dev-es-azure-eun-0001-shard-0
+      username: esdevuser
+      database: dev-es-0001-mock
+      authentication-database: admin
+      collectionName: Product_Test
+      productDeletedCollectionName: Product_Deleted_Test
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      port: 27017
+
+security:
+  azureConn: true
+
+storage:
+  blob:
+    account:
+      defaultEndPointProtocol: https
+      accountName: esecpdevdataextractblob
+      endPointSuffix: core.windows.net
+    resourcecontext:
+      blobAccountConfigMap:
+        foodproduct:
+          storageAccessPolicyName: foodProductExtractSasPolicy
+          containerName:  integrationtest-productextracts
+
+product:
+  dataExtractStatusCheckInterval: 180
+  numberOfThreads: 100
+
+processing:
+  productextract:
+    maxHeartbeatAgeInSec: 120
+
+dataextract:
+  kubernetes:
+    namespace: esi-dev
+    image:  test
+    configFileLocation:
+
 ---
 spring:
   config:
@@ -211,7 +238,7 @@ spring:
       username: esdevuser
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Product_EnumConversion
+      collectionName: Product_v7
       productDeletedCollectionName: ProductDeleted_v11
       replicaset: dev-es-azure-eun-0001-shard-0
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -270,48 +297,3 @@ processing:
       deletedproducts:
         estimatedTimeToCreateInSec: 1200
 ---
-
-spring:
-  config:
-    activate:
-      on-profile: statusTest
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaset: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001-mock
-      authentication-database: admin
-      collectionName: Product_Test
-      productDeletedCollectionName: Product_Deleted_Test
-      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      port: 27017
-
-security:
-  azureConn: true
-
-storage:
-  blob:
-    account:
-      defaultEndPointProtocol: https
-      accountName: esecpdevdataextractblob
-      endPointSuffix: core.windows.net
-    resourcecontext:
-      blobAccountConfigMap:
-        foodproduct:
-          storageAccessPolicyName: foodProductExtractSasPolicy
-          containerName:  integrationtest-productextracts
-
-product:
-  dataExtractStatusCheckInterval: 180
-  numberOfThreads: 100
-
-processing:
-  productextract:
-    maxHeartbeatAgeInSec: 120
-
-dataextract:
-  kubernetes:
-    namespace: esi-dev
-    image:  test
-    configFileLocation:

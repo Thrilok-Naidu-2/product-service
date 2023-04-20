@@ -7,8 +7,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
-import com.marksandspencer.dataextract.configuration.ProductConfig;
-import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.Product;
 import com.marksandspencer.dataextract.domain.projections.ProductWithBom;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
@@ -18,7 +16,6 @@ import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.test.utils.raml.RamlValidator;
-import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
@@ -39,9 +36,8 @@ import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -65,7 +61,6 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLE
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromString;
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.asList;
@@ -135,16 +130,10 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     protected int port;
 
     @Autowired
-    protected ProductConfig productConfig;
-
-    @Autowired
     protected DataExtractStatusRepository dataExtractStatusRepository;
 
     @Autowired
     protected ProductRepository productRepository;
-
-    @Autowired
-    protected UserConfig userConfig;
 
     @Autowired
     BlobAccountConfig blobAccountConfig;
@@ -169,7 +158,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
     @BeforeEach
     public void setup() {
-        setAuthentication();
         assertEmptyCollection();
         buildTestFixture();
         ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
@@ -361,11 +349,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         assertCreatedAndExpiryTime(completedMessage);
 
         return completedMessage;
-    }
-
-    protected void setAuthentication() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 
     private void assertEmptyCollection() {

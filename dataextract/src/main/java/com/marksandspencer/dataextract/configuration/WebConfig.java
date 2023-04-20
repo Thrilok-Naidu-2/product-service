@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.configuration;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -7,12 +8,13 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration("WebConfig")
 public class WebConfig implements WebMvcConfigurer {
 
-    public static final String ALLOWED_ORIGINS = "*"; // @TODO Move this to config file later
+    @Value("${webconfig.cors.origins:*}")
+    public String origins = "*";
 
     @Override
     public void addCorsMappings(final CorsRegistry registry) {
         registry.addMapping("/api/**")
-                .allowedOrigins(ALLOWED_ORIGINS)
-                .allowedMethods("HEAD", "GET", "PUT", "POST", "DELETE", "PATCH");
+                .allowedOrigins(origins)
+                .allowedMethods("HEAD", "GET");
     }
 }

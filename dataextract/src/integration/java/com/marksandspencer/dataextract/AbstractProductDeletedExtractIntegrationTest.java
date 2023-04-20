@@ -5,8 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.CommonProcessingConfig;
-import com.marksandspencer.dataextract.configuration.ProductConfig;
-import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.deletedupc.ProductDeleted;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
@@ -15,7 +13,6 @@ import com.marksandspencer.dataextract.repository.ProductDeletedRepository;
 import com.marksandspencer.dataextract.testutils.ProductDeletedFactory;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.test.utils.raml.RamlValidator;
-import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
@@ -34,7 +31,7 @@ import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -59,7 +56,6 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLE
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromString;
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
@@ -73,7 +69,8 @@ import static org.springframework.test.util.AssertionErrors.fail;
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("integrationtest")
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)public abstract class AbstractProductDeletedExtractIntegrationTest {
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public abstract class AbstractProductDeletedExtractIntegrationTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
 
@@ -83,7 +80,7 @@ import static org.springframework.test.util.AssertionErrors.fail;
 
     protected static final int HTTP_CODE_ACCEPTED = 202;
 
-    protected static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
+  //  protected static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
     protected static final String STATUS_FIELD = "status";
 
@@ -117,16 +114,10 @@ import static org.springframework.test.util.AssertionErrors.fail;
     protected int port;
 
     @Autowired
-    protected ProductConfig productConfig;
-
-    @Autowired
     protected DataExtractStatusRepository dataExtractStatusRepository;
 
     @Autowired
     protected ProductDeletedRepository productDeletedRepository;
-
-    @Autowired
-    protected UserConfig userConfig;
 
     @Autowired
     private BlobAccountConfig blobAccountConfig;
@@ -152,7 +143,6 @@ import static org.springframework.test.util.AssertionErrors.fail;
 
     @BeforeEach
     public void setup() {
-        setAuthentication();
         assertEmptyCollection();
         buildTestFixture();
     }
@@ -359,11 +349,6 @@ import static org.springframework.test.util.AssertionErrors.fail;
         return completedMessage;
     }
 
-    protected void setAuthentication() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
-    }
-
     private void assertEmptyCollection() {
         long numOfProductsBeforeTest = productDeletedRepository.count();
         assertThat(USAGE_MESSAGE, numOfProductsBeforeTest, is(0L));
@@ -394,12 +379,11 @@ import static org.springframework.test.util.AssertionErrors.fail;
     }
 
     private String getPath() {
-        return productConfig.getEndpoint() + ":" + port + getRequestPath();
+        return "http://localhost:" + port + getRequestPath();
     }
 
     private String getSasUri(ValidatableResponse body) throws UnsupportedEncodingException {
         String sasUri = body.extract().path(RESOURCE_URL_FIELD);
-
         return URLDecoder.decode(sasUri, "UTF-8");
     }
 

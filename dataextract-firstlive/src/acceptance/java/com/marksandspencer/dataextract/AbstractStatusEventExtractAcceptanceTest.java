@@ -1,11 +1,8 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
-import com.marksandspencer.dataextract.configuration.ProductConfig;
-import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.ProductStatusEvent;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
@@ -13,8 +10,7 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.StatusEventRepository;
 import com.marksandspencer.dataextract.testutils.StatusEventFactory;
 import com.marksandspencer.dataextract.testutils.TestConstant;
-import com.marksandspencer.test.utils.raml.RamlValidator;
-import io.restassured.RestAssured;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
@@ -28,7 +24,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -50,7 +46,6 @@ import java.util.zip.GZIPInputStream;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.stream;
@@ -112,21 +107,15 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
     @BeforeAll
-    public static void setUpEnvVars() throws Exception {
+    public static void setUpEnvVars() {
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
     }
-
-    @Autowired
-    protected ProductConfig productConfig;
 
     @Autowired
     protected DataExtractStatusRepository dataExtractStatusRepository;
 
     @Autowired
     protected StatusEventRepository productRepository;
-
-    @Autowired
-    protected UserConfig userConfig;
 
     protected List<ProductStatusEvent> productStatusEvents = new ArrayList<>(NUM_OF_PRODUCT_STATUS_EVENT);
 
@@ -362,7 +351,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
     }
 
     private String getPath() {
-        return productConfig.getEndpoint() + ":" + port + getRequestPath();
+        return  "http://localhost:" + port + getRequestPath();
     }
 
     private String getSasUri(ValidatableResponse body) throws UnsupportedEncodingException {

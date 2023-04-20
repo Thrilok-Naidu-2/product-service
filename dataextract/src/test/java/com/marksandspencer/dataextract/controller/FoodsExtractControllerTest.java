@@ -7,7 +7,7 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
+@MockitoSettings(strictness = Strictness.WARN)
 public class FoodsExtractControllerTest extends AbstractExtractControllerTest {
 
     private static final String FOOD_PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/dataextract/foods";

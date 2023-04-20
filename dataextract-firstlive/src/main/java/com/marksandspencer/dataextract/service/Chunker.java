@@ -54,8 +54,8 @@ public class Chunker<T> {
 	}
 
 	public void verifyAllChunksSucceeded(List<Pageable> chunkRequests, Map<Pageable, String> chunksWithExtractFiles) {
-		notNull(chunkRequests);
-		notNull(chunksWithExtractFiles);
+		notNull(chunkRequests, "chunkRequests most not be null");
+		notNull(chunksWithExtractFiles, "chunksWithExtractFiles must not be null");
 
 		if (chunkRequests.size() != chunksWithExtractFiles.size()) {
 			List<Pageable> failedChunks = getFailedChunks(chunkRequests, chunksWithExtractFiles);
@@ -71,7 +71,7 @@ public class Chunker<T> {
 
 
 	public List<String> getChunkExtractFilesInOrder(Map<Pageable, String> chunksWithExtractFiles) {
-		notNull(chunksWithExtractFiles);
+		notNull(chunksWithExtractFiles, "chunksWithExtractFiles must not be null");
 
 		List<Pageable> chunksInOrder = getChunksInOrder(chunksWithExtractFiles);
 		return chunksInOrder.stream().map(chunksWithExtractFiles::get).collect(toList());

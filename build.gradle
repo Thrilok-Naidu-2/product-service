@@ -1,30 +1,20 @@
 plugins {
-    id "java"
-    id "org.springframework.boot"                           version "2.4.13"
-    id "io.spring.dependency-management"                    version "1.0.11.RELEASE"
-    id "com.marksandspencer.acceptance-test"                version "2.0.0"
-    id "com.marksandspencer.integration-test"               version "2.0.0"
-    id "com.marksandspencer.backward-compatibility-test"    version "2.0.0"
-    id 'com.google.cloud.tools.jib'                         version "3.3.1"
-    id "com.github.node-gradle.node"                        version "2.2.4"
     id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
+    id "org.springframework.boot"                           version "2.7.9"
+    id "io.spring.dependency-management"                    version "1.1.0"
+    id "com.marksandspencer.acceptance-test"                version "7.3.3"           apply false
+    id "com.marksandspencer.integration-test"               version "7.3.3"           apply false
+    id "de.undercouch.download"                             version "5.3.1"           apply false
+    id "com.google.cloud.tools.jib"                         version "3.3.1"           apply false
+    id "org.sonarqube"                                      version "4.0.0.2929"
 }
 
-
-
-apply from: 'gradle/utils.gradle'
-apply plugin: "com.github.ManifestClasspath"
+apply from: "gradle/utils.gradle"
 
 subprojects {
     // same for all subprojects
     repositories {
-
-        jcenter()
         mavenCentral()
-        flatDir {
-            dirs "$rootDir/gradle/dependencies"
-            dirs "$rootDir/gradle/dependencies/mq"
-        }
         maven{
             credentials {
                 username repoManagerUsername
@@ -35,16 +25,11 @@ subprojects {
     }
 }
 
-def newrelicVersion = '7.7.0'
-// These are all java code applications
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","event-generator-all","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive","stackTest","event-generator-firstlive"]}){
-    // all java
+configure(subprojects.findAll {!it.name.isEmpty()}) {
     apply plugin: "application"
-    apply plugin: "java"
-    apply plugin: 'checkstyle'
+    apply plugin: "checkstyle"
     apply plugin: "io.spring.dependency-management"
     apply plugin: "org.springframework.boot"
-
     sourceCompatibility = JavaVersion.VERSION_11
 
     dependencies {
@@ -52,15 +37,14 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         implementation "org.springframework.boot:spring-boot-starter"
         implementation "org.springframework.boot:spring-boot-starter-actuator"
         implementation "org.springframework.boot:spring-boot-starter-validation"
-        implementation "org.springframework.boot:spring-boot-starter-web"
 
         testImplementation "org.springframework.boot:spring-boot-starter-test"
 
     }
 
-    // all java apps
+// all java apps
     checkstyle {
-        configFile = rootProject.file('config/checkstyle/checkstyle.xml')
+        configFile = rootProject.file("config/checkstyle/checkstyle.xml")
         // Change this boolean to see or not see violations in the console
         showViolations true
         // Change this to true to ignore warnings and continue the build, default:false
@@ -74,7 +58,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     check.dependsOn checkstyleMain, checkstyleTest
     test.dependsOn checkstyleMain, checkstyleTest
 
-    // same for all java subprojects - needs java plugin applied to work
+// same for all java subprojects - needs java plugin applied to work
     sourceSets {
         main {
             resources {
@@ -92,16 +76,12 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         systemProperties = System.properties
     }
 }
-// These are all exposed java modules now
-// we use allprojects because we are already in a loop, they are no longer subprojects but each actual project
-//configure(allprojects.findAll {it.name != "stackTest"}) {
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","event-generator-all","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive","event-generator-firstlive"]}){
-    // not stack
-    apply plugin: "com.google.cloud.tools.jib"
-    // these are across all the java apps since concourse will call the tests even if there are none in the project
-    apply plugin: "com.marksandspencer.integration-test"
-    apply plugin: "com.marksandspencer.acceptance-test"
 
+
+configure(subprojects.findAll {it.name !in ["stackTest"]}) {
+    apply plugin: "application"
+    apply plugin: "de.undercouch.download"
+    apply plugin: "com.google.cloud.tools.jib"
     repositories {
         maven {
             url "https://repository-master.mulesoft.org/nexus/content/repositories/releases"
@@ -111,25 +91,29 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         }
     }
 
-    // not stack
     dependencies {
-
         implementation "io.micrometer:micrometer-registry-prometheus"
 
         runtimeOnly "ch.qos.logback:logback-access"
-        runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
-        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
 
-        acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.0.2"
+        runtimeOnly "net.logstash.logback:logstash-logback-encoder:7.3"
+        runtimeOnly "org.aspectj:aspectjweaver:1.9.19"
 
     }
+    
+    def nrAgentVersion = "8.0.0"
+    def nrAgentFileName = "newrelic-agent-" + nrAgentVersion + ".jar"
+    def newRelicAgentContainerLocation = "/home/mns/agent"
+    def nRAgentTempLocation = buildDir.name + "/agent/"
 
-    // not stack
-    group = "services"
+    task downloadNrAgent(type: Download) {
+         src "https://repo1.maven.org/maven2/com/newrelic/agent/java/newrelic-agent/" + nrAgentVersion + "/" + nrAgentFileName
+         dest nRAgentTempLocation + nrAgentFileName
+    }
+
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     def registry = lookupESRegistryHost();
 
-    // not stack
     jib {
         from {
             image = "gcr.io/distroless/java11-debian11:latest"
@@ -142,105 +126,29 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
                 password = lookupDockerRegistryPassword()
             }
         }
+        extraDirectories {
+            paths {
+                path {
+                    from = file(nRAgentTempLocation)
+                    into = newRelicAgentContainerLocation
+                }
+            }
+        }
         container {
-            user = '5128'
-            workingDirectory = '/home/mns'
+            user = "5128"
+            workingDirectory = "/home/mns"
             labels = ["org.opencontainers.image.source" : "https://github.com/digitalinnovation/product-service"]
             jvmFlags = [
-                    '-javaagent:/app/libs/newrelic-agent-' + newrelicVersion + '.jar'
+                    "-javaagent:" + newRelicAgentContainerLocation + "/" + nrAgentFileName
             ]
         }
     }
 
+    tasks.jib.dependsOn tasks.downloadNrAgent
 
-    // not stack
     test {
         systemProperties = System.properties
+        useJUnitPlatform()
     }
-
-    // not all java apps
-    acceptanceTest {
-        systemProperties = System.properties
-    }
-
-    // not all java apps
-    integrationTest {
-        systemProperties = System.properties
-    }
-
-    backwardCompatibilityTest {
-        systemProperties = System.properties
-        systemProperties['user.dir'] = workingDir
-    }
-}
-
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive","stackTest"]}) {
-    dependencies {
-        implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
-    }
-}
-
-configure(subprojects.findAll {it.name in ["webservice"]}) {
-    apply plugin: "com.marksandspencer.backward-compatibility-test"
-}
-
-configure(subprojects.findAll {it.name in ["webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
-    apply plugin: "com.github.node-gradle.node"
-
-    npm_install{
-        copy {
-            from "${project.projectDir}/../api-console/deref.js"
-            into "${project.projectDir}"
-        }
-        copy {
-            from "${project.projectDir}/../api-console/package.json"
-            into "${project.projectDir}"
-        }
-        copy {
-            from "${project.projectDir}/../api-console/package-lock.json"
-            into "${project.projectDir}"
-        }
-        copy {
-            from "${project.projectDir}/../resources/contract/raml/"
-            into "${project.projectDir}/../resources/contract/raml-deref/"
-        }
-
-        doLast {
-            println("npm install complete")
-        }
-    }
-
-    node {
-        version = '14.16.0'
-        npmVersion = '7.8.0'
-        download = true
-        // distBaseUrl = Custom artifactory location here for node/npm.
-    }
-
-    task derefSchema(type: NodeTask) {
-        script = file('deref.js')
-        options = ['--stack-size=7000']
-        args = [ "../resources/contract/raml-deref/"]
-        doLast {
-            copy {
-                println "Copy raml files for ${project.projectDir}"
-                from "${project.projectDir}/../resources/contract/raml-deref/"
-                into "${project.buildDir}/resources/main/contract/raml-deref/"
-            }
-
-            println("derefSchema complete")
-        }
-    }
-
-    task cleanDerefFiles(type: Delete){
-        delete  "${project.projectDir}/../resources/contract/raml-deref/"
-        delete  "${project.projectDir}/package.json"
-        delete  "${project.projectDir}/deref.js"
-    }
-
-    derefSchema.dependsOn npmInstall
-    acceptanceTest.dependsOn derefSchema
-    acceptanceTest.finalizedBy(cleanDerefFiles)
-    jar.dependsOn derefSchema
 
 }
