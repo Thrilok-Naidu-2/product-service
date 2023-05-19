@@ -1,8 +1,5 @@
 package com.marksandspencer.product;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.github.fge.jackson.JsonLoader;
-import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
@@ -16,21 +13,19 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.apache.http.HttpStatus.SC_NOT_ACCEPTABLE;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
 import static org.hamcrest.Matchers.greaterThan;
@@ -58,10 +53,6 @@ public class DownstreamIntegrationTest {
 	private static final String DETAILS_PATH = "details/";
 
 	private static final String IDS_PATH = "ids/";
-
-	private static final String DELIVERY_PATH = "context/supplychain/id/";
-
-	private static final String DELIVERY_DATA_LIST_PATH = "context/supplychain/ids";
 
 	private static final String  HIERARCHY_LEVEL8_VALUES_PATH = DETAILS_PATH + "hierarchyLevel8Values/";
 
@@ -99,10 +90,6 @@ public class DownstreamIntegrationTest {
 
 	private static final String PARAMETER_GROUPING = "grouping";
 
-	private static final String PARAMETER_ASSORTMENT_LIST_TYPE = "assortmentListType";
-
-	private static final String PARAMETER_STATUS = "status";
-
 	private static final String ATTRIBUTE_PARENT_PRODUCT_ID = "parentProductId";
 
 	private static final String ATTRIBUTE_COLOUR_CODE = "colourCode";
@@ -115,17 +102,11 @@ public class DownstreamIntegrationTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-200.schema.json";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_DELIVERY_DATA_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-deliverydata-200.schema.json";
-
-    private static final String CONTRACT_RAML_RESPONSES_GET_DELIVERY_DATA_LIST_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-deliverydatalist-200.schema.json";
-
 	private static final String CONTRACT_RAML_RESPONSES_POST_ITEM_IDS_GROUPED_PRODUCTS_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "group-200.schema.json";
 
 	private static final String STROKE = "100";
 
 	private static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON = "products.size()";
-
-	private static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_XML = "products.product.size()";
 
 	private static final String MATCHER_COUNT_PRODUCT_LISTINGS_FROM_PAGED_LIST_JSON = "products.listing.content.size()";
 
@@ -157,9 +138,6 @@ public class DownstreamIntegrationTest {
 	private ProductRepository productRepository;
 
 	@Autowired
-	private ProductConfig productConfig;
-
-	@Autowired
 	private MongoTemplate mongoTemplate;
 
 	@LocalServerPort
@@ -171,7 +149,7 @@ public class DownstreamIntegrationTest {
 
 	private List<Product> newlyCreatedProducts;
 
-	private Product testData = buildTestService();
+	private final Product testData = buildTestService();
 
 	private Product buildTestService() {
 		return ProductFactory.getProduct();
@@ -184,7 +162,7 @@ public class DownstreamIntegrationTest {
 	 */
 	@BeforeEach
 	public void setup() {
-		path = productConfig.getEndpoint() + ":" + port + "/api/products/";
+		path = "http://localhost:" + port + "/api/products/";
 		newlyCreatedProducts = new ArrayList<>();
 
 		initialData = (int) productRepository.count();
@@ -228,7 +206,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
-				.body(getInputAsProductId(PRODUCT_ID))
+				.body(getInputAsProductId())
 		.when()
 				.post(path + V1 + IDS_PATH)
 		.then()
@@ -399,7 +377,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_NOT_ACCEPTABLE);
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -424,7 +402,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_NOT_ACCEPTABLE);
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -453,7 +431,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_NOT_ACCEPTABLE);
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -480,7 +458,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_NOT_ACCEPTABLE);
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -509,7 +487,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_NOT_ACCEPTABLE);
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 	@Test
@@ -540,7 +518,7 @@ public class DownstreamIntegrationTest {
 		.when()
 				.post(path + V1 + BARCODES_PATH)
 		.then()
-				.statusCode(SC_NOT_ACCEPTABLE);
+				.statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}
 
 
@@ -578,7 +556,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
-				.body(getInputAsProductId(PRODUCT_ID))
+				.body(getInputAsProductId())
 				.queryParam(PARAMETER_STROKE, "100")
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 		.when()
@@ -608,7 +586,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
-				.body(getInputAsProductId(PRODUCT_ID))
+				.body(getInputAsProductId())
 				.queryParam(PARAMETER_STROKE, "100")
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 				.queryParam(PARAMETER_REPLENISHMENT_METHOD, REPLENISHMENT_METHOD)
@@ -626,7 +604,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
-				.body(getInputAsProductId(PRODUCT_ID))
+				.body(getInputAsProductId())
 				.queryParam(PARAMETER_STROKE, "100")
 		.when()
 				.post(path + V1 + IDS_PATH)
@@ -642,7 +620,7 @@ public class DownstreamIntegrationTest {
 		given()
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
-				.body(getInputAsProductId(PRODUCT_ID))
+				.body(getInputAsProductId())
 				.queryParam(PARAMETER_COLOUR_CODE, COLOUR_CODE)
 		.when()
 				.post(path + V1 + IDS_PATH)
@@ -668,7 +646,7 @@ public class DownstreamIntegrationTest {
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
-				.root("products.listing")
+				.rootPath("products.listing")
 				.body("content.size()", equalTo(1))
 				.body("content[0].productId", is(PRODUCT_ID))
 				.body("totalElements", is(1))
@@ -701,7 +679,7 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void getNestedProductGroups() {
 		final String groupCountMatcher = getGroupCountMatcher(ATTRIBUTE_COLOUR_CODE);
-		final String nestedGroupCountMatcher = getNestedGroupCountMatcher(ATTRIBUTE_COLOUR_CODE);
+		final String nestedGroupCountMatcher = getNestedGroupCountMatcher();
 
 		given()
 				.config(relaxedValidationConfig)
@@ -734,7 +712,7 @@ public class DownstreamIntegrationTest {
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-products-listings-paging-200.schema.json"))
-				.root("products.listing")
+				.rootPath("products.listing")
 				.body("content.size()", equalTo(1))
 				.body("content[0].productId", is(PRODUCT_ID))
 				.body("totalElements", is(1))
@@ -763,24 +741,12 @@ public class DownstreamIntegrationTest {
 		return grouping + MATCHER_COUNT_GROUPS_JSON;
 	}
 
-	private String getNestedGroupCountMatcher(final String topLevelGrouping) {
-		return topLevelGrouping + "[0]." + topLevelGrouping + MATCHER_COUNT_GROUPS_JSON;
+	private String getNestedGroupCountMatcher() {
+		return ATTRIBUTE_COLOUR_CODE + "[0]." + ATTRIBUTE_COLOUR_CODE + MATCHER_COUNT_GROUPS_JSON;
 	}
 
-	private JsonNode getJsonObjectFromFile(final String fileName) {
-		final JsonNode jsonNode;
-		try {
-			jsonNode = JsonLoader.fromResource("/" + fileName);
-			return jsonNode;
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-
-		return null;
-	}
-
-	private String getInputAsProductId(final String id) {
-		return "{\"productId\":[" + id + ",\"23213809bbbbdsdiadyh98hdahd\"]" + "\n}";
+	private String getInputAsProductId() {
+		return "{\"productId\":[" + PRODUCT_ID + ",\"23213809bbbbdsdiadyh98hdahd\"]" + "\n}";
 	}
 
 	private String getInputAsBarcode() {

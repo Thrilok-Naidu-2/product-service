@@ -45,7 +45,7 @@ public class ProductStatusEventController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity<ProductStatusEventList> getAllProducts(final Pageable pageable) {
-		return new ResponseEntity(new ProductStatusEventList((PageImpl<ProductStatusEventListing>) productStatusEventService.getProductStatusEventListing(pageable, Constant.PRODUCT_LIVE_STATUS)), HttpStatus.OK);
+		return new ResponseEntity<>(new ProductStatusEventList((PageImpl<ProductStatusEventListing>) productStatusEventService.getProductStatusEventListing(pageable, Constant.PRODUCT_LIVE_STATUS)), HttpStatus.OK);
 	}
 
 	@Operation(summary = "Returns the first active live date for the given product with status 05")

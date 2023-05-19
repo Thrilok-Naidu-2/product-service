@@ -1,7 +1,3 @@
-product:
-  apiKey: DummyKey
-  endpoint: http://localhost
-
 spring:
   kafka:
     bootstrap-servers: localhost:9092
@@ -9,8 +5,8 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       acks: all
-      max-request-size: 25000000
       properties:
+        max.request.size: 25000000
         spring.json.add.type.headers: false
     consumer:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
@@ -29,10 +25,6 @@ spring:
       poll-timeout: 10000
   main:
     allow-bean-definition-overriding: true
-  security:
-    user:
-      name: mfs
-      roles: USER
   config:
     import: optional:classpath:application-credentials.yml
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
@@ -49,22 +41,14 @@ spring:
 logging:
   level:
     root: ERROR
-    com.marksandspencer: info
-    product-service-extractor-event-aop: off
+    com.marksandspencer: INFO
+    product-service-extractor-event-aop: OFF
 
 
 kafka:
-  timeout: 10000
   source-event-topic: gts-es-ds-product-raw_events-pvt
   group: gts-es-ds-product_event_generator-consumer-1
   dest-event-topic: gts-es-ds-product-full_doc_events
-  concurrency: 2
-  handler:
-    baseProductUrl: product-service-local.dev.platform.mnscorp.net
-
-
-server:
-  port: 8080
 
 management:
   endpoint:
@@ -87,8 +71,6 @@ management:
       exposure:
         include: prometheus, health
 
-security:
-  azureConn: false
 eventFilters:
   include-cnh-articles: true
 
@@ -110,16 +92,9 @@ spring:
       sasl:
         mechanism: PLAIN
 
-security:
-  azureConn: true
-
 kafka:
-  timeout: 10000
   source-event-topic: gts-es-ds-product-raw_events-pvt
   group: gts-es-ds-product_event_generator-consumer-1
-  concurrency: 2
   dest-event-topic: gts-es-ds-product-full_doc_events
-  handler:
-     baseProductUrl: product-service.dev.platform.mnscorp.net
 
 ---

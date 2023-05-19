@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
 
-import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -47,7 +46,7 @@ public class StatusEventHandlerTest {
         when(statusEventRepository.findByProductIdAndStatus(productId, status)).thenReturn(null);
         statusEventHandler.processEvent(productStatusEvent);
         verify(statusEventRepository, times(1)).save(defaultStatusEvent);
-        verify(statusEventRepository, times(0)).delete(isNull(StatusEventEntity.class));
+        verify(statusEventRepository, times(0)).delete(defaultStatusEvent);
     }
 
     @Test

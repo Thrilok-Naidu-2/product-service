@@ -6,13 +6,9 @@ import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
-import com.mongodb.ConnectionString;
-import com.mongodb.MongoClientSettings;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoClients;
 import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.security.NoTypePermission;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -25,21 +21,14 @@ import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
 import org.springframework.data.mongodb.core.convert.MongoCustomConversions;
 import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.Arrays;
 
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
-
-@EnableWebMvc
-@EnableCaching
 @Configuration
 @EnableMongoAuditing
 @EnableMongoRepositories(basePackages = "com.marksandspencer.extractor.repository")
 @ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
-public class ApplicationConfig implements WebMvcConfigurer {
+public class ApplicationConfig {
 
 	@Value("${spring.data.mongodb.productCollectionName}")
 	private String productCollectionName;
@@ -52,21 +41,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	@Value("${spring.data.mongodb.productFirstliveCollectionName}")
 	private String productFirstliveCollectionName;
-
-	@Bean
-	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
-		return MongoClientSettings
-				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
-				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
-				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
-						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
-				.build();
-	}
-
-	@Bean
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
-		return MongoClients.create(mongoClientSettings(databaseConfig));
-	}
 
 	public String getProductCollectionName() {
 		return productCollectionName;
@@ -102,15 +76,10 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	@Bean
 	public XStream i0882XStream() {
-		return XStreamFactory.buildXStream(I0882Message.class);
-	}
-
-	@Override
-	public void addCorsMappings(CorsRegistry registry) {
-		registry
-				.addMapping("/**")
-				.allowedOrigins("*")
-				.allowedMethods("GET", "POST");
+		XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
+		xStream.addPermission(NoTypePermission.NONE); //forbid everything
+		xStream.allowTypes(new Class[] {I0882Message.class});
+		return  xStream;
 	}
 
 	@Bean

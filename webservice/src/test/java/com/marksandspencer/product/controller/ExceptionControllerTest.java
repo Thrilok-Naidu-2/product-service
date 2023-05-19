@@ -1,6 +1,5 @@
 package com.marksandspencer.product.controller;
 
-import com.marksandspencer.product.configuration.ProductConfig;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -8,9 +7,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
@@ -26,13 +24,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class ExceptionControllerTest {
 
-    @Autowired
-    private ProductConfig productConfig;
-
     @LocalServerPort
     private int port;
-
-
 
     private String path;
 
@@ -44,7 +37,7 @@ public class ExceptionControllerTest {
      */
     @BeforeEach
     public void setup() {
-        path = productConfig.getEndpoint() + ":" + port + "/api";
+        path = "http://localhost:" + port + "/api";
     }
 
     @Test()

@@ -22,21 +22,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 
-
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-
 
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Collections;
 
 
-@ExtendWith(SpringExtension.class)
+
 @SpringBootTest
+@ExtendWith(SpringExtension.class)
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "appender=logstashConsoleAppender", "elasticSearchUrl="})
 public class FailedEventsReprocessorAcceptanceTest {
 
 	@Value("${kafka.statusEvent.topic}")
@@ -65,10 +62,8 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 	@BeforeAll
 	public static void doFirst() {
-		System.setProperty("appender", "logstashConsoleAppender");
-		System.setProperty("elasticSearchUrl", "");
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+		System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 	}
 
 	@BeforeEach
@@ -113,7 +108,7 @@ public class FailedEventsReprocessorAcceptanceTest {
 	}
 
 
-	 private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductStatusEvent) throws InterruptedException, IOException {
+	private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductStatusEvent) throws InterruptedException, IOException {
 
 		assertNotNull(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(0), "Product Status Event not sent");
 		assertEquals( Collections.emptyList(), failedProductStatusEventRepository.findAll(), "Reprocessed event not deleted from db");

@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.handler.event;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.marksandspencer.extractor.domain.event.EventTypeEnum;
 import com.marksandspencer.extractor.domain.event.ProductCloudEventType;
 import com.marksandspencer.extractor.domain.event.ProductChange;
@@ -266,18 +267,20 @@ public class ProductUpdateEventHandler {
 
     public List<ChangeEventTrigger> findChangedFields(final Product product, final Product existingProduct) {
         ObjectMapper oMapper = new ObjectMapper();
+        oMapper.registerModule(new JavaTimeModule());
         List<ChangeEventTrigger> changedFields = new ArrayList<>();
 
         Product sortedProduct = sortArrayAttributes(product);
         Product sortedExistingProduct = sortArrayAttributes(existingProduct);
 
-        Map<String, Object> existingProductFlatten = Utils.flatten(oMapper.convertValue(sortedExistingProduct, Map.class));
-        Map<String, Object> productFlatten = Utils.flatten(oMapper.convertValue(sortedProduct, Map.class));
+        Map<?, ?> existingProductFlatten = Utils.flatten(oMapper.convertValue(sortedExistingProduct, Map.class));
+        Map<?, ?> productFlatten = Utils.flatten(oMapper.convertValue(sortedProduct, Map.class));
         final Javers javers = JaversBuilder.javers().build();
         final Diff diff = javers.compare(existingProductFlatten, productFlatten);
         for (Change change : diff.getChanges()) {
-            final MapChange mapChange = (MapChange) change;
-            for (EntryChange entryChange : mapChange.getEntryChanges()) {
+            final MapChange<?> mapChange = (MapChange<?>) change;
+            List<EntryChange> entryChanges = mapChange.getEntryChanges();
+            for (EntryChange entryChange : entryChanges) {
                 String entryChangeKey = entryChange.getKey().toString();
                 if (sendBomsChangeEvents && entryChangeKey.startsWith(ChangeEventTrigger.BOMS.getAttributeKey())) {
                     changedFields.add(ChangeEventTrigger.BOMS);

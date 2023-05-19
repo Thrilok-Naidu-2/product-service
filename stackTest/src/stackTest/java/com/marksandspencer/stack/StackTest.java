@@ -3,7 +3,6 @@ package com.marksandspencer.stack;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.ibm.mq.jms.MQQueueConnectionFactory;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
-import com.marksandspencer.stack.configuration.DatabaseConfig;
 import com.marksandspencer.stack.configuration.MqPrimaryConfig;
 import com.marksandspencer.stack.domain.ProductPlaceholder;
 import com.marksandspencer.stack.helper.HttpUtils;
@@ -12,7 +11,11 @@ import com.mongodb.BasicDBObject;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.json.JSONException;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
@@ -47,7 +50,7 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 
 @ExtendWith(SpringExtension.class)
 @DirtiesContext
-@SpringBootTest(classes = {ApplicationConfig.class, DatabaseConfig.class, MqPrimaryConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class, MqPrimaryConfig.class})
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class StackTest {
 
@@ -133,6 +136,11 @@ public class StackTest {
     private MongoTemplate mongoTemplate;
 
     private static final String SCHEMA_ERROR = "Response Schema mismatch";
+
+    @BeforeAll
+    public static void setUpEnvVars() {
+        System.setProperty("com.ibm.mq.cfg.useIBMCipherMappings", "false");
+    }
 
     @BeforeEach
     public void setup() {

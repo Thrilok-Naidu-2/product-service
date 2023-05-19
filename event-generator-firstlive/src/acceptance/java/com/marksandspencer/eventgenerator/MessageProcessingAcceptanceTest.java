@@ -14,7 +14,6 @@ import factory.ProductFirstliveFactory;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,7 +24,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -66,7 +64,7 @@ public class MessageProcessingAcceptanceTest  {
 	@Value("${kafka.source-event-topic}")
 	private String topic;
 
-	@Value("${kafka.timeout}")
+	@Value("${kafka.timeout:10000}")
 	private int kafkaTimeout;
 
 	@Value("${kafka.dest-event-topic}")
@@ -82,14 +80,6 @@ public class MessageProcessingAcceptanceTest  {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	private final List<RawEvent> messages = new ArrayList<>();
-
-
-	@BeforeAll
-	public static void doFirst() {
-		System.setProperty("appender", "logstashConsoleAppender");
-		System.setProperty("elasticearchUrl", "");
-		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
-	}
 
 	@BeforeEach
 	public void setUp() {

@@ -9,12 +9,13 @@ import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
+import org.springframework.beans.factory.InitializingBean;
 import org.springframework.stereotype.Component;
 
 import static com.marksandspencer.utils.enumconverters.EnumMapping.putEnumValues;
 
 @Component
-public class ProductEnumMapping implements EnumMapping {
+public class ProductEnumMapping implements EnumMapping, InitializingBean {
 
 
 	public void initializeEnumValues() {
@@ -63,4 +64,8 @@ public class ProductEnumMapping implements EnumMapping {
 
 	}
 
+	@Override
+	public void afterPropertiesSet() throws Exception {
+		initializeEnumValues();
+	}
 }

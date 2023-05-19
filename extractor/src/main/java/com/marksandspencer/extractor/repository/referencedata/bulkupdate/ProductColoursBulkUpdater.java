@@ -21,8 +21,8 @@ import java.util.List;
 import java.util.Map;
 
 import static com.marksandspencer.extractor.domain.persistence.ProductEnums.ColourChart.MANDS;
+import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.toList;
-import static org.codehaus.groovy.runtime.InvokerHelper.asList;
 
 @Component("ProductColoursBulkUpdater")
 public class ProductColoursBulkUpdater extends AbstractProductAttributeBulkUpdater implements ProductColoursUpdater {

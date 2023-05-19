@@ -1,7 +1,5 @@
 package com.marksandspencer.product;
 
-import com.marksandspencer.product.configuration.ProductConfig;
-import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.domain.ProductStatusEvent;
 import com.marksandspencer.product.factory.ProductStatusEventFactory;
 import com.marksandspencer.product.repository.ProductStatusEventRepository;
@@ -17,7 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -25,7 +23,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import java.util.ArrayList;
 import java.util.List;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.core.IsEqual.equalTo;
@@ -64,12 +61,6 @@ public class DownstreamIntegrationTest {
 	private ProductStatusEventRepository productStatusEventRepository;
 
 	@Autowired
-	private ProductConfig productConfig;
-
-	@Autowired
-	private UserConfig userConfig;
-
-	@Autowired
 	private MongoTemplate mongoTemplate;
 
 	@LocalServerPort
@@ -77,11 +68,9 @@ public class DownstreamIntegrationTest {
 
 	private String path;
 
-	private int initialData;
-
 	private List<ProductStatusEvent> newlyCreatedProducts;
 
-	private ProductStatusEvent testData = buildTestService();
+	private final ProductStatusEvent testData = buildTestService();
 
 	private ProductStatusEvent buildTestService() {
 		return ProductStatusEventFactory.getProductStatusEvent();
@@ -94,12 +83,9 @@ public class DownstreamIntegrationTest {
 	 */
 	@BeforeEach
 	public void setup() {
-		path = productConfig.getEndpoint() + ":" + port + "/api/products/";
-		final UserConfig.User user = userConfig.getUser();
-		RestAssured.authentication = basic(user.getName(), user.getPassword());
+		path = "http://localhost:" + port + "/api/products/";
 		newlyCreatedProducts = new ArrayList<>();
 
-		initialData = (int) productStatusEventRepository.count();
 		productStatusEventRepository.save(testData);
 		newlyCreatedProducts.add(testData);
 

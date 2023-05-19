@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.configuration;
 
-import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.logging.LoggingFilter;
 import com.mongodb.ConnectionString;
@@ -12,14 +11,12 @@ import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.data.mongodb.MongoDatabaseFactory;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
-import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.mongodb.core.convert.MongoCustomConversions;
-import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 
-import java.util.Arrays;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
@@ -66,7 +63,7 @@ public class ApplicationConfig {
         return MongoClients.create(mongoClientSettings(databaseConfig));
     }
 
-    @Bean
+/*    @Bean
     public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDatabaseFactory, MongoMappingContext context,
                                        EnumToStringConverter enumToStringConverter , EnumConverterFactory enumConverterFactory) {
         MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDatabaseFactory), context);
@@ -74,7 +71,7 @@ public class ApplicationConfig {
         MongoTemplate mongoTemplate = new MongoTemplate(mongoDatabaseFactory, mappingMongoConverter);
         mappingMongoConverter.afterPropertiesSet();
         return mongoTemplate;
-    }
+    }*/
 
     @Bean
     public FilterRegistrationBean<LoggingFilter> filterBean() {
@@ -84,6 +81,13 @@ public class ApplicationConfig {
         filterRegBean.setEnabled(Boolean.TRUE);
         filterRegBean.setName("Requestloggingfilter");
         return filterRegBean;
+    }
+
+    @Bean
+    public MongoCustomConversions customConversions() {
+        List<Converter<?, ?>> converterList = new ArrayList<>(1);
+        converterList.add(new EnumToStringConverter());
+        return new MongoCustomConversions(converterList);
     }
 
 }

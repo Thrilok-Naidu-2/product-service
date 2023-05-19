@@ -10,7 +10,7 @@
                 <levelValue>[ignore]</levelValue>
                 <thread>thread</thread>
             </fieldNames>
-            <customFields>{"app": "product-dataextract-supplyChain"}</customFields>
+            <customFields>{"app": "product-service-dataextract-supplyChain"}</customFields>
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->

@@ -1,7 +1,6 @@
 package com.marksandspencer.product;
 
 
-import com.marksandspencer.product.configuration.UserConfig;
 import com.marksandspencer.product.factory.ProductStatusEventFactory;
 import com.marksandspencer.product.helper.Constant;
 import com.marksandspencer.product.service.ProductStatusEventService;
@@ -14,16 +13,15 @@ import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
 
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 
@@ -34,7 +32,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
-import static io.restassured.RestAssured.basic;
+
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
@@ -95,9 +93,6 @@ public class AcceptanceTest {
 
 	private final String getProductListing  = "listing";
 
-	@Autowired
-	private UserConfig userConfig;
-
 	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
@@ -105,12 +100,6 @@ public class AcceptanceTest {
 	@BeforeAll
 	public static void setUpEnvVars() throws Exception {
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-	}
-
-	@BeforeEach
-	public void setup() {
-		final UserConfig.User user = userConfig.getUser();
-		RestAssured.authentication = basic(user.getName(), user.getPassword());
 	}
 
 	@Test
@@ -153,6 +142,7 @@ public class AcceptanceTest {
 		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, Constant.PRODUCT_LIVE_STATUS)).thenThrow(new AsyncRequestTimeoutException());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
 				.body(message, not( containsString(hiddenErrorMessage)))
 				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));

@@ -1,13 +1,14 @@
 package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.domain.event.ProductEvent;
-import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.clients.producer.RecordMetadata;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.Future;
@@ -20,22 +21,22 @@ public class KafkaMessageSender {
 	@Value("${kafka.dest-event-topic}")
 	private String topic;
 
-	private final KafkaProducer kafkaProducer;
+	private final KafkaTemplate<String, ProductEvent> kafkaTemplate;
 
 	@Autowired
-	public KafkaMessageSender(final KafkaProducer kafkaProducer) {
-		this.kafkaProducer = kafkaProducer;
+	public KafkaMessageSender(final KafkaTemplate<String, ProductEvent> kafkaTemplate) {
+		this.kafkaTemplate = kafkaTemplate;
 	}
 
 	public ProductEvent sendMessage(final ProductEvent productEvent) throws Exception {
 		try {
-			ProducerRecord producerRecord = new ProducerRecord(topic, productEvent);
+			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", productEvent.getId() , topic);
+			ProducerRecord<String, ProductEvent> producerRecord = new ProducerRecord<>(topic, productEvent);
 			producerRecord.headers().add("assortmentListType", productEvent.getData().getAssortmentListType().value().getBytes());
-			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", productEvent.getId());
-			Future<RecordMetadata> record = kafkaProducer.send(producerRecord);
-			RecordMetadata messageMetaData = record.get();
-			logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
-			kafkaProducer.flush();
+			Future<SendResult<String, ProductEvent>> record = kafkaTemplate.send(producerRecord);
+			RecordMetadata metadata = record.get().getRecordMetadata();
+			logger.info("Recording partition: {}, offset: {} , topic: {}",  metadata.partition(), metadata.offset() , metadata.topic());
+			kafkaTemplate.flush();
 		} catch (Exception exception) {
 			logger.error("Kafka processing failed: " + exception.getMessage());
 			throw exception;

@@ -14,7 +14,7 @@ public enum ChangeTypeEnums {
 
 	private String value;
 
-	private static final Map<String, ChangeTypeEnums> CONSTANTS = new HashMap(3);
+	private static final Map<String, ChangeTypeEnums> CONSTANTS = new HashMap<>(3);
 
 	private ChangeTypeEnums(String value) {
 		this.value = value;

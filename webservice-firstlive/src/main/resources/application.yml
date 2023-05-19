@@ -1,21 +1,9 @@
-product:
-  uuid:
-    key: 'x-transaction-id'
-  apiKey: DummyKey
-  endpoint: http://localhost
-security:
-  azureConn: false
 spring:
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      protocol: https
-      host: localhost:27017
-      database: regDB
-      documentDb: false
       collectionName: StatusEventEntity
-      maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -25,9 +13,10 @@ spring:
 server:
   shutdown: graceful
 logging:
-  level.ROOT: ERROR
-logging.level.com.marksandspencer: INFO
-logging.level.product-service-webservice-firstlive-aop: off
+  level:
+    ROOT: ERROR
+    com.marksandspencer: INFO
+    product-service-webservice-firstlive-aop: OFF
 
 management:
   endpoint:
@@ -51,24 +40,16 @@ management:
       exposure:
         include: prometheus, health
 
-springfox:
-  documentation:
-    swaggerUi:
-      enabled: false
-      baseUrl: /api/products/v1/firstlive
-    openApi:
-      v3:
-        path: /api/products/v1/firstlive/api-docs
+springdoc:
+  api-docs:
+    path: /api/productsfirstlive/v1/api-docs
+
 
 ---
 spring:
   config:
     activate:
       on-profile: test
-  data:
-    mongodb:
-      host: localhost
-      port: 27027
   mongodb:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
@@ -83,16 +64,7 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
       collectionName: StatusEventEntity_v6
-      replicaset: dev-es-azure-eun-0001-shard-0
-      port: 27017
-
-security:
-  azureConn: true
 
 ---
 
