@@ -21,7 +21,7 @@ jobs:
         with:
           path: git-repo
 
-      - name: run unit and acceptance test prep
+      - name: run unit test prep
         run: |
           echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
