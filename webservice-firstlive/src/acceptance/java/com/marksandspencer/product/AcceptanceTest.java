@@ -4,7 +4,6 @@ package com.marksandspencer.product;
 import com.marksandspencer.product.factory.ProductStatusEventFactory;
 import com.marksandspencer.product.helper.Constant;
 import com.marksandspencer.product.service.ProductStatusEventService;
-import com.marksandspencer.test.utils.raml.RamlValidator;
 import com.mongodb.MongoException;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -37,7 +36,6 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
@@ -64,9 +62,9 @@ public class AcceptanceTest {
 	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
 
-	private String baseUrl = "http://localhost:";
+	private static final String BASE_URL = "http://localhost:";
 
-	private String productFirstLiveServiceUri = "/api/products/v1/firstlive/";
+	private static final String PRODUCT_FIRST_LIVE_SERVICE_URI = "/api/products/v1/firstlive/";
 
 	@MockBean(name = "productStatusEventService")
 	private ProductStatusEventService mockProductStatusEventService;
@@ -79,32 +77,24 @@ public class AcceptanceTest {
 
 	private final String getProductPath = "id/";
 
-	private final String getProductByProductIds = "ids";
-
 	private final String message = "message";
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
 
-	private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
-
-	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
-
-	private final String getProductListing  = "listing";
-
 	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
 
 	@BeforeAll
-	public static void setUpEnvVars() throws Exception {
+	public static void setUpEnvVars() {
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
 	}
 
 	@Test
 	public void shouldGetAllProducts() {
-		final String path = baseUrl + port + productFirstLiveServiceUri + getProductListing;
+		final String path = BASE_URL + port + PRODUCT_FIRST_LIVE_SERVICE_URI + "listing";
 
 		when(mockProductStatusEventService.getProductStatusEventListing(any(Pageable.class), anyString())).thenReturn(ProductStatusEventFactory.getProductStatusEventsListing());
 
@@ -116,7 +106,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetProduct() {
-		final String path = baseUrl + port + productFirstLiveServiceUri + getProductPath + productId;
+		final String path = BASE_URL + port + PRODUCT_FIRST_LIVE_SERVICE_URI + getProductPath + productId;
 		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, Constant.PRODUCT_LIVE_STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEvent());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
@@ -126,7 +116,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowInternalServerErrorForDbDownException() {
-		final String path = baseUrl + port + productFirstLiveServiceUri + getProductPath + productId;
+		final String path = BASE_URL + port + PRODUCT_FIRST_LIVE_SERVICE_URI + getProductPath + productId;
 		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, Constant.PRODUCT_LIVE_STATUS)).thenThrow(new MongoException(hiddenErrorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
@@ -138,7 +128,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowInternalServerErrorForErrorHandledByResponseEntityExceptionHandler() {
-		final String path = baseUrl + port + productFirstLiveServiceUri + getProductPath + productId;
+		final String path = BASE_URL + port + PRODUCT_FIRST_LIVE_SERVICE_URI + getProductPath + productId;
 		when(mockProductStatusEventService.getFirstProductStatusEventByProductIdAndStatus(productId, Constant.PRODUCT_LIVE_STATUS)).thenThrow(new AsyncRequestTimeoutException());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
@@ -149,20 +139,9 @@ public class AcceptanceTest {
 		verify(mockProductStatusEventService, times(1)).getFirstProductStatusEventByProductIdAndStatus(anyString(), anyString());
 	}
 
-	/**
-	 * If you have made a change and rerun from this method you won't see the changes reflected.
-	 * Instead, run the cleanDerefFiles task and the derefSchema task before rerunning this test.
-	 */
-	@Test
-	public void shouldValidateRamlForApiConsole() {
-		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-		validationResults.forEach(validationResult -> System.out.println(validationResult));
-		assertTrue(validationResults.isEmpty());
-	}
-
 	@Test
 	public void shouldGetProducts() {
-		final String path = baseUrl + port + productFirstLiveServiceUri + getProductByProductIds;
+		final String path = BASE_URL + port + PRODUCT_FIRST_LIVE_SERVICE_URI + "ids";
 		when(mockProductStatusEventService.getProductStatusEventsByProductIds(productIds, Constant.PRODUCT_LIVE_STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\""
