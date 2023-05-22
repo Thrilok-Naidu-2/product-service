@@ -2,6 +2,7 @@ package com.marksandspencer.stack.configuration;
 
 import com.marksandspencer.stack.helper.HttpUtils;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -12,7 +13,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.mongodb.config.EnableMongoAuditing;
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
 
-
+@EnableAutoConfiguration
 @EnableMongoAuditing
 @EnableMongoRepositories(basePackages = "com.marksandspencer.stack.repository")
 @Configuration
