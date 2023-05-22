@@ -5,11 +5,8 @@ import com.marksandspencer.extractor.referencedata.processingorder.testclass.Del
 import com.marksandspencer.extractor.referencedata.processingorder.testclass.PrimarySizesDataProcessorTestClass;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
-import org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
-@EnableAutoConfiguration(exclude = KafkaAutoConfiguration.class)
 public class PrimarySizeProcessingOrderAcceptanceTest extends AbstractProcessingOrderAcceptanceTest<PrimarySizeCategory> {
 
 	private static final String I0022_PRIMARY_SIZE_DEFAULT = "referencedata/persistence/size/primary/messages/I022-primary-size-default.xml";

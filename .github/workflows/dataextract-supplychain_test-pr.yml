@@ -21,7 +21,7 @@ jobs:
         with:
           path: git-repo
 
-      - name: run unit test prep
+      - name: run unit and acceptance test prep
         run: |
           echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
@@ -47,7 +47,7 @@ jobs:
           REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
           GRADLE_OPTS: -Dorg.gradle.native=false
 
-      - name: get test reports if the PR unit tests fails
+      - name: get test reports if any of the PR unit tests fails
         if: ${{ failure() }}
         run: |
           tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-test-pr-reports.tar git-repo/${{env.APP_NAME}}/build/reports

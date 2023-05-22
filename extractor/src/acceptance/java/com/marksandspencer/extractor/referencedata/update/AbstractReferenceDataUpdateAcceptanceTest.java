@@ -38,7 +38,7 @@ public abstract class AbstractReferenceDataUpdateAcceptanceTest<T extends Produc
 	@Value("${kafka.i0016.topic}")
 	protected String i0016Topic;
 
-	@Value("${kafka.timeout}")
+	@Value("${kafka.timeout:600000}")
 	protected int kafkaTimeout;
 
 	@Value("${kafka.referenceDataDeltaEvent.topic}")

@@ -13,7 +13,7 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 import java.util.List;
 import java.util.Map;
 
-import static org.apache.commons.collections.CollectionUtils.isNotEmpty;
+import static org.apache.commons.collections4.CollectionUtils.isNotEmpty;
 
 public abstract class SizeCache<T extends SizeCategory>  implements ApplicationListener<ApplicationReadyEvent>, ReferenceDataCache {
 

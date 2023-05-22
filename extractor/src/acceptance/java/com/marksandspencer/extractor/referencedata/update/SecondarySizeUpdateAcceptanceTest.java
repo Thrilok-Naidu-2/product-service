@@ -17,8 +17,6 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
-import org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;
@@ -32,7 +30,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@EnableAutoConfiguration(exclude = KafkaAutoConfiguration.class)
 public class SecondarySizeUpdateAcceptanceTest extends AbstractReferenceDataUpdateAcceptanceTest<SecondarySizeCategory> {
 
 	private static final String I0022_SECONDARY_SIZE_DEFAULT = "referencedata/update/size/secondary/messages/I022-secondary-size-default.xml";

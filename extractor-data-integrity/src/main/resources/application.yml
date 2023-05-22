@@ -1,23 +1,12 @@
-product:
-  apiKey: DummyKey
-  endpoint: http://localhost
-
 spring:
   main:
     allow-bean-definition-overriding: true
-  security:
-    user:
-      name: mfs
-      roles: USER
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
       productCollectionName: Product
       deletedProductCollectionName : DeletedProduct
-      maxConnectionIdleTimeInMs: 1740000
       deletedProductFirstliveCollectionName : StatusEventEntityDeletedProduct_v6
       productFirstliveCollectionName : StatusEventEntity_v6
   kafka:
@@ -49,11 +38,10 @@ spring:
 logging:
   level:
     root: ERROR
-    com.marksandspencer: info
-    product-service-extractor-dataintegrity-aop: off
+    com.marksandspencer: INFO
+    product-service-extractor-dataintegrity-aop: OFF
 
 kafka:
-  timeout: 10000
   topic: gts-es-ds-i0882-pvt
   group: gts-es-ds-product_data_integrity-consumer
 
@@ -64,9 +52,6 @@ ksqlDB:
     maxResultRows: 1000000
   productFullDocumentEventStream: PRODUCT_FULL_DOC_EVENTS_STREAM
   productFirstliveFullDocumentEventStream: FIRSTLIVE_FULL_DOC_EVENTS_STREAM
-
-server:
-  port: 8080
 
 management:
   endpoint:
@@ -89,55 +74,19 @@ management:
       exposure:
         include: prometheus, health
 
-security:
-  azureConn: false
-
 ---
-spring:
-  config:
-    activate:
-      on-profile: acceptanceTest
-  data:
-    mongodb:
-      host: localhost
-      port: 27077
-  artemis:
-    mode: embedded
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 4.0.2
-
----
-
-spring:
-  config:
-    activate:
-      on-profile: dev
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
-      productCollectionName: Product_11
-      replicaset: dev-es-azure-eun-0001-shard-0
-  kafka:
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
-    properties:
-      security:
-        protocol: SASL_SSL
-      sasl:
-        mechanism: PLAIN
-
-security:
-  azureConn: true
-
-kafka:
-  topic: gts-es-ds-i0882-pvt
-  group: gts-es-ds-product_data_integrity-consumer
-  handler:
-     baseProductUrl: product-service.dev.platform.mnscorp.net
+#spring:
+#  config:
+#    activate:
+#      on-profile: acceptanceTest
+#  data:
+#    mongodb:
+#      host: localhost
+#      port: 27017
+#  mongodb:
+#    embedded:
+#      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+#      version: 4.0.2
 
 ---
 
@@ -147,13 +96,8 @@ spring:
       on-profile: integrationTest
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001-test
       productCollectionName: product-v16
       deletedProductCollectionName: DeletedProduct
-      authentication-database: admin
-      replicaset: dev-es-azure-eun-0001-shard-0
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -166,14 +110,9 @@ spring:
       ack-mode: MANUAL_IMMEDIATE
       poll-timeout: 300000
 
-security:
-  azureConn: true
-
 kafka:
   topic: gts-es-ds-i0882-pvt
   group: gts-es-ds-product_data_integrity-consumer
-  handler:
-    baseProductUrl: product-service.dev.platform.mnscorp.net
 
 ksqlDB:
   host: pksqlc-pjrx2.northeurope.azure.confluent.cloud
@@ -181,4 +120,28 @@ ksqlDB:
   executeQuery:
     maxResultRows: 1000000
   productFullDocumentEventStream: PRODUCT_FULL_DOC_EVENTS_STREAM
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: dev
+  data:
+    mongodb:
+      productCollectionName: Product_11
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+
+kafka:
+  topic: gts-es-ds-i0882-pvt
+  group: gts-es-ds-product_data_integrity-consumer
+  handler:
+     baseProductUrl: product-service.dev.platform.mnscorp.net
+
 ---

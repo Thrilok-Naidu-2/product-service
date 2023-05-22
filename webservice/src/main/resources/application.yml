@@ -1,19 +1,8 @@
-product:
-  uuid:
-    key: 'x-transaction-id'
-  apiKey: DummyKey
-  endpoint: http://localhost
-security:
-  azureConn: false
 spring:
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      protocol: https
-      host: localhost:27017
-      database: regDB
-      documentDb: false
       collectionName: Product
       maxConnectionIdleTimeInMs: 1740000
   aop:
@@ -28,14 +17,7 @@ logging:
   level:
     ROOT: ERROR
     com.marksandspencer: INFO
-    com.mongodb: INFO
-    org.mongodb: INFO
-logging.level.product-service-webservice-aop: off
-eventhub:
-  sasKeyName: mfs
-  storageAccountName: centralservices
-  nameSpaceName: pot-eventhub
-  eventHubName: central-pot-eventhub
+    product-service-webservice-aop: OFF
 paging:
   postHierarchyLevel8Values:
     size:
@@ -55,100 +37,35 @@ management:
       exposure:
         include: prometheus, health
 
-springfox:
-  documentation:
-    swaggerUi:
-      enabled: false
-      baseUrl: /api/products/v1
-    openApi:
-      v3:
-        path: /api/products/v1/api-docs
-
----
-spring:
-  config:
-    activate:
-      on-profile: test
-  data:
-    mongodb:
-      host: localhost
-      port: 27027
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 4.0.2
+springdoc:
+  api-docs:
+    path: /api/products/v1/api-docs
 
 ---
 spring:
   profiles: integrationtest
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaset: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001-mock
       collectionName: Product_Test
-      authentication-database: admin
-      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      port: 27017
-
-security:
-  azureConn: true
 
 ---
+
 spring:
   config:
     activate:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
       collectionName: Product_12
-      replicaset: dev-es-azure-eun-0001-shard-0
-      port: 27017
-
-security:
-  azureConn: true
 
 ---
+
 spring:
   config:
     activate:
       on-profile: perf
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esuser
-      database: dev-es-0001
-      authentication-database: admin
       collectionName: Product_v6
-      replicaset: dev-es-azure-eun-0001-shard-0
-      port: 27017
-
-security:
-  azureConn: true
-
----
-spring:
-  config:
-    activate:
-      on-profile: backwardcompatibility
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
-      collectionName: Product_12
-      replicaset: dev-es-azure-eun-0001-shard-0
-      port: 27017
-primary:
-  endpoint: https://product-service.dev.platform.mnscorp.net
-
-security:
-  azureConn: true
 
 ---

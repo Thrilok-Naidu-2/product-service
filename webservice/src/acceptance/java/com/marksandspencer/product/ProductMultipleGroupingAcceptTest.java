@@ -1,12 +1,10 @@
 package com.marksandspencer.product;
 
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
-import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.wrappers.request.HierarchyLevel8Values;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
-import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -16,7 +14,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -26,11 +24,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.withArgs;
+import static io.restassured.http.ContentType.JSON;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.path.json.JsonPath.from;
+import static java.util.Collections.singletonList;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -39,6 +38,7 @@ import static org.hamcrest.Matchers.equalToCompressingWhiteSpace;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.is;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
@@ -105,33 +105,24 @@ public class ProductMultipleGroupingAcceptTest {
 	@Autowired
 	private ProductRepository productRepository;
 
-	@Autowired
-	private ProductConfig productConfig;
-
 	@LocalServerPort
 	private int port;
 
-	/**
-	 * This is needed only until we run the test agains isolated, in-memory mongo instance.
-	 * TODO remove it once not needed.
-	 */
-	private int initialData;
+	private final Map<String, Product> newlyCreatedProducts = new HashMap<>();
 
-	private Map<String, Product> newlyCreatedProducts = new HashMap<>();
+	private final Map<String, Object> parameters = new HashMap<>();
 
-	private Map<String, Object> parameters = new HashMap<>();
-
-	private HierarchyLevel8Values body = new HierarchyLevel8Values();
+	private final HierarchyLevel8Values body = new HierarchyLevel8Values();
 
 	private static final int GROUPING_TOP_LEVEL = 1;
 
 	private static final int GROUPING_NESTED_LEVEL = 2;
 
-	private HashMap<Integer, String> expectedGroupings = new HashMap<>();
+	private final HashMap<Integer, String> expectedGroupings = new HashMap<>();
 
-	private HashMap<String, List<String>> expectedGroups = new HashMap<>();
+	private final HashMap<String, List<String>> expectedGroups = new HashMap<>();
 
-	private HashMap<String, HashMap<String, List<String>>> expectedNestedGroups = new HashMap<>();
+	private final HashMap<String, HashMap<String, List<String>>> expectedNestedGroups = new HashMap<>();
 
 	private static String contentType = "";
 
@@ -145,7 +136,7 @@ public class ProductMultipleGroupingAcceptTest {
 	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
 	@BeforeAll
-	public static void setUpEnvVars() throws Exception {
+	public static void setUpEnvVars() {
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
 	}
 
@@ -163,10 +154,10 @@ public class ProductMultipleGroupingAcceptTest {
 	@Test
 	public void shouldReturnGroupByStrokeNumber() {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
-		withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1));
+		withHierarchyLevel8Body(singletonList(HIERARCHY_LEVEL_8_1));
 
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
-		expectGroup(STROKE_NUMBER_1, Arrays.asList(ID_1));
+		expectGroup(STROKE_NUMBER_1, singletonList(ID_1));
 		contentType = GROUP_BY_STROKE_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedGroups(contentType);
 	}
@@ -175,11 +166,11 @@ public class ProductMultipleGroupingAcceptTest {
 	public void shouldReturnGroupByStrokeNumberAndColourCode() {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
-		withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1));
+		withHierarchyLevel8Body(singletonList(HIERARCHY_LEVEL_8_1));
 
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
 		expectGrouping(GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
-		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, Arrays.asList(ID_1));
+		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, singletonList(ID_1));
 
 		contentType = GROUP_BY_STROKE_COLOUR_CONTENT_TYPE;
 
@@ -191,10 +182,10 @@ public class ProductMultipleGroupingAcceptTest {
 	@Test
 	public void shouldReturnGroupByParentProductId() {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_PARENT_PRODUCT_ID);
-		withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1));
+		withHierarchyLevel8Body(singletonList(HIERARCHY_LEVEL_8_1));
 
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
-		expectGroup(PARENT_PRODUCT_ID_1, Arrays.asList(ID_1));
+		expectGroup(PARENT_PRODUCT_ID_1, singletonList(ID_1));
 		contentType = GROUP_BY_PARENT_PRODUCT_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedGroups(contentType);
 	}
@@ -205,8 +196,8 @@ public class ProductMultipleGroupingAcceptTest {
 		withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_3));
 
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
-		expectGroup(PARENT_PRODUCT_ID_1, Arrays.asList(ID_1));
-		expectGroup(PARENT_PRODUCT_ID_2, Arrays.asList(ID_4));
+		expectGroup(PARENT_PRODUCT_ID_1, singletonList(ID_1));
+		expectGroup(PARENT_PRODUCT_ID_2, singletonList(ID_4));
 
 		contentType = GROUP_BY_PARENT_PRODUCT_CONTENT_TYPE;
 
@@ -220,7 +211,7 @@ public class ProductMultipleGroupingAcceptTest {
 
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
 		expectGroup(STROKE_NUMBER_1, Arrays.asList(ID_1, ID_3));
-		expectGroup(STROKE_NUMBER_2, Arrays.asList(ID_2));
+		expectGroup(STROKE_NUMBER_2, singletonList(ID_2));
 		contentType = GROUP_BY_STROKE_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedGroups(contentType);
 	}
@@ -244,7 +235,7 @@ public class ProductMultipleGroupingAcceptTest {
 		withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1, HIERARCHY_LEVEL_8_4));
 
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_PARENT_PRODUCT_ID);
-		expectGroup(PARENT_PRODUCT_ID_2, Arrays.asList(ID_5));
+		expectGroup(PARENT_PRODUCT_ID_2, singletonList(ID_5));
 		contentType = GROUP_BY_PARENT_PRODUCT_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedGroups(contentType);
 	}
@@ -252,11 +243,11 @@ public class ProductMultipleGroupingAcceptTest {
 	@Test
 	public void shouldReturnNestedGroup() {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
-		withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_1));
+		withHierarchyLevel8Body(singletonList(HIERARCHY_LEVEL_8_1));
 
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
 		expectGrouping(GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
-		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, Arrays.asList(ID_1));
+		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, singletonList(ID_1));
 		contentType = GROUP_BY_STROKE_COLOUR_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedNestedGroups(contentType);
 	}
@@ -269,8 +260,8 @@ public class ProductMultipleGroupingAcceptTest {
 		expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_STROKE_NUMBER);
 		expectGrouping(GROUPING_NESTED_LEVEL, ATTRIBUTE_COLOUR_CODE);
 
-		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, Arrays.asList(ID_1));
-		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_2, Arrays.asList(ID_6));
+		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, singletonList(ID_1));
+		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_2, singletonList(ID_6));
 		contentType = GROUP_BY_STROKE_COLOUR_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedNestedGroups(contentType);
 	}
@@ -285,8 +276,8 @@ public class ProductMultipleGroupingAcceptTest {
 
 		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_1, Arrays.asList(ID_1, ID_4));
 		expectGroup(STROKE_NUMBER_1, COLOUR_CODE_2, Arrays.asList(ID_3, ID_6));
-		expectGroup(STROKE_NUMBER_2, COLOUR_CODE_1, Arrays.asList(ID_2));
-		expectGroup(STROKE_NUMBER_2, COLOUR_CODE_2, Arrays.asList(ID_5));
+		expectGroup(STROKE_NUMBER_2, COLOUR_CODE_1, singletonList(ID_2));
+		expectGroup(STROKE_NUMBER_2, COLOUR_CODE_2, singletonList(ID_5));
 		contentType = GROUP_BY_STROKE_COLOUR_CONTENT_TYPE;
 		postAndAssertResponseContainsExpectedNestedGroups(contentType);
 	}
@@ -294,7 +285,7 @@ public class ProductMultipleGroupingAcceptTest {
 	@Test
 	public void shouldReturnNoGroups() {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_STROKE_NUMBER);
-		withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_ZERO_RESULTS));
+		withHierarchyLevel8Body(singletonList(HIERARCHY_LEVEL_8_ZERO_RESULTS));
 
 		postAndAssertResponseContainsNoGroups();
 	}
@@ -311,14 +302,14 @@ public class ProductMultipleGroupingAcceptTest {
 	@Test
 	public void shouldReturnNoNestedGroups() {
 		withParameter(PARAMETER_GROUPING, ATTRIBUTE_COLOUR_CODE);
-		withHierarchyLevel8Body(Arrays.asList(HIERARCHY_LEVEL_8_ZERO_RESULTS));
+		withHierarchyLevel8Body(singletonList(HIERARCHY_LEVEL_8_ZERO_RESULTS));
 
 
 		postAndAssertResponseContainsNoGroups();
 	}
 
 	private void buildTestFixure() {
-		initialData = (int) productRepository.count();
+		int initialData = (int) productRepository.count();
 
 		createAndAddProduct(ID_1, STROKE_NUMBER_1, COLOUR_CODE_1, PARENT_PRODUCT_ID_1, HIERARCHY_LEVEL_8_1);
 		createAndAddProduct(ID_2, STROKE_NUMBER_2, COLOUR_CODE_1, PARENT_PRODUCT_ID_1, HIERARCHY_LEVEL_8_2);
@@ -350,7 +341,7 @@ public class ProductMultipleGroupingAcceptTest {
 	}
 
 	private String getGroupPath() {
-		return productConfig.getEndpoint() + ":" + port + GROUP_PATH;
+		return "http://localhost:" + port + GROUP_PATH;
 	}
 
 	private void withParameter(final String parameterName, final Object value) {
@@ -390,9 +381,10 @@ public class ProductMultipleGroupingAcceptTest {
 
 	private void postAndAssertResponseContainsNoGroups() {
 		given()
-				.contentType(ContentType.JSON)
+				.contentType(JSON)
 				.queryParams(parameters)
 				.body(body)
+				.accept(APPLICATION_JSON_VALUE)
 				.when()
 				.post(getGroupPath())
 				.then()
@@ -403,9 +395,10 @@ public class ProductMultipleGroupingAcceptTest {
 	private ValidatableResponse postAndAssertStatus(final Map<String, ?> parametersMap, final Object postBody, final int status, final String contentType) {
 		return
 		given()
-						.contentType(ContentType.JSON)
+						.contentType(JSON)
 						.queryParams(parametersMap)
 						.body(postBody)
+				        .accept(APPLICATION_JSON_VALUE)
 						.when()
 						.post(getGroupPath())
 						.then()
@@ -418,7 +411,7 @@ public class ProductMultipleGroupingAcceptTest {
 		final String groupingAttribute = expectedGroupings.get(GROUPING_TOP_LEVEL);
 		response.body(groupingAttribute + ".size()", greaterThan(0));
 
-		final ValidatableResponse groups = response.root(groupingAttribute);
+		final ValidatableResponse groups = response.rootPath(groupingAttribute);
 
 		for (int i = 0; i < expectedGroups.size(); i++) {
 			int failedAssertionCount = 0;
@@ -427,7 +420,7 @@ public class ProductMultipleGroupingAcceptTest {
 				final List<String> expectedGroupValues = expectedGroupEntry.getValue();
 				try {
 					groups.body("[%d].%s", withArgs(i, groupingAttribute), is(expectedGroupEntry.getKey()));
-					groups.body("[%d].productIds", withArgs(i), containsInAnyOrder(expectedGroupValues.toArray(new String[expectedGroupValues.size()])));
+					groups.body("[%d].productIds", withArgs(i), containsInAnyOrder(expectedGroupValues.toArray(new String[0])));
 					++succeededAssertionCount;
 				} catch (AssertionError ae) {
 					++failedAssertionCount;
@@ -454,9 +447,10 @@ public class ProductMultipleGroupingAcceptTest {
 		final String responseString = response.extract().response().body().asString();
 		final List<HashMap<String, Object>> actualGroups = from(responseString).getList(groupingAttribute);
 		// for each top-level group...
-		actualGroups.forEach(actualGroup -> assertNestedGroupsAreExpected(actualGroup));
+		actualGroups.forEach(this::assertNestedGroupsAreExpected);
 	}
 
+	@SuppressWarnings("unchecked")
 	private void assertNestedGroupsAreExpected(final HashMap<String, Object> group) {
 		final String groupingAttribute = expectedGroupings.get(GROUPING_TOP_LEVEL);
 		final String nestedGroupingAttribute = expectedGroupings.get(GROUPING_NESTED_LEVEL);
@@ -472,11 +466,12 @@ public class ProductMultipleGroupingAcceptTest {
 		actualNestedGroupsForGrouping.forEach(actualNestedGroup -> assertNestedGroupIsExpected(nestedGroupingAttribute, actualNestedGroup, expectedNestedGroupsForGrouping));
 	}
 
+	@SuppressWarnings("unchecked")
 	private void assertNestedGroupIsExpected(final String grouping, final HashMap<String, Object> group, final HashMap<String, List<String>> expectedGroups) {
 		final String groupValue = (String) group.get(grouping);
 		final List<String> expectedProductIds = expectedGroups.get(groupValue);
 		final List<String> actualProductIds = (List<String>) group.get(LABEL_IDS);
-		assertThat(actualProductIds, containsInAnyOrder(expectedProductIds.toArray(new String[expectedProductIds.size()])));
+		assertThat(actualProductIds, containsInAnyOrder(expectedProductIds.toArray(new String[0])));
 	}
 
 }

@@ -56,6 +56,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -77,7 +78,7 @@ import static org.mockito.Mockito.times;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
-@SpringBootTest (webEnvironment = RANDOM_PORT )
+@SpringBootTest (webEnvironment = RANDOM_PORT)
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "kafka.referenceDataDeltaEvent.enabled=false"})
@@ -250,7 +251,7 @@ public class MessageProcessingAcceptanceTest {
     @Value("${kafka.i0016.topic}")
     private String topic;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:600000}")
     private int kafkaTimeout;
 
     @Resource
@@ -304,10 +305,8 @@ public class MessageProcessingAcceptanceTest {
 
     @BeforeAll
     public static void setUpBeforeClass() {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
         System.setProperty("kafkaeventhub.sendEvents", "true");
     }
 
@@ -1009,7 +1008,7 @@ public class MessageProcessingAcceptanceTest {
                         return false;
                     }
                 })
-                .map(article -> article.getArticleNo())
+                .map(I0016Message.Article::getArticleNo)
                 .collect(Collectors.toList());
     }
 
@@ -1029,11 +1028,11 @@ public class MessageProcessingAcceptanceTest {
     }
 
     private List<Product> findProductsInRepositoryByMessage(final ProductMessage message) {
-        return message.getProductIds().stream().map(productId -> findByProductId(productId)).collect(Collectors.toList());
+        return message.getProductIds().stream().map(this::findByProductId).collect(Collectors.toList());
     }
 
     private List<ProductDeleted> findDeletedProductsInRepositoryByMessage(final ProductMessage message) {
-        return message.getProductIds().stream().map(productId -> findByDeletedProductId(productId)).distinct().collect(Collectors.toList());
+        return message.getProductIds().stream().map(this::findByDeletedProductId).distinct().collect(Collectors.toList());
     }
 
 
@@ -1047,8 +1046,8 @@ public class MessageProcessingAcceptanceTest {
 
     private Set<String> getDifferingAttributeInProducts() {
         return products.stream()
-                .filter(product -> product != null)
-                .map(product -> product.getMerchandiseCat())
+                .filter(Objects::nonNull)
+                .map(Product::getMerchandiseCat)
                 .collect(Collectors.toSet());
     }
 

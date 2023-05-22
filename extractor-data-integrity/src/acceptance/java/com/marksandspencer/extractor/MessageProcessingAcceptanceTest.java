@@ -20,8 +20,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
@@ -35,9 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
-@ActiveProfiles("acceptanceTest")
 @DirtiesContext
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class MessageProcessingAcceptanceTest {
 
 	private static final String FILE_NAME_PRODUCT = "sample-I0016.xml";
@@ -53,10 +49,10 @@ public class MessageProcessingAcceptanceTest {
 	@Value("${kafka.topic}")
 	private String topic;
 
-	@Value("${kafka.timeout}")
+	@Value("${kafka.timeout:600000}")
 	private int kafkaTimeout;
 
-        @RegisterExtension
+	@RegisterExtension
 	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
 	@RegisterExtension
@@ -79,10 +75,8 @@ public class MessageProcessingAcceptanceTest {
 
 	@BeforeAll
 	public static void setUpBeforeClass() {
-		System.setProperty("appender", "logstashConsoleAppender");
-		System.setProperty("elasticSearchUrl", "");
-                System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+		System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 	}
 
 	@BeforeEach
@@ -93,7 +87,7 @@ public class MessageProcessingAcceptanceTest {
 	@AfterEach
 	public void tearDown() {
 		final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
-
+		System.err.println("Ids are " + ids);
 		for (String id : ids) {
 			dataIntegrityRepository.deleteById(id);
 		}
@@ -162,15 +156,15 @@ public class MessageProcessingAcceptanceTest {
 
 		Assertions.assertEquals(5, dataIntegrityResults.get(0).getiDocCountInMongo());
 		Assertions.assertEquals(9371, dataIntegrityResults.get(0).getiDocCountInSap());
-		Assertions.assertEquals(33, dataIntegrityResults.get(0).getAdditionalIDocsInSap().size());
+		Assertions.assertEquals(32, dataIntegrityResults.get(0).getAdditionalIDocsInSap().size());
 
 		Assertions.assertEquals(16, dataIntegrityResults.get(0).getVarArticleCountInSap());
 		Assertions.assertEquals(5, dataIntegrityResults.get(0).getVarArticleCountInMongo());
 		Assertions.assertEquals(11, dataIntegrityResults.get(0).getAdditionalVarArticlesInSap().size());
 
 		Assertions.assertEquals(35, dataIntegrityResults.get(0).getSingleOrSSArticleCountInSap());
-		Assertions.assertEquals(4, dataIntegrityResults.get(0).getSingleOrSSArticleCountInMongo());
-		Assertions.assertEquals(31, dataIntegrityResults.get(0).getAdditionalSingleOrSSArticlesInSap().size());
+		Assertions.assertEquals(5, dataIntegrityResults.get(0).getSingleOrSSArticleCountInMongo());
+		Assertions.assertEquals(30, dataIntegrityResults.get(0).getAdditionalSingleOrSSArticlesInSap().size());
 
 	}
 

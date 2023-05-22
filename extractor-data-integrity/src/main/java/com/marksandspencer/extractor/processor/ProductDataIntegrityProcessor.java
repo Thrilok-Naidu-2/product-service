@@ -68,13 +68,11 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	@Autowired
 	private ProductFirstliveValidEventKSqlRepository productFirstliveValidEventKSqlRepository;
 
-	public static String dateFormat = "yyyyMMddHHmmss";
-
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
-	public static final List<String> DELETE_STATUS_CODE = new ArrayList<>(Arrays.asList("08"));
+	public static final List<String> DELETE_STATUS_CODE = new ArrayList<>(Collections.singletonList("08"));
 
 	public ProductDataIntegrityProcessor(final ProductRepository productRepository) {
 		this.productRepository = productRepository;
@@ -88,7 +86,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
 
-		final List<String> iDocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
+		final List<String> iDocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(I0882Message.MdInterfaceItem::getiDocNum).distinct().collect(Collectors.toList());
 		logger.info("Count of IDocs from Sap {}", iDocsListFromSap.size());
 
 		final List<String> singleOrSSarticleListFromSap = retrieveSingleOrSSarticleIdsFromSap(mdInterface);
@@ -100,7 +98,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		List<Product> productList = productRepository.findProductByLastUpdatedSourceBetweenAndProductIdIn(startTime, endTime, fullArticleList);
 
-		List<String> iDocsListFromMongo = productList.stream().map(product -> product.getSourceTransactionId()).distinct().collect(Collectors.toList());
+		List<String> iDocsListFromMongo = productList.stream().map(Product::getSourceTransactionId).distinct().collect(Collectors.toList());
 
 		final List<String> singleOrSalesSetArticleListFromMongo = retrieveSingleOrSSarticleIdsFromMongo(productList);
 
@@ -133,16 +131,16 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		if (!difference.isEmpty()) {
 			List<Product> updatedProducts = retrieveUpdatedProducts(difference, fullSingleOrSSListFromSap);
-			difference.removeAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
-			validArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !validArticleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
+			difference.removeAll(updatedProducts.stream().map(Product::getProductId).collect(Collectors.toList()));
+			validArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !validArticleListFromMongo.contains(product.getProductId())).map(Product::getProductId).collect(Collectors.toList()));
 		}
 
 		List<DeletedProduct> deletedProductList = deletedProductRepository.findAllByProductIdIn(difference);
-		List<String> deletedProductIds = deletedProductList.stream().map(product -> product.getProductId()).distinct().collect(Collectors.toList());
+		List<String> deletedProductIds = deletedProductList.stream().map(DeletedProduct::getProductId).distinct().collect(Collectors.toList());
 		difference.removeAll(deletedProductIds);
 
 		List<DataIntegrityResult.DeletedProduct> deletedProductLists = new ArrayList<>();
-		deletedProductIds.stream().forEach(id -> createDeletedProductList(id, deletedProductLists));
+		deletedProductIds.forEach(id -> createDeletedProductList(id, deletedProductLists));
 
 
 		dataIntegrityResult.setSingleOrSSArticleCountInSap(articleListFromSap.size());
@@ -163,16 +161,16 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		if (!difference.isEmpty()) {
 			List<Product> updatedProducts = retrieveUpdatedProducts(difference, fullVariantListFromSap);
-			difference.removeAll(updatedProducts.stream().map(product -> product.getProductId()).collect(Collectors.toList()));
-			validArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !validArticleListFromMongo.contains(product.getProductId())).map(product -> product.getProductId()).collect(Collectors.toList()));
+			difference.removeAll(updatedProducts.stream().map(Product::getProductId).collect(Collectors.toList()));
+			validArticleListFromMongo.addAll(updatedProducts.stream().filter(product -> !validArticleListFromMongo.contains(product.getProductId())).map(Product::getProductId).collect(Collectors.toList()));
 		}
 
 		List<DeletedProduct> deletedProductList = deletedProductRepository.findAllByProductIdIn(difference);
-		List<String> deletedProductIds = deletedProductList.stream().map(product -> product.getProductId()).distinct().collect(Collectors.toList());
+		List<String> deletedProductIds = deletedProductList.stream().map(DeletedProduct::getProductId).distinct().collect(Collectors.toList());
 		difference.removeAll(deletedProductIds);
 
 		List<DataIntegrityResult.DeletedProduct> deletedProductLists = new ArrayList<>();
-		deletedProductIds.stream().forEach(id -> createDeletedProductList(id, deletedProductLists));
+		deletedProductIds.forEach(id -> createDeletedProductList(id, deletedProductLists));
 
 		dataIntegrityResult.setVarArticleCountInSap(articleListFromSap.size());
 		dataIntegrityResult.setVarArticleCountInMongo(validArticleListFromMongo.size());
@@ -209,36 +207,31 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 
 		difference.forEach(s1 -> fullArticleListFromSap.stream().filter(articleFromSap -> articleFromSap.getIdocNumber().equals(s1)).forEach(missingIdocs::add));
 
-		missingIdocs.forEach(articleFromSap -> articleFromSap.getArticles().forEach(s -> productList.stream()
-				.filter(product -> product.getProductId().equals(s) && product.getLastUpdatedSource().compareTo(articleFromSap.getCreatedTimeStamp()) >= 0)
-				.map(product -> articleFromSap.getIdocNumber()).forEach(difference::remove)));
+		missingIdocs.forEach(missingIdoc -> missingIdoc.getArticles().forEach(missingIdocProduct -> productList.stream()
+				.filter(product -> product.getProductId().equals(missingIdocProduct) && product.getLastUpdatedSource().compareTo(missingIdoc.getCreatedTimeStamp()) >= 0)
+				.map(product -> missingIdoc.getIdocNumber()).forEach(difference::remove)));
 
 		dataIntegrityResult.setAdditionalIDocsInSap(difference);
 	}
 
 	private void reconcileEventsDetails(final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime, final DataIntegrityResult dataIntegrityResult) {
 
-		Map<String, List<String>> missingProductEvents = new HashMap<String, List<String>>();
-		List<String> missingDeleteEvents = new ArrayList<>();;
-
 		Map<String, List<String>> validvariantListFromSAP = retrieveAllVarEventIdsFromSap(mdInterface);
 		Map<String, List<String>> singleProductsListFromSap = retrieveSingleOrSSEventIdsFromSap(mdInterface);
 		validvariantListFromSAP.putAll(singleProductsListFromSap);
 
-		Map<String, List<String>> deletedArticleListFromSap = new HashMap<String, List<String>>();
-		Map<String, List<String>> singleDelProductsListFromSap = new HashMap<String, List<String>>();
-		deletedArticleListFromSap = retrieveVariantDelEventIdsFromSap(mdInterface);
-		singleDelProductsListFromSap = retrieveSingleDelEventIdsFromSap(mdInterface);
+		Map<String, List<String>> deletedArticleListFromSap = retrieveVariantDelEventIdsFromSap(mdInterface);
+		Map<String, List<String>> singleDelProductsListFromSap = retrieveSingleDelEventIdsFromSap(mdInterface);
 
 		deletedArticleListFromSap.putAll(singleDelProductsListFromSap);
 
 		long windowStart = startTime.toEpochMilli();
 		long windowEnd = endTime.toEpochMilli();
 		Map<String, List<String>> streamData = productValidEventPullQuery.getValidProductsEvents(windowStart, windowEnd);
-		missingProductEvents = retrieveMissingProductEventsInEs(validvariantListFromSAP, streamData);
+		Map<String, List<String>> missingProductEvents = retrieveMissingProductEventsInEs(validvariantListFromSAP, streamData);
 
 		Map<String, List<String>> streamDelData = productValidEventPullQuery.getDeletedProductsEvents(windowStart, windowEnd);
-		missingDeleteEvents = retrieveDeletedProductEventsInEs(deletedArticleListFromSap, streamDelData, windowStart, windowEnd);
+		List<String> missingDeleteEvents = retrieveDeletedProductEventsInEs(deletedArticleListFromSap, streamDelData, windowStart, windowEnd);
 
 		dataIntegrityResult.setMissingProductEvents(missingProductEvents);
 		dataIntegrityResult.setMissingProductEventsCount(missingProductEvents.size());
@@ -273,20 +266,14 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	private List<String> getVariantArticles(List<I0882Message.MdArtVariant> artVariantList) {
 		return artVariantList.stream()
 				.filter(mdArtVariant -> STATUS_CODES_AVAILABLE.contains(mdArtVariant.getCreationStatus()))
-				.map(mdArtVariant -> mdArtVariant.getVariantArticle()).collect(Collectors.toList());
+				.map(I0882Message.MdArtVariant::getVariantArticle).collect(Collectors.toList());
 	}
 
-	private List<String> getVariantDelArticles(List<I0882Message.MdArtVariant> artVariantList) {
-		return artVariantList.stream()
-				.filter(mdArtVariant -> DELETE_STATUS_CODE.contains(mdArtVariant.getCreationStatus()))
-				.map(mdArtVariant -> mdArtVariant.getVariantArticle()).collect(Collectors.toList());
-	}
-
-	public static boolean isProductCategorySingleOrSalesSetAndValidToProcess(Product product) {
+	public boolean isProductCategorySingleOrSalesSetAndValidToProcess(Product product) {
 		return ("SingleArticle").equals(product.getProductCategory().toString()) || ("SalesSet").equals(product.getProductCategory().toString()) && STATUS_CODES_AVAILABLE.contains(product.getStatus());
 	}
 
-	public static boolean isProductCategoryVariantAndValidToProcess(Product product) {
+	public boolean isProductCategoryVariantAndValidToProcess(Product product) {
 		return ("VariantArticle").equals(product.getProductCategory().toString()) && STATUS_CODES_AVAILABLE.contains(product.getStatus());
 	}
 
@@ -315,7 +302,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	private List<String> retrieveSingleOrSSarticleIdsFromSap(final I0882Message.MdInterface mdInterface) {
 		return mdInterface.getMdInterfaceItems().stream().filter(ParserUtils.isItemGenericArticle().negate())
 				.filter(mdInterfaceItem -> STATUS_CODES_AVAILABLE.contains(mdInterfaceItem.getCreationStatus()))
-				.map(item -> item.getArticleNumber())
+				.map(I0882Message.MdInterfaceItem::getArticleNumber)
 				.distinct()
 				.collect(Collectors.toList());
 	}
@@ -328,7 +315,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.distinct()
 				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getiDocNum,
 						I0882Message.MdInterfaceItem::getMdArtVariants));
-		Map<String, List<String>> variantMap = new HashMap<String, List<String>>();
+		Map<String, List<String>> variantMap = new HashMap<>();
 		for (String keys : varMapObject.keySet()) {
 			List<String> varIdList = new ArrayList<>();
 			for (I0882Message.MdArtVariant val:  varMapObject.get(keys)) {
@@ -357,7 +344,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 		return mdInterface.getMdInterfaceItems().stream()
 				.map(I0882Message.MdInterfaceItem::getMdArtVariants)
 				.filter(Objects::nonNull)
-				.map(artVariantList -> getVariantArticles(artVariantList))
+				.map(this::getVariantArticles)
 				.flatMap(List::stream)
 				.distinct()
 				.collect(Collectors.toList());
@@ -370,7 +357,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 				.distinct()
 				.collect(Collectors.toMap(I0882Message.MdInterfaceItem::getiDocNum,
 						I0882Message.MdInterfaceItem::getMdArtVariants));
-		Map<String, List<String>> variantDeleteMap = new HashMap<String, List<String>>();
+		Map<String, List<String>> variantDeleteMap = new HashMap<>();
 		if (!(varMapObject.isEmpty())) {
 			for (String keys : varMapObject.keySet()) {
 				List<String> varIdList = new ArrayList<>();
@@ -396,15 +383,15 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	}
 
 	private List<String> retrieveSingleOrSSarticleIdsFromMongo(List<Product> productList) {
-		return productList.stream().filter(product -> isProductCategorySingleOrSalesSetAndValidToProcess(product))
-				.map(item -> item.getProductId())
+		return productList.stream().filter(this::isProductCategorySingleOrSalesSetAndValidToProcess)
+				.map(Product::getProductId)
 				.distinct()
 				.collect(Collectors.toList());
 	}
 
 	private List<String> retrieveVariantArticleIdsFromMongo(List<Product> productList) {
-		return productList.stream().filter(product -> isProductCategoryVariantAndValidToProcess(product))
-				.map(item -> item.getProductId())
+		return productList.stream().filter(this::isProductCategoryVariantAndValidToProcess)
+				.map(Product::getProductId)
 				.distinct()
 				.collect(Collectors.toList());
 	}
@@ -522,8 +509,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	private List<String> reconForFirstliveActiveProducts(final Instant startTime, final Instant endTime) {
 		List<String> productFirstliveEventQueryResultActiveProducts = productFirstliveValidEventKSqlRepository.getFirstliveFullDocEventsActiveProducts(startTime.toEpochMilli(), endTime.toEpochMilli());
 		List<ProductFirstlive> productFirstliveActiveProductsFromMongo =  productFirstliveRepository.findByStatusAndLastUpdatedSourceBetween("05", startTime, endTime);
-		List<String> listOfProductFirstliveActiveProductsFromMongo = new ArrayList<>();
-		listOfProductFirstliveActiveProductsFromMongo = productFirstliveActiveProductsFromMongo.stream().map(ProductFirstlive::getProductId).distinct().collect(Collectors.toList());
+		List<String> listOfProductFirstliveActiveProductsFromMongo = productFirstliveActiveProductsFromMongo.stream().map(ProductFirstlive::getProductId).distinct().collect(Collectors.toList());
 		listOfProductFirstliveActiveProductsFromMongo.removeAll(productFirstliveEventQueryResultActiveProducts);
 		if (!listOfProductFirstliveActiveProductsFromMongo.isEmpty()) {
 			logger.info("Missing Active products in firstlive events: {}", listOfProductFirstliveActiveProductsFromMongo);
@@ -534,8 +520,7 @@ public class ProductDataIntegrityProcessor implements DataIntegrityProcessor {
 	private List<String> reconForFirstliveDeletedProducts(final Instant startTime, final Instant endTime) {
 		List<String> productFirstliveEventQueryResultDeletedProducts = productFirstliveValidEventKSqlRepository.getFirstliveFullDocEventsDeletedProducts(startTime.toEpochMilli(), endTime.toEpochMilli());
 		List<DeletedFirstliveProduct> productFirstliveDeletedProductsFromMongo =  deletedProductFirstliveRepository.findByLastUpdatedBetween(startTime, endTime);
-		List<String> listOfProductFirstlivedDeletedProductsFromMongo = new ArrayList<>();
-		listOfProductFirstlivedDeletedProductsFromMongo = productFirstliveDeletedProductsFromMongo.stream().map(DeletedFirstliveProduct::getProductId).distinct().collect(Collectors.toList());
+		List<String> listOfProductFirstlivedDeletedProductsFromMongo =  productFirstliveDeletedProductsFromMongo.stream().map(DeletedFirstliveProduct::getProductId).distinct().collect(Collectors.toList());
 		listOfProductFirstlivedDeletedProductsFromMongo.removeAll(productFirstliveEventQueryResultDeletedProducts);
 		if (!listOfProductFirstlivedDeletedProductsFromMongo.isEmpty()) {
 			logger.info("Missing Deleted products in firstlive events: {}", listOfProductFirstlivedDeletedProductsFromMongo);

@@ -19,7 +19,6 @@ import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.time.Instant;
@@ -31,7 +30,6 @@ import java.time.Instant;
 @ActiveProfiles("dev")
 @ComponentScan(basePackages = "com.marksandspencer.extractor.processor.ProductDataIntegrityProcessor")
 @EmbeddedKafka
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class ProductDataIntegrityProcessorTest {
 
 	public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("20180601000000", "yyyyMMddHHmmss");

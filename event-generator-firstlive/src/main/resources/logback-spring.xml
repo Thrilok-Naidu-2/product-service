@@ -10,7 +10,7 @@
                 <levelValue>[ignore]</levelValue>
                 <thread>[ignore]</thread>
             </fieldNames>
-            <customFields>{"app": "product-service-eventgenerator-firstlive-aop"}</customFields>
+            <customFields>{"app": "product-service-event-generator-firstlive"}</customFields>
         </encoder>
     </appender>
 

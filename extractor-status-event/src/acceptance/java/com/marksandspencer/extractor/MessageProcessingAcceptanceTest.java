@@ -16,8 +16,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import javax.annotation.Resource;
@@ -34,8 +32,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
-@ActiveProfiles("acceptanceTest")
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_STATUS_EVENT = "sample-status-event.json";
@@ -48,7 +44,7 @@ public class MessageProcessingAcceptanceTest {
     @Value("${kafka.topic}")
     private String topic;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:600000}")
     private int kafkaTimeout;
 
     @Resource
@@ -70,10 +66,8 @@ public class MessageProcessingAcceptanceTest {
 
     @BeforeAll
     public static void doFirst() {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     @AfterEach
@@ -155,6 +149,6 @@ public class MessageProcessingAcceptanceTest {
 
     private Set<String> getUniqueEventIdsFromMessages() {
         final List<StatusEventEntity> results = statusEventRepository.findAll();
-        return results.stream().map(result -> result.getEventId()).collect(Collectors.toSet());
+        return results.stream().map(StatusEventEntity::getEventId).collect(Collectors.toSet());
     }
 }

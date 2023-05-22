@@ -1,11 +1,4 @@
-product:
-  apiKey: DummyKey
-  endpoint: http://localhost
 spring:
-  security:
-    user:
-      name: mfs
-      roles: USER
   kafka:
     bootstrap-servers: localhost:9092
     producer:
@@ -36,8 +29,7 @@ spring:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
+      uri: mongodb://localhost:27017/regDB?connectTimeoutMS=1740000
       maxConnectionIdleTimeInMs: 1740000
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -48,10 +40,9 @@ spring:
 logging:
   level:
     root: ERROR
-    com.marksandspencer: info
-    product-service-extractor-send-status-event-aop: off
+    com.marksandspencer: INFO
+    product-service-extractor-send-status-event-aop: OFF
 kafka:
-  timeout: 10000
   topic: gts-es-ds-i0016-pvt
   group: gts-es-ds-product_ext_send_status_evt-consumer-1
   sendEvents: true
@@ -61,9 +52,6 @@ kafka:
 scheduler:
   delay:
     failedStatusEventReprocessor: 3600000
-
-server:
-  port: 1993
 
 management:
   endpoint:
@@ -85,36 +73,10 @@ management:
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
       exposure:
         include: prometheus, health
-
-security:
-  azureConn: false
-
-baseProductUrl: product-service-local.dev.platform.mnscorp.net
----
-spring:
-  config:
-    activate:
-      on-profile: test
-  data:
-    mongodb:
-      host: localhost
-      port: 27077
+baseProductUrl: product-service.dev.platform.mnscorp.net
 
 ---
-spring:
-  config:
-    activate:
-      on-profile: acceptanceTest
-  data:
-    mongodb:
-      host: localhost
-      port: 27017
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 4.0.2
 
----
 spring:
   config:
     activate:
@@ -140,18 +102,12 @@ spring:
       sasl:
         mechanism: PLAIN
 
-security:
-  azureConn: true
-
 kafka:
-  timeout: 10000
   topic: gts-es-ds-i0016-pvt
   group: gts-es-ds-product_ext_send_status_evt-consumer-1
   concurrency: 2
   statusEvent:
     topic: gts-es-ds-product-first_live_status_change_events-pvt
     enabled: true
-
-baseProductUrl: product-service.dev.platform.mnscorp.net
 
 ---

@@ -48,7 +48,7 @@ public class I0016MessageHandler {
         logWithIDocNum(message);
         logger.info("Processing message.");
         final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(message);
-        List<String> articlesToBeDeleted = articles.stream().filter( article -> ParserUtils.articleShouldBeDeletedByStatus(article)).map(article -> article.getArticleNo()).collect(Collectors.toList());
+        List<String> articlesToBeDeleted = articles.stream().filter(ParserUtils::articleShouldBeDeletedByStatus).map(I0016Message.Article::getArticleNo).collect(Collectors.toList());
         List<Product> existingProductsToBeDeleted = productRepository.findAllByProductIdIn(articlesToBeDeleted);
         if (shouldProcessMessage(articles, message)) {
             productUpdateHandler.processMessage(message);

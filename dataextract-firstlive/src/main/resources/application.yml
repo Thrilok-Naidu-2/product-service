@@ -4,7 +4,6 @@ spring:
   data:
     mongodb:
       collectionName: StatusEventEntity_v1
-      maxConnectionIdleTimeInMs: 1740000
       dataExtractStatusCollectionName: DataExtractStatus
   aop:
     # We want output names of classes rather than the name of the proxy class

@@ -12,14 +12,10 @@ import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
-import org.json.JSONException;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import org.skyscreamer.jsonassert.JSONAssert;
-import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,7 +36,6 @@ import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.not;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -73,7 +68,7 @@ public class MessageProcessingAcceptanceTest  {
 	@Value("${kafka.source-event-topic}")
 	private String topic;
 
-	@Value("${kafka.timeout}")
+	@Value("${kafka.timeout:10000}")
 	private int kafkaTimeout;
 
 	@Value("${kafka.dest-event-topic}")
@@ -89,14 +84,6 @@ public class MessageProcessingAcceptanceTest  {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	private final List<RawProductEvent> messages = new ArrayList<>();
-
-
-	@BeforeAll
-	public static void doFirst() {
-		System.setProperty("appender", "logstashConsoleAppender");
-		System.setProperty("elasticSearchUrl", "");
-		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
-	}
 
 	@BeforeEach
 	public void setUp() {
@@ -124,7 +111,7 @@ public class MessageProcessingAcceptanceTest  {
 					break;
 				} else {
 					continue;
-					}
+				}
 			}
 			assertEquals(receivedProductEvent.isEmpty() , false);
 			pollKafkaTopicAndAssertEventData(receivedProductEvent);
@@ -134,6 +121,7 @@ public class MessageProcessingAcceptanceTest  {
 		}
 
 		consumer.close();
+		Thread.sleep(5000);
 	}
 
 	private void putMessageOnKafka(final String topic, final String message) throws Exception {
@@ -146,7 +134,7 @@ public class MessageProcessingAcceptanceTest  {
 		//Assert event is sent when the new message is received
 		assertNotNull(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0), "Product Event not sent");
 		assertNotNull(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).headers());
-		assertEquals(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).headers().lastHeader("assortmentListType").value(), "Foods");
+		assertEquals(new String(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).headers().lastHeader("assortmentListType").value()), "Foods");
 		ProductEvent productEvent = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).value(), ProductEvent.class);
 		assertEventData(productEvent);
 

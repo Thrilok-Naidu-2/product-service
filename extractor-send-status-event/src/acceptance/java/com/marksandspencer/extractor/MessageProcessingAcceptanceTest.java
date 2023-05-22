@@ -13,7 +13,6 @@ import com.marksandspencer.extractor.parser.I0016Parser;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
-import org.apache.kafka.clients.consumer.ConsumerRecord;
 
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
@@ -28,8 +27,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 
@@ -39,8 +36,6 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -50,10 +45,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 
 @SpringBootTest
-@ActiveProfiles("acceptanceTest")
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 @ExtendWith(SpringExtension.class)
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "appender=logstashConsoleAppender", "elasticSearchUrl="})
 public class MessageProcessingAcceptanceTest  {
 
     private static final String FILE_NAME_STATUS_04 = "sample-product-status-04.xml";
@@ -64,7 +57,7 @@ public class MessageProcessingAcceptanceTest  {
     @Value("${kafka.topic}")
     private String topic;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:600000}")
     private int kafkaTimeout;
 
     @Value("${kafka.statusEvent.topic}")
@@ -90,14 +83,12 @@ public class MessageProcessingAcceptanceTest  {
 
     private final List<Product> products = new ArrayList<>();
 
-    private String pathToProduct = "product-service-local.dev.platform.mnscorp.net/api/products/v1/details/id/";
+    private static final String PRODUCT_GET_URL_PREFIX = "product-service.dev.platform.mnscorp.net/api/products/v1/details/id/";
 
     @BeforeAll
     public static void doFirst() {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     @BeforeEach
@@ -218,7 +209,7 @@ public class MessageProcessingAcceptanceTest  {
         assertEquals(ChangeTypeEnums.UPDATE.value(), productStatusEvent.getEventType());
         assertNotNull(productStatusEvent.getEventId());
         assertNotNull(productStatusEvent.getEventTime());
-        assertEquals(pathToProduct + product.getProductId(), productStatusEvent.getEventUrl());
+        assertEquals(PRODUCT_GET_URL_PREFIX + product.getProductId(), productStatusEvent.getEventUrl());
 
         assertEquals(product.getProductId(), productStatusEvent.getEventMessages().get(0).getProductId());
         assertEquals(product.getAssortmentListType().value(), productStatusEvent.getEventMessages().get(0).getAssortmentListType());
