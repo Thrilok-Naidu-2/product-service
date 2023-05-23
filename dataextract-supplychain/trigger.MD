@@ -26,4 +26,3 @@
 * triggering build for non-privileged-user test
 * ESS-1354 Verifying dev deployment
 * triggering build
-* triggering build
