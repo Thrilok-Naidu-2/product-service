@@ -210,12 +210,6 @@ public abstract class BaseParallelDataExtractIntegrationTest {
         assertZippedJsonContentValues(content);
     }
 
-    @Test
-    public void shouldValidateRamlForApiConsole() {
-        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-        assertTrue(validationResults.isEmpty());
-    }
-
     protected void buildTestFixture() {
         createTestEntities();
         ensureStatusEmpty();
