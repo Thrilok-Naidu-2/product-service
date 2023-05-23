@@ -1,13 +1,6 @@
-product:
-  apiKey: DummyKey
-  endpoint: http://localhost
 spring:
   main:
     allow-bean-definition-overriding: true
-  security:
-    user:
-      name: mfs
-      roles: USER
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -44,11 +37,11 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: info
-logging.level.product-service-extractor-status-event-aop: off
+  level:
+    root: ERROR
+    com.marksandspencer: INFO
+    product-service-extractor-status-event-aop: OFF
 kafka:
-  timeout: 10000
   topic: gts-es-ds-product-first_live_status_change_events-pvt
   group: gts-es-ds-product_ext_status_evt-consumer-1
   handler:
@@ -75,27 +68,6 @@ management:
       exposure:
         include: prometheus, health
 
-security:
-  azureConn: false
-
-server:
-  port: 8080
-
----
-spring:
-  config:
-    activate:
-      on-profile: acceptanceTest
-  data:
-    mongodb:
-      host: localhost
-      port: 27077
-  artemis:
-    mode: embedded
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 4.0.2
 ---
 
 spring:
@@ -125,11 +97,7 @@ spring:
       sasl:
         mechanism: PLAIN
 
-security:
-  azureConn: true
-
 kafka:
-  timeout: 10000
   topic: gts-es-ds-product-first_live_status_change_events-pvt
   group: gts-es-ds-product_ext_status_evt-consumer-1
   handler:

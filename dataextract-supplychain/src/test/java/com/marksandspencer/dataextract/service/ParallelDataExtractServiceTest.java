@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.domain.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.ExtractStatus;
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.service.impl.ParallelDataExtractServiceImpl;
+import com.marksandspencer.utils.logging.LoggingUtils;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,8 +13,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.junit.jupiter.MockitoSettings;
-import org.mockito.quality.Strictness;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -29,8 +28,14 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
 public class ParallelDataExtractServiceTest {
+
+	private enum ExtractionStatusCase {
+		NOT_REQUIRED,
+		STARTED,
+		IN_PROGRESS,
+		FAILED
+	}
 
 	@Mock
 	private DataExtractStatusHelper statusHelper;
@@ -52,13 +57,14 @@ public class ParallelDataExtractServiceTest {
 
 	private static final String URL = "api/products/v1/context/dataextract/supplyChainMethod";
 
-	private static final String EXTRACT_TYPE = "SupplyChain";
 
 	private static final String EXTRACT_NAME = "parallelProductSupplyChainList";
 
 	private static final String statusId = "1000";
 
 	private static final Instant START_TIMESTAMP = Instant.now().minus(1, ChronoUnit.DAYS);
+
+	private static final String TRANSACTION_ID = LoggingUtils.retrieveTransactionId(null);
 
 	ProductRequest productRequest;
 
@@ -67,8 +73,7 @@ public class ParallelDataExtractServiceTest {
 	@BeforeEach
 	public void setUp() {
 		productRequest = new ProductRequest();
-		//productRequest.setExtractName(EXTRACT_NAME);
-		dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, START_TIMESTAMP, null, null, START_TIMESTAMP);
+		dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, START_TIMESTAMP, null, null, START_TIMESTAMP, null);
 	}
 
 	@Test
@@ -76,7 +81,7 @@ public class ParallelDataExtractServiceTest {
 
 		givenProductRequest();
 
-		mockCommonBehaviour();
+		mockCommonBehaviour(ExtractionStatusCase.STARTED);
 
 		mockNeedNewExtractTrue();
 
@@ -91,7 +96,7 @@ public class ParallelDataExtractServiceTest {
 
 		givenProductRequest();
 
-		mockCommonBehaviour();
+		mockCommonBehaviour(ExtractionStatusCase.NOT_REQUIRED);
 
 		mockNeedNewExtractFalse();
 
@@ -108,7 +113,7 @@ public class ParallelDataExtractServiceTest {
 
 		givenProductRequest();
 
-		mockCommonBehaviour();
+		mockCommonBehaviour(ExtractionStatusCase.IN_PROGRESS);
 
 		mockNeedNewExtractFalse();
 
@@ -124,7 +129,7 @@ public class ParallelDataExtractServiceTest {
 
 		givenProductRequest();
 
-		mockCommonBehaviour();
+		mockCommonBehaviour(ExtractionStatusCase.FAILED);
 
 		mockNeedNewExtractFalse();
 
@@ -139,12 +144,27 @@ public class ParallelDataExtractServiceTest {
 		productRequest.setUrl(URL);
 	}
 
-	private void mockCommonBehaviour() {
-		when(statusHelper.getDataExtractStatusByRequestUrl(any())).thenReturn(dataExtractStatus);
-		when(statusHelper.setExtractionStatusByUrl(any(), any())).thenReturn(dataExtractStatus);
-		when(statusHelper.setExtractionStatusByUrl(any(), any(), any(), any())).thenReturn(dataExtractStatus);
-		when(statusHelper.setExtractionStatusByUrl(any(), any(), any())).thenReturn(dataExtractStatus);
-		dataExtractStatus.setId(statusId);
+	private void mockCommonBehaviour(ExtractionStatusCase status) {
+		switch (status) {
+			case NOT_REQUIRED:
+			case IN_PROGRESS:
+				when(statusHelper.getDataExtractStatusByRequestUrl(any())).thenReturn(dataExtractStatus);
+				dataExtractStatus.setId(statusId);
+				break;
+			case STARTED:
+				when(statusHelper.getDataExtractStatusByRequestUrl(any())).thenReturn(dataExtractStatus);
+				when(statusHelper.setExtractionStatusByUrl(any(), any(), any())).thenReturn(dataExtractStatus);
+				dataExtractStatus.setId(statusId);
+				break;
+			case FAILED:
+				when(statusHelper.getDataExtractStatusByRequestUrl(any())).thenReturn(dataExtractStatus);
+				when(statusHelper.setExtractionStatusByUrl(any(), any(), any(), any())).thenReturn(dataExtractStatus);
+				dataExtractStatus.setId(statusId);
+				break;
+			default:
+				break;
+
+		}
 	}
 
 	private void mockNeedNewExtractTrue() {
@@ -166,25 +186,25 @@ public class ParallelDataExtractServiceTest {
 	}
 
 	private void thenAssertNewExtractIsStartedAndContainerIsInvoked() {
-		verify(statusHelper, times(1)).setExtractionStatusByUrl(ExtractStatus.STARTED, productRequest.getUrl());
-		verify(kubernetesPodService, times(1)).createKubernetesPod(any(), any());
+		verify(statusHelper, times(1)).setExtractionStatusByUrl(ExtractStatus.STARTED, productRequest.getUrl(), TRANSACTION_ID);
+		verify(kubernetesPodService, times(1)).createKubernetesPod(any(), any(), any(), any());
 	}
 
 	private void thenAssertContainerIsNotInvoked() {
-		verify(statusHelper, never()).setExtractionStatusByUrl(ExtractStatus.STARTED, productRequest.getUrl());
-		verify(kubernetesPodService, never()).createKubernetesPod(any(), any());
+		verify(statusHelper, never()).setExtractionStatusByUrl(ExtractStatus.STARTED, productRequest.getUrl(), TRANSACTION_ID);
+		verify(kubernetesPodService, never()).createKubernetesPod(any(), any(), any(), any());
 		assertEquals(dataExtractStatus.getExtractStatus(), IN_PROGRESS);
 	}
 
 	private void thenAssertExtractIsInProgress() {
-		verify(statusHelper, never()).setExtractionStatusByUrl(ExtractStatus.STARTED, productRequest.getUrl());
-		verify(kubernetesPodService, never()).createKubernetesPod(any(), any());
+		verify(statusHelper, never()).setExtractionStatusByUrl(ExtractStatus.STARTED, productRequest.getUrl(), TRANSACTION_ID);
+		verify(kubernetesPodService, never()).createKubernetesPod(any(), any(), any(), any());
 		assertEquals(dataExtractStatus.getExtractStatus(), IN_PROGRESS);
 	}
 
 	private void thenAssertExtractIsRestarted() {
-		verify(statusHelper, times(1)).setExtractionStatusByUrl(ExtractStatus.STARTED, productRequest.getUrl(), dataExtractStatus);
-		verify(kubernetesPodService, times(1)).createKubernetesPod(any(), any());
+		verify(statusHelper, times(1)).setExtractionStatusByUrl(ExtractStatus.STARTED, productRequest.getUrl(), dataExtractStatus, TRANSACTION_ID);
+		verify(kubernetesPodService, times(1)).createKubernetesPod(any(), any(), any(), any());
 		assertEquals(dataExtractStatus.getExtractStatus(), RESTARTED);
 	}
 

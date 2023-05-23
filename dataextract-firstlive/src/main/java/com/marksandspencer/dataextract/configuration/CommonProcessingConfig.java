@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract.configuration;
 
 import javax.validation.constraints.NotNull;
 
-public abstract class CommonProcessingConfig implements ProcessingConfig {
+public abstract class 																																														CommonProcessingConfig implements ProcessingConfig {
 
 	@NotNull
 	private ProcessingType type;

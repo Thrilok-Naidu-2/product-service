@@ -2,7 +2,6 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
-import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
@@ -16,6 +15,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
+import static com.marksandspencer.utils.logging.LoggingConstants.SELECTED_MDC_KEYS_FOR_THREADS;
+
 
 public class DataExtractHelper {
 
@@ -27,8 +28,6 @@ public class DataExtractHelper {
 
 	private BlobManagerHelper blobManagerHelper;
 
-	private EventHubConfig eventHubConfig;
-
 	private KafkaConfig kafkaConfig;
 
 	private String rootLogLevel;
@@ -37,13 +36,13 @@ public class DataExtractHelper {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
+
+	public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
 							 final BlobManagerHelper blobManagerHelper, KafkaConfig kafkaConfig, String rootLogLevel, String mnsLogLevel) {
 		this.statusHelper = statusHelper ;
 		this.blobAccountConfig = blobAccountConfig;
 		this.databaseConfig = databaseConfig;
 		this.blobManagerHelper = blobManagerHelper;
-		this.eventHubConfig = eventHubConfig;
 		this.kafkaConfig = kafkaConfig;
 		this.rootLogLevel = rootLogLevel;
 		this.mnsLogLevel = mnsLogLevel;
@@ -54,10 +53,10 @@ public class DataExtractHelper {
 	 * @param statusId MongoId of product dataextractstatus.
 	 * @return EnvironmentVariables
 	 */
-	public DynamicPodAppProperties populateDataExtractVariables(final ProductRequest productRequest, final String statusId) {
-		final DynamicPodAppProperties dxVariables = new DynamicPodAppProperties();
-		dxVariables.setEnvironmentVariables(populateDataExtractEnvironmentVariables(productRequest, statusId));
-		return dxVariables;
+	public DynamicPodAppProperties populateDataExtractVariables(final ProductRequest productRequest, final String statusId, String transactionIdKey, String transactionId) {
+		final DynamicPodAppProperties dynamicPodAppProperties = new DynamicPodAppProperties();
+		dynamicPodAppProperties.setEnvironmentVariables(populateDataExtractEnvironmentVariables(productRequest, statusId, transactionIdKey, transactionId));
+		return dynamicPodAppProperties;
 	}
 
 	/** Populates a map of Kube Container Instance environment variable.
@@ -65,7 +64,7 @@ public class DataExtractHelper {
 	 * @param statusId MongoId of product  dataextractstatus.
 	 * @return Map of  Enviroment variable.
 	 */
-	public Map<String, String> populateDataExtractEnvironmentVariables(final ProductRequest productRequest , final String statusId) {
+	public Map<String, String> populateDataExtractEnvironmentVariables(final ProductRequest productRequest, final String statusId, final String transactionIdKey, final String transactionId) {
 		final Map<String, String> environmentVariable = new HashMap<>();
 		final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productRequest.getExtractName(), productRequest.getUrl());
 		environmentVariable.put("username", databaseConfig.getUsername());
@@ -97,18 +96,17 @@ public class DataExtractHelper {
 
         environmentVariable.put("blobUrl", blobManagerHelper.getSharedAccessBlobUrl(dataExtractStatus));
         environmentVariable.put("zippedBlobUrl", blobManagerHelper.getZippedSharedAccessBlobUrl(dataExtractStatus));
-        environmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
-        environmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
-        environmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
-        environmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
-        environmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
 
+		environmentVariable.put("loggingAppName", "product-dex-function");
 		environmentVariable.put("statusId", statusId);
-		environmentVariable.put("transactionId", populateTransactionId(dataExtractStatus));
+
+		environmentVariable.put(SELECTED_MDC_KEYS_FOR_THREADS, transactionIdKey);
+		environmentVariable.put(transactionIdKey, transactionId);
+
 		environmentVariable.put("query", productRequest.getDbQuery());
 		environmentVariable.put("allowDiskUse", productRequest.getAllowDiskUse());
 
-		environmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServer());
+		environmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServers());
 		environmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
 		environmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
 		environmentVariable.put("concurrency", kafkaConfig.getConcurrency());

@@ -34,7 +34,7 @@ public class DataExtractUtils {
 	}
 
 	public <T> String createJsonFile(List<T> items) throws IOException {
-		notNull(items);
+		notNull(items, "items must not be null");
 
 		ObjectMapper mapper = new ObjectMapper();
 
@@ -58,7 +58,7 @@ public class DataExtractUtils {
 	}
 
 	public String mergeJsonArrayChunkFiles(List<String> chunkFilePaths) throws IOException {
-		notNull(chunkFilePaths);
+		notNull(chunkFilePaths, "chunkFilePaths must not be null");
 
 		File fullExtractFile = File.createTempFile("products_all_", ".json");
 

@@ -7,12 +7,13 @@ import com.marksandspencer.product.domain.StoreDisplaySales;
 import com.marksandspencer.product.enums.BomUnitQuantityEnum;
 import com.marksandspencer.product.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
+import org.springframework.beans.factory.InitializingBean;
 import org.springframework.stereotype.Component;
 
 import static com.marksandspencer.utils.enumconverters.EnumMapping.putEnumValues;
 
 @Component
-public class ProductEnumMapping implements EnumMapping {
+public class ProductEnumMapping implements EnumMapping, InitializingBean {
 
 
 	public void initializeEnumValues() {
@@ -56,4 +57,8 @@ public class ProductEnumMapping implements EnumMapping {
 
 	}
 
+	@Override
+	public void afterPropertiesSet() throws Exception {
+		initializeEnumValues();
+	}
 }

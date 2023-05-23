@@ -66,10 +66,8 @@ public class ProductBulkUpdateCountTest {
 
     @BeforeAll
     public static void setUpBeforeClass() {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     @AfterEach

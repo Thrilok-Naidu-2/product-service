@@ -57,6 +57,7 @@
                             <CRETIM>070301</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060029668</ARTICLE>
+                            <BSTAT>03</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934288</IDOC_NO>
@@ -64,6 +65,7 @@
                             <CRETIM>070301</CRETIM>
                             <ARTL_CAT>00-Single article</ARTL_CAT>
                             <ARTICLE>000000000020085678</ARTICLE>
+                            <BSTAT>04</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934290</IDOC_NO>
@@ -71,6 +73,7 @@
                             <CRETIM>070301</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060020933</ARTICLE>
+                            <BSTAT>05</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934291</IDOC_NO>
@@ -78,6 +81,7 @@
                             <CRETIM>070301</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019397</ARTICLE>
+                            <BSTAT>06</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934287</IDOC_NO>
@@ -85,6 +89,7 @@
                             <CRETIM>070300</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060020028</ARTICLE>
+                            <BSTAT>07</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934286</IDOC_NO>
@@ -92,6 +97,7 @@
                             <CRETIM>070300</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019396</ARTICLE>
+                            <BSTAT>03</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934285</IDOC_NO>
@@ -99,6 +105,7 @@
                             <CRETIM>070259</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019395</ARTICLE>
+                            <BSTAT>04</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934284</IDOC_NO>
@@ -106,6 +113,7 @@
                             <CRETIM>070259</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019646</ARTICLE>
+                            <BSTAT>05</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934283</IDOC_NO>
@@ -115,30 +123,39 @@
                             <ARTICLE>000000000020041885</ARTICLE>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020041885001</VARIANT>
+                                <VAR_BSTAT>03</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020041885002</VARIANT>
+                                <VAR_BSTAT>03</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020041885003</VARIANT>
+                                <VAR_BSTAT>03</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020041885004</VARIANT>
+                                <VAR_BSTAT>03</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020041885005</VARIANT>
+                                <VAR_BSTAT>03</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020041885006</VARIANT>
+                                <VAR_BSTAT>03</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020041885007</VARIANT>
+                                <VAR_BSTAT>03</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020041885008</VARIANT>
+                                <VAR_BSTAT>03</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020041885009</VARIANT>
+                                <VAR_BSTAT>03</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
@@ -147,6 +164,7 @@
                             <CRETIM>070301</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000021106191</ARTICLE>
+                            <BSTAT>06</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934293</IDOC_NO>
@@ -154,6 +172,7 @@
                             <CRETIM>070302</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000021105975</ARTICLE>
+                            <BSTAT>07</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934294</IDOC_NO>
@@ -161,6 +180,7 @@
                             <CRETIM>070302</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019401</ARTICLE>
+                            <BSTAT>03</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934295</IDOC_NO>
@@ -168,6 +188,7 @@
                             <CRETIM>070303</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060023640</ARTICLE>
+                            <BSTAT>04</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934296</IDOC_NO>
@@ -175,6 +196,7 @@
                             <CRETIM>070303</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019402</ARTICLE>
+                            <BSTAT>05</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934297</IDOC_NO>
@@ -182,6 +204,7 @@
                             <CRETIM>070304</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060032255</ARTICLE>
+                            <BSTAT>06</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934298</IDOC_NO>
@@ -189,6 +212,7 @@
                             <CRETIM>070304</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060020046</ARTICLE>
+                            <BSTAT>07</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934299</IDOC_NO>
@@ -196,6 +220,7 @@
                             <CRETIM>070304</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060031699</ARTICLE>
+                            <BSTAT>03</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934300</IDOC_NO>
@@ -203,6 +228,7 @@
                             <CRETIM>070304</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060023917</ARTICLE>
+                            <BSTAT>04</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934282</IDOC_NO>
@@ -210,6 +236,7 @@
                             <CRETIM>070258</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000021126754</ARTICLE>
+                            <BSTAT>05</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934281</IDOC_NO>
@@ -217,6 +244,7 @@
                             <CRETIM>070258</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000021106047</ARTICLE>
+                            <BSTAT>06</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934280</IDOC_NO>
@@ -224,6 +252,7 @@
                             <CRETIM>070258</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000021106312</ARTICLE>
+                            <BSTAT>07</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934279</IDOC_NO>
@@ -231,6 +260,7 @@
                             <CRETIM>070258</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019394</ARTICLE>
+                            <BSTAT>03</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934278</IDOC_NO>
@@ -238,6 +268,7 @@
                             <CRETIM>070257</CRETIM>
                             <ARTL_CAT>00-Single article</ARTL_CAT>
                             <ARTICLE>000000000060000171</ARTICLE>
+                            <BSTAT>04</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934277</IDOC_NO>
@@ -245,6 +276,7 @@
                             <CRETIM>070257</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019392</ARTICLE>
+                            <BSTAT>05</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934276</IDOC_NO>
@@ -252,6 +284,7 @@
                             <CRETIM>070256</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019390</ARTICLE>
+                            <BSTAT>06</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934275</IDOC_NO>
@@ -259,6 +292,7 @@
                             <CRETIM>070255</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019389</ARTICLE>
+                            <BSTAT>07</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934274</IDOC_NO>
@@ -268,18 +302,23 @@
                             <ARTICLE>000000000020031060</ARTICLE>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020031060001</VARIANT>
+                                <VAR_BSTAT>04</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020031060002</VARIANT>
+                                <VAR_BSTAT>04</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020031060003</VARIANT>
+                                <VAR_BSTAT>04</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020031060004</VARIANT>
+                                <VAR_BSTAT>04</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020031060005</VARIANT>
+                                <VAR_BSTAT>04</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
@@ -288,6 +327,7 @@
                             <CRETIM>070254</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000021105972</ARTICLE>
+                            <BSTAT>03</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934272</IDOC_NO>
@@ -295,6 +335,7 @@
                             <CRETIM>070253</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000021106171</ARTICLE>
+                            <BSTAT>04</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934271</IDOC_NO>
@@ -302,6 +343,7 @@
                             <CRETIM>070251</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019388</ARTICLE>
+                            <BSTAT>05</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934270</IDOC_NO>
@@ -311,9 +353,11 @@
                             <ARTICLE>000000000020024520</ARTICLE>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020024520001</VARIANT>
+                                <VAR_BSTAT>05</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                             <Z1MD_ART_VARKEY SEGMENT="1">
                                 <VARIANT>000000020024520002</VARIANT>
+                                <VAR_BSTAT>05</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
@@ -322,6 +366,7 @@
                             <CRETIM>070250</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000021106044</ARTICLE>
+                            <BSTAT>03</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934268</IDOC_NO>
@@ -329,6 +374,7 @@
                             <CRETIM>070250</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000021106303</ARTICLE>
+                            <BSTAT>04</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934267</IDOC_NO>
@@ -336,6 +382,7 @@
                             <CRETIM>070250</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019386</ARTICLE>
+                            <BSTAT>05</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934266</IDOC_NO>
@@ -343,6 +390,7 @@
                             <CRETIM>070249</CRETIM>
                             <ARTL_CAT>00-Single article</ARTL_CAT>
                             <ARTICLE>000000000022510812</ARTICLE>
+                            <BSTAT>06</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934265</IDOC_NO>
@@ -350,6 +398,7 @@
                             <CRETIM>070249</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019385</ARTICLE>
+                            <BSTAT>07</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934301</IDOC_NO>
@@ -357,6 +406,7 @@
                             <CRETIM>070305</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060019411</ARTICLE>
+                            <BSTAT>03</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001260934337</IDOC_NO>
@@ -364,6 +414,7 @@
                             <CRETIM>070315</CRETIM>
                             <ARTL_CAT>10-Sales set</ARTL_CAT>
                             <ARTICLE>000000000060032326</ARTICLE>
+                            <BSTAT>04</BSTAT>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_ARTICLE_STATS SEGMENT="1">
                             <GENERIC_ART_CNT>2558</GENERIC_ART_CNT>

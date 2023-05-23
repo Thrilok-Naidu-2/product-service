@@ -1,33 +1,33 @@
-product:
-  apiKey: DummyKey
-  endpoint: http://localhost
-
 spring:
   main:
     allow-bean-definition-overriding: true
-  security:
-    user:
-      name: mfs
-      roles: USER
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
       collectionName: Product
       productDeletedCollectionName: ProductDeleted
       kafkaEventHistoryCollectionName: KafkaEventHistory
-      maxConnectionIdleTimeInMs: 1740000
       auto-index-creation: true
   kafka:
-    properties:
-      security:
-        protocol: SASL_SSL
-      sasl:
-        mechanism: PLAIN
-        jaas:
-          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      properties:
+        max.request.size: 25000000
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        enable.auto.commit: false
+        heartbeat.interval.ms: 10000
+        max.poll.records: 10
+        session.timeout.ms: 30000
+    listener:
+      concurrency: 2
+      ack-mode: MANUAL_IMMEDIATE
 
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -39,23 +39,19 @@ logging:
     level:
       root: ERROR
       com.marksandspencer: INFO
-      product-service-extractor-aop: off
-
-spring.autoconfigure.exclude: org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+      product-service-extractor-aop: OFF
 
 kafka:
-  bootstrap-server: localhost:9092
-  timeout: 10000
   i0016:
     topic: gts-es-ds-i0016-pvt
     group: gts-es-ds-product_ext_i0016-consumer-1
-  concurrency: 2
-  acks: all
-  maxrequest-size: "25000000"
+    listener-properties: auto.offset.reset=earliest
   referenceDataDeltaEvent:
     topic: gts-es-ds-product_ref_data-delta_events-pvt
     enabled: true
     group: gts-es-ds-product_ext_ref_data-consumer-1
+    listener-properties: auto.offset.reset=latest
+
 scheduler:
   delay:
     failedReferenceDataDeltaEventReprocessor: 3600000
@@ -68,14 +64,17 @@ kafkaeventhub:
       topic: gts-es-ds-product-status_change_events
       bomsEventTopic: gts-es-ds-product-bom_change_events
       changeEventTopic: gts-es-ds-product-change_events
-  kafka:
-    topic: eventhub
   scheduler:
     delay: 60000
   sendEvents: true
   statusChangeUpdateEvents: true
   bomsChangeEvents: true
   productChangeEvents: true
+
+  #Properties for thirdparty lib. Not for app. start#
+  kafka.topic: eventhub
+  #Properties for thirdparty lib. Not for app. end#
+
   # comma separated attribute names of Product (JSON) domain object
   # (ie fields of com.marksandspencer.extractor.domain.persistence.Product)
   # for which events has to be emitted upon value change
@@ -96,8 +95,6 @@ mq:
 parser:
   I0016:
     itemIdHierarchyLevel: "08"
-server:
-  port: 8080
 
 referenceDataDelta:
   maxChangePercentage:
@@ -127,21 +124,16 @@ management:
       exposure:
         include: prometheus, health
 
-security:
-  azureConn: false
-
 schemaRef:
   bomsSchema: https://github.com/DigitalInnovation/product-service/blob/master/resources/contract/raml/targets/Target_Product_BOM.json
   productSchema: https://github.com/DigitalInnovation/product-service/blob/master/resources/contract/raml/targets/Target_Basic_Product.json
+
 ---
+
 spring:
   config:
     activate:
       on-profile: test
-  data:
-    mongodb:
-      host: localhost
-      port: 27077
   artemis:
     mode: embedded
   mongodb:
@@ -154,20 +146,23 @@ kafka:
     enabled: false
 
 ---
+
 spring:
   config:
     activate:
       on-profile: acceptanceTest
-  data:
-    mongodb:
-      host: localhost
-      port: 27017
   artemis:
     mode: embedded
   mongodb:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
       version: 4.0.2
+  kafka:
+    consumer:
+      properties:
+        session.timeout.ms: 120000
+    listener:
+      concurrency: 1
 kafka:
   referenceDataDeltaEvent:
     topic: gts-es-ds-product_ref_data-delta_events-pvt
@@ -194,32 +189,25 @@ kafkaeventhub:
   statusChangeUpdateEvents: true
   bomsChangeEvents: true
   productChangeEvents: true
+
 ---
+
 spring:
   config:
     activate:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      port: 27017
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
       collectionName: Product_conf_test
       productDeletedCollectionName: ProductDeleted_conf_test
-      replicaset: dev-es-azure-eun-0001-shard-0
 
-security:
-  azureConn: true
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
 
 kafka:
-  bootstrap-server: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
-  timeout: 10000
   i0016:
     topic: gts-es-ds-i0016-pvt
     group: gts-es-ds-product_ext_i0016-consumer-1
-  concurrency: 2
   referenceDataDeltaEvent:
     topic: gts-es-ds-product_ref_data-delta_events-pvt
     enabled: true
@@ -234,8 +222,7 @@ mq:
   queue: MS_AZ.SAP_REF_DATA_I022.ERQ
 
 kafkaeventhub:
-  kafka:
-    topic: eventhub_dev
   scheduler:
     delay: 3600000
+
 ---

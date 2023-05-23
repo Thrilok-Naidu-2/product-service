@@ -16,6 +16,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
@@ -86,7 +87,7 @@ public class DeliveryDataExtractControllerTest {
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
         mockMvc
-                .perform(get(DELIVERY_DATAEXTRACT_PATH))
+                .perform(get(DELIVERY_DATAEXTRACT_PATH).accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().is(ANY_STATUS_CODE.value()))
                 .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
@@ -109,7 +110,7 @@ public class DeliveryDataExtractControllerTest {
         when(responseBuilder.createErrorResponse(throwable)).thenReturn(ERROR_RESPONSE);
 
         mockMvc
-                .perform(get(DELIVERY_DATAEXTRACT_PATH))
+                .perform(get(DELIVERY_DATAEXTRACT_PATH).accept(MediaType.APPLICATION_JSON_VALUE))
                 .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
                 .andExpect(content().json(asJson(ERROR_RESPONSE)));
     }

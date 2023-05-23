@@ -1,7 +1,6 @@
 package com.marksandspencer.product;
 
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
-import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
 import com.marksandspencer.product.service.SupplyChainService;
@@ -15,19 +14,18 @@ import io.restassured.response.Response;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.http.HttpStatus;
 import org.hamcrest.core.StringContains;
-import org.json.JSONException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -63,16 +61,9 @@ public class AcceptanceTest {
 	@LocalServerPort
 	private int port;
 
-	@Autowired
-	private ProductConfig productConfig;
+	private final String baseUrl = "http://localhost:";
 
-	private String baseUrl = "http://localhost:";
-
-	private String productServiceUri = "/api/products/v1/";
-
-	private String getDeliveryDataPath = "context/supplychain/id/";
-
-	private String getDeliveryDataListPath = "context/supplychain/ids";
+	private final String productServiceUri = "/api/products/v1/";
 
 	@MockBean(name = "productService")
 	private ProductService mockProductService;
@@ -84,13 +75,9 @@ public class AcceptanceTest {
 
 	private final String productId2 = "5678";
 
-	private final String bomId = "000000000020001245";
-
 	private final List<String> productIds =  Arrays.asList(productId, productId2);
 
 	private final String getProductPath = "id/";
-
-	private final String getProductDetailsPath = "details/";
 
 	private final String getProductBomPath = "bom/";
 
@@ -99,8 +86,6 @@ public class AcceptanceTest {
 	private final String message = "message";
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
-
-	private static final String errorMessage = "test error message that should be output in response body";
 
 	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
 
@@ -123,13 +108,13 @@ public class AcceptanceTest {
 	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
 	@BeforeAll
-	public static void setUpEnvVars() throws Exception {
+	public static void setUpEnvVars() {
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
 	}
 
 	@Test
 	public void shouldGetDeliveryData() {
-		final String path = baseUrl + port + productServiceUri + getDeliveryDataPath + productId;
+		final String path = baseUrl + port + productServiceUri + "context/supplychain/id/" + productId;
 		when(mockSupplyChainService.getDeliveryDataByProductId(productId)).thenReturn(ProductFactory.getProductWithDeliveryData());
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
@@ -138,7 +123,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetDeliveryDataList() {
-	    final String path = baseUrl + port + productServiceUri + getDeliveryDataListPath;
+	    final String path = baseUrl + port + productServiceUri + "context/supplychain/ids";
 	    when(mockSupplyChainService.getDeliveryDataListByProductIds(productIds))
                 .thenReturn(ProductFactory.getProductWithDeliveryDataList().getDeliveryDataList());
 	    given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\""
@@ -173,7 +158,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetProductsByBomId() {
-		final String path = baseUrl + port + productServiceUri + getProductDetailsPath + getProductBomPath + bomId;
+		final String path = baseUrl + port + productServiceUri + "details/" + getProductBomPath + "000000000020001245";
 		when(mockProductService.getProductsByBomId(any(Pageable.class), any(String.class))).thenReturn(ProductFactory.getProductList());
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK)
@@ -214,6 +199,7 @@ public class AcceptanceTest {
 		when(mockProductService.getProductByProductId(productId)).thenThrow(new AsyncRequestTimeoutException());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
 				.body(message, not( containsString(hiddenErrorMessage)))
 				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));
@@ -228,12 +214,12 @@ public class AcceptanceTest {
 	@Test
 	public void shouldValidateRamlForApiConsole() {
 		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-		validationResults.forEach(validationResult -> System.out.println(validationResult));
+		validationResults.forEach(System.out::println);
 		assertTrue(validationResults.isEmpty());
 	}
 
 	@Test
-	public void shouldReturnTransactionIdAddedToHeaderInResponseHeader() throws JSONException {
+	public void shouldReturnTransactionIdAddedToHeaderInResponseHeader() {
 
 		String uuid = getRandomUuid();
 		Response actualListingResponse = given()
@@ -247,7 +233,7 @@ public class AcceptanceTest {
 	}
 
 	@Test
-	public void shouldReturnTransactionIdInResponseHeader() throws JSONException {
+	public void shouldReturnTransactionIdInResponseHeader() {
 
 		Response listingResponse = given()
 				.contentType(ContentType.JSON)
@@ -263,7 +249,7 @@ public class AcceptanceTest {
 	}
 
 	private String getProductListingPath() {
-		return productConfig.getEndpoint() + ":" + port + PATH + PRODUCTS_LISTING_PATH;
+		return baseUrl + port + PATH + PRODUCTS_LISTING_PATH;
 	}
 
 	@Test
@@ -271,6 +257,7 @@ public class AcceptanceTest {
 		final String path = baseUrl + port + productServiceUri + getProductByProductId ;
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body(BODY_POST_MALFORMED_PRODUCTID_JSON)
+				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
 				.body(message, StringContains.containsString(errorMessageForMalformedJson))
 				.and().body(message, StringContains.containsString("Error Reference:"));

@@ -78,7 +78,7 @@ public class ProductController {
 	 * @return {@link ProductList}
 	 */
 	@Operation(summary = "This will return a list of all the products with some key attributes and the hypermedia for paging.")
-	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
+	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET)
 	@ApiImplicitParams({
             @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
                     value = "Results page you want to retrieve (0..N)"),
@@ -102,19 +102,19 @@ public class ProductController {
 	 * @return {@link Product}
 	 */
 	@Operation(summary = "Returns the Basic Product details")
-	@RequestMapping(value = "/v1/id/{productId}", method = RequestMethod.GET, produces = "application/json")
+	@RequestMapping(value = "/v1/id/{productId}", method = RequestMethod.GET)
 	public ResponseEntity<Product> getProductByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(productService.getProductByProductId(productId), HttpStatus.OK);
 	}
 
 	@Operation(summary = "Returns the bom details of the Product")
-	@RequestMapping(value = "/v1/bom/id/{productId}", method = RequestMethod.GET, produces = "application/json")
+	@RequestMapping(value = "/v1/bom/id/{productId}", method = RequestMethod.GET)
 	public ResponseEntity<ProductWithBom> getBillOfMaterialByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(productService.getBomByProductId(productId), HttpStatus.OK);
 	}
 
 	@Operation(summary = "Returns the list of products holding same bill of materials.")
-	@RequestMapping(value = "/v1/details/bom/{bomId}", method = RequestMethod.GET, produces = "application/json")
+	@RequestMapping(value = "/v1/details/bom/{bomId}", method = RequestMethod.GET)
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
@@ -134,7 +134,7 @@ public class ProductController {
 	 * @return {@link ProductList}
 	 */
 	@Operation(summary = "This will return a with-paging listing of all the products that contain a match from the regex")
-	@RequestMapping(value = "/v1/search", method = RequestMethod.GET, produces = "application/json")
+	@RequestMapping(value = "/v1/search", method = RequestMethod.GET)
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
@@ -165,7 +165,7 @@ public class ProductController {
 	}
 
 	@Operation(summary = "List of Product ids for the passed hierarchy level 8 values Grouped by provided attribute and optionally filtered by stroke number")
-	@RequestMapping(value = "/v1/grouping/items", params = "grouping", method = RequestMethod.POST, produces = "application/json")
+	@RequestMapping(value = "/v1/grouping/items", params = "grouping", method = RequestMethod.POST)
 	public ResponseEntity<GroupList> getGroupsByGroupingWithHierarchyLevel8WithOptionalStrokeFilter(
 			@RequestParam(value = "grouping") final String grouping, @RequestParam(required = false, value = "stroke", defaultValue = "") final String strokeNumber, @Valid @RequestBody final HierarchyLevel8Values hierarchyLevel8Values) {
 		final GroupList groups = productService.getGroupsByGroupingWithAttributeWithOptionalFilter(grouping, "", "hierarchyLevel8", hierarchyLevel8Values.getHierarchyLevel8(), STROKE_NUMBER, strokeNumber, "", "");
@@ -173,7 +173,7 @@ public class ProductController {
 	}
 
 	@Operation(summary = "TACTICAL DO NOT Re-use, as should be refactored to use /listings Product ids based on the passed hierarchy level 8 value Optionally filtered by stroke number and/or replenishment method")
-	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
+	@RequestMapping(value = "/v1/listing/items", method = RequestMethod.POST , consumes = {"application/json"})
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
@@ -191,7 +191,7 @@ public class ProductController {
 	}
 
 	@Operation(summary = "List of product IDs for the passed stroke numbers Grouped by provided attribute and optionally filtered by colour code")
-	@RequestMapping(value = "/v1/grouping/strokes", params = "grouping", method = RequestMethod.POST, produces = "application/json")
+	@RequestMapping(value = "/v1/grouping/strokes", params = "grouping", method = RequestMethod.POST)
 	@ApiOperation(value = "/v1/grouping/strokes", nickname = "POST_strokes_grouping")
 	public ResponseEntity<GroupList> getGroupsByGroupingWithStrokeNumberWithOptionalColourCodeFilter(
 			@RequestParam(value = "grouping") final String grouping, @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @Valid @RequestBody final StrokeNumbers strokeNumbers) {
@@ -200,7 +200,7 @@ public class ProductController {
 	}
 
 	@Operation(summary = "TACTICAL DO NOT Re-use, as should be refactored to use /listings Product ids for the passed stroke numbers Optionally filtered by colour code and/or replenishment method")
-	@RequestMapping(value = "/v1/listing/strokes", method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
+	@RequestMapping(value = "/v1/listing/strokes", method = RequestMethod.POST , consumes = {"application/json"})
 	@ApiOperation(value = "/v1/listing/strokes", nickname = "POST_strokes_listing")
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
@@ -233,7 +233,7 @@ public class ProductController {
 	}
 
 	@Operation(summary = "NEEDS REFACTORING - Should be /ids post, and no query parameters Post a list of product Ids and get a list of products back with optional filters.")
-	@RequestMapping(value = {"/v1/ids"}, method = RequestMethod.POST , consumes = {"application/json"}, produces = {"application/json"})
+	@RequestMapping(value = {"/v1/ids"}, method = RequestMethod.POST , consumes = {"application/json"})
 	public ResponseEntity<ProductsList> getProductId(@Valid @RequestBody final ProductIds productIds, @RequestParam(required = false, value = "stroke", defaultValue = "") final String stroke,
 													 @RequestParam(required = false, value = "colourCode", defaultValue = "") final String colourCode, @RequestParam(required = false, value = "replenishmentMethod", defaultValue = "") final String replenishmentMethod) {
 		return getProductsListResponseEntity(productIds, stroke, colourCode, replenishmentMethod);

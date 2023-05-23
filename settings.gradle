@@ -28,22 +28,18 @@ pluginManagement {
     }
 }
 
-// All gradle modules
-include 'extractor'
-include 'extractor-data-integrity'
-include 'webservice'
-include 'dataextract'
-include 'dataextract-supplychain'
-include 'stackTest'
-include 'webservice-meta'
-include 'extractor-status-event'
-include 'extractor-send-status-event'
-include 'dataextract-firstlive'
-include 'webservice-firstlive'
-include 'event-generator-all'
-include 'event-generator-firstlive'
 
+include "dataextract"
+include "dataextract-firstlive"
+include "dataextract-supplychain"
+include "event-generator-all"
+include "event-generator-firstlive"
+include "extractor"
+include "extractor-data-integrity"
+include "extractor-send-status-event"
+include "extractor-status-event"
+include "stackTest"
+include "webservice"
+include "webservice-firstlive"
 
 rootProject.name = "product-service"
-
-

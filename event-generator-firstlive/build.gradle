@@ -1,7 +1,38 @@
 plugins {
-    id "org.sonarqube" version "3.0"
+    id "com.marksandspencer.acceptance-test"
 }
-mainClassName = "com.marksandspencer.eventgenerator.EventGeneratorApplication"
+
+application {
+    mainClass = "com.marksandspencer.eventgenerator.EventGeneratorApplication"
+}
+
+jar {
+    enabled=true
+    archiveBaseName = "product-service-eventgenerator-firstlive"
+    archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes "Implementation-Title": "Product-Service-EventGenerator-Firstlive",
+                "Implementation-Version": archiveVersion
+    }
+}
+dependencies {
+
+    implementation "com.fasterxml.jackson.core:jackson-annotations"
+    implementation "com.fasterxml.jackson.core:jackson-databind"
+    implementation "org.apache.commons:commons-lang3"
+    implementation "org.springframework.kafka:spring-kafka"
+
+    implementation "com.marksandspencer:common-utils:2.7.9"
+
+    runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
+
+    acceptanceTestImplementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
+    acceptanceTestImplementation "io.rest-assured:json-schema-validator"
+    acceptanceTestImplementation "io.rest-assured:rest-assured"
+
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
+
+}
 
 bootRun {
     // This line loads all command line arguments into gradle
@@ -12,33 +43,10 @@ bootJar {
     enabled = false
 }
 
-test {
-    useJUnitPlatform()
-}
-
 acceptanceTest {
+    systemProperties = System.properties
     useJUnitPlatform()
-}
-
-jar {
-    enabled=true
-    archiveBaseName = 'product-service-eventgenerator-firstlive'
-    archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-    manifest {
-        attributes 'Implementation-Title': 'Product-Service-EventGenerator-Firstlive',
-                'Implementation-Version': archiveVersion
-    }
-}
-dependencies {
-    dependencies {
-        implementation "com.marksandspencer:common-utils:1.4.2"
-        implementation "org.springframework.kafka:spring-kafka"
-        implementation "org.apache.commons:commons-lang3"
-
-        acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
-        acceptanceTestImplementation "io.rest-assured:rest-assured:3.3.0"
-
-        runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
-    }
-
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }

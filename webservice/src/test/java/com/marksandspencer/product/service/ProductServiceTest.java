@@ -999,6 +999,7 @@ public class ProductServiceTest {
 		assertThat(product.getProperties().getHazardousMaterialDescription(), is(HAZARDOUS_MATERIAL_DESCRIPTION));
 	}
 
+	@SuppressWarnings("unchecked")
 	private void assertGroupsByGroupingWithOptionalFilterMatchGroups() {
 		final String grouping = (String) parameters.get(PARAMETER_GROUPING);
 		final String searchAttribute = (String) parameters.get(PARAMETER_SEARCH_ATTRIBUTE);
@@ -1017,6 +1018,7 @@ public class ProductServiceTest {
 		assertGroupsMatchesListOfGroups(groupList, groups);
 	}
 
+	@SuppressWarnings("unchecked")
 	private void assertNestedGroupsByGroupingsWithOptionalFilterMatchGroups() {
 		final String topGrouping = (String) parameters.get(PARAMETER_GROUPING_TOP);
 		final String nestedGrouping = (String) parameters.get(PARAMETER_GROUPING_NESTED);

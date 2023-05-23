@@ -13,14 +13,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
-import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-import java.util.Arrays;
-
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static java.util.Arrays.asList;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_UNSUPPORTED_MEDIA_TYPE;
 import static org.mockito.ArgumentMatchers.any;
@@ -30,6 +28,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+import static org.springframework.http.MediaType.APPLICATION_XML_VALUE;
 
 
 public class ProductStatusEventControllerTest {
@@ -87,7 +86,7 @@ public class ProductStatusEventControllerTest {
 	}
 
 	@Test
-	public void shouldGetProductListingForJson() throws Exception {
+	public void shouldGetProductListingForJson() {
 		when(productStatusEventService.getProductStatusEventListing(any(Pageable.class), anyString())).thenReturn(ProductStatusEventFactory.getProductStatusEventsListing());
 
 		given()
@@ -118,9 +117,9 @@ public class ProductStatusEventControllerTest {
 
 	@Test
 	public void shouldGetProductsByPostProductIdsForJson() {
-		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(new String[] {PRODUCTID_1, PRODUCTID_2}), Constant.PRODUCT_LIVE_STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+		when(productStatusEventService.getProductStatusEventsByProductIds(asList(PRODUCTID_1, PRODUCTID_2), Constant.PRODUCT_LIVE_STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
 
-		given().accept(MediaType.APPLICATION_JSON_VALUE)
+		given().accept(APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body(TWO_PRODUCT_IDS_LIST_JSON)
 				.when().post(IDS_PATH).then().statusCode(SC_OK)
 				.assertThat().body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_200_SCHEMA_JSON));
@@ -128,9 +127,9 @@ public class ProductStatusEventControllerTest {
 
 	@Test
 	public void shouldGetProductsByMaxPostProductIdsForJson() {
-		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(new String[] {PRODUCTID_1, PRODUCTID_2}), Constant.PRODUCT_LIVE_STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+		when(productStatusEventService.getProductStatusEventsByProductIds(asList(PRODUCTID_1, PRODUCTID_2), Constant.PRODUCT_LIVE_STATUS)).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
 
-		given().accept(MediaType.APPLICATION_JSON_VALUE)
+		given().accept(APPLICATION_JSON_VALUE)
 				.contentType(ContentType.JSON).body("{" + PRODUCT_ID1 + ": [\"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", "
 				+ "\"1234\", \"5123\", \"1234\", \"5123\", \"1234\",\"1234\", \"5123\", \"1234\", \"5123\", "
 				+ "\"1234\", \"5123\", \"1234\", \"5123\",\"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\", \"1234\", \"5123\",\"1234\", \"5123\", "
@@ -145,9 +144,9 @@ public class ProductStatusEventControllerTest {
 
 	@Test
 	public void shouldGetUnsupportedMediaTypeForGetProductsByPostProductIdsForXml() {
-		when(productStatusEventService.getProductStatusEventsByProductIds(Arrays.asList(PRODUCTID_1, PRODUCTID_2), "")).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
+		when(productStatusEventService.getProductStatusEventsByProductIds(asList(PRODUCTID_1, PRODUCTID_2), "")).thenReturn(ProductStatusEventFactory.getProductStatusEventsList());
 
-		given().accept(MediaType.APPLICATION_XML_VALUE)
+		given().accept(APPLICATION_XML_VALUE)
 				.contentType(ContentType.XML).body(PRODUCT_IDS_INPUT_XML)
 				.when().post(IDS_PATH).then().statusCode(SC_UNSUPPORTED_MEDIA_TYPE);
 	}

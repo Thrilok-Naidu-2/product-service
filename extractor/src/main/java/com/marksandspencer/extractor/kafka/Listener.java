@@ -9,10 +9,12 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
+import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 
+@Component
 public class Listener {
 
     @Autowired
@@ -43,7 +45,7 @@ public class Listener {
         refDataLatch = new CountDownLatch(1);
     }
 
-    @KafkaListener(containerFactory = "i0016KafkaListenerContainerFactory", topics = "${kafka.i0016.topic}")
+    @KafkaListener(topics = "${kafka.i0016.topic}", groupId = "${kafka.i0016.group}", properties = "${kafka.i0016.listener-properties}")
     public void consumeI0016Message(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
@@ -54,12 +56,13 @@ public class Listener {
         } catch (Exception e) {
             logger.info("Listener could not process i0016 message.");
         } finally {
+            logger.info("MDC is {}", MDC.getCopyOfContextMap());
             MDC.clear();
             acknowledgment.acknowledge();
         }
     }
 
-    @KafkaListener(containerFactory = "referenceDataDeltaEventKafkaListenerContainerFactory", topics = "${kafka.referenceDataDeltaEvent.topic}")
+    @KafkaListener(topics = "${kafka.referenceDataDeltaEvent.topic}", groupId = "${kafka.referenceDataDeltaEvent.group}", properties = "${kafka.referenceDataDeltaEvent.listener-properties}")
     public void consumeReferenceDataDeltasEventMessage(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());

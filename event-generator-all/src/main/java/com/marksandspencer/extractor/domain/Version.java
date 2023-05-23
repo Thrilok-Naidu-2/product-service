@@ -451,7 +451,7 @@ public class Version implements Cloneable {
 		return super.clone();
 	}
 
-	public static List<String> copyList(List list) {
+	public static List<String> copyList(List<String> list) {
 		if (list != null) {
 			return new ArrayList<>(list);
 		}

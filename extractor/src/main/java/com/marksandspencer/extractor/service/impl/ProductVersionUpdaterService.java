@@ -8,7 +8,7 @@ import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.repository.ProductVersionUpdater;
 import com.mongodb.client.result.UpdateResult;
-import org.apache.commons.collections.ListUtils;
+import org.apache.commons.collections4.ListUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;

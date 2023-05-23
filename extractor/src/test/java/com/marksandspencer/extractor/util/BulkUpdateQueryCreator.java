@@ -104,7 +104,7 @@ public class BulkUpdateQueryCreator {
 
 	private static Integer getPosition(Size size) {
 		try {
-			return new Integer(size.getPosition());
+			return Integer.parseInt(size.getPosition());
 		} catch (NumberFormatException nfe) {
 			return -1;
 		}

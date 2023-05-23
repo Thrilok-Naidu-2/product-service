@@ -52,7 +52,7 @@ public class DataExtractTimeUtils {
     }
 
     public boolean hasExpired(Instant extractTime, String extractName) {
-        notNull(extractTime);
+        notNull(extractTime, "Extract time of " + extractName + " is null");
 
         Instant currentTime = getCurrentTime();
 

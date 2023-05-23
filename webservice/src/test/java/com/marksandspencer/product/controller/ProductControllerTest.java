@@ -159,7 +159,7 @@ public class ProductControllerTest {
 
 	private static final String HIERARCHY_LEVEL_8_2 = "G8-T1440V";
 
-	private static final String PRODUCT_POST_BODY = "{ \"barcodes\": [\"1234\", \"5678\"]}";
+	private static final String PRODUCT_POST_BODY = "{ \"barcodes\": [\"12345678\", \"87654321\"]}";
 
 	public static final String HIERARCHY_XML = "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
 			+ "<products>\n"

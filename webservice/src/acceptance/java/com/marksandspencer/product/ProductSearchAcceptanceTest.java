@@ -1,7 +1,6 @@
 package com.marksandspencer.product;
 
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
-import com.marksandspencer.product.configuration.ProductConfig;
 import com.marksandspencer.product.domain.Product;
 import com.marksandspencer.product.domain.ProductDescription;
 import com.marksandspencer.product.domain.ProductEnums;
@@ -21,13 +20,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -38,6 +36,7 @@ import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.withArgs;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static java.util.Arrays.stream;
+import static java.util.Collections.singletonList;
 import static org.assertj.core.util.Arrays.isNullOrEmpty;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasItem;
@@ -163,17 +162,14 @@ public class ProductSearchAcceptanceTest {
 	@Autowired
 	private ProductRepository productRepository;
 
-	@Autowired
-	private ProductConfig productConfig;
-
 	@LocalServerPort
 	private int port;
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-	private Map<String, Product> newlyCreatedProducts = new HashMap<>();
+	private final Map<String, Product> newlyCreatedProducts = new HashMap<>();
 
-	private Map<String, Object> parameters = new HashMap<>();
+	private final Map<String, Object> parameters = new HashMap<>();
 
 	private List<Product> expectedProducts;
 
@@ -181,7 +177,7 @@ public class ProductSearchAcceptanceTest {
 	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
 	@BeforeAll
-	public static void setUpEnvVars() throws Exception {
+	public static void setUpEnvVars() {
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
 	}
 
@@ -635,7 +631,7 @@ public class ProductSearchAcceptanceTest {
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(SUCCESS_RESPONSE_JSON_SCHEMA))
-				.root("products.listing")
+				.rootPath("products.listing")
 				.body("totalElements", is(expectedTotalItems))
 				.body("number", is(pageNo))
 				.body("size", is(pageSize))
@@ -676,7 +672,7 @@ public class ProductSearchAcceptanceTest {
 			description.setTextDescType(ProductEnums.TextDescType.LONG);
 			description.setTextDesc(productDescription);
 			description.setTextLanguage("EN");
-			final List<ProductDescription> descriptionList = Arrays.asList(description);
+			final List<ProductDescription> descriptionList = singletonList(description);
 			product.setProductDescriptions(descriptionList);
 		} else {
 			product.setProductDescriptions(null);
@@ -688,7 +684,7 @@ public class ProductSearchAcceptanceTest {
 		product.setColourCode(colourCode);
 		product.setAssortmentListType(assortmentListType);
 		product.setStatus(status);
-		product.getVersion().get(0).getBarcodes().setUpc(Arrays.asList(barcode));
+		product.getVersion().get(0).getBarcodes().setUpc(singletonList(barcode));
 
 		return product;
 	}
@@ -696,7 +692,7 @@ public class ProductSearchAcceptanceTest {
 
 
 	private String getSearchPath() {
-		return productConfig.getEndpoint() + ":" + port + SEARCH_PATH;
+		return "http://localhost:" + port + SEARCH_PATH;
 	}
 
 	private void withParameter(final String parameterName, final Object value) {
@@ -742,7 +738,7 @@ public class ProductSearchAcceptanceTest {
 		//Exception occurs here
 		response.body("products.listing.totalElements", is(productList.size()));
 
-		final ValidatableResponse contentRoot = response.root("products.listing.content");
+		final ValidatableResponse contentRoot = response.rootPath("products.listing.content");
 		contentRoot.body("size()", is(productList.size()));
 
 		for (int i = 0; i < productList.size(); i++) {
@@ -789,7 +785,7 @@ public class ProductSearchAcceptanceTest {
 
 		response.body("products.listing.totalElements", is(productList.size()));
 
-		final ValidatableResponse contentRoot = response.root("products.listing.content");
+		final ValidatableResponse contentRoot = response.rootPath("products.listing.content");
 		contentRoot.body("size()", is(productList.size()));
 
 		for (Product product : productList) {
