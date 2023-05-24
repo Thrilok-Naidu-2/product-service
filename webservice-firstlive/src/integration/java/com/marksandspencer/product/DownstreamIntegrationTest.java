@@ -33,7 +33,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  */
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("dev")
+@ActiveProfiles("test")
 public class DownstreamIntegrationTest {
 
 	private static final String V1 = "v1/";
