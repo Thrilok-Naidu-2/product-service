@@ -29,4 +29,5 @@
 * triggering new build
 * triggering new build
 * triggering new build
+* triggering new build
 * triggering new build with Java 11.18 base image, schema corrctions and jib upgrade
