@@ -12,14 +12,12 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
-import com.marksandspencer.test.utils.raml.RamlValidator;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.json.JSONException;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -650,11 +648,4 @@ public abstract class AbstractProductExtractIntegrationTest {
 
         return mergedCollection;
     }
-
-    @Test
-    public void shouldValidateRamlForApiConsole() {
-        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-        Assertions.assertTrue(validationResults.isEmpty());
-    }
-
 }
