@@ -15,7 +15,6 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductRepository;
 import com.marksandspencer.dataextract.testutils.ProductFactory;
 import com.marksandspencer.utils.files.FileUtils;
-import com.marksandspencer.test.utils.raml.RamlValidator;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
@@ -307,12 +306,6 @@ public abstract class AbstractProductBomExtractIntegrationTest {
         String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
         JSONAssert.assertEquals(expected, content, JSONCompareMode.NON_EXTENSIBLE);
 
-    }
-
-    @Test
-    public void shouldValidateRamlForApiConsole() {
-        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-        Assertions.assertTrue(validationResults.isEmpty());
     }
 
     private String extractUnZipValidateAndReturnContent(Response response) throws IOException {

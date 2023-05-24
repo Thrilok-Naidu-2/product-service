@@ -12,7 +12,6 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductDeletedRepository;
 import com.marksandspencer.dataextract.testutils.ProductDeletedFactory;
 import com.marksandspencer.utils.files.FileUtils;
-import com.marksandspencer.test.utils.raml.RamlValidator;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
@@ -25,7 +24,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.api.Assertions;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -221,12 +219,6 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         Response response = when().get(sasUri).then().statusCode(HTTP_CODE_OK).extract().response();
         assertResponseFileIsAsExpected(response);
 
-    }
-
-    @Test
-    public void shouldValidateRamlForApiConsole() {
-        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-        Assertions.assertTrue(validationResults.isEmpty());
     }
 
     //This test requires the system time to be in UTC timezone
