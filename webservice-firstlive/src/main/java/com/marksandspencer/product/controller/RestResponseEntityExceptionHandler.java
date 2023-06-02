@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -26,34 +27,41 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	private static final String COLON = "  :  ";
 
+	HttpHeaders headers = new HttpHeaders();
+
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<MessageResponse> handleException(final Exception ex) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		String errorRef = logError(ex);
 
-		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + COLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
+		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + COLON + errorRef), headers, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
 	@ExceptionHandler(value = { ValidationException.class })
 	protected ResponseEntity<MessageResponse> handleSchemaValidationExceptions(ValidationException ex) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		String errorRef = logInfo(ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef), HttpStatus.BAD_REQUEST);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef), headers, HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(ServerException.class)
 	public ResponseEntity<MessageResponse> serverExceptionHandler(final ServerException ex) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		String errorRef = logError(ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), headers, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)
 	public ResponseEntity<MessageResponse> noProductFoundExceptionHandler(final NoProductFoundException ex) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		String errorRef = logInfo(ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.NOT_FOUND);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), headers, HttpStatus.NOT_FOUND);
 	}
 
 	@Override
 	protected ResponseEntity<Object> handleExceptionInternal(@NotNull Exception ex, Object body,
 															 @NotNull HttpHeaders headers, @NotNull HttpStatus status, WebRequest request) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
 			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, WebRequest.SCOPE_REQUEST);
 		}

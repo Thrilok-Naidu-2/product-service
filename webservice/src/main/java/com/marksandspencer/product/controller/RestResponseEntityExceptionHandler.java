@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -31,34 +32,41 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	private static final String COLON = "  :  ";
 
+	HttpHeaders headers = new HttpHeaders();
+
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<MessageResponse> handleException(final Exception ex) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		String errorRef = logError(ex);
 
-		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + COLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
+		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + COLON + errorRef), headers, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
 	@ExceptionHandler(value = { ValidationException.class })
 	protected ResponseEntity<MessageResponse> handleSchemaValidationExceptions(ValidationException ex) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		String errorRef = logInfo(ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef), HttpStatus.BAD_REQUEST);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef), headers, HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(ServerException.class)
 	public ResponseEntity<MessageResponse> serverExceptionHandler(final ServerException ex) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		String errorRef = logError(ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), headers, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
 	@ExceptionHandler(NoProductFoundException.class)
 	public ResponseEntity<MessageResponse> noProductFoundExceptionHandler(final NoProductFoundException ex) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		String errorRef = logInfo(ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.NOT_FOUND);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), headers, HttpStatus.NOT_FOUND);
 	}
 
 	@Override
 	protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body,
 															 HttpHeaders headers, HttpStatus status, WebRequest request) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
 			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, WebRequest.SCOPE_REQUEST);
 		}
@@ -68,6 +76,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
 	public ResponseEntity<MessageResponse> handleMethodArgumentTypeMismatchException(final Exception ex) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		String errorRef = "Error Reference: " + UUID.randomUUID();
 		String methodName = ex.getMessage();
 		String invalidTypeInput = methodName.substring(methodName.indexOf("] for value ") + 12);
@@ -75,14 +84,15 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		if (methodName.contains(ERROR_LOG_FOR_INVALID_PRODUCTTYPE)) {
 			return noProductFoundExceptionHandler(new NoProductFoundException("Invalid barcodeType. No Product found with the entered barcodeType " + invalidTypeInput));
 		} else {
-			return new ResponseEntity<>(new MessageResponse(HttpStatus.BAD_REQUEST.getReasonPhrase() + COLON + errorRef), HttpStatus.BAD_REQUEST);
+			return new ResponseEntity<>(new MessageResponse(HttpStatus.BAD_REQUEST.getReasonPhrase() + COLON + errorRef), headers, HttpStatus.BAD_REQUEST);
 		}
 	}
 
 	@ExceptionHandler(PatternSyntaxException.class)
 	public ResponseEntity<MessageResponse> regexPatternSyntaxExceptionHandler(final PatternSyntaxException ex) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		String errorRef = logInfo(ex);
-		return new ResponseEntity<>(new MessageResponse(HttpStatus.BAD_REQUEST.getReasonPhrase() + COLON + errorRef), HttpStatus.BAD_REQUEST);
+		return new ResponseEntity<>(new MessageResponse(HttpStatus.BAD_REQUEST.getReasonPhrase() + COLON + errorRef), headers, HttpStatus.BAD_REQUEST);
 	}
 
 	private String logError(Exception ex) {
@@ -99,13 +109,15 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@Override
 	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		String infoRef = logInfo(ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), HttpStatus.BAD_REQUEST);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, HttpStatus.BAD_REQUEST);
 	}
 
 	@Override
 	protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+		headers.setContentType(MediaType.APPLICATION_JSON);
 		String infoRef = logInfo(ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), HttpStatus.BAD_REQUEST);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, HttpStatus.BAD_REQUEST);
 	}
 }
