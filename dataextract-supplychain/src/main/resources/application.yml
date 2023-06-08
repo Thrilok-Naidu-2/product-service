@@ -36,7 +36,9 @@ spring:
       securityProtocol: SASL_SSL
       sasl:
         mechanism: PLAIN
-
+kafkaeventhub:
+  kafka:
+    topic: gts-es-ds-product_supplychain-dex_fn_events
 
 logging:
   level:
