@@ -110,7 +110,7 @@ public class DataExtractHelper {
 		environmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
 		environmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
 		environmentVariable.put("concurrency", kafkaConfig.getConcurrency());
-		environmentVariable.put("topic", kafkaConfig.getEventsTopic());
+		environmentVariable.put("kafkaeventhub.kafka.topic", kafkaConfig.getEventsTopic());
 		environmentVariable.put("securityProtocol", kafkaConfig.getSecurityProtocol());
 		environmentVariable.put("saslMechanism", kafkaConfig.getSaslMechanism());
 		environmentVariable.put("jaasConfig", kafkaConfig.getJaasConfig());
