@@ -121,9 +121,7 @@ management:
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
       exposure:
         include: prometheus, health
-kafkaeventhub:
-  kafka:
-    topic: gts-es-ds-product-dex_fn_events
+
 ---
 spring:
   config:

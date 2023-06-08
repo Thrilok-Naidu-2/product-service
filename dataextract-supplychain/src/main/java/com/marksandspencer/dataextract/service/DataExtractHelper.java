@@ -88,7 +88,7 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
         kubeEnvironmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
         kubeEnvironmentVariable.put("concurrency", kafkaConfig.getConcurrency());
-        kubeEnvironmentVariable.put("topic", kafkaConfig.getEventsTopic());
+        kubeEnvironmentVariable.put("kafkaeventhub.kafka.topic", kafkaConfig.getEventsTopic());
 
         kubeEnvironmentVariable.put("loggingAppName", "product-dex-supplyChain-function");
         kubeEnvironmentVariable.put("statusId", statusId);
