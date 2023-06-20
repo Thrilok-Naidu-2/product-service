@@ -22,6 +22,8 @@ spring:
     bootstrap-servers: localhost:9092
     events-topic: gts-es-ds-product-dex_fn_events
     producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       acks: 1
       maxrequest-size: 1048576
     listener:

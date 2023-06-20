@@ -27,6 +27,8 @@ spring:
   kafka:
     producer:
       maxrequest-size: 1048576
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       acks: 1
     listener:
       concurrency: 1

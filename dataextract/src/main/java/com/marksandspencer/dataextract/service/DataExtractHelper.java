@@ -106,14 +106,14 @@ public class DataExtractHelper {
 		environmentVariable.put("query", productRequest.getDbQuery());
 		environmentVariable.put("allowDiskUse", productRequest.getAllowDiskUse());
 
-		environmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServers());
-		environmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
-		environmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
-		environmentVariable.put("concurrency", kafkaConfig.getConcurrency());
 		environmentVariable.put("kafkaeventhub.kafka.topic", kafkaConfig.getEventsTopic());
-		environmentVariable.put("securityProtocol", kafkaConfig.getSecurityProtocol());
-		environmentVariable.put("saslMechanism", kafkaConfig.getSaslMechanism());
-		environmentVariable.put("jaasConfig", kafkaConfig.getJaasConfig());
+		environmentVariable.put("spring.kafka.bootstrapServers", kafkaConfig.getBootstrapServers());
+		environmentVariable.put("spring.kafka.producer.maxrequest-size", kafkaConfig.getMaxRequestSize());
+		environmentVariable.put("spring.kafka.producer.acks", kafkaConfig.getAcknowledgement());
+		environmentVariable.put("spring.kafka.listener.concurrency", kafkaConfig.getConcurrency());
+		environmentVariable.put("spring.kafka.properties.security.protocol", kafkaConfig.getSecurityProtocol());
+		environmentVariable.put("spring.kafka.properties.sasl.mechanism", kafkaConfig.getSaslMechanism());
+		environmentVariable.put("spring.kafka.properties.sasl.jaas.config", kafkaConfig.getJaasConfig());
 
 		return environmentVariable;
 	}
