@@ -114,6 +114,8 @@ public class DataExtractHelper {
 		environmentVariable.put("spring.kafka.properties.security.protocol", kafkaConfig.getSecurityProtocol());
 		environmentVariable.put("spring.kafka.properties.sasl.mechanism", kafkaConfig.getSaslMechanism());
 		environmentVariable.put("spring.kafka.properties.sasl.jaas.config", kafkaConfig.getJaasConfig());
+		environmentVariable.put("spring.kafka.producer.key-serializer", kafkaConfig.getKeySerializer());
+		environmentVariable.put("spring.kafka.producer.value-serializer", kafkaConfig.getValueSerializer());
 
 		return environmentVariable;
 	}
