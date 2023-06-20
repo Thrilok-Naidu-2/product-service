@@ -1,7 +1,5 @@
 package com.marksandspencer.dataextract.service;
 
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.ser.std.StringSerializer;
 import com.marksandspencer.dataextract.configuration.ApplicationConfig;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
