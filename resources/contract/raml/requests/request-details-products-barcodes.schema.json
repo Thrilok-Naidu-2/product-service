@@ -5,7 +5,7 @@
     "barcodes": {
       "type": "array",
       "minItems": 50,
-      "maxItems": 100,
+      "maxItems": 100
     }
   },
   "required": [
