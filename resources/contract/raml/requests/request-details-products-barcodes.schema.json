@@ -4,7 +4,7 @@
   "properties": {
     "barcodes": {
       "type": "array",
-      "minItems": 50,
+      "minItems": 1,
       "maxItems": 100
     }
   },
