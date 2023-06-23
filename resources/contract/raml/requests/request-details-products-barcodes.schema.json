@@ -8,8 +8,7 @@
       "maxItems": 100,
       "items": {
         "title": "BarcodeInput",
-        "type": "string",
-        "pattern": "^(\\d{8}|\\d{12}|\\d{13})$"
+        "type": "string"
       }
     }
   },
