@@ -1,7 +1,6 @@
 package com.marksandspencer.product;
 
 import com.marksandspencer.product.exception.ServerException;
-import com.marksandspencer.product.exception.ValidationException;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
@@ -34,7 +33,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 

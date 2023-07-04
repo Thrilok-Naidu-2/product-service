@@ -79,7 +79,7 @@ public class DataExtractHelper {
 
 		environmentVariable.put("logging.level.root", this.rootLogLevel);
 		environmentVariable.put("logging.level.com.marksandspencer", this.mnsLogLevel);
-		
+
 		environmentVariable.put("dataExtractStatusCollection", databaseConfig.getDataExtractStatusCollectionName());
 		environmentVariable.put("maxConnectionIdleTimeInMs", String.valueOf(databaseConfig.getMaxConnectionIdleTimeInMs()));
 		environmentVariable.put("replicaSet", databaseConfig.getReplicaSet());
@@ -94,8 +94,8 @@ public class DataExtractHelper {
 		environmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
 		environmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());
 
-        environmentVariable.put("blobUrl", blobManagerHelper.getSharedAccessBlobUrl(dataExtractStatus));
-        environmentVariable.put("zippedBlobUrl", blobManagerHelper.getZippedSharedAccessBlobUrl(dataExtractStatus));
+		environmentVariable.put("blobUrl", blobManagerHelper.getSharedAccessBlobUrl(dataExtractStatus));
+		environmentVariable.put("zippedBlobUrl", blobManagerHelper.getZippedSharedAccessBlobUrl(dataExtractStatus));
 
 		environmentVariable.put("loggingAppName", "product-dex-function");
 		environmentVariable.put("statusId", statusId);
@@ -106,16 +106,14 @@ public class DataExtractHelper {
 		environmentVariable.put("query", productRequest.getDbQuery());
 		environmentVariable.put("allowDiskUse", productRequest.getAllowDiskUse());
 
+		environmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServers());
+		environmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
+		environmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
+		environmentVariable.put("concurrency", kafkaConfig.getConcurrency());
 		environmentVariable.put("kafkaeventhub.kafka.topic", kafkaConfig.getEventsTopic());
-		environmentVariable.put("spring.kafka.bootstrapServers", kafkaConfig.getBootstrapServers());
-		environmentVariable.put("spring.kafka.producer.maxrequest-size", kafkaConfig.getMaxRequestSize());
-		environmentVariable.put("spring.kafka.producer.acks", kafkaConfig.getAcknowledgement());
-		environmentVariable.put("spring.kafka.listener.concurrency", kafkaConfig.getConcurrency());
-		environmentVariable.put("spring.kafka.properties.security.protocol", kafkaConfig.getSecurityProtocol());
-		environmentVariable.put("spring.kafka.properties.sasl.mechanism", kafkaConfig.getSaslMechanism());
-		environmentVariable.put("spring.kafka.properties.sasl.jaas.config", kafkaConfig.getJaasConfig());
-		environmentVariable.put("spring.kafka.producer.key-serializer", kafkaConfig.getKeySerializer());
-		environmentVariable.put("spring.kafka.producer.value-serializer", kafkaConfig.getValueSerializer());
+		environmentVariable.put("securityProtocol", kafkaConfig.getSecurityProtocol());
+		environmentVariable.put("saslMechanism", kafkaConfig.getSaslMechanism());
+		environmentVariable.put("jaasConfig", kafkaConfig.getJaasConfig());
 
 		return environmentVariable;
 	}
