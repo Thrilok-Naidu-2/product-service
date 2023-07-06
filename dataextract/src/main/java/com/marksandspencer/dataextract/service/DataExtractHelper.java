@@ -94,8 +94,8 @@ public class DataExtractHelper {
 		environmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
 		environmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());
 
-		environmentVariable.put("blobUrl", blobManagerHelper.getSharedAccessBlobUrl(dataExtractStatus));
-		environmentVariable.put("zippedBlobUrl", blobManagerHelper.getZippedSharedAccessBlobUrl(dataExtractStatus));
+        environmentVariable.put("blobUrl", blobManagerHelper.getSharedAccessBlobUrl(dataExtractStatus));
+        environmentVariable.put("zippedBlobUrl", blobManagerHelper.getZippedSharedAccessBlobUrl(dataExtractStatus));
 
 		environmentVariable.put("loggingAppName", "product-dex-function");
 		environmentVariable.put("statusId", statusId);
