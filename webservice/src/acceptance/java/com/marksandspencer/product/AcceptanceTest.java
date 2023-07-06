@@ -1,5 +1,6 @@
 package com.marksandspencer.product;
 
+import com.marksandspencer.product.exception.ServerException;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.service.ProductService;
@@ -263,5 +264,17 @@ public class AcceptanceTest {
 				.and().body(message, StringContains.containsString("Error Reference:"));
 	}
 
+	@Test
+	public  void shouldCheckIfServerExceptionIsInJson() {
+		when(mockProductService.getProductsByProductIdsFilterStrokeColourCodeAndReplenishmentMethod(productIds, "", "", "")).thenThrow(ServerException.class);
+		final String path = baseUrl + port + productServiceUri + getProductByProductId;
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON).body("{\"productId\":[\""
+				+ productId
+				+ "\",\""
+				+ productId2
+				+ "\"]"
+				+ "\n}")
+				.post(path).then().contentType(ContentType.JSON);
+	}
 
 }
