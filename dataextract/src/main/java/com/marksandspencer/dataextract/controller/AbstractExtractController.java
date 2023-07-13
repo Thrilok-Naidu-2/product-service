@@ -11,7 +11,9 @@ import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.utils.exception.ApplicationNameMissing;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
@@ -33,6 +35,9 @@ public abstract class AbstractExtractController {
     private ProductRequestValidator productRequestValidator;
 
     private static final String SEMICOLON = "  ;  ";
+
+    HttpHeaders headers = new HttpHeaders();
+
 
     protected AbstractExtractController(
             DataExtractService dataExtractService,
@@ -71,7 +76,9 @@ public abstract class AbstractExtractController {
 
         DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ERROR_MESSAGE_HEAD + uuid);
 
-        return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        return new ResponseEntity<>(dataExtractResponse, headers, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     @ExceptionHandler(ValidationException.class)
@@ -80,15 +87,18 @@ public abstract class AbstractExtractController {
 
         logger.info("Caught by validation exception handler. Reference: " + uuid, ex);
 
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
         DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ex.getMessage()  + ":" + uuid);
 
-        return new ResponseEntity<>(dataExtractResponse, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(dataExtractResponse, headers, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler (ApplicationNameMissing.class)
     public ResponseEntity<MessageResponse> applicationNameMissingExceptionHandler(final ApplicationNameMissing ex) {
         String errorRef = logInfo(ex);
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + SEMICOLON + errorRef), HttpStatus.BAD_REQUEST);
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + SEMICOLON + errorRef), headers, HttpStatus.BAD_REQUEST);
     }
 
     private String getRequestUrl(final HttpServletRequest request) {
