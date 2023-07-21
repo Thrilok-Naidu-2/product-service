@@ -44,7 +44,9 @@ dependencies {
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
-    testImplementation "org.springframework.kafka:spring-kafka-test"
+    testImplementation ("org.springframework.kafka:spring-kafka-test") {
+         exclude group: "org.apache.kafka", module: "kafka-streams-test-utils"
+    }
 
     acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
 
