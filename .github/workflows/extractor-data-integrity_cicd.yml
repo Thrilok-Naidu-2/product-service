@@ -2,7 +2,7 @@ name: product-service-extractor-data-integrity-cicd
 on:
   push:
     branches:
-      - story/MFS-8056
+      - master
     paths:
       - 'extractor-data-integrity/**'
       - '!extractor-data-integrity/deployed-versions/**'
