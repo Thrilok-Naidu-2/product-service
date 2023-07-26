@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.helper.product.DataReconciliationHelper;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
@@ -27,6 +28,11 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -72,6 +78,17 @@ public class MessageProcessingAcceptanceTest {
 
 	private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 
+	private static final String DATA_INTEGRITY_ID = "ZMDB_ARTMAS05_0000001261199303";
+
+	public static final Instant lastUpdated = DataReconciliationHelper.getInstantForDateTime("12.10.2018 08:36:03", "dd.MM.yyyy HH:mm:ss");
+
+
+	@Value("${scheduler.timezone}")
+	private String timeZone;
+
+	@Value("${scheduler.retentionPeriod}")
+	private long retentionPeriod;
+
 
 	@BeforeAll
 	public static void setUpBeforeClass() {
@@ -82,6 +99,14 @@ public class MessageProcessingAcceptanceTest {
 	@BeforeEach
 	public void setUp() {
 		KAFKA_CONTAINER_EXTENSION.createProducer();
+		dataIntegrityRepository.save(createDataIntegrityResultForScheduler());
+	}
+
+	private DataIntegrityResult createDataIntegrityResultForScheduler() {
+		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+		dataIntegrityResult.setSourceTransactionId(DATA_INTEGRITY_ID);
+		dataIntegrityResult.setLastUpdated(lastUpdated);
+		return dataIntegrityResult;
 	}
 
 	@AfterEach
@@ -91,6 +116,14 @@ public class MessageProcessingAcceptanceTest {
 		for (String id : ids) {
 			dataIntegrityRepository.deleteById(id);
 		}
+	}
+
+	@Test
+	public void testDataIntegrityScheduler() {
+		Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
+
+		List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findByLastUpdatedLessThan(purgeLimit);
+		assertEquals(1, dataIntegrityResultsList.size());
 	}
 
 	@Test
