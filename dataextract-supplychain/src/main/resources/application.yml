@@ -26,6 +26,8 @@ spring:
 
   kafka:
     producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       maxrequest-size: 1048576
       acks: 1
     listener:
@@ -74,7 +76,7 @@ storage:
 dataextract:
   kubernetes:
     podName: product-dataextract-supplychain
-    image:  ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.901
+    image:  ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.1301
     service:  product-service
     namespace:  esi-dev
     configFileName: dev-esi-kubeconfig.yaml
@@ -142,7 +144,7 @@ security:
 dataextract:
   kubernetes:
     namespace:  esi-dev
-    configFileName: dev-esi-kubeconfig.yaml
+    configFileName: esi-dev-v2-kubeconfig.yaml
     resourceRequest:
       cpu: 300m
       memory: 800Mi
@@ -222,4 +224,4 @@ security:
 dataextract:
   kubernetes:
     namespace:  esi-dev
-    configFileName: dev-esi-kubeconfig.yaml
+    configFileName:  esi-dev-v2-kubeconfig.yaml

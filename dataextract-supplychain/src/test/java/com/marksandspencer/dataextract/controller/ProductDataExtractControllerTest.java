@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
+import com.marksandspencer.dataextract.exception.InvalidStatusCodeException;
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 import com.marksandspencer.dataextract.helper.ProductStatusValidator;
 import com.marksandspencer.dataextract.service.ParallelDataExtractService;
@@ -48,7 +49,11 @@ public class ProductDataExtractControllerTest {
 
     private static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
 
+    private static final int HTTP_CODE_BAD_REQUEST = 400;
+
     private static final String PRODUCTS_DATAEXTRACT_PATH = "/api/products/v1/context/dataextract/supplyChainMethod";
+
+    private static final String PRODUCTS_DATAEXTRACT_PATH_STATUS = "/api/products/v1/context/dataextract/supplyChainMethod?status=09";
 
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
@@ -111,6 +116,19 @@ public class ProductDataExtractControllerTest {
         mockMvc
                 .perform(get(PRODUCTS_DATAEXTRACT_PATH).accept(MediaType.APPLICATION_JSON_VALUE))
                 .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
+                .andExpect(content().json(asJson(ERROR_RESPONSE)));
+    }
+
+    @Test
+    public void shouldReturnErrorMessageForInvalidStatusCodeException() throws Exception {
+        final InvalidStatusCodeException invalidStatusCodeException = new InvalidStatusCodeException(TEST_EXCEPTION_MESSAGE);
+        buildProductRequest();
+        when(parallelDataExtractService.extractData(productRequest)).thenThrow(invalidStatusCodeException);
+        when(responseBuilder.createErrorResponse(invalidStatusCodeException)).thenReturn(ERROR_RESPONSE);
+
+        mockMvc
+                .perform(get(PRODUCTS_DATAEXTRACT_PATH_STATUS).accept(MediaType.APPLICATION_JSON_VALUE))
+                .andExpect(status().is(HTTP_CODE_BAD_REQUEST))
                 .andExpect(content().json(asJson(ERROR_RESPONSE)));
     }
 
