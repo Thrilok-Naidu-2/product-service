@@ -15,6 +15,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import javax.servlet.http.HttpServletRequest;
@@ -96,6 +97,13 @@ public abstract class AbstractExtractController {
 
     @ExceptionHandler (ApplicationNameMissing.class)
     public ResponseEntity<MessageResponse> applicationNameMissingExceptionHandler(final ApplicationNameMissing ex) {
+        String errorRef = logInfo(ex);
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + SEMICOLON + errorRef), headers, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<MessageResponse> handleMissingParameterException(MissingServletRequestParameterException ex) {
         String errorRef = logInfo(ex);
         headers.setContentType(MediaType.APPLICATION_JSON);
         return new ResponseEntity<>(new MessageResponse(ex.getMessage() + SEMICOLON + errorRef), headers, HttpStatus.BAD_REQUEST);

@@ -22,11 +22,17 @@ spring:
     bootstrap-servers: localhost:9092
     events-topic: gts-es-ds-product-dex_fn_events
     producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       acks: 1
       maxrequest-size: 1048576
     listener:
       concurrency: 1
-
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -94,7 +100,7 @@ storage:
 dataextract:
   kubernetes:
     podName: product-dataextract
-    image: ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.901
+    image: ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.1301
     service: product-service
     namespace: esi-dev
     configFileName: dev-esi-kubeconfig.yaml
@@ -145,7 +151,7 @@ security:
 dataextract:
   kubernetes:
     namespace: esi-dev
-    configFileName: dev-esi-kubeconfig.yaml
+    configFileName: esi-dev-v2-kubeconfig.yaml
     resourceRequest:
       cpu: 100m
       memory: 256Mi
@@ -279,7 +285,7 @@ security:
 dataextract:
   kubernetes:
     namespace:  esi-dev
-    configFileName: dev-esi-kubeconfig.yaml
+    configFileName: esi-dev-v2-kubeconfig.yaml
 
 processing:
   productextract:
