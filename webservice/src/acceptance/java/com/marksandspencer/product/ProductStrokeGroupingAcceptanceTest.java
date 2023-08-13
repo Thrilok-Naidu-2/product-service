@@ -71,7 +71,7 @@ public class ProductStrokeGroupingAcceptanceTest {
 
     private static final String HIERARCHY_LEVEL_8_2 = "G8-T5771N";
 
-    private static final String GROUP_PATH = "/v1/grouping/strokes";
+    private static final String GROUP_PATH = "/api/products/v1/grouping/strokes";
 
     private static final String PARAMETER_GROUPING = "hierarchyLevel8";
 
