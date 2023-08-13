@@ -126,7 +126,7 @@ public class ProductStrokeGroupingAcceptanceTest {
 
     @Test
     public void shouldReturnGroupByHierarchyLevel8() {
-        createParameter(PARAMETER_GROUPING, PARAMETER_GROUPING);
+        createParameter("grouping", PARAMETER_GROUPING);
         withStrokeNumber(singletonList(STROKE_NUMBER_1));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_HIERARCHY_LEVEL);
