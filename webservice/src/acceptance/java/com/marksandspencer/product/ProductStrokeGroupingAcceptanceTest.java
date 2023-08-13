@@ -79,8 +79,6 @@ public class ProductStrokeGroupingAcceptanceTest {
 
     private static final String ATTRIBUTE_HIERARCHY_LEVEL = "hierarchyLevel8";
 
-        private static final String LABEL_IDS = "productIds";
-
     private final StrokeNumbers body = new StrokeNumbers();
 
     private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/group-200.schema.json";
