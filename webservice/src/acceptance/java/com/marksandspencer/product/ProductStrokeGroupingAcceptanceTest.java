@@ -29,6 +29,7 @@ import static io.restassured.http.ContentType.JSON;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
@@ -55,6 +56,8 @@ public class ProductStrokeGroupingAcceptanceTest {
 
     private static final String STROKE_NUMBER_1 = "8019";
 
+    private static final String STROKE_NUMBER_INVALID = "0011";
+
     private static final String COLOUR_CODE_1 = "mfsTestY0";
 
     private static final String COLOUR_CODE_2 = "mfsTestY1";
@@ -77,7 +80,11 @@ public class ProductStrokeGroupingAcceptanceTest {
 
     private final StrokeNumbers body = new StrokeNumbers();
 
+    private final StrokeNumbers invalidbody = new StrokeNumbers();
+
     private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/group-200.schema.json";
+
+    private static final String ERROR_RESPONSE_JSON_SCHEMA = "contract/raml/common/common-error-response.schema.json";
 
     @Autowired
     private ProductRepository productRepository;
@@ -118,13 +125,25 @@ public class ProductStrokeGroupingAcceptanceTest {
     @Test
     public void shouldReturnGroupByHierarchyLevel8() {
         createParameter("grouping", PARAMETER_GROUPING);
-        withStrokeNumber(singletonList(STROKE_NUMBER_1));
+        withStrokeNumber(singletonList(STROKE_NUMBER_1), singletonList(STROKE_NUMBER_INVALID));
 
         expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_HIERARCHY_LEVEL);
         expectGroup(HIERARCHY_LEVEL_8_1, asList(ID_1, ID_2, ID_3));
         expectGroup(HIERARCHY_LEVEL_8_2, asList(ID_4, ID_5, ID_6));
 
         postAndAssertResponseContainsExpectedGroups();
+    }
+
+    @Test
+    public void shouldReturn404forInvalidStroke() {
+        createParameter("grouping", PARAMETER_GROUPING);
+        withStrokeNumber(singletonList(STROKE_NUMBER_1), singletonList(STROKE_NUMBER_INVALID));
+
+        expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_HIERARCHY_LEVEL);
+        expectGroup(HIERARCHY_LEVEL_8_1, asList(ID_1, ID_2, ID_3));
+        expectGroup(HIERARCHY_LEVEL_8_2, asList(ID_4, ID_5, ID_6));
+
+        postAndAssertNotFoundResponse(parameters, invalidbody, SC_NOT_FOUND);
     }
 
     private void buildTestFixure() {
@@ -167,8 +186,9 @@ public class ProductStrokeGroupingAcceptanceTest {
         parameters.put(parameterName, value);
     }
 
-    private void withStrokeNumber(final List<String> strokeNumberValues) {
+    private void withStrokeNumber(final List<String> strokeNumberValues, final List<String> invalidStrokeNumberValues) {
         body.setStrokeNumber(strokeNumberValues);
+        invalidbody.setStrokeNumber(invalidStrokeNumberValues);
     }
 
     private void expectGrouping(final int level, final String expectedGrouping) {
@@ -219,7 +239,18 @@ public class ProductStrokeGroupingAcceptanceTest {
             assertThat(succeededAssertionCount, is(1));
             assertThat(failedAssertionCount, is(expectedGroups.size() - 1));
         }
-
     }
 
+    private ValidatableResponse postAndAssertNotFoundResponse(final Map<String, ?> parametersMap, final Object postBody, final int status) {
+        return
+                given()
+                        .contentType(JSON)
+                        .queryParams(parametersMap)
+                        .body(postBody)
+                        .when()
+                        .post(getGroupPath())
+                        .then()
+                        .statusCode(status)
+                        .body(matchesJsonSchemaInClasspath(ERROR_RESPONSE_JSON_SCHEMA));
+    }
 }
