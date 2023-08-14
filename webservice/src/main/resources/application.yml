@@ -56,7 +56,7 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      collectionName: Product_12
+      collectionName: product-v16
 
 ---
 
