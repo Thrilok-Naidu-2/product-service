@@ -139,10 +139,6 @@ public class ProductStrokeGroupingAcceptanceTest {
         createParameter("grouping", PARAMETER_GROUPING);
         withStrokeNumber(singletonList(STROKE_NUMBER_1), singletonList(STROKE_NUMBER_INVALID));
 
-        expectGrouping(GROUPING_TOP_LEVEL, ATTRIBUTE_HIERARCHY_LEVEL);
-        expectGroup(HIERARCHY_LEVEL_8_1, asList(ID_1, ID_2, ID_3));
-        expectGroup(HIERARCHY_LEVEL_8_2, asList(ID_4, ID_5, ID_6));
-
         postAndAssertNotFoundResponse(parameters, invalidbody, SC_NOT_FOUND);
     }
 
