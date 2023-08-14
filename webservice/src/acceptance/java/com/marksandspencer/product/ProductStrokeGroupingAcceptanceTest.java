@@ -55,10 +55,6 @@ public class ProductStrokeGroupingAcceptanceTest {
 
     private static final String STROKE_NUMBER_1 = "8019";
 
-   // private static final String STROKE_NUMBER_2 = "1137";
-
-  //  private static final String STROKE_NUMBER_ZERO_RESULTS = "mfsTest6311";
-
     private static final String COLOUR_CODE_1 = "mfsTestY0";
 
     private static final String COLOUR_CODE_2 = "mfsTestY1";
@@ -83,11 +79,8 @@ public class ProductStrokeGroupingAcceptanceTest {
 
     private static final String SUCCESS_RESPONSE_JSON_SCHEMA = "contract/raml/responses/group-200.schema.json";
 
-    private static final String ERROR_RESPONSE_JSON_SCHEMA = "contract/raml/common/common-error-response.schema.json";
-
     @Autowired
     private ProductRepository productRepository;
-
 
     @LocalServerPort
     private int port;
@@ -97,8 +90,6 @@ public class ProductStrokeGroupingAcceptanceTest {
     private final Map<String, Object> parameters = new LinkedHashMap<>();
 
     private static final int GROUPING_TOP_LEVEL = 1;
-
- //   private static final int GROUPING_NESTED_LEVEL = 2;
 
     private final Map<Integer, String> expectedGroupings = new LinkedHashMap<>();
 
@@ -186,15 +177,6 @@ public class ProductStrokeGroupingAcceptanceTest {
 
     private void expectGroup(final String group, final List<String> ids) {
         expectedGroups.put(group, ids);
-    }
-
-    private void expectGroup(final String topGrouping, final String nestedGrouping, final List<String> ids) {
-        Map<String, List<String>> nestedGroups = expectedNestedGroups.get(topGrouping);
-        if (nestedGroups == null) {
-            nestedGroups = new LinkedHashMap<>();
-        }
-        nestedGroups.put(nestedGrouping, ids);
-        expectedNestedGroups.put(topGrouping, nestedGroups);
     }
 
     private void postAndAssertResponseContainsExpectedGroups() {
