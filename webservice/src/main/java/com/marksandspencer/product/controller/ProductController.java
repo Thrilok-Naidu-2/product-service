@@ -286,6 +286,8 @@ public class ProductController {
 			contentType = "stroke-colour";
 		} else if (topGrouping.equalsIgnoreCase(Grouping.parentProductId.toString()) && nestedGrouping.isEmpty()) {
 			contentType = "parentProduct";
+		} else if (topGrouping.equalsIgnoreCase(Grouping.parentProductId.toString()) && nestedGrouping.isEmpty()) {
+			contentType = "hierarchyLevel8";
 		} else if (topGrouping.equalsIgnoreCase(Grouping.strokeNumber.toString()) && nestedGrouping.equalsIgnoreCase(Grouping.colourCode.toString())) {
 			contentType = "stroke-colour";
 		} else {

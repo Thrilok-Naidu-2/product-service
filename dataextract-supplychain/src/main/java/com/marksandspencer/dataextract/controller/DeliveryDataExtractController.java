@@ -8,6 +8,7 @@ import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 import com.marksandspencer.dataextract.service.ParallelDataExtractService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -27,6 +28,8 @@ public class DeliveryDataExtractController {
     private final ProductRequestBuilder productRequestBuilder;
 
     private final ResponseBuilder responseBuilder;
+
+    HttpHeaders headers = new HttpHeaders();
 
     @Autowired
     public DeliveryDataExtractController(@Qualifier("parallelDataExtractService") final ParallelDataExtractService parallelDataExtractService,
@@ -53,7 +56,8 @@ public class DeliveryDataExtractController {
 
     @ExceptionHandler(Throwable.class)
     public ResponseEntity<DataExtractResponse> genericExceptionHandler(final Throwable throwable) {
+        headers.setContentType(MediaType.APPLICATION_JSON);
         final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(throwable);
-        return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
+        return new ResponseEntity<>(dataExtractResponse, headers, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }
