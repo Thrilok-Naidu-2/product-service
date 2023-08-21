@@ -33,10 +33,9 @@ public class DataIntegrityScheduler {
 
     //(second minutes hours dayofthemonth month dayoftheweek)
     //@Scheduled(cron = "0 0/1 * * * *") // 24 hours format
-    @Scheduled(cron = "0 20 06 * * ?")
+    @Scheduled(cron = "0 30 10 * * ?")
     public void removeDataIntegrityDocument() {
         Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
-
         List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findByLastUpdatedLessThan(purgeLimit);
         List<String> sourceTransactionIds = dataIntegrityResults.stream().map((dataIntegrityResult -> dataIntegrityResult.getSourceTransactionId())).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(dataIntegrityResults)) {
