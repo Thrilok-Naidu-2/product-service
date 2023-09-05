@@ -74,6 +74,9 @@ management:
       exposure:
         include: prometheus, health
 
+scheduler:
+  timezone: Europe/London
+  retentionPeriod: 90
 ---
 #spring:
 #  config:
@@ -87,10 +90,6 @@ management:
 #    embedded:
 #      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
 #      version: 4.0.2
-
-scheduler:
-  timezone: Europe/London
-  retentionPeriod: 90
 ---
 
 spring:
