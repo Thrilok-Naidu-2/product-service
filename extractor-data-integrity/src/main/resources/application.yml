@@ -74,6 +74,9 @@ management:
       exposure:
         include: prometheus, health
 
+scheduler:
+  timezone: Europe/London
+  retentionPeriod: 90
 ---
 #spring:
 #  config:
@@ -87,7 +90,6 @@ management:
 #    embedded:
 #      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
 #      version: 4.0.2
-
 ---
 
 spring:
@@ -130,6 +132,7 @@ spring:
   data:
     mongodb:
       productCollectionName: Product_11
+
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     properties:
