@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "a55b6b4c-7d6b-49dd-8475-089b8e1c957a",
+    "_postman_id": "24fb333c-7586-40fb-8ec7-46867094f2f2",
     "name": "ES_Product_Service_Webservice_Stage",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -20,7 +20,7 @@
           }
         ],
         "url": {
-          "raw": "https://product-service-stage-eun.ies.apps.mnscorpdev.net/api/products/v1/id/000000000020001213",
+          "raw": "https://product-service-stage-eun.ies.apps.mnscorpdev.net/api/products/v1/details?barcode=06251475",
           "protocol": "https",
           "host": [
             "product-service-stage-eun",
@@ -33,13 +33,16 @@
             "api",
             "products",
             "v1",
-            "id",
-            "000000000020001213"
+            "details"
           ],
           "query": [
             {
-              "key": "productId",
-              "value": "000000000020001213",
+              "key": "barcode",
+              "value": "06251475"
+            },
+            {
+              "key": "status",
+              "value": "05",
               "disabled": true
             }
           ]
