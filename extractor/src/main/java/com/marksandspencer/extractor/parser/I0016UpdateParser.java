@@ -1028,6 +1028,7 @@ public class I0016UpdateParser {
                     case "Z8":
                     case "ZE":
                     case "ZI":
+                    case "ZV":
                         ean13.add(ean.getIntlArticleNo());
                         break;
                     case "ZB":
