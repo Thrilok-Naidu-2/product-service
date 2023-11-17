@@ -907,7 +907,7 @@ public class Product {
          * The EAN13 is set with only 13 digits.
          */
         @JsonProperty(value = "EAN13")
-        @Schema(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI are EAN 13")
+        @Schema(description = "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UOM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z4, Z5, Z6, Z7, Z8, ZE, ZI, ZV are EAN 13")
         @Field(value = "EAN13")
         private String ean13;
 

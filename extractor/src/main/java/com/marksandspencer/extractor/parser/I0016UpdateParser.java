@@ -1028,6 +1028,7 @@ public class I0016UpdateParser {
                     case "Z8":
                     case "ZE":
                     case "ZI":
+                    case "ZV":
                         ean13.add(ean.getIntlArticleNo());
                         break;
                     case "ZB":
@@ -1074,6 +1075,7 @@ public class I0016UpdateParser {
                                     case "Z8":
                                     case "ZE":
                                     case "ZI":
+                                    case "ZV":
                                         barcodes.put(ProductEnums.BarcodeType.EAN13, ean.getIntlArticleNo());
                                         break;
                                     case "ZB":
