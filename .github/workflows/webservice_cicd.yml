@@ -18,6 +18,7 @@ env:
   APP_TYPE: webservice
   TAG_PREFIX: WEBSERVICE
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_WEBSERVICE}}
+  APP_NAME_STACKTEST: stackTest
 
 jobs:
   initialize:
@@ -351,13 +352,6 @@ jobs:
         if: ${{ failure() }}
         run: |
           tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME_STACKTEST}}-stackTest-reports.tar git-repo/${{env.APP_NAME}}/build/reports
-        env:
-          SERVICE_NAME: product
-          APP_NAME: webservice
-          APP_NAME_STACKTEST: stackTest
-          APP_TYPE: webservice
-          TAG_PREFIX: WEBSERVICE
-          APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_WEBSERVICE}}
       - uses: actions/upload-artifact@v2
         if: ${{ failure() }}
         with:
