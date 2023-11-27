@@ -1,0 +1,37 @@
+import bson
+from pymongo import MongoClient
+
+
+############################ Mongo DB CONFIG VALUES ############################
+
+DB_USER_NAME = "********" #your mongo uesr
+DB_PASSWORD = "**********" #your mongo password
+DB_HOST = "****************" #your mongo host
+DB_NAME = "************" #your database name
+
+COLLECTION_NAME = "product-v20" #your mongo collection name
+
+################################################################################
+
+URI = "mongodb+srv://" + DB_USER_NAME + ":" + DB_PASSWORD + "@" + DB_HOST + "/" + DB_NAME + "?retryWrites=true" + "&w=majority"
+client = MongoClient(URI, ssl=True)
+db = client[DB_NAME]
+db_collection = db[COLLECTION_NAME]
+
+
+start=4
+end=96
+count=0
+TotalCount = 0
+values = range(end)
+for i in values:
+    if i >= start:
+       myquery = {"legacySize.primarySizeRange":"ZS","legacySize.primarySizeIndex": i}
+       for doc in db_collection.find(myquery):
+           count = count+1
+       print("Product count for legacySize.primarySizeRange = ZS and legacySize.primarySizeIndex "+str(i)+" = "+str(count))
+       TotalCount =  TotalCount+count
+       count = 0 
+print("The total count of product Ids: "+ str(TotalCount))
+
+
