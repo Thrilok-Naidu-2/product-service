@@ -5,7 +5,7 @@ spring:
     mongodb:
       collectionName: product-v20
 product:
-  endpoint: https://product-service.ies.apps.mnscorp.net
+  endpoint: https://product-service-eun.ies.apps.mnscorpdev.net
 mq:
 
   sSLCipherSuite: TLS_RSA_WITH_AES_256_CBC_SHA256
