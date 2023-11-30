@@ -44,7 +44,7 @@ jobs:
         id: get-current-version
         run: |
           cat ./version
-          echo "::set-output name=current_version::$(cat ./version)"
+          echo "current_version=$(cat ./version)" >> $GITHUB_OUTPUT
   unit-and-acceptance-test:
     runs-on: es-selfhosted
     needs: [initialize]
@@ -204,7 +204,7 @@ jobs:
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           APP_VERSION: ${{ github.sha }}
-          GITHUB_TOKEN: ${{secrets.SONAR_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{env.sonar-github-token }}
   #  #==========================================================================================
 
   build-and-push-image:

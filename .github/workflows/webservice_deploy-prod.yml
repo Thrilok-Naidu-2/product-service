@@ -24,21 +24,21 @@ jobs:
       - name: Azure Key Vault Secrets For Product service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
           keyvault: ets-product-service-1
           secret_keys: webservice-credentials
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
           keyvault: ets-p-common-secrets-1
-          secret_keys: aks-kubeconfig-prod0001-esi-prod,pat-github
+          secret_keys: aks-kubeconfig-prod0001-esi-prod,aks-kubeconfig-prod0001-esi-dr,pat-github
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
 
@@ -49,7 +49,7 @@ jobs:
           DOCKER_TAG_NAME=$(cat ./${{env.APP_NAME}}/deployed-versions/prod.txt | grep -v -e '^[[:space:]]*$' -e '^#')
           #$(grep -v \"^$\" ./${{env.APP_NAME}}/deployed-versions/prod.txt | tail -n 1 | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")
           echo current prod version to deploy is $DOCKER_TAG_NAME
-          echo "::set-output name=current_version::$DOCKER_TAG_NAME"
+          echo "current_version=$DOCKER_TAG_NAME" >> $GITHUB_OUTPUT
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
@@ -99,7 +99,7 @@ jobs:
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-prod
         env:
           REPO_MANAGER_SECRET: ${{env.pat-github}}
-          KUBECONFIG_SECRET: ${{aks-kubeconfig-prod0001-esi-prod}}
+          KUBECONFIG_SECRET: ${{env.aks-kubeconfig-prod0001-esi-prod}}
           APP_VERSION: ${{steps.get-current-version.outputs.current_version}}
 
       - name: Deployment to Secondary/DR region of PRODUCTION environment
@@ -111,7 +111,7 @@ jobs:
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l dr -n esi-prod
         env:
           REPO_MANAGER_SECRET: ${{env.pat-github}}
-          KUBECONFIG_SECRET: ${{aks-kubeconfig-prod0001-esi-prod}}
+          KUBECONFIG_SECRET: ${{env.aks-kubeconfig-prod0001-esi-dr}}
           APP_VERSION: ${{steps.get-current-version.outputs.current_version}}
 
   set-nr-deployment-marker:
@@ -123,10 +123,10 @@ jobs:
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
           keyvault: ets-p-common-secrets-1
           secret_keys: prod-newrelic-api-key,prod-newrelic-account-id
       - name: Get Application ID
@@ -134,7 +134,7 @@ jobs:
         run: |
           appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{env.prod-newrelic-api-key}}" -d "filter[name]=${{env.NEWRELIC_APP_NAME}}" | jq '.applications[0].id')
           echo  "App Id:"$appId
-          echo "::set-output name=nr_app_id::$appId"
+          echo "nr_app_id=$appId" >> $GITHUB_OUTPUT
       - name: New Relic deployment marker
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/observability@latest
         with:
