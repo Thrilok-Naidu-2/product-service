@@ -49,7 +49,7 @@ jobs:
           DOCKER_TAG_NAME=$(cat ./${{env.APP_NAME}}/deployed-versions/dev.txt | grep -v -e '^[[:space:]]*$' -e '^#' )
           #$(grep -v \"^$\" ./${{env.APP_NAME}}/deployed-versions/dev.txt | tail -n 1 | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")
           echo current dev version to deploy is $DOCKER_TAG_NAME
-          echo "::set-output name=current_version::$DOCKER_TAG_NAME"
+          echo "current_version=$DOCKER_TAG_NAME" >> $GITHUB_OUTPUT
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:

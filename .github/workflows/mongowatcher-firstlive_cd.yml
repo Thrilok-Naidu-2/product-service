@@ -21,30 +21,8 @@ jobs:
     outputs:
       VERSION_TO_DEPLOY: ${{steps.get-deploy-version.outputs.current_version}}
     steps:
-      - name: Azure Common Key vault secrets
-        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
-        with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
-          keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: pat-github
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
-
-      - name: get deploy version
-        id: get-deploy-version
-        run: |
-          cat ./${{env.APP_NAME}}/deployed-versions/dev.txt
-          DOCKER_TAG_NAME=$(cat ./${{env.APP_NAME}}/deployed-versions/dev.txt | grep -v -e '^[[:space:]]*$' -e '^#' )
-          #$(grep -v \"^$\" ./${{env.APP_NAME}}/deployed-versions/dev.txt | tail -n 1 | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")
-          echo current dev version to deploy is $DOCKER_TAG_NAME
-          echo "::set-output name=current_version::$DOCKER_TAG_NAME"
-      - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
-        with:
-          path: git-repo
       - name: Azure Key Vault Secrets For Product service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -53,7 +31,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0017
-          secret_keys: mongowatcher-firstlive-credentials
+          secret_keys: c
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -63,6 +41,19 @@ jobs:
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github,acr-password
+
+      - name: get deploy version
+        id: get-deploy-version
+        run: |
+          cat ./${{env.APP_NAME}}/deployed-versions/dev.txt
+          DOCKER_TAG_NAME=$(cat ./${{env.APP_NAME}}/deployed-versions/dev.txt | grep -v -e '^[[:space:]]*$' -e '^#' )
+          #$(grep -v \"^$\" ./${{env.APP_NAME}}/deployed-versions/dev.txt | tail -n 1 | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")
+          echo current dev version to deploy is $DOCKER_TAG_NAME
+          echo "current_version=$DOCKER_TAG_NAME" >> $GITHUB_OUTPUT
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+        with:
+          path: git-repo
       - name: Check out git-whisks-repo repo  get:git-whisks-repo
         uses: actions/checkout@v2
         with:

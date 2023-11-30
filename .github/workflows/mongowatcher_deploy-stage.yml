@@ -39,7 +39,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: aks-kubeconfig-dev0001-esi-stage,pat-githu
+          secret_keys: aks-kubeconfig-dev0001-esi-stage,pat-github
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
 
@@ -50,7 +50,7 @@ jobs:
           DOCKER_TAG_NAME=$(cat ./${{env.APP_NAME}}/deployed-versions/stage.txt | grep -v -e '^[[:space:]]*$' -e '^#' )
           #$(grep -v \"^$\" ./${{env.APP_NAME}}/deployed-versions/stage.txt | tail -n 1 | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")
           echo current stage version to deploy is $DOCKER_TAG_NAME
-          echo "::set-output name=current_version::$DOCKER_TAG_NAME"
+          echo "current_version=$DOCKER_TAG_NAME" >> $GITHUB_OUTPUT
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
