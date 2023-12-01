@@ -41,7 +41,7 @@ jobs:
         id: get-current-version
         run: |
           cat ./version
-          echo "::set-output name=current_version::$(cat ./version)"
+          echo "current_version=$(cat ./version)" >> $GITHUB_OUTPUT
 
   unit-and-acceptance-test:
     runs-on: es-selfhosted
@@ -111,24 +111,6 @@ jobs:
     runs-on: es-selfhosted
     needs: [initialize, unit-and-acceptance-test]
     steps:
-      - name: Azure Key Vault Secrets For Product service
-        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
-        with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
-          keyvault: ets-eun-nprod-keyv-0017
-          secret_keys: extractor-credentials
-      - name: Azure Common Key vault secrets
-        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
-        with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
-          keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: pat-github,acr-password
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
@@ -281,7 +263,7 @@ jobs:
         with:
           application_name: ${{env.APP_NAME}}
           run_dependency_scan: false
-          dependency_scan_token: ${{ secrets.snyk-token }}
+          dependency_scan_token: ${{ env.snyk-token }}
 
           run_sast_scan: false
           sast_release_id: ${{ env.fod-release-id }}
@@ -362,7 +344,7 @@ jobs:
           location: /tmp/helm
       - run: |
           tar -zxvf /tmp/helm/helm-v3.2.0-linux-amd64.tar.gz --directory /tmp/helm \
-          && mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
+          && sudo mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
           && rm -rf /tmp/helm/
 
       - name: Deployment to DEV environment
@@ -370,7 +352,7 @@ jobs:
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}}
           echo $APP_VERSION > /tmp/release
           cat /tmp/release
-          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.extractor-credentials}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
         env:
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           KUBECONFIG_SECRET: ${{env.aks-kubeconfig-dev0001-esi-dev}}

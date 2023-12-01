@@ -41,7 +41,7 @@ jobs:
         id: get-current-version
         run: |
           cat ./version
-          echo "::set-output name=current_version::$(cat ./version)"
+          echo "current_version=$(cat ./version)" >> $GITHUB_OUTPUT
 
   unit-and-acceptance-test:
     runs-on: es-selfhosted
@@ -353,8 +353,8 @@ jobs:
           cat /tmp/release
           git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.extractor-send-status-event-credentials}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
         env:
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
-          KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_ESI_DEV}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          KUBECONFIG_SECRET: ${{env.aks-kubeconfig-dev0001-esi-dev}}
           APP_VERSION: ${{needs.build-and-push-image.outputs.LATEST_VERSION}}
 
 

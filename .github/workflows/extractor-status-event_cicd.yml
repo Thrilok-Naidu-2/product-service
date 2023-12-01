@@ -41,7 +41,7 @@ jobs:
         id: get-current-version
         run: |
           cat ./version
-          echo "::set-output name=current_version::$(cat ./version)"
+          echo "current_version=$(cat ./version)" >> $GITHUB_OUTPUT
 
   unit-and-acceptance-test:
     runs-on: es-selfhosted
@@ -93,7 +93,7 @@ jobs:
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
           GRADLE_USER_HOME: ../git-repo/.gradle
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
       - name: get test reports if the unit or acceptance test fails
         if: ${{ failure() }}
         run: |
