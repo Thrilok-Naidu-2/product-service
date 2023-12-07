@@ -19,6 +19,8 @@ env:
   TAG_PREFIX: WEBSERVICE
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_WEBSERVICE}}
   APP_NAME_STACKTEST: stackTest
+  SSL_KEYSTORE: ${{secrets.STACKTEST_KEYSTORE}}
+  APP_CREDENTIALS_STACKTEST: ${{secrets.APPLICATION_CREDENTIALS_STACKTEST}}
 
 jobs:
   initialize:
@@ -327,7 +329,7 @@ jobs:
           echo "${{env.SSL_KEYSTORE}}" | base64 --decode > /tmp/truststore.jks
           echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
-          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
+          echo "${{env.APPLICATION_CREDENTIALS_STACKTEST}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
