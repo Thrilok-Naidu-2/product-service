@@ -42,7 +42,7 @@ jobs:
         id: get-current-version
         run: |
           cat ./version
-          echo "::set-output name=current_version::$(cat ./version)"
+          echo "current_version=$(cat ./version)" >> $GITHUB_OUTPUT
 
   unit-test:
     runs-on: es-selfhosted
@@ -60,7 +60,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0017
-          secret_keys: dataextract-supplychain-credentials
+          secret_keys: data-extract-supplychain-credentials
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -75,7 +75,7 @@ jobs:
         run: |
           echo "Triggering unit and acceptance test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
-          echo "${{env.dataextract-supplychain-credentials}}" > /tmp/application-creds.yml
+          echo "${{env.data-extract-supplychain-credentials}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
@@ -125,7 +125,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0017
-          secret_keys: dataextract-supplychain-credentials
+          secret_keys: data-extract-supplychain-credentials
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -140,7 +140,7 @@ jobs:
         run: |
           echo "Triggering integration test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
-          echo "${{env.dataextract-supplychain-credentials}}" > /tmp/application-creds.yml
+          echo "${{env.data-extract-supplychain-credentials}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
@@ -367,7 +367,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0017
-          secret_keys: dataextract-supplychain-credentials
+          secret_keys: data-extract-supplychain-credentials
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -423,7 +423,7 @@ jobs:
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}}
           echo $APP_VERSION > /tmp/release
           cat /tmp/release
-          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.dataextract-supplychain-credentials}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.data-extract-supplychain-credentials}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
         env:
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           KUBECONFIG_SECRET: ${{env.aks-kubeconfig-dev0001-esi-dev}}
