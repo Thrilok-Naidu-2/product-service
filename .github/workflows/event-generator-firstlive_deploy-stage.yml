@@ -30,7 +30,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0017
-          secret_keys: eventgenerator-firstlive-credentials
+          secret_keys: event-generator-all-firstlive-credentials
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -51,7 +51,7 @@ jobs:
 
           #$(grep -v \"^$\" ./${{env.APP_NAME}}/deployed-versions/stage.txt | tail -n 1 | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")
           echo current stage version to deploy is $DOCKER_TAG_NAME
-          echo "::set-output name=current_version::$DOCKER_TAG_NAME"
+          echo "current_version=$DOCKER_TAG_NAME" >> $GITHUB_OUTPUT
 
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
@@ -100,7 +100,7 @@ jobs:
           cat /tmp/release
           git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-stage -c common-helm \
                         -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v stage -e staging \
-                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.eventgenerator-firstlive-credentials}}" \
+                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.event-generator-all-firstlive-credentials}}" \
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-stage
         env:
           REPO_MANAGER_SECRET: ${{env.pat-github}}
@@ -128,7 +128,7 @@ jobs:
         run: |
           appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{env.stage-newrelic-api-key}}" -d "filter[name]=${{env.NEWRELIC_APP_NAME}}" | jq '.applications[0].id')
           echo  "App Id:"$appId
-          echo "::set-output name=nr_app_id::$appId"
+          echo "nr_app_id=$appId" >> $GITHUB_OUTPUT
 
       - name: New Relic deployment marker
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/observability@latest
