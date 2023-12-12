@@ -452,7 +452,7 @@ jobs:
         run: |
           echo "${{env.stacktest-keystore}}" | base64 --decode > /tmp/keystore.jks
           echo "${{env.stacktest-keystore}}" | base64 --decode > /tmp/truststore.jks
-          echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
+          echo "Triggering pr test for ${{env.APP_NAME_STACKTEST}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
           echo "${{env.stacktest-credentials}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
