@@ -52,7 +52,7 @@ jobs:
           APPLICATION_CREDENTIALS: ${{env.extractor-credentials}}
           JAVAX_NET_SSL_KEYSTORE_PATH: /tmp/keystore.jks
           JAVAX_NET_SSL_KEYSTORE: ${{env.stacktest-keystore}}
-          JAVAX_NET_SSL_KEYSTOREPASSWORD: ${{env.dev-mq-keystore-password}
+          JAVAX_NET_SSL_KEYSTOREPASSWORD: ${{env.dev-mq-keystore-password}}
           JAVAX_NET_SSL_TRUSTSTORE_PATH: /tmp/truststore.jks
           JAVAX_NET_SSL_TRUSTSTORE: ${{env.stacktest-keystore}}
           JAVAX_NET_SSL_TRUSTSTOREPASSWORD:  ${{env.dev-mq-keystore-password}}
