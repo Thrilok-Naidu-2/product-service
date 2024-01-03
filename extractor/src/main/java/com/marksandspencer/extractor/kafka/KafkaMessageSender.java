@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor.kafka;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.event.Event;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.clients.producer.RecordMetadata;
@@ -21,20 +23,27 @@ public class KafkaMessageSender {
 	@Value("${kafka.referenceDataDeltaEvent.topic}")
 	private String topic;
 
-	private final KafkaTemplate<String, Event> kafkaTemplate;
+	private final KafkaTemplate<String, String> kafkaTemplate;
 
 	@Autowired
-	public KafkaMessageSender(final KafkaTemplate<String, Event> kafkaTemplate) {
+	public KafkaMessageSender(final KafkaTemplate<String, String> kafkaTemplate) {
 		this.kafkaTemplate = kafkaTemplate;
 	}
 
 	public Event sendMessage(final Event event) throws Exception {
 		try {
 			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", event, topic);
-			ProducerRecord<String, Event> producerRecord = new ProducerRecord<>(topic, event);
-			Future<SendResult<String, Event>> record = kafkaTemplate.send(producerRecord);
+
+			ObjectMapper objectMapper = new ObjectMapper();
+			objectMapper.setSerializationInclusion(JsonInclude.Include.NON_NULL); // Exclude null fields
+
+			String eventString = objectMapper.writeValueAsString(event);
+
+			ProducerRecord<String, String> producerRecord = new ProducerRecord<>(topic, eventString);
+			Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
 			RecordMetadata metadata = record.get().getRecordMetadata();
-			logger.info("Recording partition:{}, offset: {}, topic:{}", metadata.partition(), metadata.offset(), metadata.topic());
+			logger.info("Recording partition:{}, offset: {}, topic:{}", metadata.partition(), metadata.offset(),
+					metadata.topic());
 			kafkaTemplate.flush();
 		} catch (Exception exception) {
 			logger.info("Kafka processing failed: " + exception.getMessage());

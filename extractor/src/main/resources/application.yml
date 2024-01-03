@@ -13,10 +13,13 @@ spring:
     bootstrap-servers: localhost:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-      acks: all
-      properties:
-        max.request.size: 25000000
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      referencedeltaevent:
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      i0016:
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
     consumer:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
@@ -36,14 +39,14 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-    level:
-      root: ERROR
-      com.marksandspencer: INFO
-      product-service-extractor-aop: OFF
+  level:
+    root: ERROR
+    com.marksandspencer: INFO
+    product-service-extractor-aop: OFF
 
 kafka:
   i0016:
-    topic: gts-es-ds-i0016-pvt
+    topic: gts-integ-intsvcs-a2645-i0016_product-fromsap
     group: gts-es-ds-product_ext_i0016-consumer-1
     listener-properties: auto.offset.reset=earliest
   referenceDataDeltaEvent:
@@ -206,7 +209,7 @@ spring:
 
 kafka:
   i0016:
-    topic: gts-es-ds-i0016-pvt
+    topic: gts-integ-intsvcs-a2645-i0016_product-fromsap
     group: gts-es-ds-product_ext_i0016-consumer-1
   referenceDataDeltaEvent:
     topic: gts-es-ds-product_ref_data-delta_events-pvt
