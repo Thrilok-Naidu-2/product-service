@@ -2,7 +2,7 @@ name: product-service-extractor-cicd
 on:
   push:
     branches:
-      - master
+      - MFS-8010N
     paths:
       - 'extractor/**'
       - '!extractor/deployed-versions/**'
