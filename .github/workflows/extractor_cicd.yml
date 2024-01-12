@@ -2,7 +2,7 @@ name: product-service-extractor-cicd
 on:
   push:
     branches:
-      - MFS-8515-PROD_PATCH
+      - master
     paths:
       - 'extractor/**'
       - '!extractor/deployed-versions/**'
