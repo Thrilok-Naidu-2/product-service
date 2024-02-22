@@ -1,0 +1,66 @@
+import bson
+from pymongo import MongoClient
+import csv
+
+
+############################ Mongo DB CONFIG VALUES ############################
+
+DB_USER_NAME = "********" #your mongo uesr
+DB_PASSWORD = "**********" #your mongo password
+DB_HOST = "****************" #your mongo host
+DB_NAME = "************" #your database name
+
+COLLECTION_NAME = "product-v20" #your mongo collection name
+
+################################################################################
+
+URI = "mongodb+srv://" + DB_USER_NAME + ":" + DB_PASSWORD + "@" + DB_HOST + "/" + DB_NAME + "?retryWrites=true" + "&w=majority"
+client = MongoClient(URI, ssl=True)
+db = client[DB_NAME]
+db_collection = db[COLLECTION_NAME]
+
+start = 0
+end = 99
+values = range(end + 1)
+
+count_dict = {}
+
+with open('product_counts.csv', 'w', newline='') as f:
+    writer = csv.writer(f, quoting=csv.QUOTE_NONNUMERIC)
+    writer.writerow(['primarySizeRange', 'primarySizeIndex', 'primarySizeDesc', 'count'])
+
+    for i in values:
+        if i >= start:
+            myquery = {"legacySize.primarySizeRange": "ZS", "legacySize.primarySizeIndex": i}
+            for doc in db_collection.find(myquery):
+                size_index = str(i)
+                size_desc = doc.get("size").get("primarySizeDesc")
+                count_key = (size_index, size_desc)
+
+                if count_key not in count_dict:
+                    count_dict[count_key] = 1
+                else:
+                    count_dict[count_key] += 1
+
+    for i in range(start, end):
+        size_index = str(i)
+        for doc in db_collection.find({"legacySize.primarySizeRange": "ZS", "legacySize.primarySizeIndex": i}):
+            size_desc = doc.get("size").get("primarySizeDesc")
+            count_key = (size_index, size_desc)
+
+            if count_key not in count_dict:
+                count_dict[count_key] = 0
+
+    for (size_index, size_desc), count in count_dict.items():
+        writer.writerow(["ZS", size_index, size_desc, count] + ['\r\n'])
+
+    total_count = sum(count_dict.values())
+    writer.writerow([] + ['\r\n'])
+    writer.writerow(["The total count of product Ids:", str(total_count)] + ['\r\n'])
+    print("The total count of product Ids:", str(total_count))
+
+
+
+
+
+
