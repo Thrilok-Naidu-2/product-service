@@ -75,6 +75,9 @@ jobs:
           REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
           GRADLE_OPTS: -Dorg.gradle.native=false
 
+      - name: Run Specific Test Case
+        run: ./gradlew test --tests -Dspring.profiles.active=acceptanceTest --tests="com.marksandspencer.extractor.MessageProcessingAcceptanceTest.shouldUpdateDuplicateProductFromKafkaMessage"
+
       - name: get test reports if any of the PR unit/acceptance tests fails
         if: ${{ failure() }}
         run: |
