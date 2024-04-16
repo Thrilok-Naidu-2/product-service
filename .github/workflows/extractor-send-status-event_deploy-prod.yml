@@ -104,7 +104,7 @@ jobs:
 
         env:
           REPO_MANAGER_SECRET: ${{env.pat-github}}
-          KUBECONFIG_SECRET: ${{env.aks-kubeconfig-dev0001-esi-stage}}
+          KUBECONFIG_SECRET: ${{env.aks-kubeconfig-prod0001-esi-prod}}
           APP_VERSION: ${{steps.get-current-version.outputs.current_version}}
 
   set-nr-deployment-marker:
