@@ -55,7 +55,7 @@
 * triggering new build
 * triggering new build
 * triggering new build
-* trigger for MFS-8771
+* triggering for MFS-8771
 
 
 
