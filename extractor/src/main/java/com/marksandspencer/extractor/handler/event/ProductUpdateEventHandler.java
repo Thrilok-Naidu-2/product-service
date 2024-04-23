@@ -105,7 +105,7 @@ public class ProductUpdateEventHandler {
                     statusChangeMap.put(STATUS, changedAttributesMap.get(STATUS));
                     changedAttributesMap.remove(STATUS);
                     CloudEvent cloudEvent = buildCloudEvent(product, existingProduct, ProductCloudEventType.getForAttibuteName(STATUS));
-                    this.kafkaCloudEventService.emitCloudEvent(cloudEvent, statusChangeEventTopic, false);
+                    this.kafkaCloudEventService.publishCloudEvent(cloudEvent, statusChangeEventTopic, false);
                     logger.info("Emitted status change event with id {}", cloudEvent.getCloudEventId());
                 }
             }
@@ -117,14 +117,14 @@ public class ProductUpdateEventHandler {
 
         if (sendBomsChangeEvents && changedFields.contains(ChangeEventTrigger.BOMS)) {
             CloudEvent cloudEvent = buildBomsChangeCloudEvent(product, existingProduct, ProductCloudEventType.getForAttibuteName(CHANGE));
-            this.kafkaCloudEventService.emitCloudEvent(cloudEvent, bomsEventTopic, false);
+            this.kafkaCloudEventService.publishCloudEvent(cloudEvent, bomsEventTopic, false);
             logger.info("Emitted boms change event with id {}", cloudEvent.getCloudEventId());
             changedFields.remove(ChangeEventTrigger.BOMS);
         }
 
         if (sendProductChangeEvents && !changedFields.isEmpty()) {
             CloudEvent cloudEvent = buildProductChangeCloudEvent(product, existingProduct, ProductCloudEventType.getForAttibuteName(CHANGE), changedFields);
-            this.kafkaCloudEventService.emitCloudEvent(cloudEvent, changeEventTopic, false);
+            this.kafkaCloudEventService.publishCloudEvent(cloudEvent, changeEventTopic, false);
             logger.info("Emitted product change event with id {}", cloudEvent.getCloudEventId());
         }
     }
@@ -132,7 +132,7 @@ public class ProductUpdateEventHandler {
     public void processEventForNewProduct(final Product product) {
         if (sendBomsChangeEvents && product.getBoms() != null) {
             CloudEvent cloudEvent = buildBomsChangeCloudEvent(product, null, ProductCloudEventType.getForAttibuteName(CHANGE));
-            this.kafkaCloudEventService.emitCloudEvent(cloudEvent, bomsEventTopic, false);
+            this.kafkaCloudEventService.publishCloudEvent(cloudEvent, bomsEventTopic, false);
             logger.info("Emitted boms change event with id {}", cloudEvent.getCloudEventId());
         }
 
@@ -149,7 +149,7 @@ public class ProductUpdateEventHandler {
                 changedFields.add(ChangeEventTrigger.SUPPLIERS);
             }
             CloudEvent cloudEvent = buildProductChangeCloudEvent(product, null, ProductCloudEventType.getForAttibuteName(CHANGE), changedFields);
-            this.kafkaCloudEventService.emitCloudEvent(cloudEvent, changeEventTopic, false);
+            this.kafkaCloudEventService.publishCloudEvent(cloudEvent, changeEventTopic, false);
             logger.info("Emitted product change event with id {}", cloudEvent.getCloudEventId());
         }
     }

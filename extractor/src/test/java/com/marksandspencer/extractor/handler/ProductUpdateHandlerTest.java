@@ -80,7 +80,7 @@ public class ProductUpdateHandlerTest {
 
 		productUpdateHandler.saveProduct(PRODUCT_UPDATED, PRODUCT);
 
-		verify(kafkaCloudEventService, times(1)).emitCloudEvent(any(CloudEvent.class), any(), anyBoolean());
+		verify(kafkaCloudEventService, times(1)).publishCloudEvent(any(CloudEvent.class), any(), anyBoolean());
 		verify(productRepository, times(1)).save(PRODUCT_UPDATED);
 	}
 

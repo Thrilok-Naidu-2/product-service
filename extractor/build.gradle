@@ -29,8 +29,8 @@ dependencies {
 
     implementation "com.google.guava:guava:31.1-jre"
     implementation "com.ibm.mq:com.ibm.mq.allclient:9.3.2.0"
-    implementation "com.marksandspencer:common-utils:2.7.9"
-    implementation "com.marksandspencer:kafka-eventhub-framework:2.7.16"
+    implementation "com.marksandspencer:common-utils:2.7.17"
+    implementation "com.marksandspencer:kafka-eventhub-framework:2.7.1704"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
     implementation "org.apache.commons:commons-collections4:4.4"
     implementation "org.javers:javers-core:6.14.0"
@@ -41,7 +41,7 @@ dependencies {
     runtimeOnly "jakarta.jms:jakarta.jms-api:3.1.0"
 
     testImplementation "com.github.java-json-tools:json-schema-validator:2.2.14"
-    testImplementation "com.marksandspencer:common-test-utils:2.7.9"
+    testImplementation "com.marksandspencer:common-test-utils:2.7.17"
     testImplementation "org.codehaus.groovy:groovy:3.0.17"
 
     acceptanceTestImplementation "org.apache.activemq:artemis-jms-server"

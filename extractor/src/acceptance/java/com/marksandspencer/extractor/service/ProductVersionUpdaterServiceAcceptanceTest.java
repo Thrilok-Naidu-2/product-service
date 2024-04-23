@@ -137,7 +137,7 @@ public class ProductVersionUpdaterServiceAcceptanceTest {
 		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
 
 		try {
-			verify(kafkaCloudEventService, times(1)).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
+			verify(kafkaCloudEventService, times(1)).publishCloudEvent(any(CloudEvent.class), any(), eq(false));
 		} catch (Exception e) {
 			fail(KAFKA_CLOUD_EVENT_EXCEPTION_MESSAGE);
 		}

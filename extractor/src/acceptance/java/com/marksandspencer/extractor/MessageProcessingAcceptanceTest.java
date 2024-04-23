@@ -496,7 +496,7 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdates(1);
 
         try {
-            verify(kafkaCloudEventService).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
+            verify(kafkaCloudEventService).publishCloudEvent(any(CloudEvent.class), any(), eq(false));
         } catch (Exception e) {
             fail(KAFKA_CLOUD_EVENT_EXCEPTION_MESSAGE);
         }
@@ -937,7 +937,7 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(kafkaCloudEventService, times(2)).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
+            verify(kafkaCloudEventService, times(2)).publishCloudEvent(any(CloudEvent.class), any(), eq(false));
         } catch (Exception e) {
             fail(KAFKA_CLOUD_EVENT_EXCEPTION_MESSAGE);
         }
@@ -955,7 +955,7 @@ public class MessageProcessingAcceptanceTest {
         processMessagesIntoProducts();
 
         try {
-            verify(kafkaCloudEventService, times(2)).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
+            verify(kafkaCloudEventService, times(2)).publishCloudEvent(any(CloudEvent.class), any(), eq(false));
         } catch (Exception e) {
             fail(KAFKA_CLOUD_EVENT_EXCEPTION_MESSAGE);
         }

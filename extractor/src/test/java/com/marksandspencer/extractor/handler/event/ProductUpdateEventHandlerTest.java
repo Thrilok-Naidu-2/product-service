@@ -53,7 +53,7 @@ public class ProductUpdateEventHandlerTest {
 
         productUpdateEventHandler.process(PRODUCT, EXISTING_PRODUCT);
 
-        verify(kafkaCloudEventService).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
+        verify(kafkaCloudEventService).publishCloudEvent(any(CloudEvent.class), any(), eq(false));
     }
 
     @Test
@@ -61,7 +61,7 @@ public class ProductUpdateEventHandlerTest {
         productUpdateEventHandler.setSendBomsChangeEvents(true);
         productUpdateEventHandler.processEvent(PRODUCT, EXISTING_PRODUCT);
 
-        verify(kafkaCloudEventService).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
+        verify(kafkaCloudEventService).publishCloudEvent(any(CloudEvent.class), any(), eq(false));
     }
 
     @Test
@@ -69,7 +69,7 @@ public class ProductUpdateEventHandlerTest {
         productUpdateEventHandler.setSendProductChangeEvents(true);
         productUpdateEventHandler.processEvent(PRODUCT, EXISTING_PRODUCT);
 
-        verify(kafkaCloudEventService).emitCloudEvent(any(CloudEvent.class), any(), eq(false));
+        verify(kafkaCloudEventService).publishCloudEvent(any(CloudEvent.class), any(), eq(false));
     }
 
     @Test
