@@ -61,7 +61,7 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: test acceptanceTest
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dregistry.password=${{env.acr-password}}
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dregistry.password=${{secrets.ACR_PASSWORD}}
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
           GRADLE_USER_HOME: ../git-repo/.gradle
