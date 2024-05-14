@@ -1173,11 +1173,11 @@
               ]
             }
           },
+          "required": [
+            "deliveryMethod",
+            "delMethDesc"
+          ]
 
-        "required": [
-          "deliveryMethod",
-          "delMethDesc"
-        ]
 
         }
       },
