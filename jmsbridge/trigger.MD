@@ -7,3 +7,4 @@
 - trigger for dev cluster v3 
 - trigger jmsbridge for production
 * ESS-1354 Verifying dev deployment
+*trigger
