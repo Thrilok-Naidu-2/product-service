@@ -205,7 +205,7 @@ jobs:
           run_code_quality_analysis: false
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
-          REPO_MANAGER_SECRET: ${{{env.pat-github}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
           DOCKER_REGISTRY_URL: ${{env.gh-registry-url}}
           DOCKER_REGISTRY_USERNAME: ${{env.gh-registry-user}}
           DOCKER_REGISTRY_PASSWORD: ${{env.gh-registry-pass}}
