@@ -3,29 +3,7 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.marksandspencer.extractor.domain.Barcodes;
-import com.marksandspencer.extractor.domain.Colour;
-import com.marksandspencer.extractor.domain.ConsumerInformation;
-import com.marksandspencer.extractor.domain.Customs;
-import com.marksandspencer.extractor.domain.DeliveryData;
-import com.marksandspencer.extractor.domain.DemandPlanning;
-import com.marksandspencer.extractor.domain.Description;
-import com.marksandspencer.extractor.domain.FreshChilled;
-import com.marksandspencer.extractor.domain.Hierarchies;
-import com.marksandspencer.extractor.domain.LegacySize;
-import com.marksandspencer.extractor.domain.Pack;
-import com.marksandspencer.extractor.domain.ProductGroups;
-import com.marksandspencer.extractor.domain.ProductHierarchy;
-import com.marksandspencer.extractor.domain.ProductLife;
-import com.marksandspencer.extractor.domain.ProductProperties;
-import com.marksandspencer.extractor.domain.ProductRestrictions;
-import com.marksandspencer.extractor.domain.ProductSeason;
-import com.marksandspencer.extractor.domain.Size;
-import com.marksandspencer.extractor.domain.StoreDisplaySales;
-import com.marksandspencer.extractor.domain.StrokeDescription;
-import com.marksandspencer.extractor.domain.Supplier;
-import com.marksandspencer.extractor.domain.Tax;
-import com.marksandspencer.extractor.domain.Version;
+import com.marksandspencer.extractor.domain.*;
 import com.marksandspencer.extractor.domain.enums.ProductEnums;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -250,7 +228,7 @@ public class Product {
 
 	@JsonProperty
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-	private DeliveryData deliveryData;
+	private DeliveryDataNew deliveryData;
 
 	@JsonProperty
 	private Hierarchies hierarchies;
@@ -259,11 +237,11 @@ public class Product {
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private List<ProductHierarchy> productHierarchies;
 
-	public DeliveryData getDeliveryData() {
+	public DeliveryDataNew getDeliveryDataNew() {
 		return deliveryData;
 	}
 
-	public void setDeliveryData(DeliveryData deliveryData) {
+	public void setDeliveryDataNew(DeliveryDataNew deliveryData) {
 		this.deliveryData = deliveryData;
 	}
 

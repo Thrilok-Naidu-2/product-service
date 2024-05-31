@@ -104,6 +104,7 @@ public class EventCreationHandler {
         fullProduct.setBarcodes(product.getBarcodes());
         fullProduct.setStatus(product.getStatus());
         fullProduct.setFreshChilled(product.getFreshChilled());
+        fullProduct.setDeliveryDataNew(product.getDeliveryDataNew());
         fullProduct.setBrandId(product.getBrandId());
         fullProduct.setBrandDesc(product.getBrandDesc());
         fullProduct.setAssortmentListType(product.getAssortmentListType());

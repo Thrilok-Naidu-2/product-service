@@ -43,11 +43,11 @@ logging:
 
 kafka:
   i0016:
-    topic: gts-es-ds-i0016-pvt
+    topic: gts-integ-intsvcs-a2645-i0016_product-fromsap_dev
     group: gts-es-ds-product_ext_i0016-consumer-1
     listener-properties: auto.offset.reset=earliest
   referenceDataDeltaEvent:
-    topic: gts-es-ds-product_ref_data-delta_events-pvt
+    topic: gts-es-ds-a2030-product_ref_data-delta_events_dev
     enabled: true
     group: gts-es-ds-product_ext_ref_data-consumer-1
     listener-properties: auto.offset.reset=latest
@@ -61,9 +61,9 @@ scheduler:
 kafkaeventhub:
   cloudevent:
     kafka:
-      topic: gts-es-ds-product-status_change_events
-      bomsEventTopic: gts-es-ds-product-bom_change_events
-      changeEventTopic: gts-es-ds-product-change_events
+      topic: gts-es-ds-a2030-product-status_change_events_dev
+      bomsEventTopic: gts-es-ds-a2030-product-bom_change_events_dev
+      changeEventTopic: gts-es-ds-a2030-product-change_events_dev
   scheduler:
     delay: 60000
   sendEvents: true
@@ -142,7 +142,7 @@ spring:
       version: 4.0.2
 kafka:
   referenceDataDeltaEvent:
-    topic: gts-es-ds-product_ref_data-delta_events-pvt
+    topic: gts-es-ds-a2030-product_ref_data-delta_events_dev
     enabled: false
 
 ---
@@ -165,7 +165,7 @@ spring:
       concurrency: 1
 kafka:
   referenceDataDeltaEvent:
-    topic: gts-es-ds-product_ref_data-delta_events-pvt
+    topic: gts-es-ds-a2030-product_ref_data-delta_events_dev
     enabled: false
 
 mq:
@@ -198,18 +198,18 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      collectionName: Product_conf_test
+      collectionName: product-v20
       productDeletedCollectionName: ProductDeleted_conf_test
 
   kafka:
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
 
 kafka:
   i0016:
-    topic: gts-es-ds-i0016-pvt
+    topic: gts-integ-intsvcs-a2645-i0016_product-fromsap_dev
     group: gts-es-ds-product_ext_i0016-consumer-1
   referenceDataDeltaEvent:
-    topic: gts-es-ds-product_ref_data-delta_events-pvt
+    topic: gts-es-ds-a2030-product_ref_data-delta_events_dev
     enabled: true
     group: gts-es-ds-product_ext_ref_data-consumer-1
 
