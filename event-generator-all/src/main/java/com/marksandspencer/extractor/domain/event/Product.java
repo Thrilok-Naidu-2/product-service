@@ -13,7 +13,7 @@ import com.marksandspencer.extractor.domain.DemandPlanning;
 import com.marksandspencer.extractor.domain.Description;
 import com.marksandspencer.extractor.domain.FreshChilled;
 import com.marksandspencer.extractor.domain.Hierarchies;
-import com.marksandspencer.extractor.domain.DeliveryDataNew;
+import com.marksandspencer.extractor.domain.DeliveryData;
 import com.marksandspencer.extractor.domain.LegacySize;
 import com.marksandspencer.extractor.domain.Pack;
 import com.marksandspencer.extractor.domain.ProductGroups;
@@ -176,7 +176,7 @@ public class Product {
     private ProductProperties properties;
 
     @JsonProperty
-    private DeliveryDataNew deliveryData;
+    private DeliveryData deliveryData;
 
 
     @JsonProperty
@@ -492,11 +492,11 @@ public class Product {
         this.properties = properties;
     }
 
-    public DeliveryDataNew getDeliveryDataNew() {
+    public DeliveryData getDeliveryDataNew() {
         return deliveryData;
     }
 
-    public void setDeliveryDataNew(DeliveryDataNew deliveryData) {
+    public void setDeliveryData(DeliveryData deliveryData) {
         this.deliveryData = deliveryData;
     }
 

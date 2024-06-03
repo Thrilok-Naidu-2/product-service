@@ -11,7 +11,7 @@ import com.marksandspencer.extractor.domain.DemandPlanning;
 import com.marksandspencer.extractor.domain.Description;
 import com.marksandspencer.extractor.domain.FreshChilled;
 import com.marksandspencer.extractor.domain.Hierarchies;
-import com.marksandspencer.extractor.domain.DeliveryDataNew;
+import com.marksandspencer.extractor.domain.DeliveryData;
 import com.marksandspencer.extractor.domain.LegacySize;
 import com.marksandspencer.extractor.domain.Pack;
 import com.marksandspencer.extractor.domain.ProductGroups;
@@ -250,7 +250,7 @@ public class Product {
 
 	@JsonProperty
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-	private DeliveryDataNew deliveryData;
+	private DeliveryData deliveryData;
 
 	@JsonProperty
 	private Hierarchies hierarchies;
@@ -259,11 +259,11 @@ public class Product {
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private List<ProductHierarchy> productHierarchies;
 
-	public DeliveryDataNew getDeliveryDataNew() {
+	public DeliveryData getDeliveryData() {
 		return deliveryData;
 	}
 
-	public void setDeliveryDataNew(DeliveryDataNew deliveryData) {
+	public void setDeliveryData(DeliveryData deliveryData) {
 		this.deliveryData = deliveryData;
 	}
 
