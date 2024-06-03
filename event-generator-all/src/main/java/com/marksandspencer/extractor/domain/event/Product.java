@@ -12,8 +12,8 @@ import com.marksandspencer.extractor.domain.Customs;
 import com.marksandspencer.extractor.domain.DemandPlanning;
 import com.marksandspencer.extractor.domain.Description;
 import com.marksandspencer.extractor.domain.FreshChilled;
-import com.marksandspencer.extractor.domain.Hierarchies;
 import com.marksandspencer.extractor.domain.DeliveryData;
+import com.marksandspencer.extractor.domain.Hierarchies;
 import com.marksandspencer.extractor.domain.LegacySize;
 import com.marksandspencer.extractor.domain.Pack;
 import com.marksandspencer.extractor.domain.ProductGroups;
@@ -492,7 +492,7 @@ public class Product {
         this.properties = properties;
     }
 
-    public DeliveryData getDeliveryDataNew() {
+    public DeliveryData getDeliveryData() {
         return deliveryData;
     }
 

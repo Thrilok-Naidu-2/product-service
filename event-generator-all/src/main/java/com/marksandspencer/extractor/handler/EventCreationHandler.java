@@ -140,8 +140,8 @@ public class EventCreationHandler {
         fullProduct.setPack(product.getPack());
         fullProduct.setProperties(product.getProperties());
         fullProduct.setHierarchies(product.getHierarchies());
-		fullProduct.setProductHierarchies(product.getProductHierarchies());
-		return fullProduct;
+        fullProduct.setProductHierarchies(product.getProductHierarchies());
+        return fullProduct;
     }
 
 

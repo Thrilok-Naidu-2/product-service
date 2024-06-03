@@ -7,11 +7,11 @@ import com.marksandspencer.extractor.domain.Barcodes;
 import com.marksandspencer.extractor.domain.Colour;
 import com.marksandspencer.extractor.domain.ConsumerInformation;
 import com.marksandspencer.extractor.domain.Customs;
+import com.marksandspencer.extractor.domain.DeliveryData;
 import com.marksandspencer.extractor.domain.DemandPlanning;
 import com.marksandspencer.extractor.domain.Description;
 import com.marksandspencer.extractor.domain.FreshChilled;
 import com.marksandspencer.extractor.domain.Hierarchies;
-import com.marksandspencer.extractor.domain.DeliveryData;
 import com.marksandspencer.extractor.domain.LegacySize;
 import com.marksandspencer.extractor.domain.Pack;
 import com.marksandspencer.extractor.domain.ProductGroups;
@@ -836,6 +836,4 @@ public class Product {
 				.append("productHierarchies", productHierarchies)
 				.toString();
 	}
-
-
 }
