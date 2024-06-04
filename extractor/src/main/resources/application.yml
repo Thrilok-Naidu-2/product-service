@@ -198,7 +198,7 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      collectionName: Product_conf_test
+      collectionName: product-v20
       productDeletedCollectionName: ProductDeleted_conf_test
 
   kafka:

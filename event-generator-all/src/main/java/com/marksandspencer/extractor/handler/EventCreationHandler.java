@@ -104,6 +104,7 @@ public class EventCreationHandler {
         fullProduct.setBarcodes(product.getBarcodes());
         fullProduct.setStatus(product.getStatus());
         fullProduct.setFreshChilled(product.getFreshChilled());
+        fullProduct.setDeliveryData(product.getDeliveryData());
         fullProduct.setBrandId(product.getBrandId());
         fullProduct.setBrandDesc(product.getBrandDesc());
         fullProduct.setAssortmentListType(product.getAssortmentListType());
@@ -139,8 +140,8 @@ public class EventCreationHandler {
         fullProduct.setPack(product.getPack());
         fullProduct.setProperties(product.getProperties());
         fullProduct.setHierarchies(product.getHierarchies());
-		fullProduct.setProductHierarchies(product.getProductHierarchies());
-		return fullProduct;
+        fullProduct.setProductHierarchies(product.getProductHierarchies());
+        return fullProduct;
     }
 
 

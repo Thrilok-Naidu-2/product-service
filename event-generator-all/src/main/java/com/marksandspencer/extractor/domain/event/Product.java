@@ -12,6 +12,7 @@ import com.marksandspencer.extractor.domain.Customs;
 import com.marksandspencer.extractor.domain.DemandPlanning;
 import com.marksandspencer.extractor.domain.Description;
 import com.marksandspencer.extractor.domain.FreshChilled;
+import com.marksandspencer.extractor.domain.DeliveryData;
 import com.marksandspencer.extractor.domain.Hierarchies;
 import com.marksandspencer.extractor.domain.LegacySize;
 import com.marksandspencer.extractor.domain.Pack;
@@ -173,6 +174,10 @@ public class Product {
 
     @JsonProperty
     private ProductProperties properties;
+
+    @JsonProperty
+    private DeliveryData deliveryData;
+
 
     @JsonProperty
     private Hierarchies hierarchies;
@@ -487,6 +492,14 @@ public class Product {
         this.properties = properties;
     }
 
+    public DeliveryData getDeliveryData() {
+        return deliveryData;
+    }
+
+    public void setDeliveryData(DeliveryData deliveryData) {
+        this.deliveryData = deliveryData;
+    }
+
     public List<StrokeDescription> getStrokeDesc() {
         return strokeDesc;
     }
@@ -555,6 +568,7 @@ public class Product {
                 .append(suppliers, product.suppliers)
                 .append(pack, product.pack)
                 .append(properties, product.properties)
+                .append(deliveryData, product.deliveryData)
                 .append(hierarchies, product.hierarchies)
 				.append(productHierarchies, product.productHierarchies)
 				.isEquals();
@@ -602,6 +616,7 @@ public class Product {
                 .append(suppliers)
                 .append(pack)
                 .append(properties)
+                .append(deliveryData)
                 .append(hierarchies)
 				.append(productHierarchies)
 				.toHashCode();
@@ -649,6 +664,7 @@ public class Product {
                 .append("suppliers", suppliers)
                 .append("pack", pack)
                 .append("properties", properties)
+                .append("deliveryData", deliveryData)
                 .append("hierarchies", hierarchies)
 				.append("productHierarchies", productHierarchies)
 				.toString();

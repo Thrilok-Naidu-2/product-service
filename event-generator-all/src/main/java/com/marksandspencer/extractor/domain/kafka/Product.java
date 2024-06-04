@@ -836,6 +836,4 @@ public class Product {
 				.append("productHierarchies", productHierarchies)
 				.toString();
 	}
-
-
 }
