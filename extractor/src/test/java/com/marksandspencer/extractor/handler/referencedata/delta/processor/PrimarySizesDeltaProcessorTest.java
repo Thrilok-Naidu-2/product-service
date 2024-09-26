@@ -10,19 +10,19 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 public class PrimarySizesDeltaProcessorTest extends SizesDeltaProcessorTest {
 
-	@Mock
-	private PrimarySizeDeltasEventHandler sizeDeltasEventHandler;
+    @Mock
+    private PrimarySizeDeltasEventHandler sizeDeltasEventHandler;
 
-	@InjectMocks
-	private PrimarySizesDeltaProcessor sizesDeltaUpdater;
+    @InjectMocks
+    private PrimarySizesDeltaProcessor sizesDeltaUpdater;
 
-	@Override
-	protected AbstractReferenceDataDeltasEventHandler getSizeDeltasEventHandler() {
-		return sizeDeltasEventHandler;
-	}
+    @Override
+    protected AbstractReferenceDataDeltasEventHandler getSizeDeltasEventHandler() {
+        return sizeDeltasEventHandler;
+    }
 
-	@Override
-	protected AbstractSizesDeltaProcessor getSizesDeltaProcessor() {
-		return sizesDeltaUpdater;
-	}
+    @Override
+    protected AbstractSizesDeltaProcessor getSizesDeltaProcessor() {
+        return sizesDeltaUpdater;
+    }
 }

@@ -7,8 +7,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class SecondarySizesDeltaProcessor extends AbstractSizesDeltaProcessor {
 
-	@Autowired
-	public SecondarySizesDeltaProcessor(final SecondarySizeDeltasEventHandler secondarySizeDeltasEventHandler) {
-		super(secondarySizeDeltasEventHandler);
-	}
+    @Autowired
+    public SecondarySizesDeltaProcessor(final SecondarySizeDeltasEventHandler secondarySizeDeltasEventHandler) {
+        super(secondarySizeDeltasEventHandler);
+    }
 }

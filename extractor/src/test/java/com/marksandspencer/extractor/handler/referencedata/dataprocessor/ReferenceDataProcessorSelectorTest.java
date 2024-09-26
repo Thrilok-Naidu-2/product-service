@@ -16,67 +16,67 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class ReferenceDataProcessorSelectorTest {
 
-	@Mock
-	private ColoursDataProcessor coloursDataProcessor;
+    @Mock
+    private ColoursDataProcessor coloursDataProcessor;
 
-	@Mock
-	private PrimarySizesDataProcessor primarySizesDataProcessor;
+    @Mock
+    private PrimarySizesDataProcessor primarySizesDataProcessor;
 
-	@Mock
-	private SecondarySizesDataProcessor secondarySizesDataProcessor;
+    @Mock
+    private SecondarySizesDataProcessor secondarySizesDataProcessor;
 
-	@Mock
-	private FlexibleAttributesDataProcessor flexibleAttributesDataProcessor;
+    @Mock
+    private FlexibleAttributesDataProcessor flexibleAttributesDataProcessor;
 
-	@Mock
-	private I0022MessageUtils i0022MessageUtils;
+    @Mock
+    private I0022MessageUtils i0022MessageUtils;
 
-	@InjectMocks
-	private ReferenceDataProcessorSelector referenceDataProcessorSelector;
+    @InjectMocks
+    private ReferenceDataProcessorSelector referenceDataProcessorSelector;
 
-	@Mock
-	private I0022Message i0022Message;
+    @Mock
+    private I0022Message i0022Message;
 
-	@Test
-	public void selectColourProcessor() {
-		when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.COLOUR);
+    @Test
+    public void selectColourProcessor() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.COLOUR);
 
-		ReferenceDataProcessor referenceDataProcessor = referenceDataProcessorSelector.selectDataProcessor(i0022Message);
+        ReferenceDataProcessor referenceDataProcessor = referenceDataProcessorSelector.selectDataProcessor(i0022Message);
 
-		assertSame(coloursDataProcessor, referenceDataProcessor);
-	}
+        assertSame(coloursDataProcessor, referenceDataProcessor);
+    }
 
-	@Test
-	public void selectPrimarySizeProcessor() {
-		when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.PRIMARY_SIZE);
+    @Test
+    public void selectPrimarySizeProcessor() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.PRIMARY_SIZE);
 
-		ReferenceDataProcessor referenceDataProcessor = referenceDataProcessorSelector.selectDataProcessor(i0022Message);
+        ReferenceDataProcessor referenceDataProcessor = referenceDataProcessorSelector.selectDataProcessor(i0022Message);
 
-		assertSame(primarySizesDataProcessor, referenceDataProcessor);
-	}
+        assertSame(primarySizesDataProcessor, referenceDataProcessor);
+    }
 
-	@Test
-	public void selectSecondarySizeProcessor() {
-		when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.SECONDARY_SIZE);
+    @Test
+    public void selectSecondarySizeProcessor() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.SECONDARY_SIZE);
 
-		ReferenceDataProcessor referenceDataProcessor = referenceDataProcessorSelector.selectDataProcessor(i0022Message);
+        ReferenceDataProcessor referenceDataProcessor = referenceDataProcessorSelector.selectDataProcessor(i0022Message);
 
-		assertSame(secondarySizesDataProcessor, referenceDataProcessor);
-	}
+        assertSame(secondarySizesDataProcessor, referenceDataProcessor);
+    }
 
-	@Test
-	public void selectFlexibleAttributeProcessor() {
-		when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.FLEXIBLE_ATTRIBUTE);
+    @Test
+    public void selectFlexibleAttributeProcessor() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(ReferenceDataType.FLEXIBLE_ATTRIBUTE);
 
-		ReferenceDataProcessor referenceDataProcessor = referenceDataProcessorSelector.selectDataProcessor(i0022Message);
+        ReferenceDataProcessor referenceDataProcessor = referenceDataProcessorSelector.selectDataProcessor(i0022Message);
 
-		assertSame(flexibleAttributesDataProcessor, referenceDataProcessor);
-	}
+        assertSame(flexibleAttributesDataProcessor, referenceDataProcessor);
+    }
 
-	@Test
-	public void propagatesException() {
-		when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(null);
-		assertThrows(Exception.class, () -> referenceDataProcessorSelector.selectDataProcessor(i0022Message));
-	}
+    @Test
+    public void propagatesException() {
+        when(i0022MessageUtils.getReferenceDataType(i0022Message)).thenReturn(null);
+        assertThrows(Exception.class, () -> referenceDataProcessorSelector.selectDataProcessor(i0022Message));
+    }
 
 }

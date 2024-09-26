@@ -89,16 +89,16 @@ public class ProductDeletedVersion {
         }
 
         @Override
-        public boolean equals(final Object o) {
-            if (this == o) {
+        public boolean equals(final Object object) {
+            if (this == object) {
                 return true;
             }
 
-            if (o == null || getClass() != o.getClass()) {
+            if (object == null || getClass() != object.getClass()) {
                 return false;
             }
 
-            final Barcodes barcodes = (Barcodes) o;
+            final Barcodes barcodes = (Barcodes) object;
 
             return new EqualsBuilder()
                     .append(shortCode, barcodes.shortCode)
@@ -133,16 +133,16 @@ public class ProductDeletedVersion {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object object) {
+        if (this == object) {
             return true;
         }
 
-        if (o == null || getClass() != o.getClass()) {
+        if (object == null || getClass() != object.getClass()) {
             return false;
         }
 
-        final ProductDeletedVersion that = (ProductDeletedVersion) o;
+        final ProductDeletedVersion that = (ProductDeletedVersion) object;
 
         return new EqualsBuilder()
                 .append(version, that.version)

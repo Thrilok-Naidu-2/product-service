@@ -1,12 +1,12 @@
 package com.marksandspencer.dataextract.domain;
 
-import java.util.List;
-import java.util.Objects;
-
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+import java.util.List;
+import java.util.Objects;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
@@ -66,10 +66,14 @@ public class Tariffs {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Tariffs tariffs = (Tariffs) o;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+        Tariffs tariffs = (Tariffs) object;
         return Objects.equals(function, tariffs.function)
                 && Objects.equals(countryCode, tariffs.countryCode)
                 && Objects.equals(recordTypeDescription, tariffs.recordTypeDescription)

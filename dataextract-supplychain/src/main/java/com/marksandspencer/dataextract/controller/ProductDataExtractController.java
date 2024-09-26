@@ -8,6 +8,7 @@ import com.marksandspencer.dataextract.exception.InvalidStatusCodeException;
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 import com.marksandspencer.dataextract.helper.ProductStatusValidator;
 import com.marksandspencer.dataextract.service.ParallelDataExtractService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpHeaders;
@@ -15,12 +16,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
-import javax.servlet.http.HttpServletRequest;
 
 @RestController
 @RequestMapping(value = "/api/products/v1", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -47,8 +46,8 @@ public class ProductDataExtractController {
         this.productStatusValidator = productStatusValidator;
     }
 
-    @RequestMapping(value = "/context/dataextract/supplyChainMethod", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getDataExtract(@RequestParam(value = "status", required = false) final String status, final HttpServletRequest request) throws Exception {
+    @GetMapping(value = "/context/dataextract/supplyChainMethod")
+    public ResponseEntity<DataExtractResponse> getDataExtract(@RequestParam(value = "status", required = false) final String status, final HttpServletRequest request) {
 
         productStatusValidator.validateStatusCode(status);
 

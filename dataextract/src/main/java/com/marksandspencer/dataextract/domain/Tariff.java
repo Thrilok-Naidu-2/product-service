@@ -3,14 +3,14 @@ package com.marksandspencer.dataextract.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
-import java.util.Objects;
 import java.time.LocalDate;
+import java.util.Objects;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
@@ -62,10 +62,14 @@ public class Tariff {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Tariff tariff = (Tariff) o;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+        Tariff tariff = (Tariff) object;
         return Objects.equals(startDate, tariff.startDate)
                 && Objects.equals(endDate, tariff.endDate)
                 && Objects.equals(tariffCode, tariff.tariffCode);

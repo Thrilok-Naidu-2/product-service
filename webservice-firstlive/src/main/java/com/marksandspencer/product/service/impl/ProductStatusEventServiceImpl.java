@@ -14,33 +14,33 @@ import java.util.List;
 @Service
 public class ProductStatusEventServiceImpl implements ProductStatusEventService {
 
-	private final ProductStatusEventRepository productStatusEventRepository;
+    private final ProductStatusEventRepository productStatusEventRepository;
 
-	public ProductStatusEventServiceImpl(final ProductStatusEventRepository productStatusEventRepository) {
-		this.productStatusEventRepository = productStatusEventRepository;
-	}
+    public ProductStatusEventServiceImpl(final ProductStatusEventRepository productStatusEventRepository) {
+        this.productStatusEventRepository = productStatusEventRepository;
+    }
 
-	@Override
-	public Page<ProductStatusEventListing> getProductStatusEventListing(final Pageable pageable, final String status) {
-		Page<ProductStatusEvent> pageProductStatusEvent = null;
+    @Override
+    public Page<ProductStatusEventListing> getProductStatusEventListing(final Pageable pageable, final String status) {
+        Page<ProductStatusEvent> pageProductStatusEvent = null;
 
-		pageProductStatusEvent = productStatusEventRepository.findByStatus(pageable, status);
+        pageProductStatusEvent = productStatusEventRepository.findByStatus(pageable, status);
 
-		return pageProductStatusEvent.map(ProductStatusEventListing::new);
-	}
+        return pageProductStatusEvent.map(ProductStatusEventListing::new);
+    }
 
-	@Override
-	public ProductStatusEvent getFirstProductStatusEventByProductIdAndStatus(final String productId, final String status) {
-		final ProductStatusEvent productStatusEvent = productStatusEventRepository.findByProductIdAndStatus(productId, status);
-		if (null == productStatusEvent) {
-			throw new NoProductFoundException("Product with id " + productId + " could not be found.");
-		}
-		return productStatusEvent;
-	}
+    @Override
+    public ProductStatusEvent getFirstProductStatusEventByProductIdAndStatus(final String productId, final String status) {
+        final ProductStatusEvent productStatusEvent = productStatusEventRepository.findByProductIdAndStatus(productId, status);
+        if (null == productStatusEvent) {
+            throw new NoProductFoundException("Product with id " + productId + " could not be found.");
+        }
+        return productStatusEvent;
+    }
 
-	@Override
-	public List<ProductStatusEvent> getProductStatusEventsByProductIds(final List<String> productIds, final String status) {
-		return productStatusEventRepository.findByProductIdInAndStatus(productIds, status);
-	}
+    @Override
+    public List<ProductStatusEvent> getProductStatusEventsByProductIds(final List<String> productIds, final String status) {
+        return productStatusEventRepository.findByProductIdInAndStatus(productIds, status);
+    }
 
 }

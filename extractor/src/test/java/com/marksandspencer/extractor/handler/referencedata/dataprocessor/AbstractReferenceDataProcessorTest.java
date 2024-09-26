@@ -35,195 +35,195 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public abstract class AbstractReferenceDataProcessorTest<R extends ReferenceDataDelta, T extends ProductReferenceData> {
 
-	@Mock
-	private I0022Message i0022Message;
+    @Mock
+    private I0022Message i0022Message;
 
-	@Mock
-	private List<T> currentReferenceData;
+    @Mock
+    private List<T> currentReferenceData;
 
-	@Mock
-	private List<T> newReferenceData;
+    @Mock
+    private List<T> newReferenceData;
 
-	private DeltaWithStats<R> deltaWithStats;
+    private DeltaWithStats<R> deltaWithStats;
 
-	protected abstract MongoRepository<T, String> repository();
+    protected abstract MongoRepository<T, String> repository();
 
-	protected abstract ReferenceDataParser<T> parser();
+    protected abstract ReferenceDataParser<T> parser();
 
-	protected abstract ReferenceDataUpdater<T> updater();
+    protected abstract ReferenceDataUpdater<T> updater();
 
-	protected abstract ReferenceDataCache cache();
+    protected abstract ReferenceDataCache cache();
 
-	protected abstract ReferenceDataProcessor processor();
+    protected abstract ReferenceDataProcessor processor();
 
-	protected abstract ReferenceDataDeltaProcessor<R> deltaProcessor();
+    protected abstract ReferenceDataDeltaProcessor<R> deltaProcessor();
 
-	protected abstract DeltaExtractor<R, T> deltaExtractor();
+    protected abstract DeltaExtractor<R, T> deltaExtractor();
 
-	protected abstract ReferenceDataChangeValidator<R> changeValidator();
+    protected abstract ReferenceDataChangeValidator<R> changeValidator();
 
-	protected abstract R getDelta();
+    protected abstract R getDelta();
 
-	@BeforeEach
-	public void setup() {
-		deltaWithStats = new DeltaWithStats<>(1, 1, getDelta());
-	}
+    @BeforeEach
+    public void setup() {
+        deltaWithStats = new DeltaWithStats<>(1, 1, getDelta());
+    }
 
-	@Test
-	public void shouldProcessInRightOrder() {
+    @Test
+    public void shouldProcessInRightOrder() {
 
-		when(repository().findAll()).thenReturn(currentReferenceData);
-		when(parser().parse(i0022Message)).thenReturn(newReferenceData);
-		when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
+        when(repository().findAll()).thenReturn(currentReferenceData);
+        when(parser().parse(i0022Message)).thenReturn(newReferenceData);
+        when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
 
-		processor().processData(i0022Message);
+        processor().processData(i0022Message);
 
-		InOrder inOrder = inOrder(repository(), parser(), deltaExtractor(), changeValidator(), updater(), cache(), deltaProcessor());
+        InOrder inOrder = inOrder(repository(), parser(), deltaExtractor(), changeValidator(), updater(), cache(), deltaProcessor());
 
-		inOrder.verify(repository()).findAll();
-		inOrder.verify(parser()).parse(i0022Message);
-		inOrder.verify(deltaExtractor()).getDeltaWithStats(currentReferenceData, newReferenceData);
-		inOrder.verify(changeValidator()).validate(deltaWithStats);
-		inOrder.verify(updater()).update(newReferenceData);
-		inOrder.verify(cache()).refresh();
-		inOrder.verify(deltaProcessor()).processDelta(getDelta());
-	}
+        inOrder.verify(repository()).findAll();
+        inOrder.verify(parser()).parse(i0022Message);
+        inOrder.verify(deltaExtractor()).getDeltaWithStats(currentReferenceData, newReferenceData);
+        inOrder.verify(changeValidator()).validate(deltaWithStats);
+        inOrder.verify(updater()).update(newReferenceData);
+        inOrder.verify(cache()).refresh();
+        inOrder.verify(deltaProcessor()).processDelta(getDelta());
+    }
 
-	@Test
-	public void shouldStopProcessingIfParseFailed() {
-		try {
-			when(repository().findAll()).thenReturn(currentReferenceData);
+    @Test
+    public void shouldStopProcessingIfParseFailed() {
+        try {
+            when(repository().findAll()).thenReturn(currentReferenceData);
 
-			when(parser().parse(i0022Message)).thenThrow(new ReferenceDataParseException("Test"));
+            when(parser().parse(i0022Message)).thenThrow(new ReferenceDataParseException("Test"));
 
-			processor().processData(i0022Message);
+            processor().processData(i0022Message);
 
-			fail();
-		} catch (Exception exception) {
-			verify(repository(), times(1)).findAll();
-			verify(parser(), times(1)).parse(i0022Message);
-			verify(deltaExtractor(), never()).getDeltaWithStats(any(), any());
-			verify(changeValidator(), never()).validate(any());
-			verify(updater(), never()).update(any());
-			verify(cache(), never()).refresh();
-			verify(deltaProcessor(), never()).processDelta(any());
-		}
-	}
+            fail();
+        } catch (Exception exception) {
+            verify(repository(), times(1)).findAll();
+            verify(parser(), times(1)).parse(i0022Message);
+            verify(deltaExtractor(), never()).getDeltaWithStats(any(), any());
+            verify(changeValidator(), never()).validate(any());
+            verify(updater(), never()).update(any());
+            verify(cache(), never()).refresh();
+            verify(deltaProcessor(), never()).processDelta(any());
+        }
+    }
 
-	@Test
-	public void shouldStopProcessingIfDeltaExtractFailed() {
-		try {
-			when(repository().findAll()).thenReturn(currentReferenceData);
-			when(parser().parse(i0022Message)).thenReturn(newReferenceData);
+    @Test
+    public void shouldStopProcessingIfDeltaExtractFailed() {
+        try {
+            when(repository().findAll()).thenReturn(currentReferenceData);
+            when(parser().parse(i0022Message)).thenReturn(newReferenceData);
 
-			doThrow(new ReferenceDataProcessingException("Test")).when(deltaExtractor()).getDeltaWithStats(currentReferenceData, newReferenceData);
+            doThrow(new ReferenceDataProcessingException("Test")).when(deltaExtractor()).getDeltaWithStats(currentReferenceData, newReferenceData);
 
-			processor().processData(i0022Message);
+            processor().processData(i0022Message);
 
-			fail();
-		} catch (Exception exception) {
-			verify(repository(), times(1)).findAll();
-			verify(parser(), times(1)).parse(i0022Message);
-			verify(deltaExtractor(), times(1)).getDeltaWithStats(currentReferenceData, newReferenceData);
-			verify(changeValidator(), never()).validate(any());
-			verify(updater(), never()).update(any());
-			verify(cache(), never()).refresh();
-			verify(deltaProcessor(), never()).processDelta(any());
-		}
-	}
+            fail();
+        } catch (Exception exception) {
+            verify(repository(), times(1)).findAll();
+            verify(parser(), times(1)).parse(i0022Message);
+            verify(deltaExtractor(), times(1)).getDeltaWithStats(currentReferenceData, newReferenceData);
+            verify(changeValidator(), never()).validate(any());
+            verify(updater(), never()).update(any());
+            verify(cache(), never()).refresh();
+            verify(deltaProcessor(), never()).processDelta(any());
+        }
+    }
 
-	@Test
-	public void shouldStopProcessingIfChangeVerificationFailed() {
-		when(repository().findAll()).thenReturn(currentReferenceData);
-		when(parser().parse(i0022Message)).thenReturn(newReferenceData);
-		when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
+    @Test
+    public void shouldStopProcessingIfChangeVerificationFailed() {
+        when(repository().findAll()).thenReturn(currentReferenceData);
+        when(parser().parse(i0022Message)).thenReturn(newReferenceData);
+        when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
 
-		doThrow(new ReferenceDataValidationException("Test")).when(changeValidator()).validate(deltaWithStats);
+        doThrow(new ReferenceDataValidationException("Test")).when(changeValidator()).validate(deltaWithStats);
 
-		processor().processData(i0022Message);
+        processor().processData(i0022Message);
 
-		verify(repository(), times(1)).findAll();
-		verify(parser(), times(1)).parse(i0022Message);
-		verify(deltaExtractor(), times(1)).getDeltaWithStats(currentReferenceData, newReferenceData);
-		verify(changeValidator(), times(1)).validate(deltaWithStats);
-		verify(updater(), never()).update(any());
-		verify(cache(), never()).refresh();
-		verify(deltaProcessor(), never()).processDelta(any());
-	}
+        verify(repository(), times(1)).findAll();
+        verify(parser(), times(1)).parse(i0022Message);
+        verify(deltaExtractor(), times(1)).getDeltaWithStats(currentReferenceData, newReferenceData);
+        verify(changeValidator(), times(1)).validate(deltaWithStats);
+        verify(updater(), never()).update(any());
+        verify(cache(), never()).refresh();
+        verify(deltaProcessor(), never()).processDelta(any());
+    }
 
-	@Test
-	public void shouldStopProcessingForUnexpectedExceptionDuringChangeVerification() {
-		try {
-			when(repository().findAll()).thenReturn(currentReferenceData);
-			when(parser().parse(i0022Message)).thenReturn(newReferenceData);
-			when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
+    @Test
+    public void shouldStopProcessingForUnexpectedExceptionDuringChangeVerification() {
+        try {
+            when(repository().findAll()).thenReturn(currentReferenceData);
+            when(parser().parse(i0022Message)).thenReturn(newReferenceData);
+            when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
 
-			doThrow(new NullPointerException("Unexpected test exception")).when(changeValidator()).validate(deltaWithStats);
+            doThrow(new NullPointerException("Unexpected test exception")).when(changeValidator()).validate(deltaWithStats);
 
-			processor().processData(i0022Message);
+            processor().processData(i0022Message);
 
-			fail();
-		} catch (Exception exception) {
-			verify(repository(), times(1)).findAll();
-			verify(parser(), times(1)).parse(i0022Message);
-			verify(deltaExtractor(), times(1)).getDeltaWithStats(currentReferenceData, newReferenceData);
-			verify(changeValidator(), times(1)).validate(deltaWithStats);
-			verify(updater(), never()).update(any());
-			verify(cache(), never()).refresh();
-			verify(deltaProcessor(), never()).processDelta(any());
-		}
-	}
+            fail();
+        } catch (Exception exception) {
+            verify(repository(), times(1)).findAll();
+            verify(parser(), times(1)).parse(i0022Message);
+            verify(deltaExtractor(), times(1)).getDeltaWithStats(currentReferenceData, newReferenceData);
+            verify(changeValidator(), times(1)).validate(deltaWithStats);
+            verify(updater(), never()).update(any());
+            verify(cache(), never()).refresh();
+            verify(deltaProcessor(), never()).processDelta(any());
+        }
+    }
 
 
-	@Test
-	public void shouldStopProcessingIfUpdateFailed() {
-		try {
-			when(repository().findAll()).thenReturn(currentReferenceData);
-			when(parser().parse(i0022Message)).thenReturn(newReferenceData);
-			when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
+    @Test
+    public void shouldStopProcessingIfUpdateFailed() {
+        try {
+            when(repository().findAll()).thenReturn(currentReferenceData);
+            when(parser().parse(i0022Message)).thenReturn(newReferenceData);
+            when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
 
-			doThrow(new ReferenceDataProcessingException("Test")).when(updater()).update(newReferenceData);
+            doThrow(new ReferenceDataProcessingException("Test")).when(updater()).update(newReferenceData);
 
-			processor().processData(i0022Message);
+            processor().processData(i0022Message);
 
-			fail();
-		} catch (Exception exception) {
-			verify(repository(), times(1)).findAll();
-			verify(parser(), times(1)).parse(i0022Message);
-			verify(deltaExtractor(), times(1)).getDeltaWithStats(currentReferenceData, newReferenceData);
-			verify(changeValidator(), times(1)).validate(deltaWithStats);
-			verify(updater(), times(1)).update(newReferenceData);
-			verify(cache(), never()).refresh();
-			verify(deltaProcessor(), never()).processDelta(any());
-		}
-	}
+            fail();
+        } catch (Exception exception) {
+            verify(repository(), times(1)).findAll();
+            verify(parser(), times(1)).parse(i0022Message);
+            verify(deltaExtractor(), times(1)).getDeltaWithStats(currentReferenceData, newReferenceData);
+            verify(changeValidator(), times(1)).validate(deltaWithStats);
+            verify(updater(), times(1)).update(newReferenceData);
+            verify(cache(), never()).refresh();
+            verify(deltaProcessor(), never()).processDelta(any());
+        }
+    }
 
-	@Test
-	public void shouldNotUpdateDeltaIfHasNoCurrentReferenceData() {
+    @Test
+    public void shouldNotUpdateDeltaIfHasNoCurrentReferenceData() {
 
-		deltaWithStats = new DeltaWithStats<>(0, 1, getDelta());
+        deltaWithStats = new DeltaWithStats<>(0, 1, getDelta());
 
-		shouldNotUpdateDelta();
-	}
+        shouldNotUpdateDelta();
+    }
 
-	private void shouldNotUpdateDelta() {
+    private void shouldNotUpdateDelta() {
 
-		when(repository().findAll()).thenReturn(currentReferenceData);
-		when(parser().parse(i0022Message)).thenReturn(newReferenceData);
-		when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
+        when(repository().findAll()).thenReturn(currentReferenceData);
+        when(parser().parse(i0022Message)).thenReturn(newReferenceData);
+        when(deltaExtractor().getDeltaWithStats(currentReferenceData, newReferenceData)).thenReturn(deltaWithStats);
 
-		processor().processData(i0022Message);
+        processor().processData(i0022Message);
 
-		InOrder inOrder = inOrder(repository(), parser(), deltaExtractor(), changeValidator(), updater(), cache());
+        InOrder inOrder = inOrder(repository(), parser(), deltaExtractor(), changeValidator(), updater(), cache());
 
-		inOrder.verify(repository()).findAll();
-		inOrder.verify(parser()).parse(i0022Message);
-		inOrder.verify(deltaExtractor()).getDeltaWithStats(currentReferenceData, newReferenceData);
-		inOrder.verify(changeValidator()).validate(deltaWithStats);
-		inOrder.verify(updater()).update(newReferenceData);
-		inOrder.verify(cache()).refresh();
+        inOrder.verify(repository()).findAll();
+        inOrder.verify(parser()).parse(i0022Message);
+        inOrder.verify(deltaExtractor()).getDeltaWithStats(currentReferenceData, newReferenceData);
+        inOrder.verify(changeValidator()).validate(deltaWithStats);
+        inOrder.verify(updater()).update(newReferenceData);
+        inOrder.verify(cache()).refresh();
 
-		verify(deltaProcessor(), never()).processDelta(any());
-	}
+        verify(deltaProcessor(), never()).processDelta(any());
+    }
 
 }

@@ -8,12 +8,12 @@ import org.springframework.stereotype.Component;
 @Component
 public class FailedEventReprocessor {
 
-	@Autowired
-	FailedEventReprocessorService failedEventReprocessorService;
+    @Autowired
+    FailedEventReprocessorService failedEventReprocessorService;
 
-	/* Runs with a fixed delay of one hour */
-	@Scheduled(fixedDelayString = "#{applicationConfig.getFailedStatusEventReprocessorDelay()}")
-	public void reprocessFailedProductStatusEvents() {
-		failedEventReprocessorService.reprocessFailedEvents();
-	}
+    /* Runs with a fixed delay of one hour */
+    @Scheduled(fixedDelayString = "#{applicationConfig.getFailedStatusEventReprocessorDelay()}")
+    public void reprocessFailedProductStatusEvents() {
+        failedEventReprocessorService.reprocessFailedEvents();
+    }
 }

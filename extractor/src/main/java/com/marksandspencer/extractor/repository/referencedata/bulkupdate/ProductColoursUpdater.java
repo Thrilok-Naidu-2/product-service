@@ -4,5 +4,5 @@ import com.marksandspencer.extractor.domain.referencedata.delta.ColoursDelta;
 
 public interface ProductColoursUpdater {
 
-	void updateProductColours(ColoursDelta delta);
+    void updateProductColours(ColoursDelta delta);
 }

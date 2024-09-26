@@ -39,11 +39,11 @@ public class BlobManagerHelper {
     }
 
     private DataExtractBlobContext getDataExtractBlobContext(final DataExtractStatus dataExtractStatus) {
-        return new DataExtractBlobContext(dataExtractStatus.getBlobName() , blobAccountConfig.getStorageAccessPolicyName(dataExtractStatus.getExtractName()), blobAccountConfig.getContainerName(dataExtractStatus.getExtractName()), blobAccountConfig, dataExtractStatus.getExtractName());
+        return new DataExtractBlobContext(dataExtractStatus.getBlobName(), blobAccountConfig.getStorageAccessPolicyName(dataExtractStatus.getExtractName()), blobAccountConfig.getContainerName(dataExtractStatus.getExtractName()), blobAccountConfig, dataExtractStatus.getExtractName());
     }
 
     public DataExtractBlobContext getZippedDataExtractBlobContext(final DataExtractStatus dataExtractStatus) {
-        return new DataExtractBlobContext(dataExtractStatus.getZippedBlobName() , blobAccountConfig.getStorageAccessPolicyName(dataExtractStatus.getExtractName()), blobAccountConfig.getContainerName(dataExtractStatus.getExtractName()), blobAccountConfig, dataExtractStatus.getExtractName());
+        return new DataExtractBlobContext(dataExtractStatus.getZippedBlobName(), blobAccountConfig.getStorageAccessPolicyName(dataExtractStatus.getExtractName()), blobAccountConfig.getContainerName(dataExtractStatus.getExtractName()), blobAccountConfig, dataExtractStatus.getExtractName());
     }
 
 }

@@ -9,20 +9,20 @@ import org.springframework.stereotype.Component;
 @Component
 public class FullExtractQueries implements DataExtractQueries<Product> {
 
-	private final ProductRepository productRepository;
+    private final ProductRepository productRepository;
 
-	@Autowired
-	public FullExtractQueries(final ProductRepository productRepository) {
-		this.productRepository = productRepository;
-	}
+    @Autowired
+    public FullExtractQueries(final ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
 
-	@Override
-	public long count() {
-		return productRepository.count();
-	}
+    @Override
+    public long count() {
+        return productRepository.count();
+    }
 
-	@Override
-	public Page<Product> findAll(final Pageable pageable) {
-		return productRepository.findAll(pageable);
-	}
+    @Override
+    public Page<Product> findAll(final Pageable pageable) {
+        return productRepository.findAll(pageable);
+    }
 }

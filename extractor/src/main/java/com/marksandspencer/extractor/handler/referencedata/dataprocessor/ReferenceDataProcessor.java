@@ -4,5 +4,5 @@ import com.marksandspencer.extractor.domain.mq.I0022Message;
 
 public interface ReferenceDataProcessor {
 
-	void processData(I0022Message i0022Message);
+    void processData(I0022Message i0022Message);
 }

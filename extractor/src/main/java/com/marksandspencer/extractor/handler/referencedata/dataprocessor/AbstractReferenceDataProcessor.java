@@ -19,76 +19,76 @@ import java.util.List;
 
 public abstract class AbstractReferenceDataProcessor<R extends ReferenceDataDelta, T extends ProductReferenceData> implements ReferenceDataProcessor {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private final MongoRepository<T, String> repository;
+    private final MongoRepository<T, String> repository;
 
-	private final ReferenceDataParser<T> parser;
+    private final ReferenceDataParser<T> parser;
 
-	private final ReferenceDataUpdater updater;
+    private final ReferenceDataUpdater updater;
 
-	private final ReferenceDataCache cache;
+    private final ReferenceDataCache cache;
 
-	private final ReferenceDataDeltaProcessor<R> deltaProcessor;
+    private final ReferenceDataDeltaProcessor<R> deltaProcessor;
 
-	private final DeltaExtractor<R, T> deltaExtractor;
+    private final DeltaExtractor<R, T> deltaExtractor;
 
-	private final ReferenceDataChangeValidator<R> changeValidator;
+    private final ReferenceDataChangeValidator<R> changeValidator;
 
-	public AbstractReferenceDataProcessor(
-			final MongoRepository<T, String> repository,
-			final ReferenceDataParser<T> parser,
-			final ReferenceDataUpdater updater,
-			final ReferenceDataCache cache,
-			final ReferenceDataDeltaProcessor<R> deltaProcessor,
-			final DeltaExtractor<R, T> deltaExtractor,
-			final ReferenceDataChangeValidator<R> changeValidator) {
-		this.repository = repository;
-		this.parser = parser;
-		this.updater = updater;
-		this.cache = cache;
-		this.deltaProcessor = deltaProcessor;
-		this.deltaExtractor = deltaExtractor;
-		this.changeValidator = changeValidator;
-	}
+    public AbstractReferenceDataProcessor(
+            final MongoRepository<T, String> repository,
+            final ReferenceDataParser<T> parser,
+            final ReferenceDataUpdater updater,
+            final ReferenceDataCache cache,
+            final ReferenceDataDeltaProcessor<R> deltaProcessor,
+            final DeltaExtractor<R, T> deltaExtractor,
+            final ReferenceDataChangeValidator<R> changeValidator) {
+        this.repository = repository;
+        this.parser = parser;
+        this.updater = updater;
+        this.cache = cache;
+        this.deltaProcessor = deltaProcessor;
+        this.deltaExtractor = deltaExtractor;
+        this.changeValidator = changeValidator;
+    }
 
-	@Override
-	public void processData(final I0022Message i0022Message) {
-		// !!! The processing order of the different stages is important. !!!
+    @Override
+    public void processData(final I0022Message i0022Message) {
+        // !!! The processing order of the different stages is important. !!!
 
-		//We need the get the current reference data before we save the new one.
-		List<T> currentReferenceData = repository.findAll();
+        //We need the get the current reference data before we save the new one.
+        List<T> currentReferenceData = repository.findAll();
 
-		List<T> newReferenceData = parser.parse(i0022Message);
+        List<T> newReferenceData = parser.parse(i0022Message);
 
-		DeltaWithStats<R> deltaWithStats = deltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
+        DeltaWithStats<R> deltaWithStats = deltaExtractor.getDeltaWithStats(currentReferenceData, newReferenceData);
 
-		try {
-			changeValidator.validate(deltaWithStats);
-		} catch (ReferenceDataValidationException exception) {
-			logger.warn("ReferenceData Validation Exception : " + exception.getMessage(), exception);
-			return;
-		}
+        try {
+            changeValidator.validate(deltaWithStats);
+        } catch (ReferenceDataValidationException exception) {
+            logger.warn("ReferenceData Validation Exception : " + exception.getMessage(), exception);
+            return;
+        }
 
-		//We should persist the new data only if the changes are passed validation
-		updater.update(newReferenceData);
+        //We should persist the new data only if the changes are passed validation
+        updater.update(newReferenceData);
 
-		//The cache should be refresh after the new reference data is saved.
-		cache.refresh();
+        //The cache should be refresh after the new reference data is saved.
+        cache.refresh();
 
-		//Update should happen only after the data is persisted and the cache is refreshed, to avoid/minimize potential race conditions between bulk update and SAP message processing.
-		processDelta(deltaWithStats);
-	}
+        //Update should happen only after the data is persisted and the cache is refreshed, to avoid/minimize potential race conditions between bulk update and SAP message processing.
+        processDelta(deltaWithStats);
+    }
 
-	private void processDelta(final DeltaWithStats<R> deltaWithStats) {
-		if (deltaWithStats.getOrigCount() == 0) {
-			//This is the case of initial load, when we would like to persist the data but do not do bulk update.
-			// We do not calculate and update delta for initial loads.
-			// This is to avoid the situation of bulk update of all products at initial load, because it would be very expensive and unnecessary.
-			logger.info("Skipping delta update because no existing reference data was found. Avoiding full update.");
-			return;
-		}
+    private void processDelta(final DeltaWithStats<R> deltaWithStats) {
+        if (deltaWithStats.getOrigCount() == 0) {
+            //This is the case of initial load, when we would like to persist the data but do not do bulk update.
+            // We do not calculate and update delta for initial loads.
+            // This is to avoid the situation of bulk update of all products at initial load, because it would be very expensive and unnecessary.
+            logger.info("Skipping delta update because no existing reference data was found. Avoiding full update.");
+            return;
+        }
 
-		deltaProcessor.processDelta(deltaWithStats.getDelta());
-	}
+        deltaProcessor.processDelta(deltaWithStats.getDelta());
+    }
 }

@@ -15,146 +15,146 @@ import java.util.List;
 
 public class SizeCategory implements ProductReferenceData {
 
-	private String categoryId;
+    private String categoryId;
 
-	@Id
-	private String categoryName;
+    @Id
+    private String categoryName;
 
-	private List<SizeCategoryDescription> categoryDescriptions;
+    private List<SizeCategoryDescription> categoryDescriptions;
 
-	private List<SizeRange> ranges;
+    private List<SizeRange> ranges;
 
-	@LastModifiedDate
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	private Instant lastUpdated;
+    @LastModifiedDate
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant lastUpdated;
 
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	private Instant lastUpdatedSource;
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant lastUpdatedSource;
 
-	private String messageId;
+    private String messageId;
 
-	public SizeCategory() {
-	}
+    public SizeCategory() {
+    }
 
-	public SizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges) {
-		this(categoryId, categoryName, categoryDescriptions, ranges, null, null);
-	}
+    public SizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges) {
+        this(categoryId, categoryName, categoryDescriptions, ranges, null, null);
+    }
 
-	public SizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges, final Instant lastUpdatedSource, final String messageId) {
-		this.categoryId = categoryId;
-		this.categoryName = categoryName;
-		this.categoryDescriptions = categoryDescriptions;
-		this.ranges = ranges;
-		this.lastUpdatedSource = lastUpdatedSource;
-		this.messageId = messageId;
-	}
+    public SizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges, final Instant lastUpdatedSource, final String messageId) {
+        this.categoryId = categoryId;
+        this.categoryName = categoryName;
+        this.categoryDescriptions = categoryDescriptions;
+        this.ranges = ranges;
+        this.lastUpdatedSource = lastUpdatedSource;
+        this.messageId = messageId;
+    }
 
-	public String getCategoryId() {
-		return categoryId;
-	}
+    public String getCategoryId() {
+        return categoryId;
+    }
 
-	public void setCategoryId(final String categoryId) {
-		this.categoryId = categoryId;
-	}
+    public void setCategoryId(final String categoryId) {
+        this.categoryId = categoryId;
+    }
 
-	public String getCategoryName() {
-		return categoryName;
-	}
+    public String getCategoryName() {
+        return categoryName;
+    }
 
-	public void setCategoryName(final String categoryName) {
-		this.categoryName = categoryName;
-	}
+    public void setCategoryName(final String categoryName) {
+        this.categoryName = categoryName;
+    }
 
-	public List<SizeCategoryDescription> getCategoryDescriptions() {
-		return categoryDescriptions;
-	}
+    public List<SizeCategoryDescription> getCategoryDescriptions() {
+        return categoryDescriptions;
+    }
 
-	public void setCategoryDescriptions(final List<SizeCategoryDescription> categoryDescriptions) {
-		this.categoryDescriptions = categoryDescriptions;
-	}
+    public void setCategoryDescriptions(final List<SizeCategoryDescription> categoryDescriptions) {
+        this.categoryDescriptions = categoryDescriptions;
+    }
 
-	public List<SizeRange> getRanges() {
-		return ranges;
-	}
+    public List<SizeRange> getRanges() {
+        return ranges;
+    }
 
-	public void setRanges(final List<SizeRange> ranges) {
-		this.ranges = ranges;
-	}
+    public void setRanges(final List<SizeRange> ranges) {
+        this.ranges = ranges;
+    }
 
-	@Override
-	public Instant getLastUpdated() {
-		return lastUpdated;
-	}
+    @Override
+    public Instant getLastUpdated() {
+        return lastUpdated;
+    }
 
-	public void setLastUpdated(final Instant lastUpdated) {
-		this.lastUpdated = lastUpdated;
-	}
+    public void setLastUpdated(final Instant lastUpdated) {
+        this.lastUpdated = lastUpdated;
+    }
 
-	@Override
-	public Instant getLastUpdatedSource() {
-		return lastUpdatedSource;
-	}
+    @Override
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
+    }
 
-	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
-		this.lastUpdatedSource = lastUpdatedSource;
-	}
+    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
+    }
 
-	@Override
-	public String getMessageId() {
-		return messageId;
-	}
+    @Override
+    public String getMessageId() {
+        return messageId;
+    }
 
-	public void setMessageId(final String messageId) {
-		this.messageId = messageId;
-	}
+    public void setMessageId(final String messageId) {
+        this.messageId = messageId;
+    }
 
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    @Override
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-		final SizeCategory that = (SizeCategory) o;
+        final SizeCategory that = (SizeCategory) object;
 
-		return new EqualsBuilder()
-				.append(categoryId, that.categoryId)
-				.append(categoryName, that.categoryName)
-				.append(categoryDescriptions, that.categoryDescriptions)
-				.append(ranges, that.ranges)
-				.append(lastUpdatedSource, that.lastUpdatedSource)
-				.append(messageId, that.messageId)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(categoryId, that.categoryId)
+                .append(categoryName, that.categoryName)
+                .append(categoryDescriptions, that.categoryDescriptions)
+                .append(ranges, that.ranges)
+                .append(lastUpdatedSource, that.lastUpdatedSource)
+                .append(messageId, that.messageId)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(categoryId)
-				.append(categoryName)
-				.append(categoryDescriptions)
-				.append(ranges)
-				.append(lastUpdatedSource)
-				.append(messageId)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(categoryId)
+                .append(categoryName)
+                .append(categoryDescriptions)
+                .append(ranges)
+                .append(lastUpdatedSource)
+                .append(messageId)
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("categoryId", categoryId)
-				.append("categoryName", categoryName)
-				.append("categoryDescriptions", categoryDescriptions)
-				.append("ranges", ranges)
-				.append("lastUpdated", lastUpdated)
-				.append("lastUpdatedSource", lastUpdatedSource)
-				.append("messageId", messageId)
-				.toString();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("categoryId", categoryId)
+                .append("categoryName", categoryName)
+                .append("categoryDescriptions", categoryDescriptions)
+                .append("ranges", ranges)
+                .append("lastUpdated", lastUpdated)
+                .append("lastUpdatedSource", lastUpdatedSource)
+                .append("messageId", messageId)
+                .toString();
+    }
 }

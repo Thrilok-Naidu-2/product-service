@@ -14,7 +14,7 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @EnableAutoConfiguration
 public class StatusEventExtractorApplication {
 
-	public static void main(final String[] args) {
-		SpringApplication.run(StatusEventExtractorApplication.class, args);
-	}
+    public static void main(final String[] args) {
+        SpringApplication.run(StatusEventExtractorApplication.class, args);
+    }
 }

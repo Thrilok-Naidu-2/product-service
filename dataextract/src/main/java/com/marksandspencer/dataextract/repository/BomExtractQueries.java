@@ -9,20 +9,20 @@ import org.springframework.stereotype.Component;
 @Component
 public class BomExtractQueries implements DataExtractQueries<ProductWithBom> {
 
-	private final ProductRepository productRepository;
+    private final ProductRepository productRepository;
 
-	@Autowired
-	public BomExtractQueries(final ProductRepository productRepository) {
-		this.productRepository = productRepository;
-	}
+    @Autowired
+    public BomExtractQueries(final ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
 
-	@Override
-	public long count() {
-		return productRepository.count();
-	}
+    @Override
+    public long count() {
+        return productRepository.count();
+    }
 
-	@Override
-	public Page<ProductWithBom> findAll(final Pageable pageable) {
-		return productRepository.findByBomsNotNull(pageable);
-	}
+    @Override
+    public Page<ProductWithBom> findAll(final Pageable pageable) {
+        return productRepository.findByBomsNotNull(pageable);
+    }
 }

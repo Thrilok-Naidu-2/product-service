@@ -19,10 +19,10 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.ArgumentMatchers.any;
 
 
 public class ProductUpdateEventHandlerTest {
@@ -74,9 +74,9 @@ public class ProductUpdateEventHandlerTest {
 
     @Test
     public void testDataFieldsForBomsEvent() {
-        ObjectMapper oMapper = new ObjectMapper();
-        ProductChange newValue = new ProductChange();
-        ProductChange oldValue = new ProductChange();
+        final ObjectMapper oMapper = new ObjectMapper();
+        final ProductChange newValue = new ProductChange();
+        final ProductChange oldValue = new ProductChange();
 
         productUpdateEventHandler.setSendBomsChangeEvents(true);
         CloudEvent cloudEvent = productUpdateEventHandler.buildBomsChangeCloudEvent(PRODUCT, EXISTING_PRODUCT, ProductCloudEventType.CHANGE_EVENT);
@@ -94,11 +94,11 @@ public class ProductUpdateEventHandlerTest {
 
     @Test
     public void testDataFieldsForProductChangeCloudEvent() {
-        ObjectMapper oMapper = new ObjectMapper();
-        ProductChange newValue = new ProductChange();
-        ProductChange oldValue = new ProductChange();
-        ProductChange newValueSupplier = new ProductChange();
-        ProductChange oldValueSupplier = new ProductChange();
+        final ObjectMapper oMapper = new ObjectMapper();
+        final ProductChange newValue = new ProductChange();
+        final ProductChange oldValue = new ProductChange();
+        final ProductChange newValueSupplier = new ProductChange();
+        final ProductChange oldValueSupplier = new ProductChange();
 
         productUpdateEventHandler.setSendProductChangeEvents(true);
         List<ChangeEventTrigger> changedField = productUpdateEventHandler.findChangedFields(PRODUCT, EXISTING_PRODUCT);

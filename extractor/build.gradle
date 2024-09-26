@@ -19,7 +19,6 @@ jar {
 
 dependencies {
 
-    implementation "com.fasterxml.jackson.core:jackson-annotations"
     implementation "com.fasterxml.jackson.core:jackson-databind"
     implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
     implementation "org.apache.commons:commons-lang3"
@@ -27,29 +26,21 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.kafka:spring-kafka"
 
-    implementation "com.google.guava:guava:31.1-jre"
-    implementation "com.ibm.mq:com.ibm.mq.allclient:9.3.2.0"
-    implementation "com.marksandspencer:common-utils:2.7.17"
-    implementation "com.marksandspencer:kafka-eventhub-framework:2.7.1704"
+    implementation "com.ibm.mq:com.ibm.mq.jakarta.client:9.4.0.0"
+    implementation "com.marksandspencer:common-utils:3.3.3"
+    implementation "com.marksandspencer:kafka-eventhub-framework:3.3.3"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
     implementation "org.apache.commons:commons-collections4:4.4"
-    implementation "org.javers:javers-core:6.14.0"
-    implementation "io.github.hakky54:sslcontext-kickstart:7.4.11"
+    implementation "org.javers:javers-core:7.6.1"
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
-    runtimeOnly "jakarta.jms:jakarta.jms-api:3.1.0"
+    testImplementation "com.marksandspencer:common-test-utils:3.3.3"
 
-    testImplementation "com.github.java-json-tools:json-schema-validator:2.2.14"
-    testImplementation "com.marksandspencer:common-test-utils:2.7.17"
-    testImplementation "org.codehaus.groovy:groovy:3.0.17"
-
-    acceptanceTestImplementation "org.apache.activemq:artemis-jms-server"
+    acceptanceTestImplementation "org.apache.activemq:artemis-jakarta-server"
+    acceptanceTestImplementation "org.awaitility:awaitility"
     acceptanceTestImplementation "org.springframework.kafka:spring-kafka-test"
 
-    acceptanceTestImplementation "org.awaitility:awaitility:4.2.0"
-
-    acceptanceTestRuntimeOnly "de.flapdoodle.embed:de.flapdoodle.embed.mongo"
     acceptanceTestRuntimeOnly "org.springframework.boot:spring-boot-starter-artemis"
 }
 

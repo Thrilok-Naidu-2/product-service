@@ -11,17 +11,17 @@ import org.springframework.stereotype.Component;
 @Component
 public class SecondarySizesChangeValidator extends ReferenceDataChangeValidator<SizesDelta> {
 
-	@Autowired
-	public SecondarySizesChangeValidator(
-			@Value("${referenceDataDelta.maxChangePercentage.secondarySize}") Integer maxChangePercentage,
-			@Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
-			final ProductSecondarySizesBulkUpdater productSecondarySizesBulkUpdater,
-			final ProductBulkUpdateCount productBulkUpdateCount) {
-		super(maxChangePercentage, maxProductChangePercentage, productSecondarySizesBulkUpdater, productBulkUpdateCount, "Secondary Sizes");
-	}
+    @Autowired
+    public SecondarySizesChangeValidator(
+            @Value("${referenceDataDelta.maxChangePercentage.secondarySize}") Integer maxChangePercentage,
+            @Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
+            final ProductSecondarySizesBulkUpdater productSecondarySizesBulkUpdater,
+            final ProductBulkUpdateCount productBulkUpdateCount) {
+        super(maxChangePercentage, maxProductChangePercentage, productSecondarySizesBulkUpdater, productBulkUpdateCount, "Secondary Sizes");
+    }
 
-	@Override
-	protected int getChangeCount(final DeltaWithStats<SizesDelta> deltaWithStats) {
-		return deltaWithStats.getDelta().getSizesAdded().size() + deltaWithStats.getDelta().getSizesRemoved().size();
-	}
+    @Override
+    protected int getChangeCount(final DeltaWithStats<SizesDelta> deltaWithStats) {
+        return deltaWithStats.getDelta().getSizesAdded().size() + deltaWithStats.getDelta().getSizesRemoved().size();
+    }
 }

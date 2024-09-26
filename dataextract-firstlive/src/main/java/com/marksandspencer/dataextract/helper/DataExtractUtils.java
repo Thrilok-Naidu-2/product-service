@@ -21,130 +21,129 @@ import static org.springframework.util.Assert.notNull;
 
 public class DataExtractUtils {
 
-	private final Log logger = LogFactory.getLog(getClass());
+    private final Log logger = LogFactory.getLog(getClass());
 
-	private static final String UTF_8 = "UTF-8";
+    private static final String UTF_8 = "UTF-8";
 
-	private static final boolean APPEND = true;
+    private static final boolean APPEND = true;
 
-	private final String tempFilePrefix;
+    private final String tempFilePrefix;
 
-	public DataExtractUtils(final String tempFilePrefix) {
-		this.tempFilePrefix = tempFilePrefix;
-	}
+    public DataExtractUtils(final String tempFilePrefix) {
+        this.tempFilePrefix = tempFilePrefix;
+    }
 
-	public <T> String createJsonFile(List<T> items) throws IOException {
-		notNull(items, "items must not be null");
+    public <T> String createJsonFile(List<T> items) throws IOException {
+        notNull(items, "items must not be null");
 
-		ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper mapper = new ObjectMapper();
 
-		File tempFile = File.createTempFile(tempFilePrefix, ".json");
+        File tempFile = File.createTempFile(tempFilePrefix, ".json");
 
-		mapper.writeValue(tempFile, items);
+        mapper.writeValue(tempFile, items);
 
-		return tempFile.getAbsolutePath();
-	}
+        return tempFile.getAbsolutePath();
+    }
 
-	public void deleteFilesIgnoreError(Collection<String> files) {
-		if (files == null) {
-			return;
-		}
+    public void deleteFilesIgnoreError(Collection<String> files) {
+        if (files == null) {
+            return;
+        }
 
-		try {
-			files.forEach(file -> new File(file).delete());
-		} catch (Throwable throwable) {
-			logger.warn("Error occurred while deleting files: " + files, throwable);
-		}
-	}
+        try {
+            files.forEach(file -> new File(file).delete());
+        } catch (Throwable throwable) {
+            logger.warn("Error occurred while deleting files: " + files, throwable);
+        }
+    }
 
-	public String mergeJsonArrayChunkFiles(List<String> chunkFilePaths) throws IOException {
-		notNull(chunkFilePaths, "chunkFilePaths must not be null");
+    public String mergeJsonArrayChunkFiles(List<String> chunkFilePaths) throws IOException {
+        notNull(chunkFilePaths, "chunkFilePaths must not be null");
 
-		File fullExtractFile = File.createTempFile("products_all_", ".json");
-
-
-		try {
-			writeStringToFile(fullExtractFile, "[", UTF_8, APPEND);
-
-			boolean first = true;
-			for (String chunkFilePath : chunkFilePaths) {
-				if (!first) {
-					writeStringToFile(fullExtractFile, ",", UTF_8, APPEND);
-				}
-				File chunkFile = validateAndGetFileFromPath(chunkFilePath);
-				appendJsonArrayFileContent(chunkFile, fullExtractFile);
-				first = false;
-			}
-
-			writeStringToFile(fullExtractFile, "]", UTF_8, APPEND);
-
-//			compress(fullExtractFile, zipFile);
+        File fullExtractFile = File.createTempFile("products_all_", ".json");
 
 
-		} catch (Throwable throwable) {
-			throw throwable;
-		}
-// finally {
-//			try {
-//				fullExtractFile.delete();
-//			} catch (Throwable throwable1) {
-//				logger.warn("Error whilst deleting temporary json file used in the process of creating a dataextract");
-//			}
-//		}
+        try {
+            writeStringToFile(fullExtractFile, "[", UTF_8, APPEND);
 
-		return fullExtractFile.getAbsolutePath();
-	}
+            boolean first = true;
+            for (String chunkFilePath : chunkFilePaths) {
+                if (!first) {
+                    writeStringToFile(fullExtractFile, ",", UTF_8, APPEND);
+                }
+                File chunkFile = validateAndGetFileFromPath(chunkFilePath);
+                appendJsonArrayFileContent(chunkFile, fullExtractFile);
+                first = false;
+            }
 
-	public String compress(String fullExtractFileUrl) throws IOException {
+            writeStringToFile(fullExtractFile, "]", UTF_8, APPEND);
 
-		File fullExtractFile = validateAndGetFileFromPath(fullExtractFileUrl);
+            //compress(fullExtractFile, zipFile);
 
-		File zipFile = File.createTempFile(fullExtractFile.getName(), ".gz");
 
-		try (
-				FileOutputStream outputStream = new FileOutputStream(zipFile);
-				GZIPOutputStream gzipOutputStream = new GZIPOutputStream(outputStream);
-				InputStream inputStream = new FileInputStream(fullExtractFile)
-		) {
-			byte[] buf = new byte[1024 * 4];
-			int len;
-			while ((len = inputStream.read(buf)) > 0) {
-				gzipOutputStream.write(buf, 0, len);
-			}
+        } catch (Throwable throwable) {
+            throw throwable;
+        } /*finally {
+            try {
+                fullExtractFile.delete();
+            } catch (Throwable throwable1) {
+                logger.warn("Error whilst deleting temporary json file used in the process of creating a dataextract");
+            }
+        }*/
 
-		} catch (Throwable throwable) {
-			// If the json file was not found we end up in this catch
-			try {
-				zipFile.delete();
-			} catch (Throwable throwable1) {
-				logger.warn("Error whilst deleting zipped dataextract file. The file is being deleted because there was an error during the dataextraction process");
-			}
-			throw throwable;
-		}
+        return fullExtractFile.getAbsolutePath();
+    }
 
-		return zipFile.getAbsolutePath();
-	}
+    public String compress(String fullExtractFileUrl) throws IOException {
 
-	private File validateAndGetFileFromPath(String filePath) {
-		File file = new File(filePath);
-		if (!file.exists()) {
-			throw new IllegalArgumentException("File '" + filePath + "' does not exist.");
-		}
+        File fullExtractFile = validateAndGetFileFromPath(fullExtractFileUrl);
 
-		if (!file.canRead()) {
-			throw new IllegalArgumentException("File '" + filePath + "' is not readable.");
-		}
-		return file;
-	}
+        File zipFile = File.createTempFile(fullExtractFile.getName(), ".gz");
 
-	private void appendJsonArrayFileContent(File sourceFile, File destinationFile) throws IOException {
+        try (
+                FileOutputStream outputStream = new FileOutputStream(zipFile);
+                GZIPOutputStream gzipOutputStream = new GZIPOutputStream(outputStream);
+                InputStream inputStream = new FileInputStream(fullExtractFile)
+        ) {
+            byte[] buf = new byte[1024 * 4];
+            int len;
+            while ((len = inputStream.read(buf)) > 0) {
+                gzipOutputStream.write(buf, 0, len);
+            }
 
-		String sourceFileContent = readFileToString(sourceFile, UTF_8);
+        } catch (Throwable throwable) {
+            // If the json file was not found we end up in this catch
+            try {
+                zipFile.delete();
+            } catch (Throwable throwable1) {
+                logger.warn("Error whilst deleting zipped dataextract file. The file is being deleted because there was an error during the dataextraction process");
+            }
+            throw throwable;
+        }
 
-		sourceFileContent = stripStart(sourceFileContent, "[");
-		sourceFileContent = stripEnd(sourceFileContent, "]\r\n");
+        return zipFile.getAbsolutePath();
+    }
 
-		writeStringToFile(destinationFile, sourceFileContent, UTF_8, APPEND);
-	}
+    private File validateAndGetFileFromPath(String filePath) {
+        File file = new File(filePath);
+        if (!file.exists()) {
+            throw new IllegalArgumentException("File '" + filePath + "' does not exist.");
+        }
+
+        if (!file.canRead()) {
+            throw new IllegalArgumentException("File '" + filePath + "' is not readable.");
+        }
+        return file;
+    }
+
+    private void appendJsonArrayFileContent(File sourceFile, File destinationFile) throws IOException {
+
+        String sourceFileContent = readFileToString(sourceFile, UTF_8);
+
+        sourceFileContent = stripStart(sourceFileContent, "[");
+        sourceFileContent = stripEnd(sourceFileContent, "]\r\n");
+
+        writeStringToFile(destinationFile, sourceFileContent, UTF_8, APPEND);
+    }
 
 }

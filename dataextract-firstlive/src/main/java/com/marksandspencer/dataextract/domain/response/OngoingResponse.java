@@ -66,12 +66,16 @@ public class OngoingResponse implements DataExtractResponse {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) return true;
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        final OngoingResponse that = (OngoingResponse) o;
+        final OngoingResponse that = (OngoingResponse) object;
 
         return new EqualsBuilder()
                 .append(status, that.status)

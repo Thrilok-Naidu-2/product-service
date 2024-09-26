@@ -1,23 +1,3 @@
-### File to enable manual trigger
-triggering new build
-triggering new build
-triggering new build
-triggering new build
-triggering new build
-triggering new build
-triggering new build
-* triggering new build for non-privileged-user test
-triggering new build
-triggering new build
-triggering new build
-* ESS-1354 Verifying dev deployment
-* triggering new build
-* triggering new build
-* triggering new build
-* triggering new build
-* triggering new build
-* triggering new build
-* triggering new build
-* triggering new build
-* triggering new build
-* trigger
+### File to facilitate manual trigger of webservice-firstlive build
+
+* Trigger for build with SB version 3.3.3

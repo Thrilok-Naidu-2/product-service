@@ -15,15 +15,15 @@ import org.springframework.stereotype.Component;
 @Component
 public class FlexibleAttributesDataProcessor extends AbstractReferenceDataProcessor<FlexibleAttributesDelta, FlexibleAttribute> {
 
-	@Autowired
-	public FlexibleAttributesDataProcessor(
-			final FlexibleAttributeRepository repository,
-			final FlexibleAttributeParser parser,
-			final FlexibleAttributesUpdater updater,
-			final FlexibleAttributeCache cache,
-			final FlexibleAttributesDeltaProcessor deltaProcessor,
-			final FlexibleAttributesDeltaExtractor deltaExtractor,
-			final FlexibleAttributesChangeValidator changeValidator) {
-		super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
-	}
+    @Autowired
+    public FlexibleAttributesDataProcessor(
+            final FlexibleAttributeRepository repository,
+            final FlexibleAttributeParser parser,
+            final FlexibleAttributesUpdater updater,
+            final FlexibleAttributeCache cache,
+            final FlexibleAttributesDeltaProcessor deltaProcessor,
+            final FlexibleAttributesDeltaExtractor deltaExtractor,
+            final FlexibleAttributesChangeValidator changeValidator) {
+        super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
+    }
 }

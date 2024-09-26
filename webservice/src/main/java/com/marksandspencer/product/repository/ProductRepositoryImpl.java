@@ -159,6 +159,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     /**
      * Query for product IDs for products with a value matching one of the provided for the
      * search attribute with the provided name, grouped by the provided attribute.
+     *
      * @param grouping The group to group products by.
      * @param searchAttribute The attribute name to search values for.
      * @param searchValues The list of values to match a product with the given attribute against.
@@ -170,6 +171,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
 
     /**
      * Query for product IDs for products grouped by the provided attribute.
+     *
      * @param grouping The group to group products by.
      * @param aggregationOperations Any preceding operations to be done before grouping.
      */
@@ -178,12 +180,14 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
         return getGroupedAggregationResults(aggregationOperations, grouping, null);
     }
 
-        /**
-         * Query for product IDs for products grouped by the provided attributes.
-         * @param topGrouping The top-level group to group products by.
-         * @param nestedGrouping The nested-level group to group products by.
-         * @param aggregationOperations Any preceding operations to be done before grouping.
-         */
+
+    /**
+     * Query for product IDs for products grouped by the provided attributes.
+     *
+     * @param topGrouping The top-level group to group products by.
+     * @param nestedGrouping The nested-level group to group products by.
+     * @param aggregationOperations Any preceding operations to be done before grouping.
+     */
     public List<Group> findProductIdsInNestedGroups(final String topGrouping, final String nestedGrouping, final List<AggregationOperation> aggregationOperations) {
         final List<GroupOperation> groupingOperations = getNestedGroupingOperations(topGrouping, nestedGrouping);
         aggregationOperations.addAll(groupingOperations);
@@ -194,6 +198,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
     /**
      * Query for product IDs for products with a value matching one of the provided for the
      * search attribute with the provided name, grouped by the provided attributes.
+     *
      * @param topGrouping The top-level group to group products by.
      * @param nestedGrouping The nested-level group to group products by.
      * @param searchAttribute The attribute name to search values for.
@@ -254,6 +259,7 @@ public class ProductRepositoryImpl implements ProductRepositoryGrouping, Product
 
     /**
      * Run a series of aggregation operations and set group names on each (nested) object returned.
+     *
      * @param aggregationOperations The aggregation operations to run.
      * @param topGrouping The top-level group to group products by.
      * @param nestedGrouping The nested-level group to group products by.

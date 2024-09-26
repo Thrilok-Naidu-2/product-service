@@ -25,112 +25,112 @@ import java.util.Objects;
 @Document(collection = "#{@applicationConfig.getProductCollectionName()}")
 public class Product {
 
-	/**
-	 * Please note the attributes below are currently not comprehensive of
-	 * the entire product object.
-	 */
+    /**
+     * Please note the attributes below are currently not comprehensive of
+     * the entire product object.
+     */
 
-	@JsonProperty
-	private String sourceTransactionId;
+    @JsonProperty
+    private String sourceTransactionId;
 
-	@JsonProperty
-	@Id
-	@Field(value = "_id")
-	private String productId;
+    @JsonProperty
+    @Id
+    @Field(value = "_id")
+    private String productId;
 
-	@JsonProperty
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	private Instant lastUpdatedSource;
+    @JsonProperty
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    private Instant lastUpdatedSource;
 
-	@JsonProperty
-	private String status;
+    @JsonProperty
+    private String status;
 
-	@JsonProperty
-	private ProductCategory productCategory;
+    @JsonProperty
+    private ProductCategory productCategory;
 
-	@JsonProperty
-	private String assortmentListType;
+    @JsonProperty
+    private String assortmentListType;
 
-	public String getAssortmentListType() {
-		return assortmentListType;
-	}
+    public String getAssortmentListType() {
+        return assortmentListType;
+    }
 
-	public void setAssortmentListType(String assortmentListType) {
-		this.assortmentListType = assortmentListType;
-	}
+    public void setAssortmentListType(String assortmentListType) {
+        this.assortmentListType = assortmentListType;
+    }
 
-	public ProductCategory getProductCategory() {
-		return productCategory;
-	}
+    public ProductCategory getProductCategory() {
+        return productCategory;
+    }
 
-	public void setProductCategory(final ProductCategory productCategory) {
-		this.productCategory = productCategory;
-	}
+    public void setProductCategory(final ProductCategory productCategory) {
+        this.productCategory = productCategory;
+    }
 
-	public String getSourceTransactionId() {
-		return sourceTransactionId;
-	}
+    public String getSourceTransactionId() {
+        return sourceTransactionId;
+    }
 
-	public void setSourceTransactionId(final String sourceTransactionId) {
-		this.sourceTransactionId = sourceTransactionId;
-	}
+    public void setSourceTransactionId(final String sourceTransactionId) {
+        this.sourceTransactionId = sourceTransactionId;
+    }
 
-	public String getProductId() {
-		return productId;
-	}
+    public String getProductId() {
+        return productId;
+    }
 
-	public void setProductId(final String productId) {
-		this.productId = productId;
-	}
+    public void setProductId(final String productId) {
+        this.productId = productId;
+    }
 
-	public Instant getLastUpdatedSource() {
-		return lastUpdatedSource;
-	}
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
+    }
 
-	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
-		this.lastUpdatedSource = lastUpdatedSource;
-	}
+    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
+    }
 
-	public String getStatus() {
-		return status;
-	}
+    public String getStatus() {
+        return status;
+    }
 
-	public void setStatus(final String status) {
-		this.status = status;
-	}
+    public void setStatus(final String status) {
+        this.status = status;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (!(o instanceof Product)) {
-			return false;
-		}
-		final Product product = (Product) o;
-		return Objects.equals(getSourceTransactionId(), product.getSourceTransactionId())
-				&& Objects.equals(getProductId(), product.getProductId())
-				&& Objects.equals(getLastUpdatedSource(), product.getLastUpdatedSource())
-				&& Objects.equals(getStatus(), product.getStatus())
-				&& getProductCategory() == product.getProductCategory()
-				&& getAssortmentListType() == product.getAssortmentListType();
-	}
+    @Override
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
+        if (!(object instanceof Product)) {
+            return false;
+        }
+        final Product product = (Product) object;
+        return Objects.equals(getSourceTransactionId(), product.getSourceTransactionId())
+                && Objects.equals(getProductId(), product.getProductId())
+                && Objects.equals(getLastUpdatedSource(), product.getLastUpdatedSource())
+                && Objects.equals(getStatus(), product.getStatus())
+                && getProductCategory() == product.getProductCategory()
+                && getAssortmentListType() == product.getAssortmentListType();
+    }
 
-	@Override
-	public int hashCode() {
-		return Objects.hash(getSourceTransactionId(), getProductId(), getLastUpdatedSource(), getStatus(), getProductCategory(), getAssortmentListType());
-	}
+    @Override
+    public int hashCode() {
+        return Objects.hash(getSourceTransactionId(), getProductId(), getLastUpdatedSource(), getStatus(), getProductCategory(), getAssortmentListType());
+    }
 
-	@Override
-	public String toString() {
-		return "Product{"
-				+ "sourceTransactionId='" + sourceTransactionId + '\''
-				+ ", productId='" + productId + '\''
-				+ ", lastUpdatedSource=" + lastUpdatedSource
-				+ ", status='" + status + '\''
-				+ ", productCategory=" + productCategory + '\''
-				+ ", assortmentListType=" + assortmentListType
-				+ '}';
-	}
+    @Override
+    public String toString() {
+        return "Product{"
+                + "sourceTransactionId='" + sourceTransactionId + '\''
+                + ", productId='" + productId + '\''
+                + ", lastUpdatedSource=" + lastUpdatedSource
+                + ", status='" + status + '\''
+                + ", productCategory=" + productCategory + '\''
+                + ", assortmentListType=" + assortmentListType
+                + '}';
+    }
 }

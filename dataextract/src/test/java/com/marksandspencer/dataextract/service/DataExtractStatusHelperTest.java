@@ -167,7 +167,7 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNotNeedNewExtractIfJustStarted() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, STARTED, null , null, null);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, STARTED, null, null, null);
 
         final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
 
@@ -176,7 +176,7 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNotNeedNewExtractIfInProgress() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS, null , null, null);
+        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS, null, null, null);
 
         final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
 

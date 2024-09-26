@@ -17,35 +17,35 @@ import org.springframework.stereotype.Component;
 @Profile("asyncTest")
 public class ColoursDataProcessorTestClass extends ColoursDataProcessor implements DelayableDataProcessor {
 
-	private DecrementingDelay decrementingDelay;
+    private DecrementingDelay decrementingDelay;
 
-	@Autowired
-	public ColoursDataProcessorTestClass(
-			final ColourRepository repository,
-			final ColourParser parser,
-			final ColoursUpdater updater,
-			final ColourCache cache,
-			final ColoursDeltaProcessor deltaProcessor,
-			final ColoursDeltaExtractor deltaExtractor,
-			final ColoursChangeValidator changeValidator) {
+    @Autowired
+    public ColoursDataProcessorTestClass(
+            final ColourRepository repository,
+            final ColourParser parser,
+            final ColoursUpdater updater,
+            final ColourCache cache,
+            final ColoursDeltaProcessor deltaProcessor,
+            final ColoursDeltaExtractor deltaExtractor,
+            final ColoursChangeValidator changeValidator) {
 
-		super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
-	}
+        super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
+    }
 
-	@Override
-	public void processData(final I0022Message i0022Message) {
+    @Override
+    public void processData(final I0022Message i0022Message) {
 
-		try {
-			Thread.sleep(decrementingDelay.getDelayInMs());
-		} catch (InterruptedException e) {
-			throw new RuntimeException(e);
-		}
+        try {
+            Thread.sleep(decrementingDelay.getDelayInMs());
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
 
-		super.processData(i0022Message);
-	}
+        super.processData(i0022Message);
+    }
 
-	@Override
-	public void setDecrementingDelay(final DecrementingDelay decrementingDelay) {
-		this.decrementingDelay = decrementingDelay;
-	}
+    @Override
+    public void setDecrementingDelay(final DecrementingDelay decrementingDelay) {
+        this.decrementingDelay = decrementingDelay;
+    }
 }

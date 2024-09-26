@@ -76,7 +76,7 @@ storage:
 dataextract:
   kubernetes:
     podName: product-dataextract-supplychain
-    image:  ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.16
+    image:  ghcr.io/digitalinnovation/service-whisks/dataextractfunction:3.3.3
     service:  product-service
     namespace:  esi-dev
     configFileName: dev-esi-kubeconfig.yaml

@@ -34,16 +34,16 @@ public class StrokeDescription {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object object) {
+        if (this == object) {
             return true;
         }
 
-        if (o == null || getClass() != o.getClass()) {
+        if (object == null || getClass() != object.getClass()) {
             return false;
         }
 
-        final StrokeDescription strokeDescription = (StrokeDescription) o;
+        final StrokeDescription strokeDescription = (StrokeDescription) object;
 
         return new EqualsBuilder()
                 .append(language, strokeDescription.language)

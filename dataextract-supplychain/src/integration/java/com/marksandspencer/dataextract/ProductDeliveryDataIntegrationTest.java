@@ -6,7 +6,7 @@ import com.marksandspencer.dataextract.repository.ProductDeliveryDataRepository;
 import com.marksandspencer.dataextract.testutils.DeliveryFactory;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
-import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.util.AssertionErrors;
 

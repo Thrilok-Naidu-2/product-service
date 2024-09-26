@@ -14,25 +14,25 @@ import java.time.ZonedDateTime;
 @Component
 public class ProductDeletedExtractQueries implements DataExtractQueries<ProductDeleted> {
 
-	private final ProductDeletedRepository productDeletedRepository;
+    private final ProductDeletedRepository productDeletedRepository;
 
-	@Value("${processing.productextract.queryTimeInDays}")
-	private int daysToMinus;
+    @Value("${processing.productextract.queryTimeInDays}")
+    private int daysToMinus;
 
-	@Autowired
-	public ProductDeletedExtractQueries(final ProductDeletedRepository productDeletedRepository) {
-		this.productDeletedRepository = productDeletedRepository;
-	}
+    @Autowired
+    public ProductDeletedExtractQueries(final ProductDeletedRepository productDeletedRepository) {
+        this.productDeletedRepository = productDeletedRepository;
+    }
 
-	@Override
-	public long count() {
-		Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus).toInstant();
-		return productDeletedRepository.countByLastUpdatedSourceAfter(queryTime);
-	}
+    @Override
+    public long count() {
+        Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus).toInstant();
+        return productDeletedRepository.countByLastUpdatedSourceAfter(queryTime);
+    }
 
-	@Override
-	public Page<ProductDeleted> findAll(final Pageable pageable) {
-		Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus).toInstant();
-		return productDeletedRepository.findByLastUpdatedSourceAfter(queryTime, pageable);
-	}
+    @Override
+    public Page<ProductDeleted> findAll(final Pageable pageable) {
+        Instant queryTime = ZonedDateTime.now(ZoneOffset.UTC).minusDays(daysToMinus).toInstant();
+        return productDeletedRepository.findByLastUpdatedSourceAfter(queryTime, pageable);
+    }
 }

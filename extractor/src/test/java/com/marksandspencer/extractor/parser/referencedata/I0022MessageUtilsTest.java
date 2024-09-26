@@ -22,145 +22,145 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 @ExtendWith(MockitoExtension.class)
 public class I0022MessageUtilsTest {
 
-	private static final String COLOUR_MESSAGE = ReferenceDataType.COLOUR.getcode();
+    private static final String COLOUR_MESSAGE = ReferenceDataType.COLOUR.getcode();
 
-	private static final String PSIZE_MESSAGE = ReferenceDataType.PRIMARY_SIZE.getcode();
+    private static final String PSIZE_MESSAGE = ReferenceDataType.PRIMARY_SIZE.getcode();
 
-	private static final String SSIZE_MESSAGE = ReferenceDataType.SECONDARY_SIZE.getcode();
+    private static final String SSIZE_MESSAGE = ReferenceDataType.SECONDARY_SIZE.getcode();
 
-	private static final String FLEXIBLE_ATTRIBUTES_MESSAGE = ReferenceDataType.FLEXIBLE_ATTRIBUTE.getcode();
+    private static final String FLEXIBLE_ATTRIBUTES_MESSAGE = ReferenceDataType.FLEXIBLE_ATTRIBUTE.getcode();
 
-	private static final String OTHER_MESSAGE = "-1";
+    private static final String OTHER_MESSAGE = "-1";
 
-	@Mock
-	private CommonUtils commonUtils;
+    @Mock
+    private CommonUtils commonUtils;
 
-	@Mock
-	private M030Service m030Service;
+    @Mock
+    private M030Service m030Service;
 
-	@InjectMocks
-	private I0022MessageUtils i0022MessageUtils;
+    @InjectMocks
+    private I0022MessageUtils i0022MessageUtils;
 
-	@Test
-	public void messageHasOneIdocWithValidMessageType() {
+    @Test
+    public void messageHasOneIdocWithValidMessageType() {
 
-		I0022Message i0022Message = i0022_message(
-				i0022_idoc(COLOUR_MESSAGE)
-		);
+        I0022Message i0022Message = i0022_message(
+                i0022_idoc(COLOUR_MESSAGE)
+        );
 
-		String messageTypeCode = i0022MessageUtils.getMessageTypeCode(i0022Message);
+        String messageTypeCode = i0022MessageUtils.getMessageTypeCode(i0022Message);
 
-		assertEquals(COLOUR_MESSAGE, messageTypeCode);
-	}
+        assertEquals(COLOUR_MESSAGE, messageTypeCode);
+    }
 
-	@Test
-	public void messageCanHaveMoreIdocsWithSameMessageType() {
+    @Test
+    public void messageCanHaveMoreIdocsWithSameMessageType() {
 
-		I0022Message i0022Message = i0022_message(
-				i0022_idoc(COLOUR_MESSAGE),
-				i0022_idoc(COLOUR_MESSAGE)
-		);
+        I0022Message i0022Message = i0022_message(
+                i0022_idoc(COLOUR_MESSAGE),
+                i0022_idoc(COLOUR_MESSAGE)
+        );
 
-		String messageTypeCode = i0022MessageUtils.getMessageTypeCode(i0022Message);
+        String messageTypeCode = i0022MessageUtils.getMessageTypeCode(i0022Message);
 
-		assertEquals(COLOUR_MESSAGE, messageTypeCode);
-	}
+        assertEquals(COLOUR_MESSAGE, messageTypeCode);
+    }
 
-	@Test
-	public void messageCanNotHaveDifferentMessageTypes() {
+    @Test
+    public void messageCanNotHaveDifferentMessageTypes() {
 
-		I0022Message i0022Message = i0022_message(
-				i0022_idoc(COLOUR_MESSAGE),
-				i0022_idoc(PSIZE_MESSAGE)
-		);
+        I0022Message i0022Message = i0022_message(
+                i0022_idoc(COLOUR_MESSAGE),
+                i0022_idoc(PSIZE_MESSAGE)
+        );
 
-		assertThrows(ReferenceDataProcessingException.class, () -> i0022MessageUtils.getMessageTypeCode(i0022Message));
-	}
+        assertThrows(ReferenceDataProcessingException.class, () -> i0022MessageUtils.getMessageTypeCode(i0022Message));
+    }
 
-	@Test
-	public void messageShouldHaveAtLeastOneIdocWithMessageType_noIdoc() {
+    @Test
+    public void messageShouldHaveAtLeastOneIdocWithMessageType_noIdoc() {
 
-		I0022Message i0022Message = i0022_message();
+        I0022Message i0022Message = i0022_message();
 
-		assertThrows(ReferenceDataProcessingException.class, () -> i0022MessageUtils.getMessageTypeCode(i0022Message));
-	}
+        assertThrows(ReferenceDataProcessingException.class, () -> i0022MessageUtils.getMessageTypeCode(i0022Message));
+    }
 
-	@Test
-	public void messageShouldHaveAtLeastOneIdocWithMessageType_typeNull() {
+    @Test
+    public void messageShouldHaveAtLeastOneIdocWithMessageType_typeNull() {
 
-		I0022Message i0022Message = i0022_message(
-				i0022_idoc(null)
-		);
+        I0022Message i0022Message = i0022_message(
+                i0022_idoc(null)
+        );
 
-		assertThrows(ReferenceDataProcessingException.class, () -> i0022MessageUtils.getMessageTypeCode(i0022Message));
-	}
+        assertThrows(ReferenceDataProcessingException.class, () -> i0022MessageUtils.getMessageTypeCode(i0022Message));
+    }
 
-	@Test
-	public void messageShouldHaveAtLeastOneIdocWithMessageType_typeEmpty() {
+    @Test
+    public void messageShouldHaveAtLeastOneIdocWithMessageType_typeEmpty() {
 
-		I0022Message i0022Message = i0022_message(
-				i0022_idoc("")
-		);
+        I0022Message i0022Message = i0022_message(
+                i0022_idoc("")
+        );
 
-		assertThrows(ReferenceDataProcessingException.class, () -> i0022MessageUtils.getMessageTypeCode(i0022Message));
-	}
+        assertThrows(ReferenceDataProcessingException.class, () -> i0022MessageUtils.getMessageTypeCode(i0022Message));
+    }
 
-	@Test
-	public void getReferenceDataType_colour() {
+    @Test
+    public void getReferenceDataType_colour() {
 
-		I0022Message i0022Message = i0022_message(
-				i0022_idoc(COLOUR_MESSAGE)
-		);
+        I0022Message i0022Message = i0022_message(
+                i0022_idoc(COLOUR_MESSAGE)
+        );
 
-		ReferenceDataType referenceDataType = i0022MessageUtils.getReferenceDataType(i0022Message);
+        ReferenceDataType referenceDataType = i0022MessageUtils.getReferenceDataType(i0022Message);
 
-		assertEquals(ReferenceDataType.COLOUR, referenceDataType);
-	}
+        assertEquals(ReferenceDataType.COLOUR, referenceDataType);
+    }
 
-	@Test
-	public void getReferenceDataType_primarySize() {
+    @Test
+    public void getReferenceDataType_primarySize() {
 
-		I0022Message i0022Message = i0022_message(
-				i0022_idoc(PSIZE_MESSAGE)
-		);
+        I0022Message i0022Message = i0022_message(
+                i0022_idoc(PSIZE_MESSAGE)
+        );
 
-		ReferenceDataType referenceDataType = i0022MessageUtils.getReferenceDataType(i0022Message);
+        ReferenceDataType referenceDataType = i0022MessageUtils.getReferenceDataType(i0022Message);
 
-		assertEquals(ReferenceDataType.PRIMARY_SIZE, referenceDataType);
-	}
+        assertEquals(ReferenceDataType.PRIMARY_SIZE, referenceDataType);
+    }
 
-	@Test
-	public void getReferenceDataType_secondarySize() {
+    @Test
+    public void getReferenceDataType_secondarySize() {
 
-		I0022Message i0022Message = i0022_message(
-				i0022_idoc(SSIZE_MESSAGE)
-		);
+        I0022Message i0022Message = i0022_message(
+                i0022_idoc(SSIZE_MESSAGE)
+        );
 
-		ReferenceDataType referenceDataType = i0022MessageUtils.getReferenceDataType(i0022Message);
+        ReferenceDataType referenceDataType = i0022MessageUtils.getReferenceDataType(i0022Message);
 
-		assertEquals(ReferenceDataType.SECONDARY_SIZE, referenceDataType);
-	}
+        assertEquals(ReferenceDataType.SECONDARY_SIZE, referenceDataType);
+    }
 
-	@Test
-	public void getReferenceDataType_flexibleAttributes() {
+    @Test
+    public void getReferenceDataType_flexibleAttributes() {
 
-		I0022Message i0022Message = i0022_message(
-				i0022_idoc(FLEXIBLE_ATTRIBUTES_MESSAGE)
-		);
+        I0022Message i0022Message = i0022_message(
+                i0022_idoc(FLEXIBLE_ATTRIBUTES_MESSAGE)
+        );
 
-		ReferenceDataType referenceDataType = i0022MessageUtils.getReferenceDataType(i0022Message);
+        ReferenceDataType referenceDataType = i0022MessageUtils.getReferenceDataType(i0022Message);
 
-		assertEquals(ReferenceDataType.FLEXIBLE_ATTRIBUTE, referenceDataType);
-	}
+        assertEquals(ReferenceDataType.FLEXIBLE_ATTRIBUTE, referenceDataType);
+    }
 
-	@Test
-	public void getReferenceDataType_other() {
+    @Test
+    public void getReferenceDataType_other() {
 
-		I0022Message i0022Message = i0022_message(
-				i0022_idoc(OTHER_MESSAGE)
-		);
+        I0022Message i0022Message = i0022_message(
+                i0022_idoc(OTHER_MESSAGE)
+        );
 
-		assertThrows(Exception.class, () -> i0022MessageUtils.getReferenceDataType(i0022Message));
-	}
+        assertThrows(Exception.class, () -> i0022MessageUtils.getReferenceDataType(i0022Message));
+    }
 
 }

@@ -102,7 +102,7 @@ public class ResponseBuilder {
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
 
-        final OngoingResponse response = (OngoingResponse) getProductResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt , heartbeat , expectedAt, null);
+        final OngoingResponse response = (OngoingResponse) getProductResponse(dataExtractStatus, extractStatus, ONGOING_STATUS, startedAt, heartbeat, expectedAt, null);
 
         return response;
     }
@@ -119,19 +119,19 @@ public class ResponseBuilder {
         final CompletedResponse response;
 
 
-        response = (CompletedResponse) getProductResponse( dataExtractStatus , null , COMPLETED_STATUS , createdAt , heartbeat , null, expiresAt);
+        response = (CompletedResponse) getProductResponse(dataExtractStatus, null, COMPLETED_STATUS, createdAt, heartbeat, null, expiresAt);
 
         return response;
     }
 
-    private DataExtractResponse getProductResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant heartbeat, final Instant expectedAt , final Instant expiresAt) {
+    private DataExtractResponse getProductResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus, final String responseType, final Instant startedAt, final Instant heartbeat, final Instant expectedAt, final Instant expiresAt) {
         final String uncompressedSharedAccessUrl = blobManagerHelper.getSharedAccessBlobUrl(dataExtractStatus);
         final String zippedSharedAccessUrl = blobManagerHelper.getZippedSharedAccessBlobUrl(dataExtractStatus);
         final String transactionId = dataExtractStatus.getTransactionId();
         DataExtractResponse response = null;
-        if (StringUtils.equals(responseType , ONGOING_STATUS)) {
+        if (StringUtils.equals(responseType, ONGOING_STATUS)) {
             response = new OngoingResponse(extractStatus, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expectedAt, transactionId);
-        } else if (StringUtils.equals(responseType , COMPLETED_STATUS)) {
+        } else if (StringUtils.equals(responseType, COMPLETED_STATUS)) {
             response = new CompletedResponse(ExtractStatus.COMPLETED, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expiresAt, transactionId);
         }
         return response;

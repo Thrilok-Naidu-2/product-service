@@ -308,7 +308,7 @@ public abstract class AbstractProductExtractIntegrationTest {
     }
 
     public String getBaseUrl() {
-        return "http://localhost:" + port ;
+        return "http://localhost:" + port;
     }
 
     private void assertResponseFileIsAsExpected(Response response) throws JSONException {
@@ -406,16 +406,16 @@ public abstract class AbstractProductExtractIntegrationTest {
     }
 
     private void setConsumerInformationNumberOfServing(Product testProduct) {
-        if ( testProduct.getConsumerInformation() != null ) {
+        if (testProduct.getConsumerInformation() != null) {
             testProduct.getConsumerInformation().setNumberOfServings(0.25);
             productRepository.save(testProduct);
         }
     }
 
     private void setVersion(Product testProduct) {
-        if ( testProduct.getVersion() != null ) {
+        if (testProduct.getVersion() != null) {
 
-            List<Version> versions = new ArrayList<>();
+            final List<Version> versions = new ArrayList<>();
 
             Version version1 = new Version();
             version1.setVersion(0);
@@ -603,7 +603,7 @@ public abstract class AbstractProductExtractIntegrationTest {
 
         while (expired.isAfter(getCurrentTime())) {
             try {
-                Thread.sleep( 1000);
+                Thread.sleep(1000);
             } catch (InterruptedException e) {
                 e.printStackTrace();
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");

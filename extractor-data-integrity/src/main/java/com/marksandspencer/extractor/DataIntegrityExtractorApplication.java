@@ -14,7 +14,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 public class DataIntegrityExtractorApplication {
 
-	public static void main(final String[] args) {
-		SpringApplication.run(DataIntegrityExtractorApplication.class, args);
-	}
+    public static void main(final String[] args) {
+        SpringApplication.run(DataIntegrityExtractorApplication.class, args);
+    }
 }

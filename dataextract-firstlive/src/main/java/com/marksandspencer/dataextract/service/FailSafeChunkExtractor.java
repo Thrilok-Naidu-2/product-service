@@ -8,36 +8,36 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class FailSafeChunkExtractor<T> {
 
-	private final ChunkExtractor<T> chunkExtractor;
+    private final ChunkExtractor<T> chunkExtractor;
 
-	private final FailSafeProcessor failSafeProcessor;
+    private final FailSafeProcessor failSafeProcessor;
 
-	public FailSafeChunkExtractor(ChunkExtractor<T> chunkExtractor, FailSafeProcessor failSafeProcessor) {
-		this.chunkExtractor = chunkExtractor;
-		this.failSafeProcessor = failSafeProcessor;
-	}
+    public FailSafeChunkExtractor(ChunkExtractor<T> chunkExtractor, FailSafeProcessor failSafeProcessor) {
+        this.chunkExtractor = chunkExtractor;
+        this.failSafeProcessor = failSafeProcessor;
+    }
 
-	public void extractChunkRetryIfFails(final Pageable chunkRequest, final ConcurrentHashMap<Pageable, String> chunksWithExtractFiles, final String status) {
-		failSafeProcessor.execTaskRetryIfFails(new FailSafeTask() {
-			@Override
-			public void execute() {
-				chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, status);
-			}
+    public void extractChunkRetryIfFails(final Pageable chunkRequest, final ConcurrentHashMap<Pageable, String> chunksWithExtractFiles, final String status) {
+        failSafeProcessor.execTaskRetryIfFails(new FailSafeTask() {
+            @Override
+            public void execute() {
+                chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, status);
+            }
 
-			@Override
-			public String getWarnMessage() {
-				return getFailureMessage(chunkRequest);
-			}
+            @Override
+            public String getWarnMessage() {
+                return getFailureMessage(chunkRequest);
+            }
 
-			@Override
-			public String getErrMessage() {
-				return getFailureMessage(chunkRequest);
-			}
-		});
-	}
+            @Override
+            public String getErrMessage() {
+                return getFailureMessage(chunkRequest);
+            }
+        });
+    }
 
-	private String getFailureMessage(Pageable chunkRequest) {
-		return "Extract failed for chunk [" + chunkRequest.getPageNumber() + "]";
-	}
+    private String getFailureMessage(Pageable chunkRequest) {
+        return "Extract failed for chunk [" + chunkRequest.getPageNumber() + "]";
+    }
 
 }

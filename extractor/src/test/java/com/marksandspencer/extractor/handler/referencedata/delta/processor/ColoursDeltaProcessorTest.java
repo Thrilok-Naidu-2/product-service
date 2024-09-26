@@ -16,49 +16,49 @@ import static org.mockito.Mockito.verify;
 @ExtendWith(MockitoExtension.class)
 public class ColoursDeltaProcessorTest {
 
-	@Mock
-	private ColourDeltasEventHandler colourDeltasEventHandler;
+    @Mock
+    private ColourDeltasEventHandler colourDeltasEventHandler;
 
-	@InjectMocks
-	private ColoursDeltaProcessor coloursDeltaProcessor;
+    @InjectMocks
+    private ColoursDeltaProcessor coloursDeltaProcessor;
 
-	@Test
-	public void shouldProcessReferenceDataDeltaEvent() {
+    @Test
+    public void shouldProcessReferenceDataDeltaEvent() {
 
-		ColoursDelta addedColourDelta = new ColoursDelta(getDefaultColours(), emptyMap(), emptyMap());
+        ColoursDelta addedColourDelta = new ColoursDelta(getDefaultColours(), emptyMap(), emptyMap());
 
-		coloursDeltaProcessor.processDelta(addedColourDelta);
+        coloursDeltaProcessor.processDelta(addedColourDelta);
 
-		verify(colourDeltasEventHandler, times(1)).process(addedColourDelta);
-	}
+        verify(colourDeltasEventHandler, times(1)).process(addedColourDelta);
+    }
 
-	@Test
-	public void shouldProcessReferenceDataDeltaEventForRemovedColourDelta() {
+    @Test
+    public void shouldProcessReferenceDataDeltaEventForRemovedColourDelta() {
 
-		ColoursDelta removedColourDelta = new ColoursDelta(emptyMap(), getDefaultColours(), emptyMap());
+        ColoursDelta removedColourDelta = new ColoursDelta(emptyMap(), getDefaultColours(), emptyMap());
 
-		coloursDeltaProcessor.processDelta(removedColourDelta);
+        coloursDeltaProcessor.processDelta(removedColourDelta);
 
-		verify(colourDeltasEventHandler, times(1)).process(removedColourDelta);
-	}
+        verify(colourDeltasEventHandler, times(1)).process(removedColourDelta);
+    }
 
-	@Test
-	public void shouldProcessReferenceDataDeltaEventForChangedColourDelta() {
+    @Test
+    public void shouldProcessReferenceDataDeltaEventForChangedColourDelta() {
 
-		ColoursDelta changedColourDelta = new ColoursDelta(emptyMap(), emptyMap(), getDefaultColours());
+        ColoursDelta changedColourDelta = new ColoursDelta(emptyMap(), emptyMap(), getDefaultColours());
 
-		coloursDeltaProcessor.processDelta(changedColourDelta);
+        coloursDeltaProcessor.processDelta(changedColourDelta);
 
-		verify(colourDeltasEventHandler, times(1)).process(changedColourDelta);
-	}
+        verify(colourDeltasEventHandler, times(1)).process(changedColourDelta);
+    }
 
-	@Test
-	public void shouldNotProcessReferenceDataDeltaEventForNoColourDelta() {
+    @Test
+    public void shouldNotProcessReferenceDataDeltaEventForNoColourDelta() {
 
-		ColoursDelta changedColourDelta = new ColoursDelta(emptyMap(), emptyMap(), emptyMap());
+        ColoursDelta changedColourDelta = new ColoursDelta(emptyMap(), emptyMap(), emptyMap());
 
-		coloursDeltaProcessor.processDelta(changedColourDelta);
+        coloursDeltaProcessor.processDelta(changedColourDelta);
 
-		verify(colourDeltasEventHandler, times(0)).process(changedColourDelta);
-	}
+        verify(colourDeltasEventHandler, times(0)).process(changedColourDelta);
+    }
 }

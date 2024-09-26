@@ -11,20 +11,20 @@ import static com.marksandspencer.dataextract.domain.ProductEnums.AssortmentList
 @Component
 public class FoodsExtractQueries implements DataExtractQueries<Product> {
 
-	private final ProductRepository productRepository;
+    private final ProductRepository productRepository;
 
-	@Autowired
-	public FoodsExtractQueries(final ProductRepository productRepository) {
-		this.productRepository = productRepository;
-	}
+    @Autowired
+    public FoodsExtractQueries(final ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
 
-	@Override
-	public long count() {
-		return productRepository.countByAssortmentListType(FOODS);
-	}
+    @Override
+    public long count() {
+        return productRepository.countByAssortmentListType(FOODS);
+    }
 
-	@Override
-	public Page<Product> findAll(final Pageable pageable) {
-		return productRepository.findByAssortmentListType(FOODS, pageable);
-	}
+    @Override
+    public Page<Product> findAll(final Pageable pageable) {
+        return productRepository.findByAssortmentListType(FOODS, pageable);
+    }
 }

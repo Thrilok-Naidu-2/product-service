@@ -10,6 +10,7 @@ import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.ParallelDataExtractService;
 import com.marksandspencer.dataextract.service.ParallelProductQueryHelper;
 import com.marksandspencer.dataextract.service.impl.ParallelDataExtractServiceImpl;
+import com.marksandspencer.utils.serverless.domain.ContainerResource;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.domain.SecurityContext;
 import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
@@ -20,8 +21,6 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import com.marksandspencer.utils.serverless.domain.ContainerResource;
 
 import java.util.Arrays;
 import java.util.concurrent.Executor;
@@ -92,7 +91,7 @@ public class ParallelExtractConfig {
     }
 
     @Bean
-    public SecurityContext securityContext(@Value("${dataextract.kubernetes.setSecurityContext.runAsNonRoot:true}") final boolean runAsNonRoot, @Value("${dataextract.kubernetes.setSecurityContext.runAsUser:5128}") final Long runAsUser ) {
+    public SecurityContext securityContext(@Value("${dataextract.kubernetes.setSecurityContext.runAsNonRoot:true}") final boolean runAsNonRoot, @Value("${dataextract.kubernetes.setSecurityContext.runAsUser:5128}") final Long runAsUser) {
         SecurityContext securityContext = new SecurityContext();
         securityContext.setRunAsNonRoot(runAsNonRoot);
         securityContext.setRunAsUser(runAsUser);

@@ -6,79 +6,79 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 public class SizeDescription {
 
-	private String language;
+    private String language;
 
-	private String description;
+    private String description;
 
-	private String id;
+    private String id;
 
-	public SizeDescription() {
-	}
+    public SizeDescription() {
+    }
 
-	public SizeDescription(final String language, final String description, final String id) {
-		this.language = language;
-		this.description = description;
-		this.id = id;
-	}
+    public SizeDescription(final String language, final String description, final String id) {
+        this.language = language;
+        this.description = description;
+        this.id = id;
+    }
 
-	public String getLanguage() {
-		return language;
-	}
+    public String getLanguage() {
+        return language;
+    }
 
-	public void setLanguage(final String language) {
-		this.language = language;
-	}
+    public void setLanguage(final String language) {
+        this.language = language;
+    }
 
-	public String getDescription() {
-		return description;
-	}
+    public String getDescription() {
+        return description;
+    }
 
-	public void setDescription(final String description) {
-		this.description = description;
-	}
+    public void setDescription(final String description) {
+        this.description = description;
+    }
 
-	public String getId() {
-		return id;
-	}
+    public String getId() {
+        return id;
+    }
 
-	public void setId(final String id) {
-		this.id = id;
-	}
+    public void setId(final String id) {
+        this.id = id;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    @Override
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-		final SizeDescription that = (SizeDescription) o;
+        final SizeDescription that = (SizeDescription) object;
 
-		return new EqualsBuilder()
-				.append(language, that.language)
-				.append(description, that.description)
-				.append(id, that.id)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(language, that.language)
+                .append(description, that.description)
+                .append(id, that.id)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(language)
-				.append(description)
-				.append(id)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(language)
+                .append(description)
+                .append(id)
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("language", language)
-				.append("description", description)
-				.append("id", id)
-				.toString();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("language", language)
+                .append("description", description)
+                .append("id", id)
+                .toString();
+    }
 }

@@ -20,8 +20,8 @@ import java.util.List;
  */
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder({
-		"productId",
-		"productDescriptions",
+        "productId",
+        "productDescriptions",
         "productType",
         "lastUpdatedSource",
         "barcodes",
@@ -34,18 +34,18 @@ import java.util.List;
 @JsonRootName(value = "listing")
 public class ProductListing {
 
-	@JsonProperty
+    @JsonProperty
     @Schema(description = "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG, L) Mapping I0016/ArticleHeader/Article/ArticleNo")
-	private String productId;
+    private String productId;
 
-	@JsonProperty
+    @JsonProperty
     @Schema(description = "Price Band Category Description is the Price Band / Allocation to which the article belongs to - Good, Better , Best. Mapped from I016/ArticleHeader/Article/PriceBandCatDesc")
     private String priceBandCategoryDesc;
 
-	@JsonProperty
+    @JsonProperty
     @Schema(description = "Defines the description in terms of description types and language. LONG description is from segment I0016/ArticleHeader/Article/ArticleDescription; TILL is from I0016/ArticleHeader/Article/UoM/UoMArtText where TextT ID = 02")
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-	private List<ProductDescription> productDescriptions;
+    private List<ProductDescription> productDescriptions;
 
     @JsonProperty
     @Schema(description = "This defines whether the article is perishable etc. Mapping I0016/ArticleHeader/ArticleType and code to description mapping")
@@ -75,7 +75,7 @@ public class ProductListing {
 
 
     public ProductListing() {
-	}
+    }
 
     public ProductListing(final Product product) {
         this.productId = product.getProductId();
@@ -149,20 +149,20 @@ public class ProductListing {
     }
 
     public void setPriceBandCategoryDesc(final String priceBandCategoryDesc) {
-        this.priceBandCategoryDesc = priceBandCategoryDesc ;
+        this.priceBandCategoryDesc = priceBandCategoryDesc;
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object object) {
+        if (this == object) {
             return true;
         }
 
-        if (o == null || getClass() != o.getClass()) {
+        if (object == null || getClass() != object.getClass()) {
             return false;
         }
 
-        final ProductListing that = (ProductListing) o;
+        final ProductListing that = (ProductListing) object;
 
         return new EqualsBuilder()
                 .append(productId, that.productId)

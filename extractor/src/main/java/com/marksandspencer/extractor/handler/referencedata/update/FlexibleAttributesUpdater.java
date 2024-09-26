@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class FlexibleAttributesUpdater extends AbstractReferenceDataUpdater<FlexibleAttribute> {
 
-	@Autowired
-	public FlexibleAttributesUpdater(final FlexibleAttributeRepository repository) {
-		super(repository);
-	}
+    @Autowired
+    public FlexibleAttributesUpdater(final FlexibleAttributeRepository repository) {
+        super(repository);
+    }
 }

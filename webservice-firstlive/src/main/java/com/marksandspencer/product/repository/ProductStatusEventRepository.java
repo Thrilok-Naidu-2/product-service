@@ -16,9 +16,9 @@ import java.util.List;
 @Repository
 public interface ProductStatusEventRepository extends MongoRepository<ProductStatusEvent, String> {
 
-	ProductStatusEvent findByProductIdAndStatus(final String productId, final String status);
+    ProductStatusEvent findByProductIdAndStatus(final String productId, final String status);
 
-	List<ProductStatusEvent> findByProductIdInAndStatus(final List<String> productIds, final String status);
+    List<ProductStatusEvent> findByProductIdInAndStatus(final List<String> productIds, final String status);
 
-	Page<ProductStatusEvent> findByStatus(final Pageable pageable, final String status);
+    Page<ProductStatusEvent> findByStatus(final Pageable pageable, final String status);
 }

@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.domain.persistence.deletedupc;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 
-
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)

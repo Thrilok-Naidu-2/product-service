@@ -29,12 +29,14 @@ public class ColourDescription {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-
-        if (o == null || getClass() != o.getClass()) return false;
-
-        ColourDescription that = (ColourDescription) o;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+        ColourDescription that = (ColourDescription) object;
 
         return new EqualsBuilder()
                 .append(description, that.description)

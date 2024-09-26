@@ -17,8 +17,7 @@ public class GroupList implements GroupListing {
 
     /**
      * The grouped product IDs.
-     * The custom serializer for this class essentially plugs in a
-     * @JsonProperty(groupName) here.
+     * The custom serializer for this class essentially plugs in a @JsonProperty(groupName) here.
      */
     private List<Group> groups;
 

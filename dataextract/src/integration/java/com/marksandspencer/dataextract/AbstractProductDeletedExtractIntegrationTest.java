@@ -16,7 +16,7 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
-import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.collections4.CollectionUtils;
 import org.json.JSONException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -77,8 +77,6 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
     private static final int HTTP_CODE_CREATED = 201;
 
     protected static final int HTTP_CODE_ACCEPTED = 202;
-
-  //  protected static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
     protected static final String STATUS_FIELD = "status";
 
@@ -247,7 +245,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
 
         ProductDeleted [] productDeleted = mapper.readValue(content, ProductDeleted [].class);
 
-        assertThat( productDeleted.length, is(expectedDeletedProducts().size()));
+        assertThat(productDeleted.length, is(expectedDeletedProducts().size()));
         assertTrue("Expected products missing from results", CollectionUtils.isEqualCollection(Arrays.asList(productDeleted), expectedDeletedProducts()));
 
         assertResponseFileIsAsExpected(content);
@@ -259,7 +257,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         if (expected.isArray()) {
             for (final JsonNode objNode : expected) {
                 String productId = objNode.findValue("productId").asText();
-                /** Overwriting lastUpdatedSource as dataextract dex only pick records updated in last 14 days*/
+                /* Overwriting lastUpdatedSource as dataextract dex only pick records updated in last 14 days */
                 ((ObjectNode) objNode).put("lastUpdatedSource", productDeletedMap.get(productId).toString());
             }
         }
@@ -271,7 +269,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
         if (expected.isArray()) {
             for (final JsonNode objNode : expected) {
                 String productId = objNode.findValue("productId").asText();
-                /** Overwriting lastUpdatedSource as dataextract dex only pick records updated in last 14 days*/
+                /* Overwriting lastUpdatedSource as dataextract dex only pick records updated in last 14 days*/
                 ((ObjectNode) objNode).put("lastUpdatedSource", productDeletedMap.get(productId).toString());
             }
         }
@@ -279,30 +277,30 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
     }
 
     private void sendExtractRequestAndAssertStartedResponse() {
-		ValidatableResponse body =
-				when()
-						.get(getPath())
-						.then()
-						.statusCode(HTTP_CODE_ACCEPTED)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
-						.body(STATUS_FIELD, is(STARTED.name()));
+        ValidatableResponse body =
+                when()
+                        .get(getPath())
+                        .then()
+                        .statusCode(HTTP_CODE_ACCEPTED)
+                        .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
+                        .body(STATUS_FIELD, is(STARTED.name()));
 
 
-		assertStartAndExpectedTime(body);
-	}
+        assertStartAndExpectedTime(body);
+    }
 
-	private void sendExtractRequestAndAssertInProgressResponse() {
-		ValidatableResponse body =
-				when()
-						.get(getPath())
-						.then()
-						.statusCode(HTTP_CODE_ACCEPTED)
-						.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
-						.body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()));
+    private void sendExtractRequestAndAssertInProgressResponse() {
+        ValidatableResponse body =
+                when()
+                        .get(getPath())
+                        .then()
+                        .statusCode(HTTP_CODE_ACCEPTED)
+                        .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
+                        .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()));
 
 
-		assertStartAndExpectedTime(body);
-	}
+        assertStartAndExpectedTime(body);
+    }
 
     private String extractUnZipValidateAndReturnContent(Response response) throws IOException {
         byte[] contentAsByte = response.asByteArray();
@@ -392,14 +390,14 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
     private void givenExtractExpired() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, getRequestPath() , null, null);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, getRequestPath(), null, null);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void givenExtractStarted() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, getRequestPath() , null, null);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, getRequestPath(), null, null);
         dataExtractStatus.setBlobName(blobName);
         dataExtractStatus.setZippedBlobName(zippedBlobName);
         dataExtractStatusRepository.save(dataExtractStatus);
@@ -429,7 +427,7 @@ public abstract class AbstractProductDeletedExtractIntegrationTest {
 
         while (expired.isAfter(getCurrentTime())) {
             try {
-                Thread.sleep( 1000);
+                Thread.sleep(1000);
             } catch (InterruptedException e) {
                 e.printStackTrace();
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");

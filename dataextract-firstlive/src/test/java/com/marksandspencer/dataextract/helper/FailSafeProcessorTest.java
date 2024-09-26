@@ -18,72 +18,72 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class FailSafeProcessorTest {
 
-	@Mock
-	private FailSafeConfig failSafeConfig;
+    @Mock
+    private FailSafeConfig failSafeConfig;
 
-	@Mock
-	private FailSafeTask failSafeTask;
+    @Mock
+    private FailSafeTask failSafeTask;
 
-	@InjectMocks
-	private FailSafeProcessor failSafeProcessor;
+    @InjectMocks
+    private FailSafeProcessor failSafeProcessor;
 
-	@Test
-	public void notProcessedIfMaxAttemptsIsZero() {
-		when(failSafeConfig.getMaxAttempts()).thenReturn(0);
+    @Test
+    public void notProcessedIfMaxAttemptsIsZero() {
+        when(failSafeConfig.getMaxAttempts()).thenReturn(0);
 
-		failSafeProcessor.execTaskRetryIfFails(failSafeTask);
+        failSafeProcessor.execTaskRetryIfFails(failSafeTask);
 
-		verify(failSafeTask, never()).execute();
-		verify(failSafeTask, never()).getWarnMessage();
-		verify(failSafeTask, never()).getErrMessage();
-		verify(failSafeConfig, never()).getWaitBetweenAttemptsMs();
-	}
+        verify(failSafeTask, never()).execute();
+        verify(failSafeTask, never()).getWarnMessage();
+        verify(failSafeTask, never()).getErrMessage();
+        verify(failSafeConfig, never()).getWaitBetweenAttemptsMs();
+    }
 
-	@Test
-	public void processedOnceIfMaxAttemptsGreaterThenZeroAndNoException() {
-		when(failSafeConfig.getMaxAttempts()).thenReturn(3);
+    @Test
+    public void processedOnceIfMaxAttemptsGreaterThenZeroAndNoException() {
+        when(failSafeConfig.getMaxAttempts()).thenReturn(3);
 
-		failSafeProcessor.execTaskRetryIfFails(failSafeTask);
+        failSafeProcessor.execTaskRetryIfFails(failSafeTask);
 
-		verify(failSafeTask, times(1)).execute();
-		verify(failSafeTask, never()).getWarnMessage();
-		verify(failSafeTask, never()).getErrMessage();
-		verify(failSafeConfig, never()).getWaitBetweenAttemptsMs();
-	}
+        verify(failSafeTask, times(1)).execute();
+        verify(failSafeTask, never()).getWarnMessage();
+        verify(failSafeTask, never()).getErrMessage();
+        verify(failSafeConfig, never()).getWaitBetweenAttemptsMs();
+    }
 
-	@Test
-	public void recoversWithWarningIfNotAllAttemptsFailed() {
-		when(failSafeConfig.getMaxAttempts()).thenReturn(3);
-		when(failSafeConfig.getWaitBetweenAttemptsMs()).thenReturn(100);
-		Exception exception = new NullPointerException("Test");
-		doThrow(exception).doNothing().when(failSafeTask).execute();
+    @Test
+    public void recoversWithWarningIfNotAllAttemptsFailed() {
+        when(failSafeConfig.getMaxAttempts()).thenReturn(3);
+        when(failSafeConfig.getWaitBetweenAttemptsMs()).thenReturn(100);
+        Exception exception = new NullPointerException("Test");
+        doThrow(exception).doNothing().when(failSafeTask).execute();
 
-		failSafeProcessor.execTaskRetryIfFails(failSafeTask);
+        failSafeProcessor.execTaskRetryIfFails(failSafeTask);
 
-		verify(failSafeTask, times(2)).execute();
-		verify(failSafeTask, times(1)).getWarnMessage();
-		verify(failSafeTask, never()).getErrMessage();
-		verify(failSafeConfig, times(1)).getWaitBetweenAttemptsMs();
-	}
+        verify(failSafeTask, times(2)).execute();
+        verify(failSafeTask, times(1)).getWarnMessage();
+        verify(failSafeTask, never()).getErrMessage();
+        verify(failSafeConfig, times(1)).getWaitBetweenAttemptsMs();
+    }
 
-	@Test
-	public void failsWithExceptionIfAllAttemptsFailed() {
-		when(failSafeConfig.getMaxAttempts()).thenReturn(3);
-		when(failSafeConfig.getWaitBetweenAttemptsMs()).thenReturn(100);
-		Exception exception = new NullPointerException("Test");
-		doThrow(exception).when(failSafeTask).execute();
+    @Test
+    public void failsWithExceptionIfAllAttemptsFailed() {
+        when(failSafeConfig.getMaxAttempts()).thenReturn(3);
+        when(failSafeConfig.getWaitBetweenAttemptsMs()).thenReturn(100);
+        Exception exception = new NullPointerException("Test");
+        doThrow(exception).when(failSafeTask).execute();
 
-		try	{
-			failSafeProcessor.execTaskRetryIfFails(failSafeTask);
-			fail("Expected to throw exception");
-		} catch (Throwable throwable) {
-			assertEquals(exception, throwable);
-		}
+        try    {
+            failSafeProcessor.execTaskRetryIfFails(failSafeTask);
+            fail("Expected to throw exception");
+        } catch (Throwable throwable) {
+            assertEquals(exception, throwable);
+        }
 
-		verify(failSafeTask, times(3)).execute();
-		verify(failSafeTask, times(2)).getWarnMessage();
-		verify(failSafeTask, times(1)).getErrMessage();
-		verify(failSafeConfig, times(2)).getWaitBetweenAttemptsMs();
-	}
+        verify(failSafeTask, times(3)).execute();
+        verify(failSafeTask, times(2)).getWarnMessage();
+        verify(failSafeTask, times(1)).getErrMessage();
+        verify(failSafeConfig, times(2)).getWaitBetweenAttemptsMs();
+    }
 
 }

@@ -1,25 +1,22 @@
 package com.marksandspencer.extractor.referencedata.persistence;
 
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.referencedata.PrimarySizeCategory;
 import com.marksandspencer.extractor.domain.persistence.referencedata.SizeCategoryDescription;
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.handler.referencedata.validate.PrimarySizesChangeValidator;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.PrimarySizeRepository;
-import org.junit.jupiter.api.extension.RegisterExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.repository.MongoRepository;
-
-import org.junit.jupiter.api.BeforeAll;
-import org.springframework.test.context.TestPropertySource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<PrimarySizeCategory> {
 
     private static final String I0022_PRIMARY_SIZE_UNKNOWN_TYPE = "referencedata/persistence/size/primary/messages/I022-unknown-type.xml";
@@ -258,35 +255,35 @@ public class PrimarySizesPersistenceAcceptanceTest extends AbstractReferenceData
         assertReferenceDataIsAs(RESULT_PRIMARY_SIZE_REMOVED);
     }
 
-	@Test
-	public void shouldChangeSizeDescription() throws Exception {
-		sendAndAssertDefaultMessage();
+    @Test
+    public void shouldChangeSizeDescription() throws Exception {
+        sendAndAssertDefaultMessage();
 
-		prepareForNextMqMessage();
+        prepareForNextMqMessage();
 
-		sendAndProcessMqMessage(I0022_PRIMARY_SIZE_DESCRIPTION_CHANGED);
-		assertReferenceDataIsAs(RESULT_PRIMARY_SIZE_DESCRIPTION_CHANGED);
-	}
+        sendAndProcessMqMessage(I0022_PRIMARY_SIZE_DESCRIPTION_CHANGED);
+        assertReferenceDataIsAs(RESULT_PRIMARY_SIZE_DESCRIPTION_CHANGED);
+    }
 
-	@Test
-	public void shouldAddSizeDescription() throws Exception {
-		sendAndAssertDefaultMessage();
+    @Test
+    public void shouldAddSizeDescription() throws Exception {
+        sendAndAssertDefaultMessage();
 
-		prepareForNextMqMessage();
+        prepareForNextMqMessage();
 
-		sendAndProcessMqMessage(I0022_PRIMARY_SIZE_DESCRIPTION_ADDED);
-		assertReferenceDataIsAs(RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED);
-	}
+        sendAndProcessMqMessage(I0022_PRIMARY_SIZE_DESCRIPTION_ADDED);
+        assertReferenceDataIsAs(RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED);
+    }
 
-	@Test
-	public void shouldRemoveSizeDescription() throws Exception {
+    @Test
+    public void shouldRemoveSizeDescription() throws Exception {
         sendAndProcessMqMessage(I0022_PRIMARY_SIZE_DESCRIPTION_ADDED);
         assertReferenceDataIsAs(RESULT_PRIMARY_SIZE_DESCRIPTION_ADDED);
 
-		prepareForNextMqMessage();
+        prepareForNextMqMessage();
 
         sendAndAssertDefaultMessage();
-	}
+    }
 
     @Test
     public void shouldNotProcessMessageThatIsOlderThanProductReferenceDataRecordInDb() throws Exception {

@@ -73,12 +73,16 @@ public class Tax {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        Tax tax = (Tax) o;
+        Tax tax = (Tax) object;
 
         return new EqualsBuilder()
                 .append(country, tax.country)
@@ -151,12 +155,16 @@ public class Tax {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
 
-            if (o == null || getClass() != o.getClass()) return false;
+            if (object == null || getClass() != object.getClass()) {
+                return false;
+            }
 
-            OutputTax outputTax = (OutputTax) o;
+            OutputTax outputTax = (OutputTax) object;
 
             return new EqualsBuilder()
                     .append(category, outputTax.outputTaxType)
@@ -225,12 +233,16 @@ public class Tax {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
 
-            if (o == null || getClass() != o.getClass()) return false;
+            if (object == null || getClass() != object.getClass()) {
+                return false;
+            }
 
-            SplitTaxRate that = (SplitTaxRate) o;
+            SplitTaxRate that = (SplitTaxRate) object;
 
             return new EqualsBuilder()
                     .append(percentage, that.percentage)

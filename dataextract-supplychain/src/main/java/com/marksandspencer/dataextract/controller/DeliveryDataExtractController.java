@@ -6,6 +6,7 @@ import com.marksandspencer.dataextract.domain.ProductRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 import com.marksandspencer.dataextract.service.ParallelDataExtractService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpHeaders;
@@ -13,11 +14,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
-
-import javax.servlet.http.HttpServletRequest;
 
 @RestController
 @RequestMapping(value = "/api/products/v1", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -40,14 +39,14 @@ public class DeliveryDataExtractController {
         this.responseBuilder = responseBuilder;
     }
 
-    @RequestMapping(value = "/context/dataextract/deliveryData", method = RequestMethod.GET)
+    @GetMapping(value = "/context/dataextract/deliveryData")
     public ResponseEntity<DataExtractResponse> getDataExtractDeliveryData(final HttpServletRequest request) throws Exception {
         final ProductRequest productRequest =  productRequestBuilder.url(getRequestUrl(request))
                 .extractType(ProductConstant.DELIVERY_DATA).build();
         final DataExtractStatus dataExtractStatus = parallelDataExtractService.extractData(productRequest);
         final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus, ProductConstant.DELIVERY_DATA);
         final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
-        return new ResponseEntity<DataExtractResponse>(response, statusCode);
+        return new ResponseEntity<>(response, statusCode);
     }
 
     private String getRequestUrl(final HttpServletRequest request) {

@@ -108,9 +108,9 @@ public class ResponseBuilderTest {
     @Test
     public void createResponseNotImplementedForFailedStatus() {
         DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
-		Assertions.assertThrows(NotImplementedException.class, () -> {
-			DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
-		});
+        Assertions.assertThrows(NotImplementedException.class, () -> {
+            DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+        });
 
     }
 
@@ -153,9 +153,9 @@ public class ResponseBuilderTest {
     @Test
     public void selectStatusCodeNotImplementedForFailedStatus() {
         when(dataExtractStatus.getExtractStatus()).thenReturn(FAILED);
-		Assertions.assertThrows(NotImplementedException.class, () -> {
-			responseBuilder.selectStatusCode(dataExtractStatus);
-		});
+        Assertions.assertThrows(NotImplementedException.class, () -> {
+            responseBuilder.selectStatusCode(dataExtractStatus);
+        });
 
     }
 

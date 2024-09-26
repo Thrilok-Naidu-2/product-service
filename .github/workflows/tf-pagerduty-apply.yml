@@ -20,7 +20,7 @@ jobs:
     name: Apply approved terraform plan for PagerDuty services and integration
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: terraform apply
         uses: dflook/terraform-apply@v1
         with:

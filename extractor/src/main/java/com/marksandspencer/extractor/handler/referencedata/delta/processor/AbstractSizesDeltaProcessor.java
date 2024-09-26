@@ -9,36 +9,36 @@ import org.slf4j.LoggerFactory;
 
 public abstract class AbstractSizesDeltaProcessor implements ReferenceDataDeltaProcessor<SizesDelta> {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private final Tracer tracer = new Tracer(logger);
+    private final Tracer tracer = new Tracer(logger);
 
-	private final ReferenceDataDeltasEventHandler productSizeDeltasEventHandler;
+    private final ReferenceDataDeltasEventHandler productSizeDeltasEventHandler;
 
-	public AbstractSizesDeltaProcessor(final ReferenceDataDeltasEventHandler referenceDataDeltasEventHandler) {
-		this.productSizeDeltasEventHandler = referenceDataDeltasEventHandler;
-	}
+    public AbstractSizesDeltaProcessor(final ReferenceDataDeltasEventHandler referenceDataDeltasEventHandler) {
+        this.productSizeDeltasEventHandler = referenceDataDeltasEventHandler;
+    }
 
-	@Override
-	public void processDelta(final SizesDelta delta) {
-		String traceMessage = "Processing sizes delta.";
+    @Override
+    public void processDelta(final SizesDelta delta) {
+        String traceMessage = "Processing sizes delta.";
 
-		try {
-			tracer.start(traceMessage);
+        try {
+            tracer.start(traceMessage);
 
-			if (shouldSendDeltaEvents(delta)) {
-				productSizeDeltasEventHandler.process(delta);
-			}
+            if (shouldSendDeltaEvents(delta)) {
+                productSizeDeltasEventHandler.process(delta);
+            }
 
-			tracer.end(traceMessage);
+            tracer.end(traceMessage);
 
-		} catch (Exception exception) {
-			tracer.failed(traceMessage, exception);
-			throw exception;
-		}
-	}
+        } catch (Exception exception) {
+            tracer.failed(traceMessage, exception);
+            throw exception;
+        }
+    }
 
-	private boolean shouldSendDeltaEvents(SizesDelta delta) {
-		return MapUtils.isNotEmpty(delta.getSizesAdded()) || MapUtils.isNotEmpty(delta.getSizesRemoved()) || MapUtils.isNotEmpty(delta.getSizesChanged());
-	}
+    private boolean shouldSendDeltaEvents(SizesDelta delta) {
+        return MapUtils.isNotEmpty(delta.getSizesAdded()) || MapUtils.isNotEmpty(delta.getSizesRemoved()) || MapUtils.isNotEmpty(delta.getSizesChanged());
+    }
 }

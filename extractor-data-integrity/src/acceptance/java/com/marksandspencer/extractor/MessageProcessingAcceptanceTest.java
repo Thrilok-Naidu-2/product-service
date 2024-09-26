@@ -1,14 +1,14 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.helper.product.DataReconciliationHelper;
-import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.factory.DataIntegrityResultFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.extractor.repository.ProductRepository;
+import com.marksandspencer.helper.product.DataReconciliationHelper;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
@@ -23,16 +23,15 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
-
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -42,185 +41,185 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @DirtiesContext
 public class MessageProcessingAcceptanceTest {
 
-	private static final String FILE_NAME_PRODUCT = "sample-I0016.xml";
+    private static final String FILE_NAME_PRODUCT = "sample-I0016.xml";
 
-	private static final String FILE_NAME_LOCATION = "sample-I0006.xml";
+    private static final String FILE_NAME_LOCATION = "sample-I0006.xml";
 
-	public static final String FILE_NAME_PRODUCT_MD_INTERFACE_MISSING = "sample-I0016-mdinterface-missing.xml";
+    public static final String FILE_NAME_PRODUCT_MD_INTERFACE_MISSING = "sample-I0016-mdinterface-missing.xml";
 
-	public static final String FILE_NAME_PRODUCT_DATE_RANGE_EXCEEDS_MAXIMUM = "sample-I0016-daterange-exceeds-maximum.xml";
+    public static final String FILE_NAME_PRODUCT_DATE_RANGE_EXCEEDS_MAXIMUM = "sample-I0016-daterange-exceeds-maximum.xml";
 
-	public static final String FILE_NAME_PRODUCT_INVALID_FRANCHISE_NAME = "sample-I0020-invalid-franchise.xml";
+    public static final String FILE_NAME_PRODUCT_INVALID_FRANCHISE_NAME = "sample-I0020-invalid-franchise.xml";
 
-	@Value("${kafka.topic}")
-	private String topic;
+    @Value("${kafka.topic}")
+    private String topic;
 
-	@Value("${kafka.timeout:600000}")
-	private int kafkaTimeout;
+    @Value("${kafka.timeout:600000}")
+    private int kafkaTimeout;
 
-	@RegisterExtension
-	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
-	@RegisterExtension
-	public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
     
-	@Autowired
-	private KafkaMessageParser kafkaMessageParser;
+    @Autowired
+    private KafkaMessageParser kafkaMessageParser;
 
-	@Autowired
-	private Listener productExtractor;
+    @Autowired
+    private Listener productExtractor;
 
-	@Autowired
-	private DataIntegrityRepository dataIntegrityRepository;
+    @Autowired
+    private DataIntegrityRepository dataIntegrityRepository;
 
-	@Autowired
-	private ProductRepository productRepository;
+    @Autowired
+    private ProductRepository productRepository;
 
-	private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
+    private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 
-	private static final String DATA_INTEGRITY_ID = "ZMDB_ARTMAS05_0000001261199303";
+    private static final String DATA_INTEGRITY_ID = "ZMDB_ARTMAS05_0000001261199303";
 
-	public static final Instant lastUpdated = DataReconciliationHelper.getInstantForDateTime("12.10.2018 08:36:03", "dd.MM.yyyy HH:mm:ss");
-
-
-	@Value("${scheduler.timezone}")
-	private String timeZone;
-
-	@Value("${scheduler.retentionPeriod}")
-	private long retentionPeriod;
+    public static final Instant lastUpdated = DataReconciliationHelper.getInstantForDateTime("12.10.2018 08:36:03", "dd.MM.yyyy HH:mm:ss");
 
 
-	@BeforeAll
-	public static void setUpBeforeClass() {
-		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-		System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
-	}
+    @Value("${scheduler.timezone}")
+    private String timeZone;
 
-	@BeforeEach
-	public void setUp() {
-		KAFKA_CONTAINER_EXTENSION.createProducer();
-	}
-
-	private DataIntegrityResult createDataIntegrityResultForScheduler() {
-		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
-		dataIntegrityResult.setSourceTransactionId(DATA_INTEGRITY_ID);
-		dataIntegrityResult.setLastUpdated(lastUpdated);
-		return dataIntegrityResult;
-	}
-
-	@AfterEach
-	public void tearDown() {
-		final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
-		System.err.println("Ids are " + ids);
-		for (String id : ids) {
-			dataIntegrityRepository.deleteById(id);
-		}
-	}
-
-	@Test
-	public void testDataIntegrityScheduler() {
-		dataIntegrityRepository.save(createDataIntegrityResultForScheduler());
-		Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
-
-		List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findByLastUpdatedLessThan(purgeLimit);
-		assertEquals(1, dataIntegrityResultsList.size());
-	}
-
-	@Test
-	public void shouldAddOneDataIntegrityResultsForProductFromKafkaMessage() throws InterruptedException {
-
-		productRepository.saveAll(DataIntegrityResultFactory.createProductData());
-
-		addMessageToKafkaFromFile(FILE_NAME_PRODUCT);
-
-		getDataIntegrityResultsList();
-
-		assertNumberOfRepositoryEntries(1);
-
-		assertProductData();
-	}
+    @Value("${scheduler.retentionPeriod}")
+    private long retentionPeriod;
 
 
-	@Test
-	public void shouldNotAddDataIntegrityResultsForLocationFromKafkaMessage() throws InterruptedException {
-		addMessageToKafkaFromFile(FILE_NAME_LOCATION);
+    @BeforeAll
+    public static void setUpBeforeClass() {
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+    }
 
-		getDataIntegrityResultsList();
+    @BeforeEach
+    public void setUp() {
+        KAFKA_CONTAINER_EXTENSION.createProducer();
+    }
 
-		assertNumberOfRepositoryEntries(0);
+    private DataIntegrityResult createDataIntegrityResultForScheduler() {
+        DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+        dataIntegrityResult.setSourceTransactionId(DATA_INTEGRITY_ID);
+        dataIntegrityResult.setLastUpdated(lastUpdated);
+        return dataIntegrityResult;
+    }
 
-		assertLocationData();
-	}
+    @AfterEach
+    public void tearDown() {
+        final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
+        System.err.println("Ids are " + ids);
+        for (String id : ids) {
+            dataIntegrityRepository.deleteById(id);
+        }
+    }
 
+    @Test
+    public void testDataIntegrityScheduler() {
+        dataIntegrityRepository.save(createDataIntegrityResultForScheduler());
+        Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
 
-	@Test
-	public void shouldNotAddDataIntegrityResultsForMessageWithoutMdInterfaceFromKafkaMessage() throws InterruptedException {
-		addMessageToKafkaFromFile(FILE_NAME_PRODUCT_MD_INTERFACE_MISSING);
+        List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findByLastUpdatedLessThan(purgeLimit);
+        assertEquals(1, dataIntegrityResultsList.size());
+    }
 
-		getDataIntegrityResultsList();
+    @Test
+    public void shouldAddOneDataIntegrityResultsForProductFromKafkaMessage() throws InterruptedException {
 
-		assertNumberOfRepositoryEntries(0);
-	}
+        productRepository.saveAll(DataIntegrityResultFactory.createProductData());
 
+        addMessageToKafkaFromFile(FILE_NAME_PRODUCT);
 
-	@Test
-	public void shouldNotAddDataIntegrityResultsForMessageWithDateRangeExceedsMaximumFromKafkaMessage() throws InterruptedException {
-		addMessageToKafkaFromFile(FILE_NAME_PRODUCT_DATE_RANGE_EXCEEDS_MAXIMUM);
+        getDataIntegrityResultsList();
 
-		getDataIntegrityResultsList();
+        assertNumberOfRepositoryEntries(1);
 
-		assertNumberOfRepositoryEntries(0);
-	}
-
-	@Test
-	public void shouldNotAddDataIntegrityResultsForMessageWithInvalidFranchiseNameFromKafkaMessage() throws InterruptedException {
-		addMessageToKafkaFromFile(FILE_NAME_PRODUCT_INVALID_FRANCHISE_NAME);
-
-		getDataIntegrityResultsList();
-
-		assertNumberOfRepositoryEntries(0);
-	}
-
-	private void getDataIntegrityResultsList() {
-		dataIntegrityResults = dataIntegrityRepository.findAll();
-	}
-
-	private void assertProductData() {
-
-		Assertions.assertEquals(5, dataIntegrityResults.get(0).getiDocCountInMongo());
-		Assertions.assertEquals(9371, dataIntegrityResults.get(0).getiDocCountInSap());
-		Assertions.assertEquals(32, dataIntegrityResults.get(0).getAdditionalIDocsInSap().size());
-
-		Assertions.assertEquals(16, dataIntegrityResults.get(0).getVarArticleCountInSap());
-		Assertions.assertEquals(5, dataIntegrityResults.get(0).getVarArticleCountInMongo());
-		Assertions.assertEquals(11, dataIntegrityResults.get(0).getAdditionalVarArticlesInSap().size());
-
-		Assertions.assertEquals(35, dataIntegrityResults.get(0).getSingleOrSSArticleCountInSap());
-		Assertions.assertEquals(5, dataIntegrityResults.get(0).getSingleOrSSArticleCountInMongo());
-		Assertions.assertEquals(30, dataIntegrityResults.get(0).getAdditionalSingleOrSSArticlesInSap().size());
-
-	}
-
-	private void assertLocationData() {
-		assertEquals(0, dataIntegrityResults.size());
-	}
+        assertProductData();
+    }
 
 
-	private void assertNumberOfRepositoryEntries(final int expectedEntries) throws InterruptedException {
-		assertThat(dataIntegrityResults.size()).isEqualTo(expectedEntries);
-	}
+    @Test
+    public void shouldNotAddDataIntegrityResultsForLocationFromKafkaMessage() throws InterruptedException {
+        addMessageToKafkaFromFile(FILE_NAME_LOCATION);
 
-	private void addMessageToKafkaFromFile(final String fileName) throws InterruptedException {
-		final String fileContents = FileUtils.readFile(fileName);
+        getDataIntegrityResultsList();
+
+        assertNumberOfRepositoryEntries(0);
+
+        assertLocationData();
+    }
+
+
+    @Test
+    public void shouldNotAddDataIntegrityResultsForMessageWithoutMdInterfaceFromKafkaMessage() throws InterruptedException {
+        addMessageToKafkaFromFile(FILE_NAME_PRODUCT_MD_INTERFACE_MISSING);
+
+        getDataIntegrityResultsList();
+
+        assertNumberOfRepositoryEntries(0);
+    }
+
+
+    @Test
+    public void shouldNotAddDataIntegrityResultsForMessageWithDateRangeExceedsMaximumFromKafkaMessage() throws InterruptedException {
+        addMessageToKafkaFromFile(FILE_NAME_PRODUCT_DATE_RANGE_EXCEEDS_MAXIMUM);
+
+        getDataIntegrityResultsList();
+
+        assertNumberOfRepositoryEntries(0);
+    }
+
+    @Test
+    public void shouldNotAddDataIntegrityResultsForMessageWithInvalidFranchiseNameFromKafkaMessage() throws InterruptedException {
+        addMessageToKafkaFromFile(FILE_NAME_PRODUCT_INVALID_FRANCHISE_NAME);
+
+        getDataIntegrityResultsList();
+
+        assertNumberOfRepositoryEntries(0);
+    }
+
+    private void getDataIntegrityResultsList() {
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+    }
+
+    private void assertProductData() {
+
+        Assertions.assertEquals(5, dataIntegrityResults.get(0).getiDocCountInMongo());
+        Assertions.assertEquals(9371, dataIntegrityResults.get(0).getiDocCountInSap());
+        Assertions.assertEquals(32, dataIntegrityResults.get(0).getAdditionalIDocsInSap().size());
+
+        Assertions.assertEquals(16, dataIntegrityResults.get(0).getVarArticleCountInSap());
+        Assertions.assertEquals(5, dataIntegrityResults.get(0).getVarArticleCountInMongo());
+        Assertions.assertEquals(11, dataIntegrityResults.get(0).getAdditionalVarArticlesInSap().size());
+
+        Assertions.assertEquals(35, dataIntegrityResults.get(0).getSingleOrSSArticleCountInSap());
+        Assertions.assertEquals(5, dataIntegrityResults.get(0).getSingleOrSSArticleCountInMongo());
+        Assertions.assertEquals(30, dataIntegrityResults.get(0).getAdditionalSingleOrSSArticlesInSap().size());
+
+    }
+
+    private void assertLocationData() {
+        assertEquals(0, dataIntegrityResults.size());
+    }
+
+
+    private void assertNumberOfRepositoryEntries(final int expectedEntries) throws InterruptedException {
+        assertThat(dataIntegrityResults.size()).isEqualTo(expectedEntries);
+    }
+
+    private void addMessageToKafkaFromFile(final String fileName) throws InterruptedException {
+        final String fileContents = FileUtils.readFile(fileName);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, fileContents);
         productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-		productExtractor.resetLatch();
-	}
+        productExtractor.resetLatch();
+    }
 
 
-	private Set<String> getUniqueSourceTransactionIdsFromMessages() {
-		final List<DataIntegrityResult> results = dataIntegrityRepository.findAll();
-		return results.stream().map(result -> result.getSourceTransactionId()).collect(Collectors.toSet());
-	}
+    private Set<String> getUniqueSourceTransactionIdsFromMessages() {
+        final List<DataIntegrityResult> results = dataIntegrityRepository.findAll();
+        return results.stream().map(result -> result.getSourceTransactionId()).collect(Collectors.toSet());
+    }
 
 }

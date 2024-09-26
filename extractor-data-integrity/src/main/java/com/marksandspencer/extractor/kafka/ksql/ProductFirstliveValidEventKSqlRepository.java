@@ -28,9 +28,9 @@ public class ProductFirstliveValidEventKSqlRepository {
 
     public  final String pullQuerySql3 = " AND ROWTIME < ";
 
-    public  final String pullQuerySqlActive = " AND STATUS = '05' " ;
+    public  final String pullQuerySqlActive = " AND STATUS = '05' ";
 
-    public  final String pullQuerySqlDelete = " AND STATUS = '08' " ;
+    public  final String pullQuerySqlDelete = " AND STATUS = '08' ";
 
     public  final String pullQuerySql4 = ";";
 

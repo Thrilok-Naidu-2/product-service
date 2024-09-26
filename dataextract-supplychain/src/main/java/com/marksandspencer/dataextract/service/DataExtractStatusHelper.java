@@ -47,7 +47,7 @@ public class DataExtractStatusHelper {
     }
 
     public DataExtractStatus getDataExtractStatusByRequestUrl(final String extractUrl) {
-        return dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName , extractUrl);
+        return dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName, extractUrl);
     }
 
     public DataExtractStatus setExtractionStatus(final ExtractStatus status) {

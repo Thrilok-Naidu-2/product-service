@@ -10,82 +10,82 @@ import java.util.Map;
 
 public class ColoursDelta implements ReferenceDataDelta {
 
-	@JsonProperty
-	private Map<String, Colour> coloursAdded;
+    @JsonProperty
+    private Map<String, Colour> coloursAdded;
 
-	@JsonProperty
-	private Map<String, Colour> coloursRemoved;
+    @JsonProperty
+    private Map<String, Colour> coloursRemoved;
 
-	@JsonProperty
-	private Map<String, Colour> coloursChanged;
+    @JsonProperty
+    private Map<String, Colour> coloursChanged;
 
-	public ColoursDelta() {
-	}
+    public ColoursDelta() {
+    }
 
-	public ColoursDelta(final Map<String, Colour> coloursAdded, final Map<String, Colour> coloursRemoved, final Map<String, Colour> coloursChanged) {
-		this.coloursAdded = coloursAdded;
-		this.coloursRemoved = coloursRemoved;
-		this.coloursChanged = coloursChanged;
-	}
+    public ColoursDelta(final Map<String, Colour> coloursAdded, final Map<String, Colour> coloursRemoved, final Map<String, Colour> coloursChanged) {
+        this.coloursAdded = coloursAdded;
+        this.coloursRemoved = coloursRemoved;
+        this.coloursChanged = coloursChanged;
+    }
 
-	public Map<String, Colour> getColoursAdded() {
-		return coloursAdded;
-	}
+    public Map<String, Colour> getColoursAdded() {
+        return coloursAdded;
+    }
 
-	public void setColoursAdded(final Map<String, Colour> coloursAdded) {
-		this.coloursAdded = coloursAdded;
-	}
+    public void setColoursAdded(final Map<String, Colour> coloursAdded) {
+        this.coloursAdded = coloursAdded;
+    }
 
-	public Map<String, Colour> getColoursRemoved() {
-		return coloursRemoved;
-	}
+    public Map<String, Colour> getColoursRemoved() {
+        return coloursRemoved;
+    }
 
-	public void setColoursRemoved(final Map<String, Colour> coloursRemoved) {
-		this.coloursRemoved = coloursRemoved;
-	}
+    public void setColoursRemoved(final Map<String, Colour> coloursRemoved) {
+        this.coloursRemoved = coloursRemoved;
+    }
 
-	public Map<String, Colour> getColoursChanged() {
-		return coloursChanged;
-	}
+    public Map<String, Colour> getColoursChanged() {
+        return coloursChanged;
+    }
 
-	public void setColoursChanged(final Map<String, Colour> coloursChanged) {
-		this.coloursChanged = coloursChanged;
-	}
+    public void setColoursChanged(final Map<String, Colour> coloursChanged) {
+        this.coloursChanged = coloursChanged;
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("coloursAdded", coloursAdded)
-				.append("coloursRemoved", coloursRemoved)
-				.append("coloursChanged", coloursChanged)
-				.toString();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("coloursAdded", coloursAdded)
+                .append("coloursRemoved", coloursRemoved)
+                .append("coloursChanged", coloursChanged)
+                .toString();
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    @Override
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-		final ColoursDelta that = (ColoursDelta) o;
+        final ColoursDelta that = (ColoursDelta) object;
 
-		return new EqualsBuilder()
-				.append(coloursAdded, that.coloursAdded)
-				.append(coloursRemoved, that.coloursRemoved)
-				.append(coloursChanged, that.coloursChanged)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(coloursAdded, that.coloursAdded)
+                .append(coloursRemoved, that.coloursRemoved)
+                .append(coloursChanged, that.coloursChanged)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(coloursAdded)
-				.append(coloursRemoved)
-				.append(coloursChanged)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(coloursAdded)
+                .append(coloursRemoved)
+                .append(coloursChanged)
+                .toHashCode();
+    }
 }

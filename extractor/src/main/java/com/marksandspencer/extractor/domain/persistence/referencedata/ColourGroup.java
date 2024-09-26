@@ -19,145 +19,145 @@ import java.util.List;
 @Document(collection = "ProductColour")
 public class ColourGroup implements ProductReferenceData {
 
-	@Id
-	private String groupId;
+    @Id
+    private String groupId;
 
-	private String groupCode;
+    private String groupCode;
 
-	private List<ColourGroupDescription> groupDescriptions;
+    private List<ColourGroupDescription> groupDescriptions;
 
-	private List<Colour> colours;
+    private List<Colour> colours;
 
-	@LastModifiedDate
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	private Instant lastUpdated;
+    @LastModifiedDate
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant lastUpdated;
 
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	private Instant lastUpdatedSource;
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant lastUpdatedSource;
 
-	private String messageId;
+    private String messageId;
 
-	public ColourGroup() {
-	}
+    public ColourGroup() {
+    }
 
-	public ColourGroup(final String groupId, final String groupCode, final List<ColourGroupDescription> groupDescriptions, final List<Colour> colours) {
-		this(groupId, groupCode, groupDescriptions, colours, null, null);
-	}
+    public ColourGroup(final String groupId, final String groupCode, final List<ColourGroupDescription> groupDescriptions, final List<Colour> colours) {
+        this(groupId, groupCode, groupDescriptions, colours, null, null);
+    }
 
-	public ColourGroup(final String groupId, final String groupCode, final List<ColourGroupDescription> groupDescriptions, final List<Colour> colours, final Instant lastUpdatedSource, final String messageId) {
-		this.groupId = groupId;
-		this.groupCode = groupCode;
-		this.groupDescriptions = groupDescriptions;
-		this.colours = colours;
-		this.lastUpdatedSource = lastUpdatedSource;
-		this.messageId = messageId;
-	}
+    public ColourGroup(final String groupId, final String groupCode, final List<ColourGroupDescription> groupDescriptions, final List<Colour> colours, final Instant lastUpdatedSource, final String messageId) {
+        this.groupId = groupId;
+        this.groupCode = groupCode;
+        this.groupDescriptions = groupDescriptions;
+        this.colours = colours;
+        this.lastUpdatedSource = lastUpdatedSource;
+        this.messageId = messageId;
+    }
 
-	public String getGroupId() {
-		return groupId;
-	}
+    public String getGroupId() {
+        return groupId;
+    }
 
-	public void setGroupId(final String groupId) {
-		this.groupId = groupId;
-	}
+    public void setGroupId(final String groupId) {
+        this.groupId = groupId;
+    }
 
-	public String getGroupCode() {
-		return groupCode;
-	}
+    public String getGroupCode() {
+        return groupCode;
+    }
 
-	public void setGroupCode(final String groupCode) {
-		this.groupCode = groupCode;
-	}
+    public void setGroupCode(final String groupCode) {
+        this.groupCode = groupCode;
+    }
 
-	public List<ColourGroupDescription> getGroupDescriptions() {
-		return groupDescriptions;
-	}
+    public List<ColourGroupDescription> getGroupDescriptions() {
+        return groupDescriptions;
+    }
 
-	public void setGroupDescriptions(final List<ColourGroupDescription> groupDescriptions) {
-		this.groupDescriptions = groupDescriptions;
-	}
+    public void setGroupDescriptions(final List<ColourGroupDescription> groupDescriptions) {
+        this.groupDescriptions = groupDescriptions;
+    }
 
-	public List<Colour> getColours() {
-		return colours;
-	}
+    public List<Colour> getColours() {
+        return colours;
+    }
 
-	public void setColours(final List<Colour> colours) {
-		this.colours = colours;
-	}
+    public void setColours(final List<Colour> colours) {
+        this.colours = colours;
+    }
 
-	@Override
-	public Instant getLastUpdated() {
-		return lastUpdated;
-	}
+    @Override
+    public Instant getLastUpdated() {
+        return lastUpdated;
+    }
 
-	public void setLastUpdated(final Instant lastUpdated) {
-		this.lastUpdated = lastUpdated;
-	}
+    public void setLastUpdated(final Instant lastUpdated) {
+        this.lastUpdated = lastUpdated;
+    }
 
-	@Override
-	public Instant getLastUpdatedSource() {
-		return lastUpdatedSource;
-	}
+    @Override
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
+    }
 
-	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
-		this.lastUpdatedSource = lastUpdatedSource;
-	}
+    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
+    }
 
-	@Override
-	public String getMessageId() {
-		return messageId;
-	}
+    @Override
+    public String getMessageId() {
+        return messageId;
+    }
 
-	public void setMessageId(final String messageId) {
-		this.messageId = messageId;
-	}
+    public void setMessageId(final String messageId) {
+        this.messageId = messageId;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    @Override
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-		final ColourGroup that = (ColourGroup) o;
+        final ColourGroup that = (ColourGroup) object;
 
-		return new EqualsBuilder()
-				.append(groupId, that.groupId)
-				.append(groupCode, that.groupCode)
-				.append(groupDescriptions, that.groupDescriptions)
-				.append(colours, that.colours)
-				.append(lastUpdatedSource, that.lastUpdatedSource)
-				.append(messageId, that.messageId)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(groupId, that.groupId)
+                .append(groupCode, that.groupCode)
+                .append(groupDescriptions, that.groupDescriptions)
+                .append(colours, that.colours)
+                .append(lastUpdatedSource, that.lastUpdatedSource)
+                .append(messageId, that.messageId)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(groupId)
-				.append(groupCode)
-				.append(groupDescriptions)
-				.append(colours)
-				.append(lastUpdatedSource)
-				.append(messageId)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(groupId)
+                .append(groupCode)
+                .append(groupDescriptions)
+                .append(colours)
+                .append(lastUpdatedSource)
+                .append(messageId)
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("groupId", groupId)
-				.append("groupCode", groupCode)
-				.append("groupDescriptions", groupDescriptions)
-				.append("colours", colours)
-				.append("lastUpdated", lastUpdated)
-				.append("lastUpdatedSource", lastUpdatedSource)
-				.append("messageId", messageId)
-				.toString();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("groupId", groupId)
+                .append("groupCode", groupCode)
+                .append("groupDescriptions", groupDescriptions)
+                .append("colours", colours)
+                .append("lastUpdated", lastUpdated)
+                .append("lastUpdatedSource", lastUpdatedSource)
+                .append("messageId", messageId)
+                .toString();
+    }
 }

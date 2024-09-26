@@ -3,11 +3,11 @@ package com.marksandspencer.product.domain.wrappers.request;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlType;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -44,12 +44,16 @@ public class StrokeNumbers implements SearchableValues {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) return true;
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        final StrokeNumbers that = (StrokeNumbers) o;
+        final StrokeNumbers that = (StrokeNumbers) object;
 
         return new EqualsBuilder()
                 .append(strokeNumber, that.strokeNumber)

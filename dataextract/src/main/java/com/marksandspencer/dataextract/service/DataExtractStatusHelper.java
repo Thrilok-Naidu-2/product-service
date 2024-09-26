@@ -14,148 +14,147 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
 public class DataExtractStatusHelper {
 
-	private final DataExtractStatusRepository dataExtractStatusRepository;
+    private final DataExtractStatusRepository dataExtractStatusRepository;
 
-	private final DataExtractTimeUtils dataExtractTimeUtils;
-
-
-	private final CommonProcessingConfig processingConfig;
-
-	private final String dataextractExtension = ".json";
-
-	private final String zippedDataextractExtension = ".json.gz";
-
-	private final String parallelExtractName = "extract";
-
-	private final String separator = "-";
-
-	Logger logger = LoggerFactory.getLogger(DataExtractStatusHelper.class);
-
-	public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, DataExtractTimeUtils dataExtractTimeUtils, CommonProcessingConfig processingConfig) {
-		this.dataExtractStatusRepository = dataExtractStatusRepository;
-		this.dataExtractTimeUtils = dataExtractTimeUtils;
-		this.processingConfig = processingConfig;
-	}
-
-	public boolean isDataExtractionRunning(DataExtractStatus dataExtractStatus) {
-		return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus());
-	}
-
-	public boolean needNewExtract(DataExtractStatus dataExtractStatus) {
-		if (dataExtractStatus == null) {
-			return true;
-		}
-
-		ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
-
-		switch (extractStatus) {
-			case STARTED:
-			case IN_PROGRESS: {
-				return false;
-			}
-			case COMPLETED: {
-				return hasExpired(dataExtractStatus);
-			}
-			case FAILED: {
-				return true;
-			}
-			default: {
-				throw new IllegalArgumentException("Unexpected extract status: " + extractStatus);
-			}
-		}
-	}
-
-	public DataExtractStatus getDataExtractStatusByRequestUrl(final String extractName, final String extractUrl) {
-		return dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName, extractUrl);
-	}
-
-	private boolean hasExpired(DataExtractStatus dataExtractStatus) {
-		return dataExtractTimeUtils.hasExpired(dataExtractStatus.getExtractTime(), dataExtractStatus.getExtractName());
-	}
+    private final DataExtractTimeUtils dataExtractTimeUtils;
 
 
-	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final DataExtractStatus previousDataExtractStatus, final String extractName, final String transactionId) {
+    private final CommonProcessingConfig processingConfig;
 
-		return setExtractionStatusByUrl(status, urlCheck, previousDataExtractStatus.getBlobName(), previousDataExtractStatus.getZippedBlobName(), extractName, transactionId);
-	}
+    private final String dataextractExtension = ".json";
 
-	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String extractName, final String transactionId) {
-		final String blobName = getBlobName(getCurrentTimestampAsString(), extractName, transactionId, dataextractExtension);
-		final String zippedBlobName = getBlobName(getCurrentTimestampAsString(), extractName, transactionId, zippedDataextractExtension);
-		return setExtractionStatusByUrl(status, urlCheck, blobName, zippedBlobName, extractName, transactionId);
-	}
+    private final String zippedDataextractExtension = ".json.gz";
 
-	public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String blobName, final String zippedBlobName, final String extractName, final String transactionId) {
-		DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(extractName, urlCheck);
-		if (dataExtractStatus == null) {
-			dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null, transactionId);
-		}
-		setExtractValues(dataExtractStatus, status, blobName, zippedBlobName, transactionId);
+    private final String parallelExtractName = "extract";
 
-		try {
-			dataExtractStatusRepository.save(dataExtractStatus);
-		} catch (DuplicateKeyException ex) {
-			dataExtractStatus = getDataExtractStatusByRequestUrl(extractName, urlCheck);
-			setExtractValues(dataExtractStatus, status, blobName, zippedBlobName, transactionId);
-			dataExtractStatusRepository.save(dataExtractStatus);
-		}
+    private final String separator = "-";
 
-		return dataExtractStatus;
-	}
+    Logger logger = LoggerFactory.getLogger(DataExtractStatusHelper.class);
 
-	private void setExtractValues(DataExtractStatus dataExtractStatus, ExtractStatus status, String blobName, String zippedBlobName, String transactionId) {
-		dataExtractStatus.setExtractStatus(status);
-		dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
-		dataExtractStatus.setBlobName(blobName);
-		dataExtractStatus.setZippedBlobName(zippedBlobName);
-		dataExtractStatus.setTransactionId(transactionId);
-	}
+    public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, DataExtractTimeUtils dataExtractTimeUtils, CommonProcessingConfig processingConfig) {
+        this.dataExtractStatusRepository = dataExtractStatusRepository;
+        this.dataExtractTimeUtils = dataExtractTimeUtils;
+        this.processingConfig = processingConfig;
+    }
 
-	private String getBlobName(String timestamp, String extractName, final String transactionId , final String extension) {
-		return parallelExtractName + separator + timestamp + separator + extractName + separator + transactionId  + extension;
+    public boolean isDataExtractionRunning(DataExtractStatus dataExtractStatus) {
+        return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus());
+    }
 
-	}
+    public boolean needNewExtract(DataExtractStatus dataExtractStatus) {
+        if (dataExtractStatus == null) {
+            return true;
+        }
 
-	private String getCurrentTimestampAsString() {
-		final LocalDateTime localDateTime = LocalDateTime.now();
-		return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmssSSS"));
-	}
+        ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
+
+        switch (extractStatus) {
+            case STARTED:
+            case IN_PROGRESS: {
+                return false;
+            }
+            case COMPLETED: {
+                return hasExpired(dataExtractStatus);
+            }
+            case FAILED: {
+                return true;
+            }
+            default: {
+                throw new IllegalArgumentException("Unexpected extract status: " + extractStatus);
+            }
+        }
+    }
+
+    public DataExtractStatus getDataExtractStatusByRequestUrl(final String extractName, final String extractUrl) {
+        return dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName, extractUrl);
+    }
+
+    private boolean hasExpired(DataExtractStatus dataExtractStatus) {
+        return dataExtractTimeUtils.hasExpired(dataExtractStatus.getExtractTime(), dataExtractStatus.getExtractName());
+    }
 
 
-	private boolean isOldDataExtractTime(final DataExtractStatus dataExtractStatus) {
-		return !isDataExtractWithExtractTime(dataExtractStatus) || isOldTime(dataExtractStatus.getExtractTime());
-	}
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final DataExtractStatus previousDataExtractStatus, final String extractName, final String transactionId) {
 
-	private boolean isOldDataExtractHeartbeat(final DataExtractStatus dataExtractStatus) {
-		return !isDataExtractWithHeartbeat(dataExtractStatus) || isOldTime(dataExtractStatus.getHeartbeat());
-	}
+        return setExtractionStatusByUrl(status, urlCheck, previousDataExtractStatus.getBlobName(), previousDataExtractStatus.getZippedBlobName(), extractName, transactionId);
+    }
 
-	private boolean isDataExtractWithHeartbeat(final DataExtractStatus dataExtractStatus) {
-		return dataExtractStatus.getHeartbeat() != null;
-	}
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String extractName, final String transactionId) {
+        final String blobName = getBlobName(getCurrentTimestampAsString(), extractName, transactionId, dataextractExtension);
+        final String zippedBlobName = getBlobName(getCurrentTimestampAsString(), extractName, transactionId, zippedDataextractExtension);
+        return setExtractionStatusByUrl(status, urlCheck, blobName, zippedBlobName, extractName, transactionId);
+    }
 
-	private boolean isDataExtractWithExtractTime(final DataExtractStatus dataExtractStatus) {
-		return dataExtractStatus.getExtractTime() != null;
-	}
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String blobName, final String zippedBlobName, final String extractName, final String transactionId) {
+        DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(extractName, urlCheck);
+        if (dataExtractStatus == null) {
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null, transactionId);
+        }
+        setExtractValues(dataExtractStatus, status, blobName, zippedBlobName, transactionId);
 
-	private boolean isOldTime(final Instant time) {
-		final Instant currentTime = dataExtractTimeUtils.getCurrentTime();
-		final long ageInSeconds = Duration.between(time, currentTime).getSeconds();
-		return ageInSeconds > processingConfig.getMaxHeartbeatAgeInSec();
-	}
+        try {
+            dataExtractStatusRepository.save(dataExtractStatus);
+        } catch (DuplicateKeyException ex) {
+            dataExtractStatus = getDataExtractStatusByRequestUrl(extractName, urlCheck);
+            setExtractValues(dataExtractStatus, status, blobName, zippedBlobName, transactionId);
+            dataExtractStatusRepository.save(dataExtractStatus);
+        }
 
-	public boolean isDataExtractFailed(final DataExtractStatus dataExtractStatus) {
-		return isOldDataExtractHeartbeat(dataExtractStatus) && isOldDataExtractTime(dataExtractStatus);
-	}
+        return dataExtractStatus;
+    }
 
-	public boolean isDataExtractionRunningOrRestarted(final DataExtractStatus dataExtractStatus) {
-		return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus() || RESTARTED == dataExtractStatus.getExtractStatus());
-	}
+    private void setExtractValues(DataExtractStatus dataExtractStatus, ExtractStatus status, String blobName, String zippedBlobName, String transactionId) {
+        dataExtractStatus.setExtractStatus(status);
+        dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
+        dataExtractStatus.setBlobName(blobName);
+        dataExtractStatus.setZippedBlobName(zippedBlobName);
+        dataExtractStatus.setTransactionId(transactionId);
+    }
+
+    private String getBlobName(String timestamp, String extractName, final String transactionId, final String extension) {
+        return parallelExtractName + separator + timestamp + separator + extractName + separator + transactionId  + extension;
+
+    }
+
+    private String getCurrentTimestampAsString() {
+        final LocalDateTime localDateTime = LocalDateTime.now();
+        return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmssSSS"));
+    }
+
+
+    private boolean isOldDataExtractTime(final DataExtractStatus dataExtractStatus) {
+        return !isDataExtractWithExtractTime(dataExtractStatus) || isOldTime(dataExtractStatus.getExtractTime());
+    }
+
+    private boolean isOldDataExtractHeartbeat(final DataExtractStatus dataExtractStatus) {
+        return !isDataExtractWithHeartbeat(dataExtractStatus) || isOldTime(dataExtractStatus.getHeartbeat());
+    }
+
+    private boolean isDataExtractWithHeartbeat(final DataExtractStatus dataExtractStatus) {
+        return dataExtractStatus.getHeartbeat() != null;
+    }
+
+    private boolean isDataExtractWithExtractTime(final DataExtractStatus dataExtractStatus) {
+        return dataExtractStatus.getExtractTime() != null;
+    }
+
+    private boolean isOldTime(final Instant time) {
+        final Instant currentTime = dataExtractTimeUtils.getCurrentTime();
+        final long ageInSeconds = Duration.between(time, currentTime).getSeconds();
+        return ageInSeconds > processingConfig.getMaxHeartbeatAgeInSec();
+    }
+
+    public boolean isDataExtractFailed(final DataExtractStatus dataExtractStatus) {
+        return isOldDataExtractHeartbeat(dataExtractStatus) && isOldDataExtractTime(dataExtractStatus);
+    }
+
+    public boolean isDataExtractionRunningOrRestarted(final DataExtractStatus dataExtractStatus) {
+        return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus() || RESTARTED == dataExtractStatus.getExtractStatus());
+    }
 }

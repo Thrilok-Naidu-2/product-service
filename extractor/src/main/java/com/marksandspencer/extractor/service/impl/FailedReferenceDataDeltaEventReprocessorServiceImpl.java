@@ -16,45 +16,45 @@ import org.springframework.stereotype.Service;
 @Service
 public class FailedReferenceDataDeltaEventReprocessorServiceImpl implements FailedEventReprocessorService {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private final FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository;
+    private final FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository;
 
-	private final KafkaMessageSender kafkaMessageSender;
+    private final KafkaMessageSender kafkaMessageSender;
 
-	@Autowired
-	public FailedReferenceDataDeltaEventReprocessorServiceImpl(FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository, KafkaMessageSender kafkaMessageSender) {
-		this.failedReferenceDataDeltaEventRepository = failedReferenceDataDeltaEventRepository;
-		this.kafkaMessageSender = kafkaMessageSender;
-	}
+    @Autowired
+    public FailedReferenceDataDeltaEventReprocessorServiceImpl(FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository, KafkaMessageSender kafkaMessageSender) {
+        this.failedReferenceDataDeltaEventRepository = failedReferenceDataDeltaEventRepository;
+        this.kafkaMessageSender = kafkaMessageSender;
+    }
 
-	@Override
-	public void reprocessFailedEvents() {
-		logger.info("Start job - FailedReferenceDataDeltaEventReprocessor");
-		Pageable pageable = PageRequest.of(0, 100);
-		Page<ReferenceDataDeltaEvent> failedReferenceDataDeltaEvents;
-		do {
-			failedReferenceDataDeltaEvents = failedReferenceDataDeltaEventRepository.findAll(pageable);
-			if (hasMoreEventsToBeReprocessed(failedReferenceDataDeltaEvents)) {
-				failedReferenceDataDeltaEvents.getContent().forEach(this::resendReferenceDataDeltaEventToKafka);
-			}
-		} while (hasMoreEventsToBeReprocessed(failedReferenceDataDeltaEvents));
-		logger.info("End job - FailedReferenceDataDeltaEventReprocessor");
-	}
+    @Override
+    public void reprocessFailedEvents() {
+        logger.info("Start job - FailedReferenceDataDeltaEventReprocessor");
+        Pageable pageable = PageRequest.of(0, 100);
+        Page<ReferenceDataDeltaEvent> failedReferenceDataDeltaEvents;
+        do {
+            failedReferenceDataDeltaEvents = failedReferenceDataDeltaEventRepository.findAll(pageable);
+            if (hasMoreEventsToBeReprocessed(failedReferenceDataDeltaEvents)) {
+                failedReferenceDataDeltaEvents.getContent().forEach(this::resendReferenceDataDeltaEventToKafka);
+            }
+        } while (hasMoreEventsToBeReprocessed(failedReferenceDataDeltaEvents));
+        logger.info("End job - FailedReferenceDataDeltaEventReprocessor");
+    }
 
-	private void resendReferenceDataDeltaEventToKafka(ReferenceDataDeltaEvent failedReferenceDataDeltaEvent) {
-		MDC.put("eventId", failedReferenceDataDeltaEvent.getEventId());
-		try {
-			kafkaMessageSender.sendMessage(failedReferenceDataDeltaEvent);
-			failedReferenceDataDeltaEventRepository.delete(failedReferenceDataDeltaEvent);
-		} catch (Exception e) {
-			logger.error("Re-processing event failed.", e);
-		} finally {
-			MDC.remove("eventId");
-		}
-	}
+    private void resendReferenceDataDeltaEventToKafka(ReferenceDataDeltaEvent failedReferenceDataDeltaEvent) {
+        MDC.put("eventId", failedReferenceDataDeltaEvent.getEventId());
+        try {
+            kafkaMessageSender.sendMessage(failedReferenceDataDeltaEvent);
+            failedReferenceDataDeltaEventRepository.delete(failedReferenceDataDeltaEvent);
+        } catch (Exception e) {
+            logger.error("Re-processing event failed.", e);
+        } finally {
+            MDC.remove("eventId");
+        }
+    }
 
-	private boolean hasMoreEventsToBeReprocessed(Page<ReferenceDataDeltaEvent> failedReferenceDataDeltaEvents) {
-		return failedReferenceDataDeltaEvents != null && failedReferenceDataDeltaEvents.getTotalElements() > 0;
-	}
+    private boolean hasMoreEventsToBeReprocessed(Page<ReferenceDataDeltaEvent> failedReferenceDataDeltaEvents) {
+        return failedReferenceDataDeltaEvents != null && failedReferenceDataDeltaEvents.getTotalElements() > 0;
+    }
 }

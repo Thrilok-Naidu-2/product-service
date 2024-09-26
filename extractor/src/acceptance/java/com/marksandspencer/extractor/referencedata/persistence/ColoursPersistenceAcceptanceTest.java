@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.referencedata.persistence;
 
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.referencedata.Colour;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.ColourGroup;
@@ -8,13 +7,13 @@ import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.handler.referencedata.validate.ColoursChangeValidator;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.ColourRepository;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.TestPropertySource;
 
 import java.util.Arrays;
 
@@ -23,7 +22,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DirtiesContext
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<ColourGroup> {
 
     private static final String I0022_COLOUR_UNKNOWN_TYPE = "referencedata/persistence/colour/messages/I0022-unkown-type.xml";
@@ -86,15 +84,15 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
     @Autowired
     private ColoursChangeValidator coloursChangeValidator;
 
-	@Override
-	protected MongoRepository<ColourGroup, String> getReferenceDataRepository() {
-		return colourRepository;
-	}
+    @Override
+    protected MongoRepository<ColourGroup, String> getReferenceDataRepository() {
+        return colourRepository;
+    }
 
-	@Override
-	protected Class<ColourGroup[]> getReferenceDataArrayClass() {
-		return ColourGroup[].class;
-	}
+    @Override
+    protected Class<ColourGroup[]> getReferenceDataArrayClass() {
+        return ColourGroup[].class;
+    }
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
@@ -146,7 +144,7 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
         assertNoReferenceDataSaved();
 
         stopResendingErroredMqMessages();
-	}
+    }
 
     @Test
     public void shouldNotProcessMessageWithMixedKnownDocType() throws Exception {
@@ -215,8 +213,8 @@ public class ColoursPersistenceAcceptanceTest extends AbstractReferenceDataAccep
 
     @Test
     public void shouldRemoveColourGroupDescription() throws Exception {
-		sendAndProcessMqMessage(I0022_COLOUR_GROUP_DESCRIPTION_ADDED);
-		assertReferenceDataIsAs(RESULT_COLOUR_GROUP_DESCRIPTION_ADDED);
+        sendAndProcessMqMessage(I0022_COLOUR_GROUP_DESCRIPTION_ADDED);
+        assertReferenceDataIsAs(RESULT_COLOUR_GROUP_DESCRIPTION_ADDED);
 
         prepareForNextMqMessage();
 

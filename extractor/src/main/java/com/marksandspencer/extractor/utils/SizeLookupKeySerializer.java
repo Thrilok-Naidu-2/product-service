@@ -9,11 +9,11 @@ import java.io.IOException;
 
 public class SizeLookupKeySerializer extends JsonSerializer<SizeLookupKey> {
 
-	public SizeLookupKeySerializer() {
-	}
+    public SizeLookupKeySerializer() {
+    }
 
-	@Override
-	public void serialize(SizeLookupKey sizeLookupKey, JsonGenerator gen, SerializerProvider serializers) throws IOException {
-		gen.writeFieldName(sizeLookupKey.toString());
-	}
+    @Override
+    public void serialize(SizeLookupKey sizeLookupKey, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+        gen.writeFieldName(sizeLookupKey.toString());
+    }
 }

@@ -17,35 +17,35 @@ import org.springframework.stereotype.Component;
 @Profile("asyncTest")
 public class PrimarySizesDataProcessorTestClass extends PrimarySizesDataProcessor implements DelayableDataProcessor {
 
-	private DecrementingDelay decrementingDelay;
+    private DecrementingDelay decrementingDelay;
 
-	@Autowired
-	public PrimarySizesDataProcessorTestClass(
-			final PrimarySizeRepository repository,
-			final PrimarySizeParser parser,
-			final PrimarySizesUpdater updater,
-			final PrimarySizeCache cache,
-			final PrimarySizesDeltaProcessor deltaProcessor,
-			final PrimarySizesDeltaExtractor deltaExtractor,
-			final PrimarySizesChangeValidator changeValidator) {
-		super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
-	}
+    @Autowired
+    public PrimarySizesDataProcessorTestClass(
+            final PrimarySizeRepository repository,
+            final PrimarySizeParser parser,
+            final PrimarySizesUpdater updater,
+            final PrimarySizeCache cache,
+            final PrimarySizesDeltaProcessor deltaProcessor,
+            final PrimarySizesDeltaExtractor deltaExtractor,
+            final PrimarySizesChangeValidator changeValidator) {
+        super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
+    }
 
-	@Override
-	public void processData(final I0022Message i0022Message) {
+    @Override
+    public void processData(final I0022Message i0022Message) {
 
-		try {
-			Thread.sleep(decrementingDelay.getDelayInMs());
-		} catch (InterruptedException e) {
-			throw new RuntimeException(e);
-		}
+        try {
+            Thread.sleep(decrementingDelay.getDelayInMs());
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
 
-		super.processData(i0022Message);
-	}
+        super.processData(i0022Message);
+    }
 
-	@Override
-	public void setDecrementingDelay(final DecrementingDelay decrementingDelay) {
-		this.decrementingDelay = decrementingDelay;
-	}
+    @Override
+    public void setDecrementingDelay(final DecrementingDelay decrementingDelay) {
+        this.decrementingDelay = decrementingDelay;
+    }
 
 }

@@ -10,14 +10,14 @@ import java.util.List;
 @Document(collection = "ProductPrimarySize")
 public class PrimarySizeCategory extends SizeCategory {
 
-	public PrimarySizeCategory() {
-	}
+    public PrimarySizeCategory() {
+    }
 
-	public PrimarySizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges) {
-		super(categoryId, categoryName, categoryDescriptions, ranges);
-	}
+    public PrimarySizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges) {
+        super(categoryId, categoryName, categoryDescriptions, ranges);
+    }
 
-	public PrimarySizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges, final Instant lastUpdatedSource, final String messageId) {
-		super(categoryId, categoryName, categoryDescriptions, ranges, lastUpdatedSource, messageId);
-	}
+    public PrimarySizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges, final Instant lastUpdatedSource, final String messageId) {
+        super(categoryId, categoryName, categoryDescriptions, ranges, lastUpdatedSource, messageId);
+    }
 }

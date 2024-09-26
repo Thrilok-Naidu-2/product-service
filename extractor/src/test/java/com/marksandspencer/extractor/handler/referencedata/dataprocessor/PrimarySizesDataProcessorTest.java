@@ -21,75 +21,75 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 
 public class PrimarySizesDataProcessorTest extends AbstractReferenceDataProcessorTest<SizesDelta, PrimarySizeCategory> {
 
-	@Mock
-	private SizesDelta delta;
+    @Mock
+    private SizesDelta delta;
 
-	@Mock
-	private PrimarySizeRepository repository;
+    @Mock
+    private PrimarySizeRepository repository;
 
-	@Mock
-	private PrimarySizeParser parser;
+    @Mock
+    private PrimarySizeParser parser;
 
-	@Mock
-	private PrimarySizesUpdater updater;
+    @Mock
+    private PrimarySizesUpdater updater;
 
-	@Mock
-	private PrimarySizeCache cache;
+    @Mock
+    private PrimarySizeCache cache;
 
-	@Mock
-	private PrimarySizesDeltaProcessor deltaProcessor;
+    @Mock
+    private PrimarySizesDeltaProcessor deltaProcessor;
 
-	@Mock
-	private PrimarySizesDeltaExtractor deltaExtractor;
+    @Mock
+    private PrimarySizesDeltaExtractor deltaExtractor;
 
-	@Mock
-	private PrimarySizesChangeValidator changeValidator;
+    @Mock
+    private PrimarySizesChangeValidator changeValidator;
 
-	@InjectMocks
-	private PrimarySizesDataProcessor processor;
+    @InjectMocks
+    private PrimarySizesDataProcessor processor;
 
-	@Override
-	protected MongoRepository<PrimarySizeCategory, String> repository() {
-		return repository;
-	}
+    @Override
+    protected MongoRepository<PrimarySizeCategory, String> repository() {
+        return repository;
+    }
 
-	@Override
-	protected ReferenceDataParser<PrimarySizeCategory> parser() {
-		return parser;
-	}
+    @Override
+    protected ReferenceDataParser<PrimarySizeCategory> parser() {
+        return parser;
+    }
 
-	@Override
-	protected ReferenceDataUpdater<PrimarySizeCategory> updater() {
-		return updater;
-	}
+    @Override
+    protected ReferenceDataUpdater<PrimarySizeCategory> updater() {
+        return updater;
+    }
 
-	@Override
-	protected ReferenceDataCache cache() {
-		return cache;
-	}
+    @Override
+    protected ReferenceDataCache cache() {
+        return cache;
+    }
 
-	@Override
-	protected ReferenceDataProcessor processor() {
-		return processor;
-	}
+    @Override
+    protected ReferenceDataProcessor processor() {
+        return processor;
+    }
 
-	@Override
-	protected ReferenceDataDeltaProcessor<SizesDelta> deltaProcessor() {
-		return deltaProcessor;
-	}
+    @Override
+    protected ReferenceDataDeltaProcessor<SizesDelta> deltaProcessor() {
+        return deltaProcessor;
+    }
 
-	@Override
-	protected DeltaExtractor<SizesDelta, PrimarySizeCategory> deltaExtractor() {
-		return deltaExtractor;
-	}
+    @Override
+    protected DeltaExtractor<SizesDelta, PrimarySizeCategory> deltaExtractor() {
+        return deltaExtractor;
+    }
 
-	@Override
-	protected ReferenceDataChangeValidator<SizesDelta> changeValidator() {
-		return changeValidator;
-	}
+    @Override
+    protected ReferenceDataChangeValidator<SizesDelta> changeValidator() {
+        return changeValidator;
+    }
 
-	@Override
-	protected SizesDelta getDelta() {
-		return delta;
-	}
+    @Override
+    protected SizesDelta getDelta() {
+        return delta;
+    }
 }

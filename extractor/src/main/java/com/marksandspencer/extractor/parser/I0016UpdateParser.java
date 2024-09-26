@@ -29,8 +29,8 @@ import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
-import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
+import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.exception.InvalidStatusChangeException;
 import com.marksandspencer.extractor.exception.ValidationException;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
@@ -158,7 +158,7 @@ public class I0016UpdateParser {
 
     private DeliveryData createDeliveryMethodData(final I0016Message.Article article) {
         DeliveryData deliveryDataObj = null;
-        if ( isNotBlank(article.getAssortmentListType()) && ("B".equals(article.getAssortmentListType())) && isNotBlank(article.getStorageConditions())) {
+        if (isNotBlank(article.getAssortmentListType()) && ("B".equals(article.getAssortmentListType())) && isNotBlank(article.getStorageConditions())) {
             deliveryDataObj = new DeliveryData();
             deliveryDataObj.setDeliveryMethod(article.getStorageConditions());
             deliveryDataObj.setDelMethDesc(parseDeliveryMethod(article.getStorageConditions()));
@@ -277,9 +277,9 @@ public class I0016UpdateParser {
 
         productGroups.setOrder(parsedOrderType);
         productGroups.setHospOrderingGrpID(message.getPayload().getArticleHeader().getHospOrderingGrpID());
-//        if (parsedOrderType != null) {
+        //if (parsedOrderType != null) {
 
-//        }
+        //}
 
         return productGroups;
     }
@@ -300,9 +300,9 @@ public class I0016UpdateParser {
      * If there is a value, set it and then attempt to find values for coupon and service warranty.
      *
      * @param message
-     * 		needed for hospStk value.
+     *         needed for hospStk value.
      * @param article
-     * 		contains the raw values for store display sales attributes.
+     *         contains the raw values for store display sales attributes.
      * @return empty object or populated object
      */
     private StoreDisplaySales createStoreDisplaySales(final I0016Message message, final I0016Message.Article article) {
@@ -345,9 +345,9 @@ public class I0016UpdateParser {
 
         // automatic and manual has been taken from the schema.
         switch (xmlHospType.toUpperCase()) {
-            case ProductConstants.HOSP_STK_MOVE_TYPE_CODE_AUTOMATIC :
+            case ProductConstants.HOSP_STK_MOVE_TYPE_CODE_AUTOMATIC:
                 return StoreDisplaySales.HospStkMoveType.AUTOMATIC;
-            case ProductConstants.HOSP_STK_MOVE_TYPE_CODE_MANUAL :
+            case ProductConstants.HOSP_STK_MOVE_TYPE_CODE_MANUAL:
                 return StoreDisplaySales.HospStkMoveType.MANUAL;
             default:
                 return null;
@@ -631,10 +631,10 @@ public class I0016UpdateParser {
 
         // country is valid if begins with Z1
         if (demandPlanning.getCountry().startsWith(ProductConstants.VALID_SITE_PREFIX)) {
-            String countryCode = (String) commonUtils.requiredShortFieldConversion(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()), "Site/Site");
-            ProductEnums.DemandPlanningStatus demandPlanningStatus = parseDpStatus(demandPlanning.getStatus());
-            String salesProfile = isNotBlank(demandPlanning.getSalesProfile()) ? demandPlanning.getSalesProfile() : null;
-            String salesProfileDesc = isNotBlank(demandPlanning.getSalesProfileDesc()) ? demandPlanning.getSalesProfileDesc() : null;
+            final String countryCode = commonUtils.requiredShortFieldConversion(ProductConstants.iso2DigitCountryCodeMap.get(demandPlanning.getCountry()), "Site/Site");
+            final ProductEnums.DemandPlanningStatus demandPlanningStatus = parseDpStatus(demandPlanning.getStatus());
+            final String salesProfile = isNotBlank(demandPlanning.getSalesProfile()) ? demandPlanning.getSalesProfile() : null;
+            final String salesProfileDesc = isNotBlank(demandPlanning.getSalesProfileDesc()) ? demandPlanning.getSalesProfileDesc() : null;
 
             // Only set a date value if there is a valid date from XML.
             if (isNotBlank(demandPlanning.getActivationDate()) && !demandPlanning.getActivationDate().matches("^0*$")) {
@@ -857,7 +857,7 @@ public class I0016UpdateParser {
 
                 I0016Message.FoodsUnitWeight foodsUnitWeightIndex = foodsUnitWeights.stream().filter(foodsUnitWeight -> findCurrentDateVersion(foodsUnitWeight)).findFirst().orElse(null);
 
-                if ( null != foodsUnitWeightIndex) {
+                if (null != foodsUnitWeightIndex) {
                     version.setRepStartDate(formatDate(foodsUnitWeightIndex.getStartDate()));
                     version.setRepEndDate(formatDate(foodsUnitWeightIndex.getEndDate()));
                     version.setUnitNetWeight(convertToInteger(foodsUnitWeightIndex.getUnitNetWeight()));
@@ -898,7 +898,7 @@ public class I0016UpdateParser {
     private boolean findCurrentDateVersion(I0016Message.FoodsUnitWeight foodsUnitWeight) {
 
         if (((LocalDate.now().isAfter(formatDate(foodsUnitWeight.getStartDate()))) && (LocalDate.now().isBefore(formatDate(foodsUnitWeight.getEndDate()))))
-                || (LocalDate.now().isEqual(formatDate(foodsUnitWeight.getStartDate()))) || (LocalDate.now().isEqual(formatDate(foodsUnitWeight.getEndDate()))) ) {
+                || (LocalDate.now().isEqual(formatDate(foodsUnitWeight.getStartDate()))) || (LocalDate.now().isEqual(formatDate(foodsUnitWeight.getEndDate())))) {
             return true;
         }
         return false;
@@ -949,7 +949,7 @@ public class I0016UpdateParser {
     private List<Tax.OutputTax> extractOutputTax(final I0016Message.Tax i0016Tax) {
         List<Tax.OutputTax> outputTaxList = null;
 
-        if (isOutPutTaxAvailable(i0016Tax.getOutputTaxCat1(), i0016Tax.getOutputTaxCat2(), i0016Tax.getOutputTaxCat3() , i0016Tax.getOutputTaxCat4(), i0016Tax.getOutputTaxCat5(), i0016Tax.getOutputTaxCat6(), i0016Tax.getOutputTaxCat7())) {
+        if (isOutPutTaxAvailable(i0016Tax.getOutputTaxCat1(), i0016Tax.getOutputTaxCat2(), i0016Tax.getOutputTaxCat3(), i0016Tax.getOutputTaxCat4(), i0016Tax.getOutputTaxCat5(), i0016Tax.getOutputTaxCat6(), i0016Tax.getOutputTaxCat7())) {
             outputTaxList = new ArrayList<>();
 
             if (i0016Tax.getOutputTaxCat1() != null) {
@@ -996,7 +996,7 @@ public class I0016UpdateParser {
     }
 
     private boolean isOutPutTaxAvailable(String... values) {
-        for (String value: values) {
+        for (String value : values) {
             if (value != null) {
                 return true;
             }
@@ -1258,7 +1258,7 @@ public class I0016UpdateParser {
                     if (uomArtText == null) {
                         uomArtText = uom.getUoMArtTextList()
                                 .stream()
-                                .filter(uomArtTxt -> uomArtTxt.getUoMArticleDesc() != null )
+                                .filter(uomArtTxt -> uomArtTxt.getUoMArticleDesc() != null)
                                 .findFirst()
                                 .orElse(null);
                     }
@@ -1372,7 +1372,7 @@ public class I0016UpdateParser {
     private ColourDescription createColourDescriptions(final com.marksandspencer.extractor.domain.persistence.referencedata.ColourDescription colourDescriptionReferenceData) {
         final ColourDescription colourDescription = new ColourDescription();
         colourDescription.setDescription(colourDescriptionReferenceData.getDescription() != null ? colourDescriptionReferenceData.getDescription() : LoggingConstants.STRING_NOT_DEFINED);
-        colourDescription.setLanguage(colourDescriptionReferenceData.getLanguage() != null ? colourDescriptionReferenceData.getLanguage() : LANGUAGE_EN );
+        colourDescription.setLanguage(colourDescriptionReferenceData.getLanguage() != null ? colourDescriptionReferenceData.getLanguage() : LANGUAGE_EN);
 
         return colourDescription;
     }
@@ -1513,10 +1513,10 @@ public class I0016UpdateParser {
             billOfMaterialsList = new ArrayList<>();
             for (final I0016Message.Bom i0016Bom : article.getBomList()) {
 
-                if ( isNotBlank(i0016Bom.getbOMComponentArtNo()) && isNotBlank(i0016Bom.getComponentQty())) {
+                if (isNotBlank(i0016Bom.getBomComponentArtNo()) && isNotBlank(i0016Bom.getComponentQty())) {
                     BillOfMaterial billOfMaterial = new BillOfMaterial();
-                    billOfMaterial.setBomProductId(i0016Bom.getbOMComponentArtNo());
-                    billOfMaterial.setUpc(i0016Bom.getBOMCompIntlArtNo());
+                    billOfMaterial.setBomProductId(i0016Bom.getBomComponentArtNo());
+                    billOfMaterial.setUpc(i0016Bom.getBomCompIntlArtNo());
                     billOfMaterial.setQuantity(Double.parseDouble(i0016Bom.getComponentQty()));
                     billOfMaterial.setUnitQuantity(parseComponentUom(i0016Bom.getComponentUOM()));
                     billOfMaterialsList.add(billOfMaterial);

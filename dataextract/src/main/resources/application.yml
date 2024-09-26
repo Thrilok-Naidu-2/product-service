@@ -100,7 +100,7 @@ storage:
 dataextract:
   kubernetes:
     podName: product-dataextract
-    image: ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.1812
+    image: ghcr.io/digitalinnovation/service-whisks/dataextractfunction:3.3.3
     service: product-service
     namespace: esi-dev
     configFileName: dev-esi-kubeconfig.yaml

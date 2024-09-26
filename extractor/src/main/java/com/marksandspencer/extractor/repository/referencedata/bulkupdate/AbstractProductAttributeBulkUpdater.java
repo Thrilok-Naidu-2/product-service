@@ -11,62 +11,62 @@ import org.slf4j.MDC;
 import org.springframework.data.mongodb.core.BulkOperations;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
-import org.springframework.data.mongodb.core.query.Update;
+import org.springframework.data.mongodb.core.query.UpdateDefinition;
 import org.springframework.data.util.Pair;
 
 import java.util.List;
 
 public abstract class AbstractProductAttributeBulkUpdater {
 
-	protected final Logger logger = LoggerFactory.getLogger(this.getClass());
+    protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	protected final Tracer tracer = new Tracer(logger);
+    protected final Tracer tracer = new Tracer(logger);
 
-	protected final MongoTemplate mongoTemplate;
+    protected final MongoTemplate mongoTemplate;
 
-	public abstract List<Pair<Query, Update>> createUpdateOperations(ReferenceDataDelta delta);
+    public abstract List<Pair<Query, UpdateDefinition>> createUpdateOperations(ReferenceDataDelta delta);
 
-	public AbstractProductAttributeBulkUpdater(final MongoTemplate mongoTemplate) {
-		this.mongoTemplate = mongoTemplate;
-	}
+    public AbstractProductAttributeBulkUpdater(final MongoTemplate mongoTemplate) {
+        this.mongoTemplate = mongoTemplate;
+    }
 
-	protected void updateProductAttributes(ReferenceDataDelta delta, String attributeType) {
-		String traceMessage = "Bulk update of product " + attributeType;
+    protected void updateProductAttributes(ReferenceDataDelta delta, String attributeType) {
+        String traceMessage = "Bulk update of product " + attributeType;
 
-		try {
-			tracer.start(traceMessage);
+        try {
+            tracer.start(traceMessage);
 
-			bulkUpdate(createUpdateOperations(delta));
+            bulkUpdate(createUpdateOperations(delta));
 
-			tracer.end(traceMessage);
-		} catch (Exception exception) {
-			tracer.failed(traceMessage, exception);
-			throw exception;
-		}
-	}
+            tracer.end(traceMessage);
+        } catch (Exception exception) {
+            tracer.failed(traceMessage, exception);
+            throw exception;
+        }
+    }
 
-	protected void bulkUpdate(List<Pair<Query, Update>> updateOperations) {
+    protected void bulkUpdate(List<Pair<Query, UpdateDefinition>> updateOperations) {
 
-		if (updateOperations.isEmpty()) {
-			logger.info("Nothing to update.");
-			return;
-		}
+        if (updateOperations.isEmpty()) {
+            logger.info("Nothing to update.");
+            return;
+        }
 
-		BulkOperations bulkUpdate = mongoTemplate.bulkOps(BulkOperations.BulkMode.UNORDERED, Product.class);
+        BulkOperations bulkUpdate = mongoTemplate.bulkOps(BulkOperations.BulkMode.UNORDERED, Product.class);
 
-		bulkUpdate.updateMulti(updateOperations);
+        bulkUpdate.updateMulti(updateOperations);
 
-		BulkWriteResult bulkUpdateResult = bulkUpdate.execute();
+        BulkWriteResult bulkUpdateResult = bulkUpdate.execute();
 
-		MDC.put(ProductLoggingConstants.MODIFIED_COUNT, Integer.toString(bulkUpdateResult.getModifiedCount()));
+        MDC.put(ProductLoggingConstants.MODIFIED_COUNT, Integer.toString(bulkUpdateResult.getModifiedCount()));
 
-		if (!bulkUpdateResult.wasAcknowledged()) {
-			logger.error("Bulk updates were not acknowledged.");
-		}
+        if (!bulkUpdateResult.wasAcknowledged()) {
+            logger.error("Bulk updates were not acknowledged.");
+        }
 
-		logger.info("Matched count: " + bulkUpdateResult.getMatchedCount());
-		logger.info("Modified count: " + bulkUpdateResult.getModifiedCount());
+        logger.info("Matched count: " + bulkUpdateResult.getMatchedCount());
+        logger.info("Modified count: " + bulkUpdateResult.getModifiedCount());
 
-		MDC.remove(ProductLoggingConstants.MODIFIED_COUNT);
-	}
+        MDC.remove(ProductLoggingConstants.MODIFIED_COUNT);
+    }
 }

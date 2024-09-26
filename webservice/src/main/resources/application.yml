@@ -43,7 +43,9 @@ springdoc:
 
 ---
 spring:
-  profiles: integrationtest
+  config:
+    activate:
+      on-profile: integrationtest
   data:
     mongodb:
       collectionName: Product_Test

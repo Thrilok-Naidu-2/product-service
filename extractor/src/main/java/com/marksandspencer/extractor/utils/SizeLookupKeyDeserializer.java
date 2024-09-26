@@ -9,12 +9,12 @@ import java.io.IOException;
 
 public class SizeLookupKeyDeserializer extends KeyDeserializer {
 
-	public SizeLookupKeyDeserializer() {
-	}
+    public SizeLookupKeyDeserializer() {
+    }
 
-	@Override
-	public SizeLookupKey deserializeKey(String key, DeserializationContext ctxt) throws IOException {
-		ObjectMapper mapper = new ObjectMapper();
-		return mapper.readValue(key, SizeLookupKey.class);
-	}
+    @Override
+    public SizeLookupKey deserializeKey(String key, DeserializationContext ctxt) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        return mapper.readValue(key, SizeLookupKey.class);
+    }
 }

@@ -470,7 +470,7 @@ public class Product {
         return priceBandCategoryDesc;
     }
 
-    public void setPriceBandCategoryDesc( final String priceBandCategoryDesc) {
+    public void setPriceBandCategoryDesc(final String priceBandCategoryDesc) {
         this.priceBandCategoryDesc = priceBandCategoryDesc;
     }
 
@@ -618,12 +618,16 @@ public class Product {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        Product product = (Product) o;
+        Product product = (Product) object;
 
         return new EqualsBuilder()
                 .append(barcodeIndicator, product.barcodeIndicator)
@@ -1083,12 +1087,16 @@ public class Product {
         }
 
         @Override
-        public boolean equals(final Object o) {
-            if (this == o) return true;
+        public boolean equals(final Object object) {
+            if (this == object) {
+                return true;
+            }
 
-            if (o == null || getClass() != o.getClass()) return false;
+            if (object == null || getClass() != object.getClass()) {
+                return false;
+            }
 
-            final ProductLife that = (ProductLife) o;
+            final ProductLife that = (ProductLife) object;
 
             return new EqualsBuilder()
                     .append(periodIndicator, that.periodIndicator)
@@ -1151,12 +1159,16 @@ public class Product {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
 
-            if (o == null || getClass() != o.getClass()) return false;
+            if (object == null || getClass() != object.getClass()) {
+                return false;
+            }
 
-            ConsumerInformation that = (ConsumerInformation) o;
+            ConsumerInformation that = (ConsumerInformation) object;
 
             return new EqualsBuilder()
                     .append(alcoholPercentage, that.alcoholPercentage)
@@ -1182,11 +1194,15 @@ public class Product {
         private String packID;
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
+            if (object == null || getClass() != object.getClass()) {
+                return false;
+            }
 
-            Pack pack = (Pack) o;
+            Pack pack = (Pack) object;
 
             return packID != null ? packID.equals(pack.packID) : pack.packID == null;
         }

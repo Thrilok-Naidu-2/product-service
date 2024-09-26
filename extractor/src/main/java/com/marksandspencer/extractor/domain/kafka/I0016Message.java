@@ -220,7 +220,7 @@ public class I0016Message {
         private String baseUoM;
 
         @XStreamAlias("POUoM")
-        private String poUoM ;
+        private String poUoM;
 
         @XStreamAlias("AssortmentListType")
         private String assortmentListType;
@@ -1655,7 +1655,7 @@ public class I0016Message {
         private String bOMComponentArtNo;
 
         @XStreamAlias("BOMCompIntlArtNo")
-        private String bOMCompIntlArtNo;
+        private String bomCompIntlArtNo;
 
         @XStreamAlias("ComponentQty")
         private String componentQty;
@@ -1672,20 +1672,20 @@ public class I0016Message {
             this.componentUOM = componentUOM;
         }
 
-        public String getbOMComponentArtNo() {
+        public String getBomComponentArtNo() {
             return bOMComponentArtNo;
         }
 
-        public void setbOMComponentArtNo(final String bOMComponentArtNo) {
-            this.bOMComponentArtNo = bOMComponentArtNo;
+        public void setbOMComponentArtNo(final String bomComponentArtNo) {
+            this.bOMComponentArtNo = bomComponentArtNo;
         }
 
-        public String getBOMCompIntlArtNo() {
-            return bOMCompIntlArtNo;
+        public String getBomCompIntlArtNo() {
+            return bomCompIntlArtNo;
         }
 
-        public void setBOMCompIntlArtNo(String bOMCompIntlArtNo) {
-            this.bOMCompIntlArtNo = bOMCompIntlArtNo;
+        public void setBomCompIntlArtNo(String bomCompIntlArtNo) {
+            this.bomCompIntlArtNo = bomCompIntlArtNo;
         }
 
         public String getComponentQty() {

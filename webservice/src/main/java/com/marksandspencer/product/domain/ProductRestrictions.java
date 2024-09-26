@@ -25,12 +25,16 @@ public class ProductRestrictions {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        ProductRestrictions that = (ProductRestrictions) o;
+        ProductRestrictions that = (ProductRestrictions) object;
 
         return new EqualsBuilder()
                 .append(ageRestriction, that.ageRestriction)
@@ -79,12 +83,16 @@ public class ProductRestrictions {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
 
-            if (o == null || getClass() != o.getClass()) return false;
+            if (object == null || getClass() != object.getClass()) {
+                return false;
+            }
 
-            AgeRestriction that = (AgeRestriction) o;
+            AgeRestriction that = (AgeRestriction) object;
 
             return new EqualsBuilder()
                     .append(value, that.value)

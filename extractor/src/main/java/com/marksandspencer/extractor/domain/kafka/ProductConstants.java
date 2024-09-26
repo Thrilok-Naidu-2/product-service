@@ -6,8 +6,9 @@ import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
-import com.marksandspencer.extractor.enums.RecordTypeEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
+import com.marksandspencer.extractor.enums.RecordTypeEnum;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -262,18 +263,18 @@ public class ProductConstants {
 }
 
 /* For INFO Barcode Cats
-	Z1         GM UPCs
-	Z2         Food UPC
-	Z3         Food Short Code
-	Z4         M&S EAN 13
-	Z5         M&S EAN 13
-	Z6         Manufacturer EAN 13
-	Z7         Manufacturer EAN 13
-	Z8         Manufacturer EAN 13
-	Z9         Department UPCs
-	ZA        GM Additional UPCs
-	ZB         Manufacturer EAN 8
-	ZC        Manufacturer EAN 8
-	ZD        Manufacturer UPC- A
-	ZE         Manufacturer EAN 13
-	 */
+    Z1         GM UPCs
+    Z2         Food UPC
+    Z3         Food Short Code
+    Z4         M&S EAN 13
+    Z5         M&S EAN 13
+    Z6         Manufacturer EAN 13
+    Z7         Manufacturer EAN 13
+    Z8         Manufacturer EAN 13
+    Z9         Department UPCs
+    ZA        GM Additional UPCs
+    ZB         Manufacturer EAN 8
+    ZC        Manufacturer EAN 8
+    ZD        Manufacturer UPC- A
+    ZE         Manufacturer EAN 13
+     */

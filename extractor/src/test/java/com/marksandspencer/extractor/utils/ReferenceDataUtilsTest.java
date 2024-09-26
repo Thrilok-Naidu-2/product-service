@@ -1,12 +1,11 @@
 package com.marksandspencer.extractor.utils;
 
 
-
 import org.junit.jupiter.api.Test;
 
 import static com.marksandspencer.extractor.utils.ReferenceDataUtils.as2PaddedIntegerString;
-import static org.hamcrest.Matchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
 
 public class ReferenceDataUtilsTest {
 

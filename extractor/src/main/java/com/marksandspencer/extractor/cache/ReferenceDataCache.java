@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.cache;
 
 public interface ReferenceDataCache {
 
-	void refresh();
+    void refresh();
 
-	void clear();
+    void clear();
 }

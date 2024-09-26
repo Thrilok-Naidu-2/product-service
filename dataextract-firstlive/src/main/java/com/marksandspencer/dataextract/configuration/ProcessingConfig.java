@@ -2,10 +2,10 @@ package com.marksandspencer.dataextract.configuration;
 
 public interface ProcessingConfig {
 
-	ProcessingType getType();
+    ProcessingType getType();
 
-	int getEstimatedTimeToCreateInSec();
+    int getEstimatedTimeToCreateInSec();
 
-	int getExtractInterval();
+    int getExtractInterval();
 
 }

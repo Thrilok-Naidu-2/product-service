@@ -7,8 +7,8 @@ import java.util.List;
 public interface SupplyChainService {
 
 
-	ProductWithDeliveryData getDeliveryDataByProductId(final String productId);
+    ProductWithDeliveryData getDeliveryDataByProductId(final String productId);
 
-	List<ProductWithDeliveryData> getDeliveryDataListByProductIds(final List<String> productIds);
+    List<ProductWithDeliveryData> getDeliveryDataListByProductIds(final List<String> productIds);
 
 }

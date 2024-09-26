@@ -113,16 +113,16 @@ public class DataExtractStatus {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) {
+    public boolean equals(Object object) {
+        if (this == object) {
             return true;
         }
 
-        if (o == null || getClass() != o.getClass()) {
+        if (object == null || getClass() != object.getClass()) {
             return false;
         }
 
-        DataExtractStatus that = (DataExtractStatus) o;
+        DataExtractStatus that = (DataExtractStatus) object;
 
         return new EqualsBuilder()
                 .append(id, that.id)

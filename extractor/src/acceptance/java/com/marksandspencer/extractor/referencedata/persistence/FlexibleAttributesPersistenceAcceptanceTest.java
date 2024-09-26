@@ -1,26 +1,23 @@
 package com.marksandspencer.extractor.referencedata.persistence;
 
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.referencedata.AttributeValue;
 import com.marksandspencer.extractor.domain.persistence.referencedata.AttributeValueDescription;
 import com.marksandspencer.extractor.domain.persistence.referencedata.FlexibleAttribute;
 import com.marksandspencer.extractor.factory.ProductReferenceDataFactory;
 import com.marksandspencer.extractor.referencedata.AbstractReferenceDataAcceptanceTest;
 import com.marksandspencer.extractor.repository.referencedata.FlexibleAttributeRepository;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.Arrays;
 
-import org.junit.jupiter.api.BeforeAll;
-import org.springframework.test.context.TestPropertySource;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class FlexibleAttributesPersistenceAcceptanceTest extends AbstractReferenceDataAcceptanceTest<FlexibleAttribute> {
 
     private static final String I0022_FLEXIBLE_ATTRIBUTE_DEFAULT = "referencedata/persistence/flexibleattribute/messages/I0022-flexibleattribute-default.xml";
@@ -48,15 +45,15 @@ public class FlexibleAttributesPersistenceAcceptanceTest extends AbstractReferen
     @Autowired
     private FlexibleAttributeRepository flexibleAttributeRepository;
 
-	@Override
-	protected MongoRepository<FlexibleAttribute, String> getReferenceDataRepository() {
-		return flexibleAttributeRepository;
-	}
+    @Override
+    protected MongoRepository<FlexibleAttribute, String> getReferenceDataRepository() {
+        return flexibleAttributeRepository;
+    }
 
-	@Override
-	protected Class<FlexibleAttribute[]> getReferenceDataArrayClass() {
-		return FlexibleAttribute[].class;
-	}
+    @Override
+    protected Class<FlexibleAttribute[]> getReferenceDataArrayClass() {
+        return FlexibleAttribute[].class;
+    }
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();

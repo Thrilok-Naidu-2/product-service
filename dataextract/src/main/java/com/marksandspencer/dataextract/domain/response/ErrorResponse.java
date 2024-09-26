@@ -20,12 +20,16 @@ public class ErrorResponse implements DataExtractResponse {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) return true;
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        final ErrorResponse that = (ErrorResponse) o;
+        final ErrorResponse that = (ErrorResponse) object;
 
         return new EqualsBuilder()
                 .append(message, that.message)

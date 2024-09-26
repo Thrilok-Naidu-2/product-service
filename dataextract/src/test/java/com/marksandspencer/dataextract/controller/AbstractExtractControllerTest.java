@@ -36,97 +36,97 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ExtendWith(MockitoExtension.class)
 public abstract class AbstractExtractControllerTest {
 
-	protected static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
+    protected static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
 
-	protected static final Instant EXPECTED_AT = Instant.parse("2017-06-19T11:20:30.456Z");
+    protected static final Instant EXPECTED_AT = Instant.parse("2017-06-19T11:20:30.456Z");
 
-	protected static final String SAS_TEST_URL = "https://sastesturl";
+    protected static final String SAS_TEST_URL = "https://sastesturl";
 
-	protected static final String SAS_TEST_ZIP_URL = "https://sastestzipurl";
+    protected static final String SAS_TEST_ZIP_URL = "https://sastestzipurl";
 
-	protected static final HttpStatus ANY_STATUS_CODE = HttpStatus.ACCEPTED;
+    protected static final HttpStatus ANY_STATUS_CODE = HttpStatus.ACCEPTED;
 
-	protected static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
+    protected static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
 
-	protected static final String TEST_EXCEPTION_MESSAGE = "TestException";
+    protected static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
-	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT, null);
+    protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT, null);
 
-	protected static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
+    protected static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
 
-	protected MockMvc mockMvc;
+    protected MockMvc mockMvc;
 
-	@Mock
-	protected DataExtractService dataExtractService;
+    @Mock
+    protected DataExtractService dataExtractService;
 
-	@Mock
-	protected ResponseBuilder responseBuilder;
+    @Mock
+    protected ResponseBuilder responseBuilder;
 
-	@Mock
-	protected DataExtractStatus dataExtractStatus;
+    @Mock
+    protected DataExtractStatus dataExtractStatus;
 
-	@Mock
-	private ProductRequest productRequest;
+    @Mock
+    private ProductRequest productRequest;
 
-	@Mock
-	private ProductRequestBuilder productRequestBuilder;
+    @Mock
+    private ProductRequestBuilder productRequestBuilder;
 
-	@Mock
-	protected ProductRequestValidator productRequestValidator;
+    @Mock
+    protected ProductRequestValidator productRequestValidator;
 
-	protected abstract AbstractExtractController getController();
+    protected abstract AbstractExtractController getController();
 
-	protected abstract String getPath();
+    protected abstract String getPath();
 
-	@BeforeEach
-	public void setup() {
-		mockMvc = MockMvcBuilders.standaloneSetup(getController()).build();
+    @BeforeEach
+    public void setup() {
+        mockMvc = MockMvcBuilders.standaloneSetup(getController()).build();
 
-		dataExtractStatus = new DataExtractStatus( null , null , null , null, null, null);
-		productRequest = new ProductRequest();
-	}
+        dataExtractStatus = new DataExtractStatus(null, null, null, null, null, null);
+        productRequest = new ProductRequest();
+    }
 
-	@Test
-	public void shouldReturnResponseBasedOnStatus() throws Exception {
+    @Test
+    public void shouldReturnResponseBasedOnStatus() throws Exception {
 
-		buildProductRequest();
-		when(dataExtractService.extractData(productRequest)).thenReturn(dataExtractStatus);
-		when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
-		when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
+        buildProductRequest();
+        when(dataExtractService.extractData(productRequest)).thenReturn(dataExtractStatus);
+        when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
+        when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
-		mockMvc
-				.perform(get(getPath()))
-				.andExpect(status().is(ANY_STATUS_CODE.value()))
-				.andExpect(content().json(asJson(DUMMY_RESPONSE)));
-	}
+        mockMvc
+                .perform(get(getPath()))
+                .andExpect(status().is(ANY_STATUS_CODE.value()))
+                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
+    }
 
-	@Test
-	public void shouldReturnErrorMessageForException() throws Exception {
-		Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
-		when(dataExtractService.extractData(productRequest)).thenThrow(throwable);
-		when(responseBuilder.createErrorResponse(anyString())).thenReturn(ERROR_RESPONSE);
+    @Test
+    public void shouldReturnErrorMessageForException() throws Exception {
+        Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
+        when(dataExtractService.extractData(productRequest)).thenThrow(throwable);
+        when(responseBuilder.createErrorResponse(anyString())).thenReturn(ERROR_RESPONSE);
 
-		mockMvc
-				.perform(get(getPath()).accept(MediaType.APPLICATION_JSON))
-				.andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
-				.andExpect(content().json(asJson(ERROR_RESPONSE)));
+        mockMvc
+                .perform(get(getPath()).accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
+                .andExpect(content().json(asJson(ERROR_RESPONSE)));
 
-		ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
-		verify(responseBuilder).createErrorResponse(argument.capture());
-		String message = argument.getValue();
-		assertThat(message, startsWith(AbstractExtractController.ERROR_MESSAGE_HEAD));
-		//TODO: validate UUID
-	}
+        ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
+        verify(responseBuilder).createErrorResponse(argument.capture());
+        String message = argument.getValue();
+        assertThat(message, startsWith(AbstractExtractController.ERROR_MESSAGE_HEAD));
+        //TODO: validate UUID
+    }
 
-	protected String asJson(DataExtractResponse response) throws JsonProcessingException {
-		return new ObjectMapper().writeValueAsString(response);
-	}
+    protected String asJson(DataExtractResponse response) throws JsonProcessingException {
+        return new ObjectMapper().writeValueAsString(response);
+    }
 
-	private void buildProductRequest() {
+    private void buildProductRequest() {
 
-		when(productRequestBuilder.extractQueryName(anyString())).thenReturn(productRequestBuilder);
+        when(productRequestBuilder.extractQueryName(anyString())).thenReturn(productRequestBuilder);
 
-		when(productRequestBuilder.url(anyString())).thenReturn(productRequestBuilder);
-		when(productRequestBuilder.build()).thenReturn(productRequest);
-	}
+        when(productRequestBuilder.url(anyString())).thenReturn(productRequestBuilder);
+        when(productRequestBuilder.build()).thenReturn(productRequest);
+    }
 }

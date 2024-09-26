@@ -4,5 +4,5 @@ import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDel
 
 public interface ReferenceDataDeltaProcessor<R extends ReferenceDataDelta> {
 
-	void processDelta(final R delta);
+    void processDelta(final R delta);
 }

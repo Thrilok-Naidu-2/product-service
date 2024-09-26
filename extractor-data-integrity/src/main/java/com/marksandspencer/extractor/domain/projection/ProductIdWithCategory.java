@@ -5,12 +5,12 @@ import com.marksandspencer.extractor.domain.enums.ProductCategory;
 
 public interface ProductIdWithCategory {
 
-	String getProductId();
+    String getProductId();
 
-	ProductCategory getProductCategory();
+    ProductCategory getProductCategory();
 
-	void setProductId(String productId);
+    void setProductId(String productId);
 
-	void setProductCategory(ProductCategory category);
+    void setProductCategory(ProductCategory category);
 
 }

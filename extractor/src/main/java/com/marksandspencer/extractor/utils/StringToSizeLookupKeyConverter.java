@@ -12,13 +12,13 @@ import java.io.IOException;
 @ReadingConverter
 public class StringToSizeLookupKeyConverter implements Converter<String, SizeLookupKey> {
 
-	@Override
-	public SizeLookupKey convert(String sizeLookupKeyString) {
-		ObjectMapper mapper = new ObjectMapper();
-		try {
-			return mapper.readValue(sizeLookupKeyString, SizeLookupKey.class);
-		} catch (IOException e) {
-			return new SizeLookupKey();
-		}
-	}
+    @Override
+    public SizeLookupKey convert(String sizeLookupKeyString) {
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            return mapper.readValue(sizeLookupKeyString, SizeLookupKey.class);
+        } catch (IOException e) {
+            return new SizeLookupKey();
+        }
+    }
 }

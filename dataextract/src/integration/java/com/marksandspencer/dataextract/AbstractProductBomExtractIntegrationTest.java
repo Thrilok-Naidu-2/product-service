@@ -396,7 +396,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
     private void givenExtractExpired() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED,  getRequestPath() , null, null);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED,  getRequestPath(), null, null);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
@@ -434,7 +434,7 @@ public abstract class AbstractProductBomExtractIntegrationTest {
 
         while (expired.isAfter(getCurrentTime())) {
             try {
-                Thread.sleep( 1000);
+                Thread.sleep(1000);
             } catch (InterruptedException e) {
                 e.printStackTrace();
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");

@@ -13,20 +13,20 @@ import static java.util.Arrays.asList;
 @Component
 public class CandhExtractQueries implements DataExtractQueries<Product> {
 
-	private final ProductRepository productRepository;
+    private final ProductRepository productRepository;
 
-	@Autowired
-	public CandhExtractQueries(final ProductRepository productRepository) {
-		this.productRepository = productRepository;
-	}
+    @Autowired
+    public CandhExtractQueries(final ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
 
-	@Override
-	public long count() {
-		return productRepository.countByAssortmentListTypeIn(asList(C_AND_H, OUTLET));
-	}
+    @Override
+    public long count() {
+        return productRepository.countByAssortmentListTypeIn(asList(C_AND_H, OUTLET));
+    }
 
-	@Override
-	public Page<Product> findAll(final Pageable pageable) {
-		return productRepository.findByAssortmentListTypeIn(asList(C_AND_H, OUTLET), pageable);
-	}
+    @Override
+    public Page<Product> findAll(final Pageable pageable) {
+        return productRepository.findByAssortmentListTypeIn(asList(C_AND_H, OUTLET), pageable);
+    }
 }

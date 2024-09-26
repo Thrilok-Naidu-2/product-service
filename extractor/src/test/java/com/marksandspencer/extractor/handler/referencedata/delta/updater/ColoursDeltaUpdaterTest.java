@@ -17,36 +17,36 @@ import static org.mockito.Mockito.verify;
 @ExtendWith(MockitoExtension.class)
 public class ColoursDeltaUpdaterTest {
 
-	@Mock
-	private ProductRepository productRepository;
+    @Mock
+    private ProductRepository productRepository;
 
-	@Mock
-	private ColourCache colourCache;
+    @Mock
+    private ColourCache colourCache;
 
-	@InjectMocks
-	private ColoursDeltaUpdater coloursDeltaUpdater;
+    @InjectMocks
+    private ColoursDeltaUpdater coloursDeltaUpdater;
 
-	@Test
-	public void shouldUpdateProductColourForAddedColourDelta() {
-		ColoursDelta addedColourDelta = new ColoursDelta(getDefaultColours(), emptyMap(), emptyMap());
-		coloursDeltaUpdater.updateDelta(addedColourDelta);
-		verify(colourCache, times(1)).refresh();
-		verify(productRepository, times(1)).updateProductColours(addedColourDelta);
-	}
+    @Test
+    public void shouldUpdateProductColourForAddedColourDelta() {
+        ColoursDelta addedColourDelta = new ColoursDelta(getDefaultColours(), emptyMap(), emptyMap());
+        coloursDeltaUpdater.updateDelta(addedColourDelta);
+        verify(colourCache, times(1)).refresh();
+        verify(productRepository, times(1)).updateProductColours(addedColourDelta);
+    }
 
-	@Test
-	public void shouldUpdateProductColourForRemovedColourDelta() {
-		ColoursDelta removedColourDelta = new ColoursDelta(emptyMap(), getDefaultColours(), emptyMap());
-		coloursDeltaUpdater.updateDelta(removedColourDelta);
-		verify(colourCache, times(1)).refresh();
-		verify(productRepository, times(1)).updateProductColours(removedColourDelta);
-	}
+    @Test
+    public void shouldUpdateProductColourForRemovedColourDelta() {
+        ColoursDelta removedColourDelta = new ColoursDelta(emptyMap(), getDefaultColours(), emptyMap());
+        coloursDeltaUpdater.updateDelta(removedColourDelta);
+        verify(colourCache, times(1)).refresh();
+        verify(productRepository, times(1)).updateProductColours(removedColourDelta);
+    }
 
-	@Test
-	public void shouldUpdateProductColourForChangedColourDelta() {
-		ColoursDelta changedColourDelta = new ColoursDelta(emptyMap(), emptyMap(), getDefaultColours());
-		coloursDeltaUpdater.updateDelta(changedColourDelta);
-		verify(colourCache, times(1)).refresh();
-		verify(productRepository, times(1)).updateProductColours(changedColourDelta);
-	}
+    @Test
+    public void shouldUpdateProductColourForChangedColourDelta() {
+        ColoursDelta changedColourDelta = new ColoursDelta(emptyMap(), emptyMap(), getDefaultColours());
+        coloursDeltaUpdater.updateDelta(changedColourDelta);
+        verify(colourCache, times(1)).refresh();
+        verify(productRepository, times(1)).updateProductColours(changedColourDelta);
+    }
 }

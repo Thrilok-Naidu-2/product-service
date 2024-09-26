@@ -1,8 +1,11 @@
 
 package com.marksandspencer.extractor.configuration;
 
-import com.ibm.mq.jms.MQQueueConnectionFactory;
-import com.ibm.msg.client.wmq.WMQConstants;
+
+import com.ibm.mq.jakarta.jms.MQQueueConnectionFactory;
+import jakarta.jms.ConnectionFactory;
+import jakarta.jms.JMSException;
+import jakarta.jms.Session;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -13,11 +16,10 @@ import org.springframework.jms.config.DefaultJmsListenerContainerFactory;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-import javax.jms.ConnectionFactory;
-import javax.jms.JMSException;
-import javax.jms.Session;
-import javax.net.ssl.SSLContext;
 import java.util.function.Consumer;
+import javax.net.ssl.SSLContext;
+
+import static com.ibm.msg.client.jakarta.wmq.common.CommonConstants.WMQ_CM_CLIENT;
 
 @Configuration
 @EnableJms
@@ -37,17 +39,8 @@ public class MqSecondaryConfig {
     @Value("${mq.channel}")
     private String channel;
 
-    @Value("${mq.username}")
-    private String username;
-
-    @Value("${mq.password}")
-    private String password;
-
     @Value("${mq.queue}")
     private String queue;
-
-    @Value("${mq.receive-timeout}")
-    private long receiveTimeout;
 
     @Value("${mq.sSLCipherSuite}")
     private String sSLCipherSuite;
@@ -64,7 +57,7 @@ public class MqSecondaryConfig {
 
 
     @Bean("jmsTemplate2")
-    public JmsTemplate jmsTemplate2(SSLContext sslContext) throws Exception {
+    public JmsTemplate jmsTemplate2(SSLContext sslContext) throws JMSException {
         final JmsTemplate template = new JmsTemplate();
         template.setConnectionFactory(mqQueueConnectionFactory2(sslContext));
         return template;
@@ -74,10 +67,10 @@ public class MqSecondaryConfig {
 
 
     @Bean("ConnectionFactory2")
-    public MQQueueConnectionFactory mqQueueConnectionFactory2(SSLContext sslContext) throws JMSException {
+    public ConnectionFactory mqQueueConnectionFactory2(SSLContext sslContext) throws JMSException {
         MQQueueConnectionFactory mqQueueConnectionFactory = new MQQueueConnectionFactory();
         mqQueueConnectionFactory.setHostName(host2);
-        mqQueueConnectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+        mqQueueConnectionFactory.setTransportType(WMQ_CM_CLIENT);
         mqQueueConnectionFactory.setCCSID(1208);
         mqQueueConnectionFactory.setChannel(channel);
         mqQueueConnectionFactory.setPort(port);

@@ -32,12 +32,16 @@ public class Hierarchies {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        Hierarchies that = (Hierarchies) o;
+        Hierarchies that = (Hierarchies) object;
 
         return new EqualsBuilder()
                 .append(product, that.product)

@@ -22,8 +22,8 @@ public enum RecordTypeDescriptionEnum {
     private static final Map<String, RecordTypeDescriptionEnum> CONSTANTS = new HashMap<>();
 
     static {
-        for (RecordTypeDescriptionEnum c: values()) {
-            CONSTANTS.put(c.value, c);
+        for (RecordTypeDescriptionEnum recordTypeDescription : values()) {
+            CONSTANTS.put(recordTypeDescription.value, recordTypeDescription);
         }
     }
 

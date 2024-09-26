@@ -17,30 +17,30 @@ import static com.marksandspencer.extractor.factory.ReferenceDataDeltaFactory.ge
 
 public class ReferenceDataDeltaEventFactory {
 
-	public static ReferenceDataDeltaEvent buildPrimarySizeReferenceDataDeltaEvent() {
-		return buildReferenceDataDeltaEvent(PRODUCT_PRIMARY_SIZE_DELTA.value(), getDefaultSizeDelta());
-	}
+    public static ReferenceDataDeltaEvent buildPrimarySizeReferenceDataDeltaEvent() {
+        return buildReferenceDataDeltaEvent(PRODUCT_PRIMARY_SIZE_DELTA.value(), getDefaultSizeDelta());
+    }
 
-	public static ReferenceDataDeltaEvent buildSecondarySizeReferenceDataDeltaEvent() {
-		return buildReferenceDataDeltaEvent(PRODUCT_SECONDARY_SIZE_DELTA.value(), getDefaultSizeDelta());
-	}
+    public static ReferenceDataDeltaEvent buildSecondarySizeReferenceDataDeltaEvent() {
+        return buildReferenceDataDeltaEvent(PRODUCT_SECONDARY_SIZE_DELTA.value(), getDefaultSizeDelta());
+    }
 
-	public static ReferenceDataDeltaEvent buildColourReferenceDataDeltaEvent() {
-		return buildReferenceDataDeltaEvent(PRODUCT_COLOUR_DELTA.value(), getDefaultColourDelta());
-	}
+    public static ReferenceDataDeltaEvent buildColourReferenceDataDeltaEvent() {
+        return buildReferenceDataDeltaEvent(PRODUCT_COLOUR_DELTA.value(), getDefaultColourDelta());
+    }
 
-	public static ReferenceDataDeltaEvent buildReferenceDataDeltaEvent(String eventName, ReferenceDataDelta referenceDataDelta) {
-		ReferenceDataDeltaEvent referenceDataDeltaEvent = new ReferenceDataDeltaEvent();
-		referenceDataDeltaEvent.setEventId(UUID.randomUUID().toString());
-		referenceDataDeltaEvent.setEventName(eventName);
-		referenceDataDeltaEvent.setEventType(UPDATE.value());
-		referenceDataDeltaEvent.setEventTime(Instant.now());
-		List<ReferenceDataDeltaEvent.EventMessage> eventMessages = new ArrayList<>();
-		ReferenceDataDeltaEvent.EventMessage eventMessage = new ReferenceDataDeltaEvent.EventMessage();
-		eventMessage.setReferenceDataDelta(referenceDataDelta);
-		eventMessages.add(eventMessage);
-		referenceDataDeltaEvent.setEventMessages(eventMessages);
+    public static ReferenceDataDeltaEvent buildReferenceDataDeltaEvent(String eventName, ReferenceDataDelta referenceDataDelta) {
+        ReferenceDataDeltaEvent referenceDataDeltaEvent = new ReferenceDataDeltaEvent();
+        referenceDataDeltaEvent.setEventId(UUID.randomUUID().toString());
+        referenceDataDeltaEvent.setEventName(eventName);
+        referenceDataDeltaEvent.setEventType(UPDATE.value());
+        referenceDataDeltaEvent.setEventTime(Instant.now());
+        List<ReferenceDataDeltaEvent.EventMessage> eventMessages = new ArrayList<>();
+        ReferenceDataDeltaEvent.EventMessage eventMessage = new ReferenceDataDeltaEvent.EventMessage();
+        eventMessage.setReferenceDataDelta(referenceDataDelta);
+        eventMessages.add(eventMessage);
+        referenceDataDeltaEvent.setEventMessages(eventMessages);
 
-		return referenceDataDeltaEvent;
-	}
+        return referenceDataDeltaEvent;
+    }
 }

@@ -4,7 +4,6 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.helper.FailSafeTask;
 import com.marksandspencer.dataextract.testutils.TestConstant;
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -15,7 +14,6 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
-
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -24,45 +22,45 @@ import static org.mockito.Mockito.when;
 @MockitoSettings(strictness = Strictness.WARN)
 public class FailSafeDataExtractStatusHelperTest {
 
-	@Mock
-	private DataExtractStatusHelper statusHelper;
+    @Mock
+    private DataExtractStatusHelper statusHelper;
 
-	@Mock
-	private FailSafeProcessor failSafeProcessor;
+    @Mock
+    private FailSafeProcessor failSafeProcessor;
 
-	@InjectMocks
-	private FailSafeDataExtractStatusHelper failSafeDataExtractStatusHelper;
+    @InjectMocks
+    private FailSafeDataExtractStatusHelper failSafeDataExtractStatusHelper;
 
-	private ExtractStatus status = ExtractStatus.STARTED;
+    private ExtractStatus status = ExtractStatus.STARTED;
 
-	@Test
-	public void setExtractionStatusIgnoreError() {
+    @Test
+    public void setExtractionStatusIgnoreError() {
 
-		when(statusHelper.setExtractionStatus(status)).thenThrow(new IllegalArgumentException("Test"));
+        when(statusHelper.setExtractionStatus(status)).thenThrow(new IllegalArgumentException("Test"));
 
-		failSafeDataExtractStatusHelper.setExtractionStatusIgnoreError(status, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
+        failSafeDataExtractStatusHelper.setExtractionStatusIgnoreError(status, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
 
-		//Verify that the the exception is not propagated so the test does not fail withe exception
-	}
+        //Verify that the the exception is not propagated so the test does not fail withe exception
+    }
 
-	@Test
-	public void setExtractStatusRetryIfFails() {
+    @Test
+    public void setExtractStatusRetryIfFails() {
 
-		failSafeDataExtractStatusHelper.setExtractStatusRetryIfFails(status, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
+        failSafeDataExtractStatusHelper.setExtractStatusRetryIfFails(status, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
 
-		ArgumentCaptor<FailSafeTask> argumentCaptor = ArgumentCaptor.forClass(FailSafeTask.class);
-		verify(failSafeProcessor).execTaskRetryIfFails(argumentCaptor.capture());
-		FailSafeTask failSafeTask = argumentCaptor.getValue();
+        ArgumentCaptor<FailSafeTask> argumentCaptor = ArgumentCaptor.forClass(FailSafeTask.class);
+        verify(failSafeProcessor).execTaskRetryIfFails(argumentCaptor.capture());
+        FailSafeTask failSafeTask = argumentCaptor.getValue();
 
-		failSafeTask.execute();
-		verify(statusHelper).setExtractionStatusByUrl(status, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
+        failSafeTask.execute();
+        verify(statusHelper).setExtractionStatusByUrl(status, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
 
-		String warnMessage = failSafeTask.getWarnMessage();
-		assertTrue(isNotBlank(warnMessage));
+        String warnMessage = failSafeTask.getWarnMessage();
+        assertTrue(isNotBlank(warnMessage));
 
-		String errMessage = failSafeTask.getErrMessage();
-		assertTrue(isNotBlank(errMessage));
-	}
+        String errMessage = failSafeTask.getErrMessage();
+        assertTrue(isNotBlank(errMessage));
+    }
 
 
 

@@ -21,76 +21,76 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 
 public class ColoursDataProcessorTest extends AbstractReferenceDataProcessorTest<ColoursDelta, ColourGroup> {
 
-	@Mock
-	private ColoursDelta delta;
+    @Mock
+    private ColoursDelta delta;
 
-	@Mock
-	private ColourRepository repository;
+    @Mock
+    private ColourRepository repository;
 
-	@Mock
-	private ColourParser parser;
+    @Mock
+    private ColourParser parser;
 
-	@Mock
-	private ColoursUpdater updater;
+    @Mock
+    private ColoursUpdater updater;
 
-	@Mock
-	private ColourCache cache;
+    @Mock
+    private ColourCache cache;
 
-	@Mock
-	private ColoursDeltaProcessor deltaProcessor;
+    @Mock
+    private ColoursDeltaProcessor deltaProcessor;
 
-	@Mock
-	private ColoursDeltaExtractor deltaExtractor;
+    @Mock
+    private ColoursDeltaExtractor deltaExtractor;
 
-	@Mock
-	private ColoursChangeValidator changeValidator;
+    @Mock
+    private ColoursChangeValidator changeValidator;
 
-	@InjectMocks
-	private ColoursDataProcessor processor;
+    @InjectMocks
+    private ColoursDataProcessor processor;
 
 
-	@Override
-	protected MongoRepository<ColourGroup, String> repository() {
-		return repository;
-	}
+    @Override
+    protected MongoRepository<ColourGroup, String> repository() {
+        return repository;
+    }
 
-	@Override
-	protected ReferenceDataParser<ColourGroup> parser() {
-		return parser;
-	}
+    @Override
+    protected ReferenceDataParser<ColourGroup> parser() {
+        return parser;
+    }
 
-	@Override
-	protected ReferenceDataUpdater<ColourGroup> updater() {
-		return updater;
-	}
+    @Override
+    protected ReferenceDataUpdater<ColourGroup> updater() {
+        return updater;
+    }
 
-	@Override
-	protected ReferenceDataCache cache() {
-		return cache;
-	}
+    @Override
+    protected ReferenceDataCache cache() {
+        return cache;
+    }
 
-	@Override
-	protected ReferenceDataProcessor processor() {
-		return processor;
-	}
+    @Override
+    protected ReferenceDataProcessor processor() {
+        return processor;
+    }
 
-	@Override
-	protected ReferenceDataDeltaProcessor<ColoursDelta> deltaProcessor() {
-		return deltaProcessor;
-	}
+    @Override
+    protected ReferenceDataDeltaProcessor<ColoursDelta> deltaProcessor() {
+        return deltaProcessor;
+    }
 
-	@Override
-	protected DeltaExtractor<ColoursDelta, ColourGroup> deltaExtractor() {
-		return deltaExtractor;
-	}
+    @Override
+    protected DeltaExtractor<ColoursDelta, ColourGroup> deltaExtractor() {
+        return deltaExtractor;
+    }
 
-	@Override
-	protected ReferenceDataChangeValidator<ColoursDelta> changeValidator() {
-		return changeValidator;
-	}
+    @Override
+    protected ReferenceDataChangeValidator<ColoursDelta> changeValidator() {
+        return changeValidator;
+    }
 
-	@Override
-	protected ColoursDelta getDelta() {
-		return delta;
-	}
+    @Override
+    protected ColoursDelta getDelta() {
+        return delta;
+    }
 }

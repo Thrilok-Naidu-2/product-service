@@ -11,10 +11,14 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
 
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 
 @Component
 public class KafkaMessageSender {
+
+    private static final String KAFKA_PUBLISH_EXCEPTION_MESSAGE = "Kafka publishing failed";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -28,19 +32,23 @@ public class KafkaMessageSender {
         this.kafkaTemplate = kafkaTemplate;
     }
 
-    public FirstliveEvent sendMessage(final FirstliveEvent firstliveEvent) throws Exception {
+    public void sendMessage(final FirstliveEvent firstliveEvent) throws InterruptedException {
         try {
-            logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", firstliveEvent.getId() , topic);
-            ProducerRecord<String, FirstliveEvent> producerRecord = new ProducerRecord<>(topic, firstliveEvent);
-            Future<SendResult<String, FirstliveEvent>> record = kafkaTemplate.send(producerRecord);
-            RecordMetadata metadata = record.get().getRecordMetadata();
-            logger.info("Recording partition: {}, offset: {} , topic: {}",  metadata.partition(), metadata.offset() , metadata.topic());
+            logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", firstliveEvent.getId(), this.topic);
+            ProducerRecord<String, FirstliveEvent> producerRecord = new ProducerRecord<>(this.topic, firstliveEvent);
+            Future<SendResult<String, FirstliveEvent>> kafkaRecord = kafkaTemplate.send(producerRecord);
+            RecordMetadata metadata = kafkaRecord.get().getRecordMetadata();
+            logger.info("Recording partition: {}, offset: {} , topic: {}",  metadata.partition(), metadata.offset(), this.topic);
             kafkaTemplate.flush();
-        } catch (Exception exception) {
-            logger.error("Kafka processing failed: " + exception.getMessage());
-            throw exception;
+        } catch (InterruptedException ie) {
+            logger.error(KAFKA_PUBLISH_EXCEPTION_MESSAGE, ie);
+            throw new InterruptedException(KAFKA_PUBLISH_EXCEPTION_MESSAGE);
+        } catch (CancellationException ce) {
+            logger.error(KAFKA_PUBLISH_EXCEPTION_MESSAGE, ce);
+            throw new CancellationException(KAFKA_PUBLISH_EXCEPTION_MESSAGE);
+        } catch (ExecutionException ee) {
+            logger.error(KAFKA_PUBLISH_EXCEPTION_MESSAGE, ee);
         }
-        return firstliveEvent;
     }
 
 

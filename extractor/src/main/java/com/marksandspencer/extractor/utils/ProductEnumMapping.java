@@ -18,54 +18,54 @@ import static com.marksandspencer.utils.enumconverters.EnumMapping.putEnumValues
 public class ProductEnumMapping implements EnumMapping, InitializingBean {
 
 
-	public void initializeEnumValues() {
+    public void initializeEnumValues() {
 
-		putEnumValues(ProductEnums.TextDescType.values());
+        putEnumValues(ProductEnums.TextDescType.values());
 
-		putEnumValues(ProductEnums.BaseTradeItemFormat.values());
+        putEnumValues(ProductEnums.BaseTradeItemFormat.values());
 
-		putEnumValues(ProductEnums.ProductCategory.values());
+        putEnumValues(ProductEnums.ProductCategory.values());
 
-		putEnumValues(ProductEnums.PeriodIndicatorEnum.values());
+        putEnumValues(ProductEnums.PeriodIndicatorEnum.values());
 
-		putEnumValues(ProductEnums.BarcodeType.values());
+        putEnumValues(ProductEnums.BarcodeType.values());
 
-		putEnumValues(ProductEnums.SeasonCode.values());
+        putEnumValues(ProductEnums.SeasonCode.values());
 
-		putEnumValues(ProductEnums.ProductType.values());
+        putEnumValues(ProductEnums.ProductType.values());
 
-		putEnumValues(ProductEnums.AssortmentListType.values());
+        putEnumValues(ProductEnums.AssortmentListType.values());
 
-		putEnumValues(ProductEnums.DemandPlanningStatus.values());
+        putEnumValues(ProductEnums.DemandPlanningStatus.values());
 
-		putEnumValues(ProductEnums.CatchweightType.values());
+        putEnumValues(ProductEnums.CatchweightType.values());
 
-		putEnumValues(ProductEnums.ColourChart.values());
+        putEnumValues(ProductEnums.ColourChart.values());
 
-		putEnumValues(ProductEnums.BoxedHanging.values());
+        putEnumValues(ProductEnums.BoxedHanging.values());
 
-		putEnumValues(StoreDisplaySales.DisplayMethod.values());
+        putEnumValues(StoreDisplaySales.DisplayMethod.values());
 
-		putEnumValues(StoreDisplaySales.HospStkMoveType.values());
+        putEnumValues(StoreDisplaySales.HospStkMoveType.values());
 
-		putEnumValues(DeliveryMethodEnums.DeliveryType.values());
+        putEnumValues(DeliveryMethodEnums.DeliveryType.values());
 
-		putEnumValues(DeliveryMethodEnums.FutureDeliveryType.values());
+        putEnumValues(DeliveryMethodEnums.FutureDeliveryType.values());
 
-		putEnumValues(BomUnitQuantityEnum.values());
+        putEnumValues(BomUnitQuantityEnum.values());
 
-		putEnumValues(ProductGroups.OrderType.values());
+        putEnumValues(ProductGroups.OrderType.values());
 
-		putEnumValues(HazardousMaterialDescriptionEnum.values());
+        putEnumValues(HazardousMaterialDescriptionEnum.values());
 
-		putEnumValues(RecordTypeEnum.values());
+        putEnumValues(RecordTypeEnum.values());
 
-		putEnumValues(RecordTypeDescriptionEnum.values());
+        putEnumValues(RecordTypeDescriptionEnum.values());
 
-	}
+    }
 
-	@Override
-	public void afterPropertiesSet() throws Exception {
-		initializeEnumValues();
-	}
+    @Override
+    public void afterPropertiesSet() throws Exception {
+        initializeEnumValues();
+    }
 }

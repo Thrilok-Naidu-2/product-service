@@ -4,11 +4,11 @@ import com.marksandspencer.blob.model.BlobContext;
 
 public class DataExtractBlobContext extends BlobContext {
 
-	public DataExtractBlobContext(String blobName, String storageAccessPolicyName, String containerName, int extractInterval) {
-		super(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
-	}
+    public DataExtractBlobContext(String blobName, String storageAccessPolicyName, String containerName, int extractInterval) {
+        super(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
+    }
 
-	private static int getAccessPolicyDuration(int extractInterval) {
-		return extractInterval + 1;
-	}
+    private static int getAccessPolicyDuration(int extractInterval) {
+        return extractInterval + 1;
+    }
 }

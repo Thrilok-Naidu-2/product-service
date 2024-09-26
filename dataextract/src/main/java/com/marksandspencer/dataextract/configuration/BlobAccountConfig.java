@@ -60,7 +60,7 @@ public class BlobAccountConfig {
         return blobAccountConfigMap;
     }
 
-    public BlobConfig getBlobConfig( String extractName ) {
+    public BlobConfig getBlobConfig(String extractName) {
         return blobAccountConfigMap.get(extractName);
     }
 

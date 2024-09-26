@@ -9,8 +9,8 @@ import static com.marksandspencer.utils.enumconverters.EnumMapping.putEnumValues
 @Component
 public class ProductEnumMapping implements EnumMapping {
 
-	public void initializeEnumValues() {
+    public void initializeEnumValues() {
 
-		putEnumValues(ProductCategory.values());
-	}
+        putEnumValues(ProductCategory.values());
+    }
 }

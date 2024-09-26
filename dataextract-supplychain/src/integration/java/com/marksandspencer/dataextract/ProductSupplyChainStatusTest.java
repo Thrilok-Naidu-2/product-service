@@ -38,95 +38,95 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class ProductSupplyChainStatusTest {
 
-	private String baseUrl = "http://localhost:";
+    private String baseUrl = "http://localhost:";
 
-	private static final int HTTP_CODE_ACCEPTED = 202;
+    private static final int HTTP_CODE_ACCEPTED = 202;
 
-	private static final  String EXTRACT_NAME = "parallelProductSupplyChainList";
+    private static final  String EXTRACT_NAME = "parallelProductSupplyChainList";
 
-	private static final String DATA_EXTRACT_PATH = "/api/products/v1/context/dataextract/supplyChainMethod";
+    private static final String DATA_EXTRACT_PATH = "/api/products/v1/context/dataextract/supplyChainMethod";
 
-	@Mock
-	Appender<ILoggingEvent> appender;
+    @Mock
+    Appender<ILoggingEvent> appender;
 
-	@Captor
-	ArgumentCaptor<ILoggingEvent> captor;
+    @Captor
+    ArgumentCaptor<ILoggingEvent> captor;
 
-	@LocalServerPort
-	private int port;
+    @LocalServerPort
+    private int port;
 
-	@Autowired
-	private ProductSupplyChainRepository supplyChainRepository;
+    @Autowired
+    private ProductSupplyChainRepository supplyChainRepository;
 
-	@Autowired
-	private DataExtractStatusRepository dataExtractStatusRepository;
+    @Autowired
+    private DataExtractStatusRepository dataExtractStatusRepository;
 
-	private Product testProduct;
+    private Product testProduct;
 
-	private String retailRequestUrl;
+    private String retailRequestUrl;
 
-	protected String getPath() {
-		return baseUrl + port + DATA_EXTRACT_PATH;
-	}
+    protected String getPath() {
+        return baseUrl + port + DATA_EXTRACT_PATH;
+    }
 
-	@BeforeEach
-	public void setup() {
-		buildTestFixture();
-		retailRequestUrl = getPath();
-		ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
-		logger.addAppender(appender);
-	}
+    @BeforeEach
+    public void setup() {
+        buildTestFixture();
+        retailRequestUrl = getPath();
+        ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
+        logger.addAppender(appender);
+    }
 
-	public void teardown() {
-		clearUpTestFixture();
-	}
+    public void teardown() {
+        clearUpTestFixture();
+    }
 
-	@Test
-	public void shouldAlertWhenPodFails() {
+    @Test
+    public void shouldAlertWhenPodFails() {
 
-		final ValidatableResponse body =
-				when()
-						.get(retailRequestUrl)
-						.then()
-						.statusCode(HTTP_CODE_ACCEPTED);
+        final ValidatableResponse body =
+                when()
+                        .get(retailRequestUrl)
+                        .then()
+                        .statusCode(HTTP_CODE_ACCEPTED);
 
-		try {
-			TimeUnit.SECONDS.sleep(185);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
+        try {
+            TimeUnit.SECONDS.sleep(185);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
 
-		verify(appender, atLeastOnce()).doAppend(captor.capture());
-		final String expectedWarning = SupplyChainConstants.DATAEXTRACT_NOT_RESPONDING + DATA_EXTRACT_PATH;
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        final String expectedWarning = SupplyChainConstants.DATAEXTRACT_NOT_RESPONDING + DATA_EXTRACT_PATH;
 
-		boolean b = false;
-		for (ILoggingEvent event : captor.getAllValues()) {
-			if (Level.ERROR.equals(event.getLevel())) {
-				String formattedMessage = event.getFormattedMessage();
-				if (expectedWarning.equals(formattedMessage)) {
-					b = true;
-					break;
-				}
-			}
-		}
-		Assertions.assertTrue(
-				b
-		);
+        boolean isExpectedWarningFound = false;
+        for (ILoggingEvent event : captor.getAllValues()) {
+            if (Level.ERROR.equals(event.getLevel())) {
+                String formattedMessage = event.getFormattedMessage();
+                if (expectedWarning.equals(formattedMessage)) {
+                    isExpectedWarningFound = true;
+                    break;
+                }
+            }
+        }
+        Assertions.assertTrue(
+                isExpectedWarningFound
+        );
 
-	}
+    }
 
-	public void buildTestFixture() {
-		ensureStatusEmpty();
-	}
+    public void buildTestFixture() {
+        ensureStatusEmpty();
+    }
 
-	protected void clearUpTestFixture() {
-		ensureStatusEmpty();
-	}
+    protected void clearUpTestFixture() {
+        ensureStatusEmpty();
+    }
 
-	protected void ensureStatusEmpty() {
-		final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
-		if (dataExtractStatus != null) {
-			dataExtractStatusRepository.deleteById(dataExtractStatus.getId());
-		}
-	}
+    protected void ensureStatusEmpty() {
+        final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(EXTRACT_NAME);
+        if (dataExtractStatus != null) {
+            dataExtractStatusRepository.deleteById(dataExtractStatus.getId());
+        }
+    }
 }

@@ -10,9 +10,9 @@ import java.util.List;
 @Component
 public class FlexibleAttributesDeltaExtractor implements DeltaExtractor<FlexibleAttributesDelta, FlexibleAttribute> {
 
-	@Override
-	public DeltaWithStats<FlexibleAttributesDelta> getDeltaWithStats(final List<? extends FlexibleAttribute> currentReferenceData, final List<? extends FlexibleAttribute> newReferenceData) {
-		return new DeltaWithStats<>(currentReferenceData.size(), newReferenceData.size(), null);
-	}
+    @Override
+    public DeltaWithStats<FlexibleAttributesDelta> getDeltaWithStats(final List<? extends FlexibleAttribute> currentReferenceData, final List<? extends FlexibleAttribute> newReferenceData) {
+        return new DeltaWithStats<>(currentReferenceData.size(), newReferenceData.size(), null);
+    }
 
 }

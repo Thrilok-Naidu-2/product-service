@@ -4,7 +4,6 @@ package com.marksandspencer.dataextract;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.dataextract.domain.Product;
 
-
 import java.util.Collection;
 
 import static com.marksandspencer.utils.files.FileUtils.getJsonFromFile;

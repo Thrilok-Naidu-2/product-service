@@ -16,7 +16,6 @@ import org.springframework.beans.factory.annotation.Value;
 
 import java.time.Instant;
 import java.util.Arrays;
-
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
@@ -106,8 +105,8 @@ public class ParallelDataExtractServiceImpl implements ParallelDataExtractServic
             }
             DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(dataExtractStatus.getExtractUrl());
             if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus, productRequest.getExtractType())) {
-				logger.error(SupplyChainConstants.DATAEXTRACT_NOT_RESPONDING + dataExtractStatus.getExtractUrl());
-			} else {
+                logger.error(SupplyChainConstants.DATAEXTRACT_NOT_RESPONDING + dataExtractStatus.getExtractUrl());
+            } else {
                 logger.info("DataExtract pods is Running");
             }
         });

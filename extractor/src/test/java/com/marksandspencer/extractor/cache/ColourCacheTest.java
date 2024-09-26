@@ -29,7 +29,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-public class ColourCacheTest {
+class ColourCacheTest {
 
     private static final String COLOUR_CODE_NO_MATCH = "XX";
 

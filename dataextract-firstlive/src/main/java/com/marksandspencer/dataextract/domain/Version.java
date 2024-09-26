@@ -31,12 +31,16 @@ public class Version {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        Version version1 = (Version) o;
+        Version version1 = (Version) object;
 
         return new EqualsBuilder()
                 .append(version, version1.version)
@@ -104,12 +108,16 @@ public class Version {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
 
-            if (o == null || getClass() != o.getClass()) return false;
+            if (object == null || getClass() != object.getClass()) {
+                return false;
+            }
 
-            Barcodes barcodes = (Barcodes) o;
+            Barcodes barcodes = (Barcodes) object;
 
             return new EqualsBuilder()
                     .append(shortCode, barcodes.shortCode)

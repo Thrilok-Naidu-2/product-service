@@ -6,65 +6,65 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 public class SizeCategoryDescription {
 
-	private String language;
+    private String language;
 
-	private String description;
+    private String description;
 
-	public SizeCategoryDescription() {
-	}
+    public SizeCategoryDescription() {
+    }
 
-	public SizeCategoryDescription(final String language, final String description) {
-		this.language = language;
-		this.description = description;
-	}
+    public SizeCategoryDescription(final String language, final String description) {
+        this.language = language;
+        this.description = description;
+    }
 
-	public String getLanguage() {
-		return language;
-	}
+    public String getLanguage() {
+        return language;
+    }
 
-	public void setLanguage(final String language) {
-		this.language = language;
-	}
+    public void setLanguage(final String language) {
+        this.language = language;
+    }
 
-	public String getDescription() {
-		return description;
-	}
+    public String getDescription() {
+        return description;
+    }
 
-	public void setDescription(final String description) {
-		this.description = description;
-	}
+    public void setDescription(final String description) {
+        this.description = description;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    @Override
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-		final SizeCategoryDescription that = (SizeCategoryDescription) o;
+        final SizeCategoryDescription that = (SizeCategoryDescription) object;
 
-		return new EqualsBuilder()
-				.append(language, that.language)
-				.append(description, that.description)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(language, that.language)
+                .append(description, that.description)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(language)
-				.append(description)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(language)
+                .append(description)
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("language", language)
-				.append("description", description)
-				.toString();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("language", language)
+                .append("description", description)
+                .toString();
+    }
 }

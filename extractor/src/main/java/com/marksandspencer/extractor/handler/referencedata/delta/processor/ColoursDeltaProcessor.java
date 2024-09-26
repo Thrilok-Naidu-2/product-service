@@ -12,37 +12,37 @@ import org.springframework.stereotype.Component;
 @Component
 public class ColoursDeltaProcessor implements ReferenceDataDeltaProcessor<ColoursDelta> {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private final Tracer tracer = new Tracer(logger);
+    private final Tracer tracer = new Tracer(logger);
 
-	private ColourDeltasEventHandler colourDeltasEventHandler;
+    private ColourDeltasEventHandler colourDeltasEventHandler;
 
-	@Autowired
-	public ColoursDeltaProcessor(final ColourDeltasEventHandler colourDeltasEventHandler) {
-		this.colourDeltasEventHandler = colourDeltasEventHandler;
-	}
+    @Autowired
+    public ColoursDeltaProcessor(final ColourDeltasEventHandler colourDeltasEventHandler) {
+        this.colourDeltasEventHandler = colourDeltasEventHandler;
+    }
 
-	@Override
-	public void processDelta(final ColoursDelta delta) {
-		String traceMessage = "Processing colours delta.";
+    @Override
+    public void processDelta(final ColoursDelta delta) {
+        String traceMessage = "Processing colours delta.";
 
-		try {
-			tracer.start(traceMessage);
+        try {
+            tracer.start(traceMessage);
 
-			if (shouldSendDeltaEvents(delta)) {
-				colourDeltasEventHandler.process(delta);
-			}
+            if (shouldSendDeltaEvents(delta)) {
+                colourDeltasEventHandler.process(delta);
+            }
 
-			tracer.end(traceMessage);
+            tracer.end(traceMessage);
 
-		} catch (Exception exception) {
-			tracer.failed(traceMessage, exception);
-			throw exception;
-		}
-	}
+        } catch (Exception exception) {
+            tracer.failed(traceMessage, exception);
+            throw exception;
+        }
+    }
 
-	private boolean shouldSendDeltaEvents(ColoursDelta delta) {
-		return MapUtils.isNotEmpty(delta.getColoursAdded()) || MapUtils.isNotEmpty(delta.getColoursRemoved()) || MapUtils.isNotEmpty(delta.getColoursChanged());
-	}
+    private boolean shouldSendDeltaEvents(ColoursDelta delta) {
+        return MapUtils.isNotEmpty(delta.getColoursAdded()) || MapUtils.isNotEmpty(delta.getColoursRemoved()) || MapUtils.isNotEmpty(delta.getColoursChanged());
+    }
 }

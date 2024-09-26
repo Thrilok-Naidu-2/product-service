@@ -3,7 +3,6 @@ package com.marksandspencer.stack.helper;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
-import org.apache.http.auth.UsernamePasswordCredentials;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpUriRequest;
 import org.apache.http.conn.ssl.NoopHostnameVerifier;
@@ -13,8 +12,8 @@ import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.impl.client.HttpClients;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import javax.net.ssl.SSLContext;
 import java.io.IOException;
+import javax.net.ssl.SSLContext;
 
 public class HttpUtils {
 

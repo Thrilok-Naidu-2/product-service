@@ -9,7 +9,7 @@ import java.util.List;
 @Repository
 public interface ProductSupplyChainRepository extends MongoRepository<Product, String> {
 
-	List<Product> findBySupplyChainmethod(final String method);
+    List<Product> findBySupplyChainmethod(final String method);
 
 
 }

@@ -9,28 +9,28 @@ import java.util.List;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder({
-		"productId",
-		"boms"
-		})
+        "productId",
+        "boms"
+        })
 public class ProductWithBom {
 
-	@JsonProperty
-	private String productId;
+    @JsonProperty
+    private String productId;
 
-	@JsonProperty
-	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-	private List<BillOfMaterial> boms;
+    @JsonProperty
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private List<BillOfMaterial> boms;
 
-	public String getProductId() {
-		return productId;
-	}
+    public String getProductId() {
+        return productId;
+    }
 
-	public List<BillOfMaterial> getBoms() {
-		return boms;
-	}
+    public List<BillOfMaterial> getBoms() {
+        return boms;
+    }
 
-	public ProductWithBom(final String productId, final List<BillOfMaterial> boms) {
-		this.productId = productId;
-		this.boms = boms;
-	}
+    public ProductWithBom(final String productId, final List<BillOfMaterial> boms) {
+        this.productId = productId;
+        this.boms = boms;
+    }
 }

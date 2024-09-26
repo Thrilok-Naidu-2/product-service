@@ -15,27 +15,27 @@ import java.util.UUID;
 @Component
 public class KafkaMessageParser {
 
-	ObjectMapper objectMapper;
+    ObjectMapper objectMapper;
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Autowired
-	public KafkaMessageParser(final ObjectMapper objectMapper) {
-		this.objectMapper = objectMapper;
-	}
+    @Autowired
+    public KafkaMessageParser(final ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
 
-	public RawEvent unmarshalMessage(ConsumerRecord<?, ?> record) {
-		RawEvent rawEvent = null;
-		try {
-			MDC.put("transactionId", UUID.randomUUID().toString());
-			MDC.put("offset", Objects.toString(record.offset()));
-			logger.debug("Reading message from Kafka");
-			rawEvent = objectMapper.readValue(record.value().toString(), RawEvent.class);
+    public RawEvent unmarshalMessage(ConsumerRecord<?, ?> record) {
+        RawEvent rawEvent = null;
+        try {
+            MDC.put("transactionId", UUID.randomUUID().toString());
+            MDC.put("offset", Objects.toString(record.offset()));
+            logger.debug("Reading message from Kafka");
+            rawEvent = objectMapper.readValue(record.value().toString(), RawEvent.class);
 
-			logger.debug("Message successfully read from Kafka");
-		} catch (Exception e) {
-			logger.error("Message unsuccessfully read from Kafka due to invalid json..", e);
-		}
-		return rawEvent;
-	}
+            logger.debug("Message successfully read from Kafka");
+        } catch (Exception e) {
+            logger.error("Message unsuccessfully read from Kafka due to invalid json..", e);
+        }
+        return rawEvent;
+    }
 }

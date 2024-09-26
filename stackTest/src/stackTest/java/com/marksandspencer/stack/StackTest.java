@@ -1,7 +1,6 @@
 package com.marksandspencer.stack;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.ibm.mq.jms.MQQueueConnectionFactory;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
 import com.marksandspencer.stack.configuration.MqPrimaryConfig;
 import com.marksandspencer.stack.domain.ProductPlaceholder;
@@ -19,7 +18,8 @@ import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -31,21 +31,21 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
-import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.transform.TransformerException;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Collections;
 import java.util.Optional;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.TransformerException;
 
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static com.marksandspencer.utils.files.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.utils.files.FileUtils.getJsonFromFile;
 import static com.marksandspencer.utils.files.FileUtils.serialize;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.hamcrest.MatcherAssert.assertThat;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 @ExtendWith(SpringExtension.class)
@@ -53,6 +53,8 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 @SpringBootTest(classes = {ApplicationConfig.class, MqPrimaryConfig.class})
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class StackTest {
+
+    private final Logger log = LoggerFactory.getLogger(StackTest.class);
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
@@ -101,26 +103,19 @@ public class StackTest {
     @Value("${wait.time}")
     private int waitTime;
 
-    @Autowired
-    private ApplicationConfig applicationConfig;
+    private final ApplicationConfig applicationConfig;
 
-    @Autowired
-    private JmsTemplate jmsTemplate1;
+    private final ProductRepository productRepository;
 
-    @Autowired
-    private JmsTemplate jmsTemplate2;
+    private final HttpUtils httpUtils;
 
-    @Autowired
-    private JmsTemplate jmsTemplateI022;
+    private final JmsTemplate jmsTemplate1;
 
-    @Autowired
-    private ProductRepository productRepository;
+    private final JmsTemplate jmsTemplate2;
 
-    @Autowired
-    private HttpUtils httpUtils;
+    private final JmsTemplate jmsTemplateI022;
 
-    @Autowired
-    private MQQueueConnectionFactory mqQueueConnectionFactory;
+    private final MongoTemplate mongoTemplate;
 
     private String baseApiPath;
 
@@ -131,9 +126,6 @@ public class StackTest {
     private Document document;
 
     private HttpResponse response;
-
-    @Autowired
-    private MongoTemplate mongoTemplate;
 
     private static final String SCHEMA_ERROR = "Response Schema mismatch";
 
@@ -152,8 +144,19 @@ public class StackTest {
         productRepository.deleteById(expectedId);
     }
 
+    public StackTest(ApplicationConfig applicationConfig, ProductRepository productRepository, HttpUtils httpUtils, MongoTemplate mongoTemplate,
+                     JmsTemplate jmsTemplate1, JmsTemplate jmsTemplate2, JmsTemplate jmsTemplateI022) {
+        this.applicationConfig = applicationConfig;
+        this.productRepository = productRepository;
+        this.httpUtils = httpUtils;
+        this.mongoTemplate = mongoTemplate;
+        this.jmsTemplate1 = jmsTemplate1;
+        this.jmsTemplate2 = jmsTemplate2;
+        this.jmsTemplateI022 = jmsTemplateI022;
+    }
+
     @Test
-    public void shouldGetProductWhenMessageIsPushedToMQ1() throws Exception {
+    public void shouldGetProductWhenMessageIsPushedToMQ1() throws TransformerException, AuthenticationException, IOException, InterruptedException, ParserConfigurationException, SAXException {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
 
@@ -166,7 +169,7 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetProductWhenMessageIsPushedToMQ2() throws Exception {
+    public void shouldGetProductWhenMessageIsPushedToMQ2() throws ParserConfigurationException, IOException, SAXException, TransformerException, AuthenticationException, InterruptedException {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
 
@@ -179,7 +182,7 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetProductWhenMinimalMessageIsPushed() throws Exception {
+    public void shouldGetProductWhenMinimalMessageIsPushed() throws ParserConfigurationException, IOException, SAXException, TransformerException, AuthenticationException, InterruptedException {
         useXmlFromFile(MESSAGE_XML_MINIMAL_FILENAME);
         expectFromFile(EXPECTED_RESULT_MINIMAL_JSON_FILENAME);
 
@@ -192,7 +195,8 @@ public class StackTest {
     }
 
     @Test
-    public void shouldUpdateProductColorWhenReferenceDataModified() throws Exception {
+    public void shouldUpdateProductColorWhenReferenceDataModified() throws AuthenticationException,
+            ParserConfigurationException, IOException, InterruptedException, TransformerException, SAXException {
 
         updateAndAssertReferenceData(
                 MESSAGE_XML_PRODUCT_COLOR_FILENAME,
@@ -205,7 +209,8 @@ public class StackTest {
     }
 
     @Test
-    public void shouldUpdateProductPrimarySizeWhenReferenceDataModified() throws Exception {
+    public void shouldUpdateProductPrimarySizeWhenReferenceDataModified() throws AuthenticationException,
+            ParserConfigurationException, IOException, InterruptedException, TransformerException, SAXException {
 
         updateAndAssertReferenceData(
                 MESSAGE_XML_PRODUCT_PRIMARY_SIZE_FILENAME,
@@ -217,7 +222,12 @@ public class StackTest {
         );
     }
 
-    private void updateAndAssertReferenceData(String messageXmlProduct, String messageXmlReferenceDataFilename, String messageXmlReferenceDataModifiedFilename, String expectedResultProductJsonFilename, String expectedResultProductModifiedJsonFilename, String collectionName) throws Exception {
+    private void updateAndAssertReferenceData(String messageXmlProduct, String messageXmlReferenceDataFilename,
+                                              String messageXmlReferenceDataModifiedFilename,
+                                              String expectedResultProductJsonFilename,
+                                              String expectedResultProductModifiedJsonFilename, String collectionName)
+            throws ParserConfigurationException, IOException, SAXException,
+            TransformerException, AuthenticationException, InterruptedException {
 
         backupAndClearReferenceData(collectionName);
 
@@ -301,12 +311,12 @@ public class StackTest {
         Instant start = getCurrentTime();
         Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
         response = null;
-        System.out.println("Asleep");
+        log.info("Asleep");
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
             sendRequest(path);
             Thread.sleep(POLLING_INTERVAL_MS);
         }
-        System.out.println("Awake");
+        log.info("Awake");
     }
 
     private Instant getCurrentTime() {
@@ -328,7 +338,7 @@ public class StackTest {
     private void assertExpectedNotInDatabase() {
         final Optional<ProductPlaceholder> product = productRepository.findById(expectedId);
         if (product.isPresent()) {
-            System.out.println("WARNING: Product '" + product.get().getProductId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            log.info("WARNING: Product '{}' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...", product.get().getProductId());
             productRepository.deleteById(expectedId);
         }
     }
@@ -350,7 +360,7 @@ public class StackTest {
     }
 
     private boolean isResponseStatusSuccess() {
-        System.out.println("the response is:"+response.getStatusLine().getStatusCode());
+        log.info("the response is: {}", response.getStatusLine().getStatusCode());
         return response.getStatusLine().getStatusCode() == HttpStatus.OK.value();
     }
 

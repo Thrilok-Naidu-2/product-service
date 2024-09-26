@@ -16,66 +16,66 @@ import static org.hamcrest.MatcherAssert.assertThat;
 @ExtendWith(MockitoExtension.class)
 public class ParallelProductQueryHelperTest {
 
-	@InjectMocks
-	ParallelProductQueryHelper parallelProductQueryHelper;
+    @InjectMocks
+    ParallelProductQueryHelper parallelProductQueryHelper;
 
-	private ProductRequest productRequest;
+    private ProductRequest productRequest;
 
-	private String statusCodes = "05,06";
+    private String statusCodes = "05,06";
 
-	private String singleStatusCode = "06";
+    private String singleStatusCode = "06";
 
-	private String emptyStatus = "";
+    private String emptyStatus = "";
 
-	private String nullStatus = null;
+    private String nullStatus = null;
 
 
-	@BeforeEach
-	public void setUp() {
-		productRequest = new ProductRequest();
-	}
+    @BeforeEach
+    public void setUp() {
+        productRequest = new ProductRequest();
+    }
 
-	@Test
-	public void testQueryForDeliveryData() {
-		String actualQuery = parallelProductQueryHelper.getQueryForDeliveryData();
-		String expectedQuery = QueryFactory.getQueryForDeliveryData();
-		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
-	}
+    @Test
+    public void testQueryForDeliveryData() {
+        String actualQuery = parallelProductQueryHelper.getQueryForDeliveryData();
+        String expectedQuery = QueryFactory.getQueryForDeliveryData();
+        thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
+    }
 
-	@Test
-	public void testQueryForSupplyChainMethodWithMultipleStatus() {
+    @Test
+    public void testQueryForSupplyChainMethodWithMultipleStatus() {
 
-		String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(statusCodes);
-		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(statusCodes);
-		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
-	}
+        String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(statusCodes);
+        String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(statusCodes);
+        thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
+    }
 
-	@Test
-	public void testQueryForSupplyChainMethodWithSingleStatus() {
+    @Test
+    public void testQueryForSupplyChainMethodWithSingleStatus() {
 
-		String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(singleStatusCode);
-		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(singleStatusCode);
-		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
-	}
+        String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(singleStatusCode);
+        String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(singleStatusCode);
+        thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
+    }
 
-	@Test
-	public void testQueryForSupplyChainMethodWithEmptyStatus() {
+    @Test
+    public void testQueryForSupplyChainMethodWithEmptyStatus() {
 
-		String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(emptyStatus);
-		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(emptyStatus);
-		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
-	}
+        String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(emptyStatus);
+        String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(emptyStatus);
+        thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
+    }
 
-	@Test
-	public void testQueryForSupplyChainMethodWithNullStatus() {
+    @Test
+    public void testQueryForSupplyChainMethodWithNullStatus() {
 
-		String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(nullStatus);
-		String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(nullStatus);
-		thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
-	}
+        String actualQuery = parallelProductQueryHelper.getQueryForSupplyChainMethod(nullStatus);
+        String expectedQuery = QueryFactory.getQueryForSupplyChainMethod(nullStatus);
+        thenAssertDbQueryIsAsExpected(expectedQuery, actualQuery);
+    }
 
-	private void thenAssertDbQueryIsAsExpected(String expectedQuery, String actualQuery) {
-		assertThat(actualQuery, is(expectedQuery));
-	}
+    private void thenAssertDbQueryIsAsExpected(String expectedQuery, String actualQuery) {
+        assertThat(actualQuery, is(expectedQuery));
+    }
 
 }

@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class SecondarySizesUpdater extends AbstractReferenceDataUpdater<SecondarySizeCategory> {
 
-	@Autowired
-	public SecondarySizesUpdater(final SecondarySizeRepository repository) {
-		super(repository);
-	}
+    @Autowired
+    public SecondarySizesUpdater(final SecondarySizeRepository repository) {
+        super(repository);
+    }
 }

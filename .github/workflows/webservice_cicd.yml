@@ -37,7 +37,7 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           ref: refs/heads/version-${{env.APP_NAME}}
           token: ${{env.pat-github}}
@@ -70,7 +70,7 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github,acr-password
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
 
@@ -88,7 +88,7 @@ jobs:
           build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
-          jdk_version: 11
+          jdk_version: 17
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: test acceptanceTest
@@ -101,7 +101,7 @@ jobs:
         if: ${{ failure() }}
         run: |
           tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-ut-at-reports.tar git-repo/${{env.APP_NAME}}/build/reports
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:
           name: ${{env.SERVICE_NAME}}-${{env.APP_NAME}}-ut-at-reports-${{ github.workflow }}-run-no-${{ github.run_number }}
@@ -132,7 +132,7 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
 
@@ -150,7 +150,7 @@ jobs:
           build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
-          jdk_version: 11
+          jdk_version: 17
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: integrationTest
@@ -164,7 +164,7 @@ jobs:
         if: ${{ failure() }}
         run: |
           tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports.tar git-repo/${{env.APP_NAME}}/build/reports
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:
           name: ${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports-${{ github.workflow }}-run-no-${{ github.run_number }}
@@ -176,7 +176,7 @@ jobs:
     needs: [initialize, integration-test]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Azure Common Key vault secrets
@@ -194,7 +194,7 @@ jobs:
           build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
-          jdk_version: 11
+          jdk_version: 17
           settings_file_path: .
           settings_file_name: settings.gradle
           cq_host_url: https://sonarcloud.io
@@ -235,7 +235,7 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github,gh-registry-pass,gh-registry-user
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           ref: refs/heads/version-${{env.APP_NAME}}
           token: ${{env.pat-github}}
@@ -251,7 +251,7 @@ jobs:
           GITHUB_TOKEN: ${{ env.pat-github }}
 
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - run: ls -lart
@@ -261,7 +261,7 @@ jobs:
           build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
-          jdk_version: 11
+          jdk_version: 17
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: jib
@@ -322,7 +322,7 @@ jobs:
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: fod-api-secret,fod-api-key,fod-release-id,snyk-token,prisma-password,prisma-user,gh-registry-user,gh-registry-pass
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v4
       - uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/appsec@latest
         with:
           application_name: ${{env.APP_NAME}}
@@ -370,11 +370,11 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Check out git-whisks-repo repo  get:git-whisks-repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
@@ -382,11 +382,11 @@ jobs:
           token: ${{env.pat-github}}
       - run: ls -lart
 
-      - name: Install JAVA 11
-        uses: actions/setup-java@v2
+      - name: Install JAVA 17
+        uses: actions/setup-java@v4
         with:
           distribution: 'adopt' # See 'Supported distributions' for available options
-          java-version: '11'
+          java-version: '17'
 
       - name: Install YQ
         uses: carlosperate/download-file-action@v1
@@ -445,7 +445,7 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Stack test prep
@@ -464,7 +464,7 @@ jobs:
           build_file_path: ./git-repo
           build_file_name: gradlew
           build_tool: gradle
-          jdk_version: 11
+          jdk_version: 17
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: stackTest
@@ -479,7 +479,7 @@ jobs:
         if: ${{ failure() }}
         run: |
           tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME_STACKTEST}}-stackTest-reports.tar git-repo/${{env.APP_NAME_STACKTEST}}/build/reports
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:
           name: stackTest-reports-for-${{ github.workflow }}-run-no-${{ github.run_number }}

@@ -18,50 +18,50 @@ import static com.marksandspencer.extractor.handler.referencedata.delta.extracto
 @Component
 public class ColoursDeltaExtractor implements DeltaExtractor<ColoursDelta, ColourGroup> {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private final ColoursLookupDataExtractor lookupDataExtractor;
+    private final ColoursLookupDataExtractor lookupDataExtractor;
 
-	public ColoursDeltaExtractor(final ColoursLookupDataExtractor lookupDataExtractor) {
-		this.lookupDataExtractor = lookupDataExtractor;
-	}
+    public ColoursDeltaExtractor(final ColoursLookupDataExtractor lookupDataExtractor) {
+        this.lookupDataExtractor = lookupDataExtractor;
+    }
 
-	@Override
-	public DeltaWithStats<ColoursDelta> getDeltaWithStats(final List<? extends ColourGroup> currentReferenceData, final List<? extends ColourGroup> newReferenceData) {
-		Map<String, Colour> currentColours = lookupDataExtractor.extractLookupData(currentReferenceData);
+    @Override
+    public DeltaWithStats<ColoursDelta> getDeltaWithStats(final List<? extends ColourGroup> currentReferenceData, final List<? extends ColourGroup> newReferenceData) {
+        Map<String, Colour> currentColours = lookupDataExtractor.extractLookupData(currentReferenceData);
 
-		Map<String, Colour> newColours = lookupDataExtractor.extractLookupData(newReferenceData);
+        Map<String, Colour> newColours = lookupDataExtractor.extractLookupData(newReferenceData);
 
-		ColoursDelta delta = extractDelta(currentColours, newColours);
+        ColoursDelta delta = extractDelta(currentColours, newColours);
 
-		return new DeltaWithStats<>(currentColours.size(), newColours.size(), delta);
-	}
+        return new DeltaWithStats<>(currentColours.size(), newColours.size(), delta);
+    }
 
-	private ColoursDelta extractDelta(Map<String, Colour> currentColours, Map<String, Colour> newColours) {
+    private ColoursDelta extractDelta(Map<String, Colour> currentColours, Map<String, Colour> newColours) {
 
-		Map<String, Colour> added = extractAddedColours(currentColours, newColours);
+        Map<String, Colour> added = extractAddedColours(currentColours, newColours);
 
-		Map<String, Colour> removed = extractRemovedColours(currentColours, newColours);
+        Map<String, Colour> removed = extractRemovedColours(currentColours, newColours);
 
-		Map<String, Colour> changed = extractChangedColours(currentColours, newColours);
+        Map<String, Colour> changed = extractChangedColours(currentColours, newColours);
 
-		ColoursDelta delta = new ColoursDelta(added, removed, changed);
+        ColoursDelta delta = new ColoursDelta(added, removed, changed);
 
-		logger.info("Colours delta: " + delta);
+        logger.info("Colours delta: " + delta);
 
-		return delta;
-	}
+        return delta;
+    }
 
-	private Map<String, Colour> extractAddedColours(final Map<String, Colour> currentColours, final Map<String, Colour> newColours) {
-		return itemsNotInOther(newColours, currentColours);
-	}
+    private Map<String, Colour> extractAddedColours(final Map<String, Colour> currentColours, final Map<String, Colour> newColours) {
+        return itemsNotInOther(newColours, currentColours);
+    }
 
-	private Map<String, Colour> extractRemovedColours(final Map<String, Colour> currentColours, final Map<String, Colour> newColours) {
-		return itemsNotInOther(currentColours, newColours);
-	}
+    private Map<String, Colour> extractRemovedColours(final Map<String, Colour> currentColours, final Map<String, Colour> newColours) {
+        return itemsNotInOther(currentColours, newColours);
+    }
 
-	private Map<String, Colour> extractChangedColours(final Map<String, Colour> currentColours, final Map<String, Colour> newColours) {
-		return changedItems(currentColours, newColours);
-	}
+    private Map<String, Colour> extractChangedColours(final Map<String, Colour> currentColours, final Map<String, Colour> newColours) {
+        return changedItems(currentColours, newColours);
+    }
 
 }

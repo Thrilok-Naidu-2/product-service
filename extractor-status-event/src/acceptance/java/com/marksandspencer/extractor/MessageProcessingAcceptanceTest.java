@@ -1,30 +1,30 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.StatusEventEntity;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.StatusEventRepository;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import javax.annotation.Resource;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+import javax.annotation.Resource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -132,7 +132,7 @@ public class MessageProcessingAcceptanceTest {
                 assertEquals("000000021200085999", productStatusEvent.getProductId());
                 assertEquals("05", productStatusEvent.getStatus());
                 assertEquals("ClothingAndHome", productStatusEvent.getAssortmentListType());
-                assertEquals(Instant.parse("2017-03-14T13:23:03Z"), productStatusEvent.getLastUpdatedSource()) ;
+                assertEquals(Instant.parse("2017-03-14T13:23:03Z"), productStatusEvent.getLastUpdatedSource());
                 assertEquals(Integer.valueOf(0), productStatusEvent.getVersion().get(0).getVersion());
                 assertEquals("06478636", productStatusEvent.getVersion().get(0).getBarcodes().getUpc().get(0));
             } else {
@@ -140,7 +140,7 @@ public class MessageProcessingAcceptanceTest {
                 assertEquals("000000021200085999", productStatusEvent.getProductId());
                 assertEquals("05", productStatusEvent.getStatus());
                 assertEquals("ClothingAndHome", productStatusEvent.getAssortmentListType());
-                assertEquals(Instant.parse("2017-03-13T13:23:03Z"), productStatusEvent.getLastUpdatedSource()) ;
+                assertEquals(Instant.parse("2017-03-13T13:23:03Z"), productStatusEvent.getLastUpdatedSource());
                 assertEquals(Integer.valueOf(0), productStatusEvent.getVersion().get(0).getVersion());
                 assertEquals("06478636", productStatusEvent.getVersion().get(0).getBarcodes().getUpc().get(0));
             }

@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.logging;
 
+import jakarta.validation.constraints.NotNull;
 import org.apache.commons.logging.Log;
 import org.springframework.aop.Advisor;
 import org.springframework.aop.aspectj.AspectJExpressionPointcut;
@@ -51,8 +52,10 @@ public class ExtractorCustomTraceInterceptor extends CustomizableTraceIntercepto
      * @see org.springframework.aop.interceptor.CustomizableTraceInterceptor#writeToLog(org.apache.commons.logging.Log, java.lang.String, java.lang.Throwable).
      */
     @Override
-    protected void writeToLog(final Log logger, final String message, final Throwable ex) {
+    protected void writeToLog(@NotNull final Log logger, @NotNull final String message, final Throwable ex) {
+        assert super.defaultLogger != null;
         if (ex != null) {
+
             super.defaultLogger.trace(message, ex);
         } else {
             super.defaultLogger.trace(message);

@@ -11,121 +11,121 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Supplier {
 
-	@JsonProperty
-	private String supplierID;
+    @JsonProperty
+    private String supplierID;
 
-	@JsonProperty
-	private List<Factory> factories;
+    @JsonProperty
+    private List<Factory> factories;
 
-	public String getSupplierID() {
-		return supplierID;
-	}
+    public String getSupplierID() {
+        return supplierID;
+    }
 
-	public void setSupplierID(final String supplierID) {
-		this.supplierID = supplierID;
-	}
+    public void setSupplierID(final String supplierID) {
+        this.supplierID = supplierID;
+    }
 
-	public List<Factory> getFactories() {
-		return factories;
-	}
+    public List<Factory> getFactories() {
+        return factories;
+    }
 
-	public void setFactories(final List<Factory> factories) {
-		this.factories = factories;
-	}
+    public void setFactories(final List<Factory> factories) {
+        this.factories = factories;
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(supplierID)
-				.append(factories)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(supplierID)
+                .append(factories)
+                .toHashCode();
+    }
 
-	@Override
-	public boolean equals(final Object obj) {
-		if (this == obj) {
-			return true;
-		}
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
 
-		if (!(obj instanceof Supplier)) {
-			return false;
-		}
+        if (!(obj instanceof Supplier)) {
+            return false;
+        }
 
-		final Supplier that = (Supplier) obj;
+        final Supplier that = (Supplier) obj;
 
-		return new EqualsBuilder()
-				.append(supplierID, that.supplierID)
-				.append(factories, that.factories)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(supplierID, that.supplierID)
+                .append(factories, that.factories)
+                .isEquals();
+    }
 
-	@Override
-	public String toString() {
-		return "Supplier{"
-				+ "supplierID='" + supplierID + '\''
-				+ ", factories='" + factories + '\''
-				+ '}';
-	}
+    @Override
+    public String toString() {
+        return "Supplier{"
+                + "supplierID='" + supplierID + '\''
+                + ", factories='" + factories + '\''
+                + '}';
+    }
 
-	public static class Factory {
+    public static class Factory {
 
-		@JsonProperty
-		private String factoryID;
+        @JsonProperty
+        private String factoryID;
 
-		@JsonProperty
-		private Boolean primaryFactory;
+        @JsonProperty
+        private Boolean primaryFactory;
 
-		public String getFactoryID() {
-			return factoryID;
-		}
+        public String getFactoryID() {
+            return factoryID;
+        }
 
-		public void setFactoryID(final String factoryID) {
-			this.factoryID = factoryID;
-		}
+        public void setFactoryID(final String factoryID) {
+            this.factoryID = factoryID;
+        }
 
-		public Boolean isPrimaryFactory() {
-			return primaryFactory;
-		}
+        public Boolean isPrimaryFactory() {
+            return primaryFactory;
+        }
 
-		public void setPrimaryFactory(final Boolean primaryFactory) {
-			this.primaryFactory = primaryFactory;
-		}
+        public void setPrimaryFactory(final Boolean primaryFactory) {
+            this.primaryFactory = primaryFactory;
+        }
 
-		@Override
-		public boolean equals(final Object obj) {
-			if (this == obj) {
-				return true;
-			}
+        @Override
+        public boolean equals(final Object obj) {
+            if (this == obj) {
+                return true;
+            }
 
-			if (!(obj instanceof Factory)) {
-				return false;
-			}
+            if (!(obj instanceof Factory)) {
+                return false;
+            }
 
-			final Factory that = (Factory) obj;
+            final Factory that = (Factory) obj;
 
-			return new EqualsBuilder()
-					.append(factoryID, that.factoryID)
-					.append(primaryFactory, that.primaryFactory)
-					.isEquals();
-		}
+            return new EqualsBuilder()
+                    .append(factoryID, that.factoryID)
+                    .append(primaryFactory, that.primaryFactory)
+                    .isEquals();
+        }
 
-		@Override
-		public int hashCode() {
-			return new HashCodeBuilder(17, 37)
-					.append(factoryID)
-					.append(primaryFactory)
-					.toHashCode();
-		}
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(factoryID)
+                    .append(primaryFactory)
+                    .toHashCode();
+        }
 
 
-		@Override
-		public String toString() {
-			return "Factory{"
-					+ "factoryID='" + factoryID + '\''
-					+ ", primaryFactory=" + primaryFactory
-					+ '}';
-		}
-	}
+        @Override
+        public String toString() {
+            return "Factory{"
+                    + "factoryID='" + factoryID + '\''
+                    + ", primaryFactory=" + primaryFactory
+                    + '}';
+        }
+    }
 
 
 }

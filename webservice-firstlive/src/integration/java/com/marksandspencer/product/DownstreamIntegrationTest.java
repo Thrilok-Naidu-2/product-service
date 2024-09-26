@@ -8,7 +8,6 @@ import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
-
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -36,107 +35,107 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("test")
 public class DownstreamIntegrationTest {
 
-	private static final String V1 = "v1/";
+    private static final String V1 = "v1/";
 
-	private static final String PRODUCT_FIRSTLIVE_PATH = "firstlive/";
+    private static final String PRODUCT_FIRSTLIVE_PATH = "firstlive/";
 
-	private static final String GET_PRODUCT_ID_PATH = "id/";
+    private static final String GET_PRODUCT_ID_PATH = "id/";
 
-	private static final String POST_PRODUCT_IDS_PATH = "ids/";
+    private static final String POST_PRODUCT_IDS_PATH = "ids/";
 
-	private static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
+    private static final String CONTRACT_RAML_RESPONSES_PATH = "contract/raml/responses/";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_STATUS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-product-status-200.schema.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCT_STATUS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-product-status-200.schema.json";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_STATUS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-status-200.schema.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_STATUS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "get-products-status-200.schema.json";
 
-	private static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON = "products.size()";
+    private static final String MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON = "products.size()";
 
-	private static final String PRODUCT_ID_PATH = "products[0].productId";
+    private static final String PRODUCT_ID_PATH = "products[0].productId";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-firstlive-listings-paging-200.example.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-products-firstlive-listings-paging-200.example.json";
 
 
-	@Autowired
-	private ProductStatusEventRepository productStatusEventRepository;
+    @Autowired
+    private ProductStatusEventRepository productStatusEventRepository;
 
-	@Autowired
-	private MongoTemplate mongoTemplate;
+    @Autowired
+    private MongoTemplate mongoTemplate;
 
-	@LocalServerPort
-	private int port;
+    @LocalServerPort
+    private int port;
 
-	private String path;
+    private String path;
 
-	private List<ProductStatusEvent> newlyCreatedProducts;
+    private List<ProductStatusEvent> newlyCreatedProducts;
 
-	private final ProductStatusEvent testData = buildTestService();
+    private final ProductStatusEvent testData = buildTestService();
 
-	private ProductStatusEvent buildTestService() {
-		return ProductStatusEventFactory.getProductStatusEvent();
-	}
+    private ProductStatusEvent buildTestService() {
+        return ProductStatusEventFactory.getProductStatusEvent();
+    }
 
-	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+    private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-	/**
-	 * Pre-test method to prepare the database for the tests.
-	 */
-	@BeforeEach
-	public void setup() {
-		path = "http://localhost:" + port + "/api/products/";
-		newlyCreatedProducts = new ArrayList<>();
+    /**
+     * Pre-test method to prepare the database for the tests.
+     */
+    @BeforeEach
+    public void setup() {
+        path = "http://localhost:" + port + "/api/products/";
+        newlyCreatedProducts = new ArrayList<>();
 
-		productStatusEventRepository.save(testData);
-		newlyCreatedProducts.add(testData);
+        productStatusEventRepository.save(testData);
+        newlyCreatedProducts.add(testData);
 
-	}
+    }
 
-	@AfterEach
-	public void tearDown() {
-		if (newlyCreatedProducts != null && newlyCreatedProducts.size() > 0) {
-			productStatusEventRepository.deleteAll(newlyCreatedProducts);
-		}
-	}
+    @AfterEach
+    public void tearDown() {
+        if (newlyCreatedProducts != null && newlyCreatedProducts.size() > 0) {
+            productStatusEventRepository.deleteAll(newlyCreatedProducts);
+        }
+    }
 
-	@Test
-	public void getFirstLiveProducts() {
-		given()
-				.config(relaxedValidationConfig)
-				.when()
-				.get(path + V1 + PRODUCT_FIRSTLIVE_PATH + "listing")
-				.then()
-				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
-	}
+    @Test
+    public void getFirstLiveProducts() {
+        given()
+                .config(relaxedValidationConfig)
+                .when()
+                .get(path + V1 + PRODUCT_FIRSTLIVE_PATH + "listing")
+                .then()
+                .statusCode(200)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+    }
 
-	@Test
-	public void getsProductStatusByProductId() {
-		given()
-				.config(relaxedValidationConfig)
-		.when()
-				.get(path + V1 + PRODUCT_FIRSTLIVE_PATH + GET_PRODUCT_ID_PATH + testData.getProductId())
-		.then()
-				.statusCode(HttpStatus.SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_STATUS_200_SCHEMA_JSON));
-	}
+    @Test
+    public void getsProductStatusByProductId() {
+        given()
+                .config(relaxedValidationConfig)
+        .when()
+                .get(path + V1 + PRODUCT_FIRSTLIVE_PATH + GET_PRODUCT_ID_PATH + testData.getProductId())
+        .then()
+                .statusCode(HttpStatus.SC_OK)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCT_STATUS_200_SCHEMA_JSON));
+    }
 
-	@Test
-	public void getsProductStatusesByProductIds() {
-		given()
-				.config(relaxedValidationConfig)
-				.contentType(ContentType.JSON)
-				.body(getInputAsProductId(testData.getProductId()))
-		.when()
-				.post(path + V1 + PRODUCT_FIRSTLIVE_PATH + POST_PRODUCT_IDS_PATH)
-		.then()
-				.statusCode(HttpStatus.SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_STATUS_200_SCHEMA_JSON))
-				.body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
-				.body(PRODUCT_ID_PATH, equalTo(testData.getProductId()));
-	}
+    @Test
+    public void getsProductStatusesByProductIds() {
+        given()
+                .config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
+                .body(getInputAsProductId(testData.getProductId()))
+        .when()
+                .post(path + V1 + PRODUCT_FIRSTLIVE_PATH + POST_PRODUCT_IDS_PATH)
+        .then()
+                .statusCode(HttpStatus.SC_OK)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_STATUS_200_SCHEMA_JSON))
+                .body(MATCHER_COUNT_PRODUCTS_FROM_LIST_JSON, equalTo(1))
+                .body(PRODUCT_ID_PATH, equalTo(testData.getProductId()));
+    }
 
-	private String getInputAsProductId(final String id) {
-		return "{\"productId\":[" + id + ",\"23213809bbbbdsdiadyh98hdahd\"]" + "\n}";
-	}
+    private String getInputAsProductId(final String id) {
+        return "{\"productId\":[" + id + ",\"23213809bbbbdsdiadyh98hdahd\"]" + "\n}";
+    }
 
 }

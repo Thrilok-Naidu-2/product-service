@@ -8,79 +8,79 @@ import java.util.List;
 
 public class Size {
 
-	private String index;
+    private String index;
 
-	private String position;
+    private String position;
 
-	private List<SizeDescription> descriptions;
+    private List<SizeDescription> descriptions;
 
-	public Size() {
-	}
+    public Size() {
+    }
 
-	public Size(final String index, final String position, final List<SizeDescription> descriptions) {
-		this.index = index;
-		this.position = position;
-		this.descriptions = descriptions;
-	}
+    public Size(final String index, final String position, final List<SizeDescription> descriptions) {
+        this.index = index;
+        this.position = position;
+        this.descriptions = descriptions;
+    }
 
-	public String getIndex() {
-		return index;
-	}
+    public String getIndex() {
+        return index;
+    }
 
-	public void setIndex(final String index) {
-		this.index = index;
-	}
+    public void setIndex(final String index) {
+        this.index = index;
+    }
 
-	public String getPosition() {
-		return position;
-	}
+    public String getPosition() {
+        return position;
+    }
 
-	public void setPosition(final String position) {
-		this.position = position;
-	}
+    public void setPosition(final String position) {
+        this.position = position;
+    }
 
-	public List<SizeDescription> getDescriptions() {
-		return descriptions;
-	}
+    public List<SizeDescription> getDescriptions() {
+        return descriptions;
+    }
 
-	public void setDescriptions(final List<SizeDescription> descriptions) {
-		this.descriptions = descriptions;
-	}
+    public void setDescriptions(final List<SizeDescription> descriptions) {
+        this.descriptions = descriptions;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    @Override
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-		final Size size = (Size) o;
+        final Size size = (Size) object;
 
-		return new EqualsBuilder()
-				.append(index, size.index)
-				.append(position, size.position)
-				.append(descriptions, size.descriptions)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(index, size.index)
+                .append(position, size.position)
+                .append(descriptions, size.descriptions)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(index)
-				.append(position)
-				.append(descriptions)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(index)
+                .append(position)
+                .append(descriptions)
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("index", index)
-				.append("position", position)
-				.append("descriptions", descriptions)
-				.toString();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("index", index)
+                .append("position", position)
+                .append("descriptions", descriptions)
+                .toString();
+    }
 }

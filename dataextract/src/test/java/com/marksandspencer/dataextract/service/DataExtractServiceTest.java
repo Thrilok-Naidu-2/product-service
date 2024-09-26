@@ -76,7 +76,7 @@ public class DataExtractServiceTest {
         START_TIMESTAMP = Instant.now().minus(1, ChronoUnit.DAYS);
         productRequest = new ProductRequest();
         productRequest.setUrl("http://dummyurl.com");
-        dataExtractStatus = new DataExtractStatus(EXTRACT_NAME , START_TIMESTAMP, null , null, START_TIMESTAMP, transactionId);
+        dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, START_TIMESTAMP, null, null, START_TIMESTAMP, transactionId);
     }
 
     @Test
@@ -84,14 +84,14 @@ public class DataExtractServiceTest {
         when(statusHelper.getDataExtractStatusByRequestUrl(any(), any())).thenReturn(dataExtractStatus);
         final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED, null, null, null);
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
-        when(dataExtractHelper.populateDataExtractVariables(productRequest , dataExtractStatus.getId(), "x-transaction-id", null)).thenReturn(new DynamicPodAppProperties());
+        when(dataExtractHelper.populateDataExtractVariables(productRequest, dataExtractStatus.getId(), "x-transaction-id", null)).thenReturn(new DynamicPodAppProperties());
         dataExtractStatus.setId(statusId);
-        when(statusHelper.setExtractionStatusByUrl(any() , any(), any(), any())).thenReturn(status);
+        when(statusHelper.setExtractionStatusByUrl(any(), any(), any(), any())).thenReturn(status);
 
         final DataExtractStatus returnedStatus = dataExtractService.extractData(productRequest);
 
-        verify(statusHelper , times(1) ).setExtractionStatusByUrl(any() , any(), any(), any());
-        verify(kubernetesPodService , times(1)).createKubernetesPod( any() , any(), any(), any());
+        verify(statusHelper, times(1)).setExtractionStatusByUrl(any(), any(), any(), any());
+        verify(kubernetesPodService, times(1)).createKubernetesPod(any(), any(), any(), any());
     }
 
     @Test

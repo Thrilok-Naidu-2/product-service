@@ -1,19 +1,19 @@
 package factory;
 
-import com.marksandspencer.extractor.domain.Barcodes;
-import com.marksandspencer.extractor.domain.Colour;
-import com.marksandspencer.extractor.domain.ColourDescription;
-import com.marksandspencer.extractor.domain.Description;
-import com.marksandspencer.extractor.domain.LegacySize;
-import com.marksandspencer.extractor.domain.ProductGroups;
-import com.marksandspencer.extractor.domain.Size;
-import com.marksandspencer.extractor.domain.StoreDisplaySales;
-import com.marksandspencer.extractor.domain.Tax;
-import com.marksandspencer.extractor.domain.Version;
-import com.marksandspencer.extractor.domain.enums.ProductEnums;
-import com.marksandspencer.extractor.domain.event.ProductEvent;
-import com.marksandspencer.extractor.domain.kafka.Product;
-import com.marksandspencer.extractor.domain.kafka.RawProductEvent;
+import com.marksandspencer.eventgenerator.domain.Barcodes;
+import com.marksandspencer.eventgenerator.domain.Colour;
+import com.marksandspencer.eventgenerator.domain.ColourDescription;
+import com.marksandspencer.eventgenerator.domain.Description;
+import com.marksandspencer.eventgenerator.domain.LegacySize;
+import com.marksandspencer.eventgenerator.domain.ProductGroups;
+import com.marksandspencer.eventgenerator.domain.Size;
+import com.marksandspencer.eventgenerator.domain.StoreDisplaySales;
+import com.marksandspencer.eventgenerator.domain.Tax;
+import com.marksandspencer.eventgenerator.domain.Version;
+import com.marksandspencer.eventgenerator.domain.enums.ProductEnums;
+import com.marksandspencer.eventgenerator.domain.event.ProductEvent;
+import com.marksandspencer.eventgenerator.domain.kafka.Product;
+import com.marksandspencer.eventgenerator.domain.kafka.RawProductEvent;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -145,7 +145,7 @@ public class ProductFactory {
         productEvent.setTime(instant);
         productEvent.setType(TYPE);
         productEvent.setSubject(SUBJECT);
-        com.marksandspencer.extractor.domain.event.Product product = new com.marksandspencer.extractor.domain.event.Product();
+        com.marksandspencer.eventgenerator.domain.event.Product product = new com.marksandspencer.eventgenerator.domain.event.Product();
         product.setParentProductId("000000000021200085");
         product.setLegacyProductId("06478636");
         product.setProductType(ProductEnums.ProductType.FASHION);

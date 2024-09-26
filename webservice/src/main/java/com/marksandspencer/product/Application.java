@@ -9,7 +9,8 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @EnableConfigurationProperties
 @EnableMongoRepositories
 public class Application {
-	public static void main(final String[] args) {
-		SpringApplication.run(Application.class, args);
-	}
+
+    public static void main(final String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
 }

@@ -1,7 +1,9 @@
 package com.marksandspencer.stack.configuration;
 
-import com.ibm.mq.jms.MQQueueConnectionFactory;
-import com.ibm.msg.client.wmq.WMQConstants;
+import com.ibm.mq.jakarta.jms.MQQueueConnectionFactory;
+import jakarta.jms.ConnectionFactory;
+import jakarta.jms.JMSException;
+import jakarta.jms.Session;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -12,16 +14,16 @@ import org.springframework.jms.config.DefaultJmsListenerContainerFactory;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-import javax.jms.ConnectionFactory;
-import javax.jms.JMSException;
-import javax.jms.Session;
-import javax.net.ssl.SSLContext;
 import java.util.function.Consumer;
+import javax.net.ssl.SSLContext;
+
+import static com.ibm.msg.client.jakarta.wmq.common.CommonConstants.WMQ_CM_CLIENT;
 
 @Configuration
 @EnableJms
 @EnableTransactionManagement
 public class MqPrimaryConfig {
+
     @Value("${mq.host1}")
     private String host1;
 
@@ -53,7 +55,7 @@ public class MqPrimaryConfig {
     private String sSLCipherSuite;
 
     @Bean
-    public DefaultJmsListenerContainerFactory defaultJmsListenerContainerFactory1( @Qualifier("ConnectionFactory1") ConnectionFactory mqQueueConnectionFactory1) {
+    public DefaultJmsListenerContainerFactory defaultJmsListenerContainerFactory1(@Qualifier("ConnectionFactory1") ConnectionFactory mqQueueConnectionFactory1) {
         DefaultJmsListenerContainerFactory factory = new DefaultJmsListenerContainerFactory();
         factory.setConnectionFactory(mqQueueConnectionFactory1);
         factory.setConcurrency("5-10");
@@ -93,7 +95,7 @@ public class MqPrimaryConfig {
         MQQueueConnectionFactory mqQueueConnectionFactory = new MQQueueConnectionFactory();
         mqQueueConnectionFactory.setConnectionNameList(host1);
         mqQueueConnectionFactory.setHostName(host1);
-        mqQueueConnectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+        mqQueueConnectionFactory.setTransportType(WMQ_CM_CLIENT);
         mqQueueConnectionFactory.setCCSID(1208);
         mqQueueConnectionFactory.setChannel(channel);
         mqQueueConnectionFactory.setPort(port);
@@ -109,7 +111,7 @@ public class MqPrimaryConfig {
         MQQueueConnectionFactory mqQueueConnectionFactory = new MQQueueConnectionFactory();
         mqQueueConnectionFactory.setConnectionNameList(host2);
         mqQueueConnectionFactory.setHostName(host2);
-        mqQueueConnectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+        mqQueueConnectionFactory.setTransportType(WMQ_CM_CLIENT);
         mqQueueConnectionFactory.setCCSID(1208);
         mqQueueConnectionFactory.setChannel(channel);
         mqQueueConnectionFactory.setPort(port);

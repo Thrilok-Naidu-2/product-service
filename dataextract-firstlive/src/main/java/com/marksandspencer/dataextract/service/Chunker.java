@@ -21,64 +21,64 @@ import static org.springframework.util.Assert.notNull;
 
 public class Chunker<T> {
 
-	private final Log logger = LogFactory.getLog(getClass());
+    private final Log logger = LogFactory.getLog(getClass());
 
-	private final DataExtractQueries<T> dataExtractQueries;
+    private final DataExtractQueries<T> dataExtractQueries;
 
-	private final ChunkedProcessingConfig chunkedProcessingConfig;
+    private final ChunkedProcessingConfig chunkedProcessingConfig;
 
-	public Chunker(DataExtractQueries<T> dataExtractQueries, ChunkedProcessingConfig chunkedProcessingConfig) {
-		this.dataExtractQueries = dataExtractQueries;
-		this.chunkedProcessingConfig = chunkedProcessingConfig;
-	}
+    public Chunker(DataExtractQueries<T> dataExtractQueries, ChunkedProcessingConfig chunkedProcessingConfig) {
+        this.dataExtractQueries = dataExtractQueries;
+        this.chunkedProcessingConfig = chunkedProcessingConfig;
+    }
 
-	public List<Pageable> getChunkRequests(final String status) {
-		long count = dataExtractQueries.count(status);
-		int chunkSize = chunkedProcessingConfig.getChunkSize();
-		long numberOfChunks = count / chunkSize;
-		long lastChunkSize = count % chunkSize;
-		numberOfChunks = lastChunkSize > 0 ? numberOfChunks + 1 : numberOfChunks;
-		int firstChunkNo = 0;
-		if (chunkedProcessingConfig.getTestMode().isEnabled()) {
-			firstChunkNo = chunkedProcessingConfig.getTestMode().getFirstChunkNo();
-			int maxNumOfChunks = chunkedProcessingConfig.getTestMode().getMaxNumOfChunks();
-			numberOfChunks = min(maxNumOfChunks, max(0, numberOfChunks - firstChunkNo));
-		}
-		logger.debug("Count: " + count + "; Chunk size: " + chunkSize + "; Starting from: " + firstChunkNo + "; Number of chunks: " + numberOfChunks);
-		List<Pageable> chunkRequests = new ArrayList<>((int) numberOfChunks);
-		for (int index = 0; index < numberOfChunks; index++) {
-			chunkRequests.add(PageRequest.of(firstChunkNo + index, chunkSize));
-		}
+    public List<Pageable> getChunkRequests(final String status) {
+        long count = dataExtractQueries.count(status);
+        int chunkSize = chunkedProcessingConfig.getChunkSize();
+        long numberOfChunks = count / chunkSize;
+        long lastChunkSize = count % chunkSize;
+        numberOfChunks = lastChunkSize > 0 ? numberOfChunks + 1 : numberOfChunks;
+        int firstChunkNo = 0;
+        if (chunkedProcessingConfig.getTestMode().isEnabled()) {
+            firstChunkNo = chunkedProcessingConfig.getTestMode().getFirstChunkNo();
+            int maxNumOfChunks = chunkedProcessingConfig.getTestMode().getMaxNumOfChunks();
+            numberOfChunks = min(maxNumOfChunks, max(0, numberOfChunks - firstChunkNo));
+        }
+        logger.debug("Count: " + count + "; Chunk size: " + chunkSize + "; Starting from: " + firstChunkNo + "; Number of chunks: " + numberOfChunks);
+        List<Pageable> chunkRequests = new ArrayList<>((int) numberOfChunks);
+        for (int index = 0; index < numberOfChunks; index++) {
+            chunkRequests.add(PageRequest.of(firstChunkNo + index, chunkSize));
+        }
 
-		return chunkRequests;
-	}
+        return chunkRequests;
+    }
 
-	public void verifyAllChunksSucceeded(List<Pageable> chunkRequests, Map<Pageable, String> chunksWithExtractFiles) {
-		notNull(chunkRequests, "chunkRequests most not be null");
-		notNull(chunksWithExtractFiles, "chunksWithExtractFiles must not be null");
+    public void verifyAllChunksSucceeded(List<Pageable> chunkRequests, Map<Pageable, String> chunksWithExtractFiles) {
+        notNull(chunkRequests, "chunkRequests most not be null");
+        notNull(chunksWithExtractFiles, "chunksWithExtractFiles must not be null");
 
-		if (chunkRequests.size() != chunksWithExtractFiles.size()) {
-			List<Pageable> failedChunks = getFailedChunks(chunkRequests, chunksWithExtractFiles);
-			List<Integer> failedChunkIds = failedChunks.stream().map(Pageable::getPageNumber).sorted().collect(toList());
-			throw new ChunkExtractException("The following chunk(s) failed: " + failedChunkIds);
-		}
-	}
+        if (chunkRequests.size() != chunksWithExtractFiles.size()) {
+            List<Pageable> failedChunks = getFailedChunks(chunkRequests, chunksWithExtractFiles);
+            List<Integer> failedChunkIds = failedChunks.stream().map(Pageable::getPageNumber).sorted().collect(toList());
+            throw new ChunkExtractException("The following chunk(s) failed: " + failedChunkIds);
+        }
+    }
 
-	private List<Pageable> getFailedChunks(List<Pageable> chunkRequests, Map<Pageable, String> chunksWithExtractFiles) {
-		Set<Pageable> processedChunks = chunksWithExtractFiles.keySet();
-		return chunkRequests.stream().filter(pr -> !processedChunks.contains(pr)).collect(toList());
-	}
+    private List<Pageable> getFailedChunks(List<Pageable> chunkRequests, Map<Pageable, String> chunksWithExtractFiles) {
+        Set<Pageable> processedChunks = chunksWithExtractFiles.keySet();
+        return chunkRequests.stream().filter(pr -> !processedChunks.contains(pr)).collect(toList());
+    }
 
 
-	public List<String> getChunkExtractFilesInOrder(Map<Pageable, String> chunksWithExtractFiles) {
-		notNull(chunksWithExtractFiles, "chunksWithExtractFiles must not be null");
+    public List<String> getChunkExtractFilesInOrder(Map<Pageable, String> chunksWithExtractFiles) {
+        notNull(chunksWithExtractFiles, "chunksWithExtractFiles must not be null");
 
-		List<Pageable> chunksInOrder = getChunksInOrder(chunksWithExtractFiles);
-		return chunksInOrder.stream().map(chunksWithExtractFiles::get).collect(toList());
-	}
+        List<Pageable> chunksInOrder = getChunksInOrder(chunksWithExtractFiles);
+        return chunksInOrder.stream().map(chunksWithExtractFiles::get).collect(toList());
+    }
 
-	private List<Pageable> getChunksInOrder(Map<Pageable, String> chunksWithExtractFiles) {
-		return chunksWithExtractFiles.keySet().stream().sorted(Comparator.comparing(Pageable::getPageNumber)).collect(toList());
-	}
+    private List<Pageable> getChunksInOrder(Map<Pageable, String> chunksWithExtractFiles) {
+        return chunksWithExtractFiles.keySet().stream().sorted(Comparator.comparing(Pageable::getPageNumber)).collect(toList());
+    }
 
 }

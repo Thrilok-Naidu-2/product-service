@@ -4,5 +4,5 @@ import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDel
 
 public interface ReferenceDataDeltaUpdater<T extends ReferenceDataDelta> {
 
-	void updateDelta(T delta);
+    void updateDelta(T delta);
 }

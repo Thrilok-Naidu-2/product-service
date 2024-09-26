@@ -9,7 +9,6 @@ import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,61 +31,55 @@ import java.time.Instant;
 @EmbeddedKafka
 public class ProductDataIntegrityProcessorTest {
 
-	public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("20180601000000", "yyyyMMddHHmmss");
+    public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("20180601000000", "yyyyMMddHHmmss");
 
-	public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("20180629235959", "yyyyMMddHHmmss");
+    public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("20180629235959", "yyyyMMddHHmmss");
 
-	@Autowired
-	private DataIntegrityProcessor dataIntegrityProcessor;
+    @Autowired
+    private DataIntegrityProcessor dataIntegrityProcessor;
 
-	@Autowired
-	private ProductRepository productRepository;
+    @Autowired
+    private ProductRepository productRepository;
 
-	@Autowired
-	private DeletedProductRepository deletedProductRepository;
+    @Autowired
+    private DeletedProductRepository deletedProductRepository;
 
-	@Autowired
-	public EmbeddedKafkaBroker embeddedKafka;
+    @Autowired
+    public EmbeddedKafkaBroker embeddedKafka;
 
-	public static I0882Message productMessage;
+    public static I0882Message productMessage;
 
-	public static I0882Message.MdInterface mdInterface;
+    public static I0882Message.MdInterface mdInterface;
 
-	@BeforeAll
-	public static void setUpBeforeClass() {
-		System.setProperty("appender", "logstashConsoleAppender");
-		System.setProperty("elasticSearchUrl", "");
-	}
+    @AfterEach
+    public void tearUp() {
+        productRepository.deleteAll();
+        deletedProductRepository.deleteAll();
+    }
 
-	@AfterEach
-	public void tearUp() {
-		productRepository.deleteAll();
-		deletedProductRepository.deleteAll();
-	}
+    @Test
+    public void testDataIntegrityResult() {
 
-	@Test
-	public void testDataIntegrityResult() {
+        productRepository.saveAll(DataIntegrityResultFactory.createProductData());
+        deletedProductRepository.saveAll(DataIntegrityResultFactory.createDeletedProductData());
+        productMessage = I0882MessageCreator.createBareMinimumI0882MessageForI0016();
+        mdInterface = I0882MessageCreator.getMdInterface(productMessage, 0);
 
-		productRepository.saveAll(DataIntegrityResultFactory.createProductData());
-		deletedProductRepository.saveAll(DataIntegrityResultFactory.createDeletedProductData());
-		productMessage = I0882MessageCreator.createBareMinimumI0882MessageForI0016();
-		mdInterface = I0882MessageCreator.getMdInterface(productMessage, 0);
+        DataIntegrityResult dataIntegrityResult = dataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 
-		DataIntegrityResult dataIntegrityResult = dataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
+        Assertions.assertEquals(5, dataIntegrityResult.getiDocCountInMongo());
+        Assertions.assertEquals(9371, dataIntegrityResult.getiDocCountInSap());
+        Assertions.assertEquals(33, dataIntegrityResult.getAdditionalIDocsInSap().size());
 
-		Assertions.assertEquals(5, dataIntegrityResult.getiDocCountInMongo());
-		Assertions.assertEquals(9371, dataIntegrityResult.getiDocCountInSap());
-		Assertions.assertEquals(33, dataIntegrityResult.getAdditionalIDocsInSap().size());
+        Assertions.assertEquals(17, dataIntegrityResult.getVarArticleCountInSap());
+        Assertions.assertEquals(5, dataIntegrityResult.getVarArticleCountInMongo());
+        Assertions.assertEquals(11, dataIntegrityResult.getAdditionalVarArticlesInSap().size());
 
-		Assertions.assertEquals(17, dataIntegrityResult.getVarArticleCountInSap());
-		Assertions.assertEquals(5, dataIntegrityResult.getVarArticleCountInMongo());
-		Assertions.assertEquals(11, dataIntegrityResult.getAdditionalVarArticlesInSap().size());
+        Assertions.assertEquals(36, dataIntegrityResult.getSingleOrSSArticleCountInSap());
+        Assertions.assertEquals(5, dataIntegrityResult.getSingleOrSSArticleCountInMongo());
+        Assertions.assertEquals(30, dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().size());
 
-		Assertions.assertEquals(36, dataIntegrityResult.getSingleOrSSArticleCountInSap());
-		Assertions.assertEquals(5, dataIntegrityResult.getSingleOrSSArticleCountInMongo());
-		Assertions.assertEquals(30, dataIntegrityResult.getAdditionalSingleOrSSArticlesInSap().size());
-
-		Assertions.assertEquals(1, dataIntegrityResult.getDeletedSingleOrSSArticles().size());
-		Assertions.assertEquals(1, dataIntegrityResult.getDeletedVarArticles().size());
-	}
+        Assertions.assertEquals(1, dataIntegrityResult.getDeletedSingleOrSSArticles().size());
+        Assertions.assertEquals(1, dataIntegrityResult.getDeletedVarArticles().size());
+    }
 }

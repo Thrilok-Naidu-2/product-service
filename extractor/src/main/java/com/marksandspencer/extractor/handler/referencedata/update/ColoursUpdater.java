@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class ColoursUpdater extends AbstractReferenceDataUpdater<ColourGroup> {
 
-	@Autowired
-	public ColoursUpdater(final ColourRepository repository) {
-		super(repository);
-	}
+    @Autowired
+    public ColoursUpdater(final ColourRepository repository) {
+        super(repository);
+    }
 }

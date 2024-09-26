@@ -8,13 +8,13 @@ import com.marksandspencer.extractor.repository.DeletedProductFirstliveRepositor
 import com.marksandspencer.extractor.repository.ProductFirstliveRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import io.confluent.ksql.api.client.Client;
-import org.junit.jupiter.api.TestInstance;
+import io.confluent.ksql.api.client.KsqlObject;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
-import io.confluent.ksql.api.client.KsqlObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

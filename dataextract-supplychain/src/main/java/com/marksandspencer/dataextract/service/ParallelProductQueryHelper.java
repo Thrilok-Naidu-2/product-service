@@ -3,7 +3,6 @@ package com.marksandspencer.dataextract.service;
 
 import org.apache.commons.lang3.StringUtils;
 
-
 import java.util.Arrays;
 import java.util.stream.Collectors;
 

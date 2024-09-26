@@ -32,12 +32,16 @@ public class StatusEventEntityDeletedProduct {
 
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        StatusEventEntityDeletedProduct that = (StatusEventEntityDeletedProduct) o;
+        StatusEventEntityDeletedProduct that = (StatusEventEntityDeletedProduct) object;
 
         return new EqualsBuilder()
                 .append(productId, that.productId)

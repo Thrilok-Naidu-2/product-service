@@ -67,16 +67,16 @@ public class StoreDisplaySales {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object object) {
+        if (this == object) {
             return true;
         }
 
-        if (o == null || getClass() != o.getClass()) {
+        if (object == null || getClass() != object.getClass()) {
             return false;
         }
 
-        final StoreDisplaySales storeDisplaySales = (StoreDisplaySales) o;
+        final StoreDisplaySales storeDisplaySales = (StoreDisplaySales) object;
 
         return new EqualsBuilder()
                 .append(displayMethod, storeDisplaySales.displayMethod)
@@ -128,7 +128,7 @@ public class StoreDisplaySales {
          * Map the string values of DisplayMethod types to the enum.
          *
          * @param value
-         * 		string name of the displayMethod
+         *         string name of the displayMethod
          * @return enum matching the DisplayMethod displayMethod
          */
         @JsonCreator
@@ -168,7 +168,7 @@ public class StoreDisplaySales {
          * Map the string values of DisplayMethod types to the enum.
          *
          * @param value
-         * 		string name of the displayMethod
+         *         string name of the displayMethod
          * @return enum matching the DisplayMethod displayMethod
          */
         @JsonCreator

@@ -9,7 +9,7 @@ import java.time.Instant;
 
 public interface ProductDeletedRepository extends MongoRepository<ProductDeleted, String> {
 
-	Page<ProductDeleted> findByLastUpdatedSourceAfter(Instant instant, Pageable pageable);
+    Page<ProductDeleted> findByLastUpdatedSourceAfter(Instant instant, Pageable pageable);
 
-	long countByLastUpdatedSourceAfter(Instant queryTime);
+    long countByLastUpdatedSourceAfter(Instant queryTime);
 }

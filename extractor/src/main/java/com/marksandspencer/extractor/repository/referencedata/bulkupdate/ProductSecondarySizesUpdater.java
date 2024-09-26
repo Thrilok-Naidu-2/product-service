@@ -4,5 +4,5 @@ import com.marksandspencer.extractor.domain.referencedata.delta.SizesDelta;
 
 public interface ProductSecondarySizesUpdater {
 
-	void updateProductSecondarySizes(SizesDelta delta);
+    void updateProductSecondarySizes(SizesDelta delta);
 }

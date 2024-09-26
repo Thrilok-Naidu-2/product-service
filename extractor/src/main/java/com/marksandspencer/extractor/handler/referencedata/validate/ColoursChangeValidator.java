@@ -11,17 +11,17 @@ import org.springframework.stereotype.Component;
 @Component
 public class ColoursChangeValidator extends ReferenceDataChangeValidator<ColoursDelta> {
 
-	@Autowired
-	public ColoursChangeValidator(
-			@Value("${referenceDataDelta.maxChangePercentage.colour}") Integer maxChangePercentage,
-			@Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
-			final ProductColoursBulkUpdater productColoursBulkUpdater,
-			final ProductBulkUpdateCount productBulkUpdateCount) {
-		super(maxChangePercentage, maxProductChangePercentage, productColoursBulkUpdater, productBulkUpdateCount, "Colour");
-	}
+    @Autowired
+    public ColoursChangeValidator(
+            @Value("${referenceDataDelta.maxChangePercentage.colour}") Integer maxChangePercentage,
+            @Value("${referenceDataDelta.maxProductChangePercentage}") Integer maxProductChangePercentage,
+            final ProductColoursBulkUpdater productColoursBulkUpdater,
+            final ProductBulkUpdateCount productBulkUpdateCount) {
+        super(maxChangePercentage, maxProductChangePercentage, productColoursBulkUpdater, productBulkUpdateCount, "Colour");
+    }
 
-	@Override
-	protected int getChangeCount(final DeltaWithStats<ColoursDelta> deltaWithStats) {
-		return deltaWithStats.getDelta().getColoursAdded().size() + deltaWithStats.getDelta().getColoursRemoved().size();
-	}
+    @Override
+    protected int getChangeCount(final DeltaWithStats<ColoursDelta> deltaWithStats) {
+        return deltaWithStats.getDelta().getColoursAdded().size() + deltaWithStats.getDelta().getColoursRemoved().size();
+    }
 }

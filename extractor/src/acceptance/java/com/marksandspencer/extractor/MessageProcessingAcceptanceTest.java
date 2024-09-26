@@ -1,8 +1,5 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.exception.ValidationException;
-import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
@@ -21,6 +18,7 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.SizeRange;
 import com.marksandspencer.extractor.enums.HazardousMaterialDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeDescriptionEnum;
 import com.marksandspencer.extractor.enums.RecordTypeEnum;
+import com.marksandspencer.extractor.exception.ValidationException;
 import com.marksandspencer.extractor.handler.event.ProductUpdateEventHandler;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
@@ -31,6 +29,8 @@ import com.marksandspencer.extractor.repository.referencedata.PrimarySizeReposit
 import com.marksandspencer.extractor.repository.referencedata.SecondarySizeRepository;
 import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
 import com.marksandspencer.kafkaeventhub.service.KafkaCloudEventService;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import org.junit.jupiter.api.AfterEach;
@@ -49,7 +49,6 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import javax.annotation.Resource;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -60,6 +59,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+import javax.annotation.Resource;
 
 import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryToProcess;
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
@@ -73,15 +73,15 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest (webEnvironment = RANDOM_PORT)
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "kafka.referenceDataDeltaEvent.enabled=false"})
+@TestPropertySource(properties = {"kafka.referenceDataDeltaEvent.enabled=false"})
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT = "sample-product.xml";
@@ -339,7 +339,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldAddProductWithEANCategoryZFFromKafkaMessage() throws InterruptedException {
+    public void shouldAddProductWithEanCategoryZfFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT_EAN_ZF);
 
         processMessagesIntoProducts();
@@ -440,7 +440,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldHandleExistingProductWithUPCAndIncomingArticleMissingUPC() throws InterruptedException {
+    public void shouldHandleExistingProductWithUpcAndIncomingArticleMissingUPC() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_NO_INTL_ARTICLE_NO);
 
@@ -599,7 +599,7 @@ public class MessageProcessingAcceptanceTest {
         primarySizeRepository.save(primarySizeCategory);
 
         final SecondarySizeCategory secondarySizeCategory = new SecondarySizeCategory();
-        final Size secondarySize = new Size("03", "08", asList(new SizeDescription(LANGUAGE_EN, SECONDARY_SIZE_DESC, "000005" )));
+        final Size secondarySize = new Size("03", "08", asList(new SizeDescription(LANGUAGE_EN, SECONDARY_SIZE_DESC, "000005")));
         secondarySizeCategory.setRanges(asList(new SizeRange("00011", "P2", asList(secondarySize))));
         secondarySizeRepository.save(secondarySizeCategory);
 
@@ -607,7 +607,7 @@ public class MessageProcessingAcceptanceTest {
 
         Product product = products.get(0);
         Product.Size size  = product.getSize();
-        LegacySize legacySize = product.getLegacySize();
+        final LegacySize legacySize = product.getLegacySize();
 
         assertEquals(PRIMARY_SIZE_DESC, size.getPrimarySizeDesc());
         assertEquals(Integer.valueOf(7), size.getPrimarySizePosition());
@@ -624,7 +624,7 @@ public class MessageProcessingAcceptanceTest {
         final ColourDescription colourDescription1 = new ColourDescription(LANGUAGE_EN, COLOUR_DESC_1, COLOUR_ID_1);
         final ColourDescription colourDescription2 = new ColourDescription(LANGUAGE_FR, COLOUR_DESC_2, COLOUR_ID_2);
 
-        final com.marksandspencer.extractor.domain.persistence.referencedata.Colour colourRef = new com.marksandspencer.extractor.domain.persistence.referencedata.Colour(COLOUR_CODE, asList(colourDescription1, colourDescription2 ));
+        final com.marksandspencer.extractor.domain.persistence.referencedata.Colour colourRef = new com.marksandspencer.extractor.domain.persistence.referencedata.Colour(COLOUR_CODE, asList(colourDescription1, colourDescription2));
         ColourGroup colourGroup = new  ColourGroup();
         colourGroup.setColours(asList(colourRef));
         colourRepository.save(colourGroup);
@@ -632,7 +632,7 @@ public class MessageProcessingAcceptanceTest {
         sendAndProcessSingleMessage(FILE_NAME_COLOUR);
 
         Product product = products.get(0);
-        Colour colour =  products.get(0).getColours().get(0);
+        final Colour colour =  products.get(0).getColours().get(0);
 
         assertEquals(COLOUR_CODE, product.getColourCode());
         assertEquals(COLOUR_DESC_1, product.getColourDesc());

@@ -60,14 +60,14 @@ public class RawEvent {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) {
+    public boolean equals(Object object) {
+        if (this == object) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (object == null || getClass() != object.getClass()) {
             return false;
         }
-        RawEvent that = (RawEvent) o;
+        RawEvent that = (RawEvent) object;
         return new EqualsBuilder()
                 .append(id, that.id)
                 .append(fullDocument, that.fullDocument)
@@ -110,14 +110,14 @@ public class RawEvent {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) {
+        public boolean equals(Object object) {
+            if (this == object) {
                 return true;
             }
-            if (o == null || getClass() != o.getClass()) {
+            if (object == null || getClass() != object.getClass()) {
                 return false;
             }
-            DocumentKey that = (DocumentKey) o;
+            DocumentKey that = (DocumentKey) object;
             return new EqualsBuilder()
                     .append(id, that.id)
                     .isEquals();
@@ -153,14 +153,14 @@ public class RawEvent {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) {
+        public boolean equals(Object object) {
+            if (this == object) {
                 return true;
             }
-            if (o == null || getClass() != o.getClass()) {
+            if (object == null || getClass() != object.getClass()) {
                 return false;
             }
-            IdData that = (IdData) o;
+            IdData that = (IdData) object;
             return new EqualsBuilder()
                     .append(data, that.data)
                     .isEquals();
@@ -195,14 +195,14 @@ public class RawEvent {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) {
+        public boolean equals(Object object) {
+            if (this == object) {
                 return true;
             }
-            if (o == null || getClass() != o.getClass()) {
+            if (object == null || getClass() != object.getClass()) {
                 return false;
             }
-            ClusterTime that = (ClusterTime) o;
+            ClusterTime that = (ClusterTime) object;
             return new EqualsBuilder()
                     .append(clusterTimeStamp, that.clusterTimeStamp)
                     .isEquals();
@@ -238,14 +238,14 @@ public class RawEvent {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) {
+        public boolean equals(Object object) {
+            if (this == object) {
                 return true;
             }
-            if (o == null || getClass() != o.getClass()) {
+            if (object == null || getClass() != object.getClass()) {
                 return false;
             }
-            ClusterTimeStamp that = (ClusterTimeStamp) o;
+            ClusterTimeStamp that = (ClusterTimeStamp) object;
             return new EqualsBuilder()
                     .append(t, that.t)
                     .isEquals();

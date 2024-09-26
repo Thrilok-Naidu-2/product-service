@@ -2,13 +2,13 @@ package com.marksandspencer.extractor.handler.event;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.marksandspencer.extractor.domain.event.ChangeEventTrigger;
 import com.marksandspencer.extractor.domain.event.EventTypeEnum;
-import com.marksandspencer.extractor.domain.event.ProductCloudEventType;
+import com.marksandspencer.extractor.domain.event.ProductAttributeChangeEventData;
 import com.marksandspencer.extractor.domain.event.ProductChange;
 import com.marksandspencer.extractor.domain.event.ProductChangeEventData;
-import com.marksandspencer.extractor.domain.event.ProductAttributeChangeEventData;
+import com.marksandspencer.extractor.domain.event.ProductCloudEventType;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.event.ChangeEventTrigger;
 import com.marksandspencer.helper.product.Utils;
 import com.marksandspencer.kafkaeventhub.domain.enums.CloudEventSpecVersion;
 import com.marksandspencer.kafkaeventhub.domain.enums.DataContentType;
@@ -29,12 +29,12 @@ import org.springframework.stereotype.Component;
 
 import java.net.URI;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.stream.Collectors;
 
 @Component
@@ -170,8 +170,8 @@ public class ProductUpdateEventHandler {
     }
 
     public CloudEvent buildBomsChangeCloudEvent(Product product, Product existingProduct, ProductCloudEventType cloudEventType) {
-        List<ChangeEventTrigger> changedFields = new ArrayList<>();
-        List<ProductChangeEventData.Change> changes = new ArrayList<>();
+        final List<ChangeEventTrigger> changedFields = new ArrayList<>();
+        final List<ProductChangeEventData.Change> changes = new ArrayList<>();
 
         CloudEvent cloudEvent = new CloudEvent(CloudEventSpecVersion.VERSION_1,
                 UUID.randomUUID().toString(), cloudEventSoureUri, cloudEventType.getType());

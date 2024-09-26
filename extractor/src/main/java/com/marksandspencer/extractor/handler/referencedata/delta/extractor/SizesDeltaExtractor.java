@@ -17,50 +17,50 @@ import static com.marksandspencer.extractor.handler.referencedata.delta.extracto
 
 public class SizesDeltaExtractor<T extends SizeCategory> implements DeltaExtractor<SizesDelta, T> {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private final SizesLookupDataExtractor lookupDataExtractor;
+    private final SizesLookupDataExtractor lookupDataExtractor;
 
-	SizesDeltaExtractor(final SizesLookupDataExtractor lookupDataExtractor) {
-		this.lookupDataExtractor = lookupDataExtractor;
-	}
+    SizesDeltaExtractor(final SizesLookupDataExtractor lookupDataExtractor) {
+        this.lookupDataExtractor = lookupDataExtractor;
+    }
 
-	@Override
-	public DeltaWithStats<SizesDelta> getDeltaWithStats(final List<? extends T> currentReferenceData, final List<? extends T> newReferenceData) {
-		Map<SizeLookupKey, Size> currentSizes = lookupDataExtractor.extractLookupData(currentReferenceData);
+    @Override
+    public DeltaWithStats<SizesDelta> getDeltaWithStats(final List<? extends T> currentReferenceData, final List<? extends T> newReferenceData) {
+        Map<SizeLookupKey, Size> currentSizes = lookupDataExtractor.extractLookupData(currentReferenceData);
 
-		Map<SizeLookupKey, Size> newSizes = lookupDataExtractor.extractLookupData(newReferenceData);
+        Map<SizeLookupKey, Size> newSizes = lookupDataExtractor.extractLookupData(newReferenceData);
 
-		SizesDelta delta = extractDelta(currentSizes, newSizes);
+        SizesDelta delta = extractDelta(currentSizes, newSizes);
 
-		return new DeltaWithStats<>(currentSizes.size(), newSizes.size(), delta);
-	}
+        return new DeltaWithStats<>(currentSizes.size(), newSizes.size(), delta);
+    }
 
-	private SizesDelta extractDelta(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
+    private SizesDelta extractDelta(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
 
-		Map<SizeLookupKey, Size> added = extractAddedSizes(currentSizes, newSizes);
+        Map<SizeLookupKey, Size> added = extractAddedSizes(currentSizes, newSizes);
 
-		Map<SizeLookupKey, Size> removed = extractRemovedSizes(currentSizes, newSizes);
+        Map<SizeLookupKey, Size> removed = extractRemovedSizes(currentSizes, newSizes);
 
-		Map<SizeLookupKey, Size> changed = extractChangedSizes(currentSizes, newSizes);
+        Map<SizeLookupKey, Size> changed = extractChangedSizes(currentSizes, newSizes);
 
-		SizesDelta delta = new SizesDelta(added, removed, changed);
+        SizesDelta delta = new SizesDelta(added, removed, changed);
 
-		logger.info("Sizes delta: " + delta);
+        logger.info("Sizes delta: " + delta);
 
-		return delta;
-	}
+        return delta;
+    }
 
-	private Map<SizeLookupKey, Size> extractAddedSizes(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
-		return itemsNotInOther(newSizes, currentSizes);
-	}
+    private Map<SizeLookupKey, Size> extractAddedSizes(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
+        return itemsNotInOther(newSizes, currentSizes);
+    }
 
-	private Map<SizeLookupKey, Size> extractRemovedSizes(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
-		return itemsNotInOther(currentSizes, newSizes);
-	}
+    private Map<SizeLookupKey, Size> extractRemovedSizes(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
+        return itemsNotInOther(currentSizes, newSizes);
+    }
 
-	private Map<SizeLookupKey, Size> extractChangedSizes(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
-		return changedItems(currentSizes, newSizes);
-	}
+    private Map<SizeLookupKey, Size> extractChangedSizes(final Map<SizeLookupKey, Size> currentSizes, final Map<SizeLookupKey, Size> newSizes) {
+        return changedItems(currentSizes, newSizes);
+    }
 
 }

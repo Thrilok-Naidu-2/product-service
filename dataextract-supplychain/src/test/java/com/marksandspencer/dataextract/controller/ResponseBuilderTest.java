@@ -52,7 +52,7 @@ public class ResponseBuilderTest {
     private static final int HTTP_CODE_ACCEPTED = 202;
 
     @Mock
-	DataExtractStatus dataExtractStatus;
+    DataExtractStatus dataExtractStatus;
 
     @Mock(name = "blobManagerJson")
     private BlobManager blobManagerJson;
@@ -114,7 +114,7 @@ public class ResponseBuilderTest {
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL, CURRENT_TIME, null);
         Throwable exception = Assertions.assertThrows(NotImplementedException.class, () -> {
             responseBuilder.createResponse(dataExtractStatus, EXTRACT_TYPE);
-        } );
+        });
         Assertions.assertEquals("There is no use case where we return response with FAILED status.", exception.getMessage());
 
     }
@@ -161,7 +161,7 @@ public class ResponseBuilderTest {
         when(dataExtractStatus.getExtractStatus()).thenReturn(FAILED);
         Throwable exception = Assertions.assertThrows(NotImplementedException.class, () -> {
             responseBuilder.selectStatusCode(dataExtractStatus);
-        } );
+        });
         Assertions.assertEquals("There is no use case where we return response with FAILED status.", exception.getMessage());
     }
 

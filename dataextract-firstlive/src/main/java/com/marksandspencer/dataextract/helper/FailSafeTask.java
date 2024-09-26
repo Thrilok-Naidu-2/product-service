@@ -2,10 +2,10 @@ package com.marksandspencer.dataextract.helper;
 
 public interface FailSafeTask {
 
-	void execute();
+    void execute();
 
-	String getWarnMessage();
+    String getWarnMessage();
 
-	String getErrMessage();
+    String getErrMessage();
 
 }

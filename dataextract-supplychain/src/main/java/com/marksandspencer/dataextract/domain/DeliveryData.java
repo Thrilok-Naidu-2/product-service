@@ -9,107 +9,108 @@ import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+
 import java.time.LocalDate;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class DeliveryData {
-	@JsonProperty
-	private String deliveryMethod;
+    @JsonProperty
+    private String deliveryMethod;
 
-	@JsonProperty
-	private DeliveryMethodEnums.DeliveryType delMethDesc;
+    @JsonProperty
+    private DeliveryMethodEnums.DeliveryType delMethDesc;
 
-	@JsonProperty
-	private String futureDeliveryMethod;
+    @JsonProperty
+    private String futureDeliveryMethod;
 
-	@JsonProperty
-	private DeliveryMethodEnums.FutureDeliveryType futDelMethDesc;
+    @JsonProperty
+    private DeliveryMethodEnums.FutureDeliveryType futDelMethDesc;
 
-	@JsonProperty
-	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-	private LocalDate futDelMethDate;
+    @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+    private LocalDate futDelMethDate;
 
-	public String getDeliveryMethod() {
-		return deliveryMethod;
-	}
+    public String getDeliveryMethod() {
+        return deliveryMethod;
+    }
 
-	public void setDeliveryMethod(String deliveryMethod) {
-		this.deliveryMethod = deliveryMethod;
-	}
+    public void setDeliveryMethod(String deliveryMethod) {
+        this.deliveryMethod = deliveryMethod;
+    }
 
-	public String getFutureDeliveryMethod() {
-		return futureDeliveryMethod;
-	}
+    public String getFutureDeliveryMethod() {
+        return futureDeliveryMethod;
+    }
 
-	public void setFutureDeliveryMethod(String futureDeliveryMethod) {
-		this.futureDeliveryMethod = futureDeliveryMethod;
-	}
+    public void setFutureDeliveryMethod(String futureDeliveryMethod) {
+        this.futureDeliveryMethod = futureDeliveryMethod;
+    }
 
-	public LocalDate getFutDelMethDate() {
-		return futDelMethDate;
-	}
+    public LocalDate getFutDelMethDate() {
+        return futDelMethDate;
+    }
 
-	public void setFutDelMethDate(LocalDate futDelMethDate) {
-		this.futDelMethDate = futDelMethDate;
-	}
+    public void setFutDelMethDate(LocalDate futDelMethDate) {
+        this.futDelMethDate = futDelMethDate;
+    }
 
-	public DeliveryMethodEnums.DeliveryType getDelMethDesc() {
-		return delMethDesc;
-	}
+    public DeliveryMethodEnums.DeliveryType getDelMethDesc() {
+        return delMethDesc;
+    }
 
-	public void setDelMethDesc(DeliveryMethodEnums.DeliveryType delMethDesc) {
-		this.delMethDesc = delMethDesc;
-	}
+    public void setDelMethDesc(DeliveryMethodEnums.DeliveryType delMethDesc) {
+        this.delMethDesc = delMethDesc;
+    }
 
-	public DeliveryMethodEnums.FutureDeliveryType getFutDelMethDesc() {
-		return futDelMethDesc;
-	}
+    public DeliveryMethodEnums.FutureDeliveryType getFutDelMethDesc() {
+        return futDelMethDesc;
+    }
 
-	public void setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType futDelMethDesc) {
-		this.futDelMethDesc = futDelMethDesc;
-	}
+    public void setFutDelMethDesc(DeliveryMethodEnums.FutureDeliveryType futDelMethDesc) {
+        this.futDelMethDesc = futDelMethDesc;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    @Override
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-		final DeliveryData deliverydata = (DeliveryData) o;
+        final DeliveryData deliverydata = (DeliveryData) object;
 
-		return new EqualsBuilder()
-				.append(deliveryMethod, deliverydata.deliveryMethod)
-				.append(delMethDesc, deliverydata.delMethDesc)
-				.append(futureDeliveryMethod, deliverydata.futureDeliveryMethod)
-				.append(futDelMethDesc, deliverydata.futDelMethDesc)
-				.append(futDelMethDate, deliverydata.futDelMethDate)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(deliveryMethod, deliverydata.deliveryMethod)
+                .append(delMethDesc, deliverydata.delMethDesc)
+                .append(futureDeliveryMethod, deliverydata.futureDeliveryMethod)
+                .append(futDelMethDesc, deliverydata.futDelMethDesc)
+                .append(futDelMethDate, deliverydata.futDelMethDate)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(deliveryMethod)
-				.append(delMethDesc)
-				.append(futureDeliveryMethod)
-				.append(futDelMethDesc)
-				.append(futDelMethDate)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(deliveryMethod)
+                .append(delMethDesc)
+                .append(futureDeliveryMethod)
+                .append(futDelMethDesc)
+                .append(futDelMethDate)
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("deliveryMethod", deliveryMethod)
-				.append("delMethDesc", delMethDesc)
-				.append("futureDeliveryMethod", futureDeliveryMethod)
-				.append("futDelMethDesc", futDelMethDesc)
-				.append("futDelMethDate", futDelMethDate)
-				.toString();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("deliveryMethod", deliveryMethod)
+                .append("delMethDesc", delMethDesc)
+                .append("futureDeliveryMethod", futureDeliveryMethod)
+                .append("futDelMethDesc", futDelMethDesc)
+                .append("futDelMethDate", futDelMethDate)
+                .toString();
+    }
 }

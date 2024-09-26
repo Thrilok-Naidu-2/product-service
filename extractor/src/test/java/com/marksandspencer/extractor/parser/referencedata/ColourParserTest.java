@@ -23,227 +23,227 @@ import static com.marksandspencer.extractor.domain.mq.I0022ColourMessageFactory.
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.getDefaultColourGroups;
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
 import static com.marksandspencer.utils.logging.LoggingConstants.STRING_NOT_DEFINED;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 public class ColourParserTest {
 
-	private static final int FIRST_IDOC_INDEX = 0;
+    private static final int FIRST_IDOC_INDEX = 0;
 
-	private static final int FIRST_GROUP_NODE_INDEX = 0;
+    private static final int FIRST_GROUP_NODE_INDEX = 0;
 
-	private static final int FIRST_GROUP_INDEX = 0;
+    private static final int FIRST_GROUP_INDEX = 0;
 
-	private static String NOT_COLOUR_MESSAGE = ReferenceDataType.PRIMARY_SIZE.getcode();
+    private static String NOT_COLOUR_MESSAGE = ReferenceDataType.PRIMARY_SIZE.getcode();
 
-	private static String NOT_COLOUR_GROUP_NODE_LEVEL = "01";
+    private static String NOT_COLOUR_GROUP_NODE_LEVEL = "01";
 
-	private I0022Message message;
+    private I0022Message message;
 
-	private List<ColourGroup> result;
+    private List<ColourGroup> result;
 
-	@Mock
-	private M030Service m030Service;
+    @Mock
+    private M030Service m030Service;
 
-	private ColourParser colourParser;
+    private ColourParser colourParser;
 
-	@BeforeEach
-	public void setUp() {
-		colourParser = new ColourParser(new I0022MessageUtils(new CommonUtils(), m030Service));
-		setupM030Service();
-	}
+    @BeforeEach
+    public void setUp() {
+        colourParser = new ColourParser(new I0022MessageUtils(new CommonUtils(), m030Service));
+        setupM030Service();
+    }
 
-	@Test
-	public void shouldParseStructureWithMultipleColourGroupsAndColoursAndDescriptions() {
+    @Test
+    public void shouldParseStructureWithMultipleColourGroupsAndColoursAndDescriptions() {
 
-		givenDefaultColoursMessage();
+        givenDefaultColoursMessage();
 
-		whenMessageParsed();
+        whenMessageParsed();
 
-		expectedDefaultColours();
-	}
+        expectedDefaultColours();
+    }
 
-	@Test
-	public void shouldNotParseIfNotColourMessage() {
+    @Test
+    public void shouldNotParseIfNotColourMessage() {
 
-		givenDefaultColoursMessage();
+        givenDefaultColoursMessage();
 
-		message.getPayload().getCharacteristicsStorage().getIdocs().forEach(idoc -> idoc.getCharacteristicsBasicData().setCharType(NOT_COLOUR_MESSAGE));
+        message.getPayload().getCharacteristicsStorage().getIdocs().forEach(idoc -> idoc.getCharacteristicsBasicData().setCharType(NOT_COLOUR_MESSAGE));
 
-		whenMessageParsed();
+        whenMessageParsed();
 
-		expectedNoColours();
-	}
+        expectedNoColours();
+    }
 
-	@Test
-	public void shouldNotParseNodesThatAreNotColourGroups() {
+    @Test
+    public void shouldNotParseNodesThatAreNotColourGroups() {
 
-		givenDefaultColoursMessage();
+        givenDefaultColoursMessage();
 
-		firstGroupNode().setNodeLevel(NOT_COLOUR_GROUP_NODE_LEVEL);
+        firstGroupNode().setNodeLevel(NOT_COLOUR_GROUP_NODE_LEVEL);
 
-		whenMessageParsed();
+        whenMessageParsed();
 
-		List<ColourGroup> expectedColours = getDefaultColourGroups();
+        List<ColourGroup> expectedColours = getDefaultColourGroups();
 
-		expectedColours.remove(FIRST_GROUP_INDEX);
+        expectedColours.remove(FIRST_GROUP_INDEX);
 
-		expected(expectedColours);
-	}
+        expected(expectedColours);
+    }
 
-	@Test
-	public void shouldHandleNotDefinedValuesForMessageId() {
+    @Test
+    public void shouldHandleNotDefinedValuesForMessageId() {
 
-		givenDefaultColoursMessage();
+        givenDefaultColoursMessage();
 
-		message.getHeader().setMessageId("");
+        message.getHeader().setMessageId("");
 
-		whenMessageParsed();
+        whenMessageParsed();
 
-		List<ColourGroup> expectedColours = getDefaultColourGroups();
+        List<ColourGroup> expectedColours = getDefaultColourGroups();
 
-		expectedColours.forEach(group -> group.setMessageId(STRING_NOT_DEFINED));
+        expectedColours.forEach(group -> group.setMessageId(STRING_NOT_DEFINED));
 
-		expected(expectedColours);
-	}
+        expected(expectedColours);
+    }
 
-	@Test
-	public void shouldHandleNotDefinedValuesForMessageTimeStamp() {
+    @Test
+    public void shouldHandleNotDefinedValuesForMessageTimeStamp() {
 
-		givenDefaultColoursMessage();
+        givenDefaultColoursMessage();
 
-		message.getHeader().setCreatedAt("");
+        message.getHeader().setCreatedAt("");
 
-		whenMessageParsed();
+        whenMessageParsed();
 
-		List<ColourGroup> expectedColours = getDefaultColourGroups();
+        List<ColourGroup> expectedColours = getDefaultColourGroups();
 
-		expectedColours.forEach(group -> group.setLastUpdatedSource(INSTANT_NOT_DEFINED));
+        expectedColours.forEach(group -> group.setLastUpdatedSource(INSTANT_NOT_DEFINED));
 
-		expected(expectedColours);
-	}
+        expected(expectedColours);
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_groupId() {
-		givenDefaultColoursMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_groupId() {
+        givenDefaultColoursMessage();
 
-		firstGroupNode().setNodeId("");
+        firstGroupNode().setNodeId("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_groupCode() {
-		givenDefaultColoursMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_groupCode() {
+        givenDefaultColoursMessage();
 
-		firstGroupNode().setNodeName("");
+        firstGroupNode().setNodeName("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_groupDescriptionLanguage() {
-		givenDefaultColoursMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_groupDescriptionLanguage() {
+        givenDefaultColoursMessage();
 
-		firstGroupNode().getDescriptions().get(0).setLanguage("");
+        firstGroupNode().getDescriptions().get(0).setLanguage("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_groupDescriptionText() {
-		givenDefaultColoursMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_groupDescriptionText() {
+        givenDefaultColoursMessage();
 
-		firstGroupNode().getDescriptions().get(0).setNodeDesc("");
+        firstGroupNode().getDescriptions().get(0).setNodeDesc("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_colourCode() {
-		givenDefaultColoursMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_colourCode() {
+        givenDefaultColoursMessage();
 
-		firstColour().setObjName("");
+        firstColour().setObjName("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_colourDescriptionLanguage() {
-		givenDefaultColoursMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_colourDescriptionLanguage() {
+        givenDefaultColoursMessage();
 
-		firstColour().getDescriptions().get(0).setLanguage("");
+        firstColour().getDescriptions().get(0).setLanguage("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_colourDescriptionText() {
-		givenDefaultColoursMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_colourDescriptionText() {
+        givenDefaultColoursMessage();
 
-		firstColour().getDescriptions().get(0).setObjDesc("");
+        firstColour().getDescriptions().get(0).setObjDesc("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_colourDescriptionId() {
-		givenDefaultColoursMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_colourDescriptionId() {
+        givenDefaultColoursMessage();
 
-		firstColour().getDescriptions().get(0).setObjId("");
+        firstColour().getDescriptions().get(0).setObjId("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	private void givenDefaultColoursMessage() {
-		given(
-				getDefaultI0022ColourMessage()
-		);
-	}
+    private void givenDefaultColoursMessage() {
+        given(
+                getDefaultI0022ColourMessage()
+        );
+    }
 
-	private void expectedDefaultColours() {
-		expected(
-				getDefaultColourGroups()
-		);
-	}
+    private void expectedDefaultColours() {
+        expected(
+                getDefaultColourGroups()
+        );
+    }
 
-	private CharacteristicsNode firstGroupNode() {
-		CharacteristicsNode groupNode = getNode(FIRST_IDOC_INDEX, FIRST_GROUP_NODE_INDEX);
-		assertEquals(I0022ColourMessageFactory.COLOUR_GROUP_NODE_LEVEL, groupNode.getNodeLevel());
-		return groupNode;
-	}
+    private CharacteristicsNode firstGroupNode() {
+        CharacteristicsNode groupNode = getNode(FIRST_IDOC_INDEX, FIRST_GROUP_NODE_INDEX);
+        assertEquals(I0022ColourMessageFactory.COLOUR_GROUP_NODE_LEVEL, groupNode.getNodeLevel());
+        return groupNode;
+    }
 
-	private CharacteristicsValue firstColour() {
-		return firstGroupNode().getValues().get(0);
-	}
+    private CharacteristicsValue firstColour() {
+        return firstGroupNode().getValues().get(0);
+    }
 
-	private CharacteristicsNode getNode(int idocIndex, int nodeIndex) {
-		return message.getPayload().getCharacteristicsStorage().getIdocs().get(idocIndex).getCharacteristicsBasicData().getNodes().get(nodeIndex);
-	}
+    private CharacteristicsNode getNode(int idocIndex, int nodeIndex) {
+        return message.getPayload().getCharacteristicsStorage().getIdocs().get(idocIndex).getCharacteristicsBasicData().getNodes().get(nodeIndex);
+    }
 
-	private void setupM030Service() {
-		when(m030Service.getTwoCharLangCodeFromOneCharLangKey(I0022ColourMessageFactory.LANG_EN)).thenReturn(ColourFactory.LANG_EN);
-		when(m030Service.getTwoCharLangCodeFromOneCharLangKey(I0022ColourMessageFactory.LANG_FR)).thenReturn(ColourFactory.LANG_FR);
-	}
+    private void setupM030Service() {
+        when(m030Service.getTwoCharLangCodeFromOneCharLangKey(I0022ColourMessageFactory.LANG_EN)).thenReturn(ColourFactory.LANG_EN);
+        when(m030Service.getTwoCharLangCodeFromOneCharLangKey(I0022ColourMessageFactory.LANG_FR)).thenReturn(ColourFactory.LANG_FR);
+    }
 
-	private void whenMessageParsed() {
-		result =  colourParser.parse(message);
-	}
+    private void whenMessageParsed() {
+        result =  colourParser.parse(message);
+    }
 
-	private void given(I0022Message i0022Message) {
-		message = i0022Message;
-	}
+    private void given(I0022Message i0022Message) {
+        message = i0022Message;
+    }
 
-	private void expected(List<ColourGroup> colourGroups) {
-		assertEquals(colourGroups, result);
-	}
+    private void expected(List<ColourGroup> colourGroups) {
+        assertEquals(colourGroups, result);
+    }
 
-	private void expectedNoColours() {
-		assertTrue(result.isEmpty());
-	}
+    private void expectedNoColours() {
+        assertTrue(result.isEmpty());
+    }
 
 }

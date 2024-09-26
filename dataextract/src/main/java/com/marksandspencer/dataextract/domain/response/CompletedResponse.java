@@ -74,12 +74,16 @@ public class CompletedResponse implements DataExtractResponse {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) return true;
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        final CompletedResponse that = (CompletedResponse) o;
+        final CompletedResponse that = (CompletedResponse) object;
 
         return new EqualsBuilder()
                 .append(status, that.status)

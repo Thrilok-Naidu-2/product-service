@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.enums;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
-
 import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
 
@@ -32,7 +31,7 @@ public enum HazardousMaterialDescriptionEnum implements EnumCustomConvertable {
      * Map the string values of HazardousMaterialNumber types to the enum.
      *
      * @param value
-     * 		string name of the HazardousMaterialNumber
+     *         string name of the HazardousMaterialNumber
      * @return HazardousMaterialNumberDescription enum matching the HazardousMaterialNumber type
      */
     @JsonCreator

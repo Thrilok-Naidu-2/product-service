@@ -5,8 +5,8 @@ import java.util.List;
 
 public class SecondarySizeFactory {
 
-	public static SecondarySizeCategory secondarySizeCategory(Instant lastUpdatedSource, String messageId, String categoryId, String categoryName, List<SizeCategoryDescription> categoryDescriptions, List<SizeRange> ranges) {
-		return new SecondarySizeCategory(categoryId, categoryName, categoryDescriptions, ranges, lastUpdatedSource, messageId);
-	}
+    public static SecondarySizeCategory secondarySizeCategory(Instant lastUpdatedSource, String messageId, String categoryId, String categoryName, List<SizeCategoryDescription> categoryDescriptions, List<SizeRange> ranges) {
+        return new SecondarySizeCategory(categoryId, categoryName, categoryDescriptions, ranges, lastUpdatedSource, messageId);
+    }
 
 }

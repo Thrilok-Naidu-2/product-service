@@ -5,7 +5,7 @@ import org.springframework.data.domain.Pageable;
 
 public interface DataExtractQueries<T> {
 
-	long count();
+    long count();
 
-	Page<T> findAll(Pageable pageable);
+    Page<T> findAll(Pageable pageable);
 }

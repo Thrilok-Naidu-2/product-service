@@ -9,7 +9,7 @@ import java.util.List;
 @Repository
 public interface ProductDeliveryDataRepository extends MongoRepository<ProductWithDeliveryData, String> {
 
-	List<ProductWithDeliveryData> findByDeliveryDataNotNull();
+    List<ProductWithDeliveryData> findByDeliveryDataNotNull();
 
 
 }

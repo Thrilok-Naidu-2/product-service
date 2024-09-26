@@ -31,7 +31,7 @@ public enum HazardousMaterialDescriptionEnum implements EnumCustomConvertable {
      * Map the string values of HazardousMaterialNumber types to the enum.
      *
      * @param value
-     * 		string name of the HazardousMaterialNumber
+     *         string name of the HazardousMaterialNumber
      * @return HazardousMaterialNumberDescription enum matching the HazardousMaterialNumber type
      */
     @JsonCreator

@@ -123,7 +123,7 @@ public class ResponseBuilderTest {
         DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, null,  null, null);
         Throwable exception = Assertions.assertThrows(NotImplementedException.class, () -> {
             DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
-        } );
+        });
         Assertions.assertEquals("There is no use case where we return response with FAILED status.", exception.getMessage());
     }
 
@@ -177,7 +177,7 @@ public class ResponseBuilderTest {
         when(dataExtractStatus.getExtractStatus()).thenReturn(FAILED);
         Throwable exception = Assertions.assertThrows(NotImplementedException.class, () -> {
             responseBuilder.selectStatusCode(dataExtractStatus);
-        } );
+        });
         Assertions.assertEquals("There is no use case where we return response with FAILED status.", exception.getMessage());
     }
 

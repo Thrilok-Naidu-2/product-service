@@ -11,34 +11,34 @@ import org.springframework.beans.factory.annotation.Qualifier;
 
 public class ProductRepositoryImpl implements ProductReferenceDataUpdater {
 
-	private final ProductColoursUpdater productColoursUpdater;
+    private final ProductColoursUpdater productColoursUpdater;
 
-	private final ProductPrimarySizesUpdater productPrimarySizesUpdater;
+    private final ProductPrimarySizesUpdater productPrimarySizesUpdater;
 
-	private final ProductSecondarySizesUpdater productSecondarySizesUpdater;
+    private final ProductSecondarySizesUpdater productSecondarySizesUpdater;
 
-	@Autowired
-	public ProductRepositoryImpl(
-			final @Qualifier("ProductColoursBulkUpdater") ProductColoursUpdater productColoursUpdater,
-			final @Qualifier("ProductPrimarySizesBulkUpdater") ProductPrimarySizesUpdater productPrimarySizesUpdater,
-			final @Qualifier("ProductSecondarySizesBulkUpdater") ProductSecondarySizesUpdater productSecondarySizesUpdater) {
-		this.productColoursUpdater = productColoursUpdater;
-		this.productPrimarySizesUpdater = productPrimarySizesUpdater;
-		this.productSecondarySizesUpdater = productSecondarySizesUpdater;
-	}
+    @Autowired
+    public ProductRepositoryImpl(
+            final @Qualifier("ProductColoursBulkUpdater") ProductColoursUpdater productColoursUpdater,
+            final @Qualifier("ProductPrimarySizesBulkUpdater") ProductPrimarySizesUpdater productPrimarySizesUpdater,
+            final @Qualifier("ProductSecondarySizesBulkUpdater") ProductSecondarySizesUpdater productSecondarySizesUpdater) {
+        this.productColoursUpdater = productColoursUpdater;
+        this.productPrimarySizesUpdater = productPrimarySizesUpdater;
+        this.productSecondarySizesUpdater = productSecondarySizesUpdater;
+    }
 
-	@Override
-	public void updateProductColours(final ColoursDelta delta) {
-		productColoursUpdater.updateProductColours(delta);
-	}
+    @Override
+    public void updateProductColours(final ColoursDelta delta) {
+        productColoursUpdater.updateProductColours(delta);
+    }
 
-	@Override
-	public void updateProductPrimarySizes(final SizesDelta delta) {
-		productPrimarySizesUpdater.updateProductPrimarySizes(delta);
-	}
+    @Override
+    public void updateProductPrimarySizes(final SizesDelta delta) {
+        productPrimarySizesUpdater.updateProductPrimarySizes(delta);
+    }
 
-	@Override
-	public void updateProductSecondarySizes(final SizesDelta delta) {
-		productSecondarySizesUpdater.updateProductSecondarySizes(delta);
-	}
+    @Override
+    public void updateProductSecondarySizes(final SizesDelta delta) {
+        productSecondarySizesUpdater.updateProductSecondarySizes(delta);
+    }
 }

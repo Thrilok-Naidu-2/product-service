@@ -12,14 +12,14 @@ import java.util.List;
 @Repository
 public interface ProductRepository extends MongoRepository<Product, String>, ProductReferenceDataUpdater {
 
-	Product findByProductId(String productId);
+    Product findByProductId(String productId);
 
-	List<Product> findAllByProductIdIn(List<String> productIds);
+    List<Product> findAllByProductIdIn(List<String> productIds);
 
-	@Query(value = "{assortmentListType: \"Foods\", version: {$elemMatch: {version: 0, $or: [{repStartDate: {$gt :?0}}, {repEndDate: {$lt :?0}}]}}}")
-	List<Product> findFoodProductsWithIncorrectCurrentVersion(LocalDate date);
+    @Query(value = "{assortmentListType: \"Foods\", version: {$elemMatch: {version: 0, $or: [{repStartDate: {$gt :?0}}, {repEndDate: {$lt :?0}}]}}}")
+    List<Product> findFoodProductsWithIncorrectCurrentVersion(LocalDate date);
 
-	@Query(value = "{assortmentListType: \"Foods\", version: {$elemMatch: {version: 0, repStartDate : {$exists : false}, repEndDate : {$exists : false}}}}")
-	List<Product> findFoodProductsWithNoCurrentVersion();
+    @Query(value = "{assortmentListType: \"Foods\", version: {$elemMatch: {version: 0, repStartDate : {$exists : false}, repEndDate : {$exists : false}}}}")
+    List<Product> findFoodProductsWithNoCurrentVersion();
 
 }

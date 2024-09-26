@@ -1,18 +1,18 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.persistence.BillOfMaterial;
 import com.marksandspencer.extractor.domain.persistence.Colour;
 import com.marksandspencer.extractor.domain.persistence.ColourDescription;
+import com.marksandspencer.extractor.domain.persistence.Customs;
 import com.marksandspencer.extractor.domain.persistence.LegacySize;
 import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductGroups;
 import com.marksandspencer.extractor.domain.persistence.StoreDisplaySales;
+import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.Tax;
 import com.marksandspencer.extractor.domain.persistence.Version;
-import com.marksandspencer.extractor.domain.persistence.Customs;
-import com.marksandspencer.extractor.domain.persistence.BillOfMaterial;
-import com.marksandspencer.extractor.domain.persistence.Supplier;
 import com.marksandspencer.extractor.domain.persistence.deletedupc.ProductDeleted;
 import com.marksandspencer.extractor.enums.BomUnitQuantityEnum;
 import com.marksandspencer.utils.files.FileUtils;
@@ -255,9 +255,9 @@ public class ProductFactory {
     public static Product getExistingProduct() {
         final Product product = getProduct_001();
 
-        List<BillOfMaterial> boms = new ArrayList<>();
-        BillOfMaterial bom1 = new BillOfMaterial();
-        BillOfMaterial bom2 = new BillOfMaterial();
+        final List<BillOfMaterial> boms = new ArrayList<>();
+        final BillOfMaterial bom1 = new BillOfMaterial();
+        final BillOfMaterial bom2 = new BillOfMaterial();
 
         bom1.setBomProductId("00000000006000122");
         bom1.setUnitQuantity(BomUnitQuantityEnum.EA);
@@ -274,7 +274,7 @@ public class ProductFactory {
         customs.setCommodityCode("1905909010");
         product.setCustoms(customs);
 
-        List<Supplier> suppliers = new ArrayList<>();
+        final List<Supplier> suppliers = new ArrayList<>();
         Supplier supplier1 = new Supplier();
         supplier1.setSupplierID("F07204");
         List<Supplier.Factory> factories = new ArrayList<>();

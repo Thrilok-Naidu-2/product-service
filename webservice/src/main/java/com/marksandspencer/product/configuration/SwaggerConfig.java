@@ -13,11 +13,11 @@ public class SwaggerConfig {
     @Value("${product.uuid.key:x-transaction-id}")
     private String appUuidKey;
 
-	@Bean
-	public GlobalOpenApiCustomizer consumerTypeHeaderOpenAPICustomiser() {
-		return openApi -> openApi.getPaths().values().stream().flatMap(pathItem -> pathItem.readOperations().stream())
-				.forEach(operation -> operation.addParametersItem(new HeaderParameter().name(appUuidKey).description("Transaction Id").required(false)));
+    @Bean
+    public GlobalOpenApiCustomizer consumerTypeHeaderOpenApiCustomiser() {
+        return openApi -> openApi.getPaths().values().stream().flatMap(pathItem -> pathItem.readOperations().stream())
+                .forEach(operation -> operation.addParametersItem(new HeaderParameter().name(appUuidKey).description("Transaction Id").required(false)));
 
-	}
+    }
 
 }

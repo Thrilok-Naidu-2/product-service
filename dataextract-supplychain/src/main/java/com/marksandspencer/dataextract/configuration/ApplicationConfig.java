@@ -14,7 +14,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.mongodb.core.convert.MongoCustomConversions;
 
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -62,16 +61,6 @@ public class ApplicationConfig {
     public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
         return MongoClients.create(mongoClientSettings(databaseConfig));
     }
-
-/*    @Bean
-    public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDatabaseFactory, MongoMappingContext context,
-                                       EnumToStringConverter enumToStringConverter , EnumConverterFactory enumConverterFactory) {
-        MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDatabaseFactory), context);
-        mappingMongoConverter.setCustomConversions(new MongoCustomConversions(Arrays.asList(enumToStringConverter, enumConverterFactory)));
-        MongoTemplate mongoTemplate = new MongoTemplate(mongoDatabaseFactory, mappingMongoConverter);
-        mappingMongoConverter.afterPropertiesSet();
-        return mongoTemplate;
-    }*/
 
     @Bean
     public FilterRegistrationBean<LoggingFilter> filterBean() {

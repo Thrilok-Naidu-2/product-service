@@ -84,7 +84,7 @@ public class ReferenceDataServiceTest {
     @Test
     public void shouldGetSecondarySizeCache() {
         Size sizeRef = buildSize();
-        when(secondarySizeCache.getSize(new SizeLookupKey(RANGE_CODE, SIZE_DESC_ID ))).thenReturn(sizeRef);
+        when(secondarySizeCache.getSize(new SizeLookupKey(RANGE_CODE, SIZE_DESC_ID))).thenReturn(sizeRef);
         Size size = referenceDataService.getSecondarySize(RANGE_CODE, SIZE_DESC_ID);
         assertEquals(size, sizeRef);
     }

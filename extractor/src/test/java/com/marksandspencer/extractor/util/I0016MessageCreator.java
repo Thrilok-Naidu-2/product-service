@@ -26,7 +26,7 @@ public class I0016MessageCreator {
 
     private static final String IDOC_NUM = "0000000011600593";
 
-	private static final String DEMAND_PLANNING_COUNTRY_VALID = "Z102";
+    private static final String DEMAND_PLANNING_COUNTRY_VALID = "Z102";
 
     private static final String ONE_POINT_ZERO = "1.000";
 
@@ -71,7 +71,7 @@ public class I0016MessageCreator {
     }
 
     public static List<I0016Message.TariffType> createTariffType() {
-        List<I0016Message.TariffType> tariffTypes = new ArrayList<>();
+        final List<I0016Message.TariffType> tariffTypes = new ArrayList<>();
 
         I0016Message.TariffType tariffType = new I0016Message.TariffType();
         tariffType.setFunction("005");
@@ -109,7 +109,7 @@ public class I0016MessageCreator {
     }
 
     public static List<I0016Message.TariffCode> createTariffCode() {
-        List<I0016Message.TariffCode> tariffCodes = new ArrayList<>();
+        final List<I0016Message.TariffCode> tariffCodes = new ArrayList<>();
         I0016Message.TariffCode tariffCode = new I0016Message.TariffCode();
         tariffCode.setStartDate("20180101");
         tariffCode.setEndDate("20190101");
@@ -127,14 +127,14 @@ public class I0016MessageCreator {
     public static I0016Message createBareMinimumI0016MessageForReconciliationWithNewIdoc() {
         I0016Message i0016Message = createBareMinimumI0016MessageWithGivenArticleNumber(ARTICLE_NO);
         i0016Message.getHeader().setMessageId("58C5FE66B1B62510E10080000A9020UPDATED");
-		i0016Message.getHeader().getIntegrationExtension().setiDocNum("0000000011600596");
-		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setArticleNo("000000000021200086");
-		i0016Message.getPayload().getArticleHeader().getArticles().get(0).setArticleCategory("02");
+        i0016Message.getHeader().getIntegrationExtension().setiDocNum("0000000011600596");
+        i0016Message.getPayload().getArticleHeader().getArticles().get(0).setArticleNo("000000000021200086");
+        i0016Message.getPayload().getArticleHeader().getArticles().get(0).setArticleCategory("02");
 
-		return i0016Message;
-	}
+        return i0016Message;
+    }
 
-	public static I0016Message createBareMinimumMessageForReconciliationWithMessageIdUpdated() {
+    public static I0016Message createBareMinimumMessageForReconciliationWithMessageIdUpdated() {
         I0016Message i0016Message = createBareMinimumI0016MessageWithGivenArticleNumber(ARTICLE_NO);
         i0016Message.getHeader().setMessageId("58C5FE66B1B62510E1008000UPDATED");
         return i0016Message;
@@ -181,7 +181,7 @@ public class I0016MessageCreator {
         article.setArticleNo(articleNo);
         article.setAssortmentListType("A");
         article.setPriceBandCategoryDesc("Good");
-        List<I0016Message.Tax> taxList = new ArrayList<>();
+        final List<I0016Message.Tax> taxList = new ArrayList<>();
         I0016Message.Tax tax = new I0016Message.Tax();
         tax.setOutputTaxCat1("1");
         tax.setOutputTaxClass1("1");
@@ -366,7 +366,7 @@ public class I0016MessageCreator {
     }
 
     public static List<I0016Message.FoodsTrayWeight> createFoodTrayWeight() {
-        List<I0016Message.FoodsTrayWeight> foodsTrayWeightList = new ArrayList<I0016Message.FoodsTrayWeight>();
+        final List<I0016Message.FoodsTrayWeight> foodsTrayWeightList = new ArrayList<I0016Message.FoodsTrayWeight>();
         I0016Message.FoodsTrayWeight foodsTrayWeight1 = new I0016Message.FoodsTrayWeight();
         foodsTrayWeight1.setVendorNetWeight(ONE_POINT_ZERO);
         foodsTrayWeight1.setStartDate("20121010");

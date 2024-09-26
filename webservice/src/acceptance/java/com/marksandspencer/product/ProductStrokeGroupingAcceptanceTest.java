@@ -1,10 +1,10 @@
 package com.marksandspencer.product;
 
-import com.marksandspencer.product.domain.wrappers.request.StrokeNumbers;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.product.domain.Product;
+import com.marksandspencer.product.domain.wrappers.request.StrokeNumbers;
 import com.marksandspencer.product.factory.ProductFactory;
 import com.marksandspencer.product.repository.ProductRepository;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -143,7 +143,7 @@ public class ProductStrokeGroupingAcceptanceTest {
     }
 
     private void buildTestFixure() {
-        int initialData = (int) productRepository.count();
+        final int initialData = (int) productRepository.count();
 
         createAndAddProduct(ID_1, STROKE_NUMBER_1, COLOUR_CODE_1, PARENT_PRODUCT_ID_1, HIERARCHY_LEVEL_8_1);
         createAndAddProduct(ID_2, STROKE_NUMBER_1, COLOUR_CODE_1, PARENT_PRODUCT_ID_1, HIERARCHY_LEVEL_8_1);
@@ -219,14 +219,14 @@ public class ProductStrokeGroupingAcceptanceTest {
 
         final ValidatableResponse groups = response.rootPath(groupingAttribute);
 
-        for (int i = 0; i < expectedGroups.size(); i++) {
+        for (int index = 0; index < expectedGroups.size(); index++) {
             int failedAssertionCount = 0;
             int succeededAssertionCount = 0;
             for (Map.Entry<String, List<String>> expectedGroupEntry : expectedGroups.entrySet()) {
                 final List<String> expectedGroupValues = expectedGroupEntry.getValue();
                 try {
-                    groups.body("[%d].%s", withArgs(i, groupingAttribute), is(expectedGroupEntry.getKey()));
-                    groups.body("[%d].productIds", withArgs(i), containsInAnyOrder(expectedGroupValues.toArray(new String[expectedGroupValues.size()])));
+                    groups.body("[%d].%s", withArgs(index, groupingAttribute), is(expectedGroupEntry.getKey()));
+                    groups.body("[%d].productIds", withArgs(index), containsInAnyOrder(expectedGroupValues.toArray(new String[expectedGroupValues.size()])));
                     ++succeededAssertionCount;
                 } catch (AssertionError ae) {
                     ++failedAssertionCount;

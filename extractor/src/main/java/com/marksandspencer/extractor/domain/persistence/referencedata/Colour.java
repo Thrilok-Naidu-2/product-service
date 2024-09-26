@@ -9,67 +9,67 @@ import java.util.List;
 
 public class Colour {
 
-	@JsonProperty
-	private String code;
+    @JsonProperty
+    private String code;
 
-	@JsonProperty
-	private List<ColourDescription> descriptions;
+    @JsonProperty
+    private List<ColourDescription> descriptions;
 
-	public Colour() {
-	}
+    public Colour() {
+    }
 
-	public Colour(final String code, final List<ColourDescription> descriptions) {
-		this.code = code;
-		this.descriptions = descriptions;
-	}
+    public Colour(final String code, final List<ColourDescription> descriptions) {
+        this.code = code;
+        this.descriptions = descriptions;
+    }
 
-	public String getCode() {
-		return code;
-	}
+    public String getCode() {
+        return code;
+    }
 
-	public void setCode(final String code) {
-		this.code = code;
-	}
+    public void setCode(final String code) {
+        this.code = code;
+    }
 
-	public List<ColourDescription> getDescriptions() {
-		return descriptions;
-	}
+    public List<ColourDescription> getDescriptions() {
+        return descriptions;
+    }
 
-	public void setDescriptions(final List<ColourDescription> descriptions) {
-		this.descriptions = descriptions;
-	}
+    public void setDescriptions(final List<ColourDescription> descriptions) {
+        this.descriptions = descriptions;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    @Override
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-		final Colour colour = (Colour) o;
+        final Colour colour = (Colour) object;
 
-		return new EqualsBuilder()
-				.append(code, colour.code)
-				.append(descriptions, colour.descriptions)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(code, colour.code)
+                .append(descriptions, colour.descriptions)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(code)
-				.append(descriptions)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(code)
+                .append(descriptions)
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("code", code)
-				.append("descriptions", descriptions)
-				.toString();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("code", code)
+                .append("descriptions", descriptions)
+                .toString();
+    }
 }

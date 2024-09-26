@@ -19,7 +19,6 @@ import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
@@ -27,52 +26,52 @@ import static org.mockito.Mockito.when;
 @MockitoSettings(strictness = Strictness.WARN)
 public class ChunkExtractorTest {
 
-	private static final String JSON_EXTRACT_FILE_PATH = "JSON_EXTRACT_FILE_PATH";
+    private static final String JSON_EXTRACT_FILE_PATH = "JSON_EXTRACT_FILE_PATH";
 
-	@Mock
-	private DataExtractQueries<String> dataExtractQueries;
+    @Mock
+    private DataExtractQueries<String> dataExtractQueries;
 
-	@Mock
-	private DataExtractUtils dataExtractUtils;
+    @Mock
+    private DataExtractUtils dataExtractUtils;
 
-	@InjectMocks
-	private ChunkExtractor<String> chunkExtractor;
+    @InjectMocks
+    private ChunkExtractor<String> chunkExtractor;
 
-	@Mock
-	private	Pageable chunkRequest;
+    @Mock
+    private    Pageable chunkRequest;
 
-	@Mock
-	private Page<String> dataChunk;
+    @Mock
+    private Page<String> dataChunk;
 
-	@Mock
-	private List<String> dataList;
+    @Mock
+    private List<String> dataList;
 
-	private ConcurrentHashMap<Pageable, String> chunksWithExtractFiles = new ConcurrentHashMap<>();
+    private ConcurrentHashMap<Pageable, String> chunksWithExtractFiles = new ConcurrentHashMap<>();
 
-	@Test
-	public void extractChunk_success() throws IOException {
-		when(dataExtractQueries.findAll(chunkRequest, Constant.PRODUCT_LIVE_STATUS)).thenReturn(dataChunk);
-		when(dataChunk.getContent()).thenReturn(dataList);
-		when(dataExtractUtils.createJsonFile(dataList)).thenReturn(JSON_EXTRACT_FILE_PATH);
+    @Test
+    public void extractChunk_success() throws IOException {
+        when(dataExtractQueries.findAll(chunkRequest, Constant.PRODUCT_LIVE_STATUS)).thenReturn(dataChunk);
+        when(dataChunk.getContent()).thenReturn(dataList);
+        when(dataExtractUtils.createJsonFile(dataList)).thenReturn(JSON_EXTRACT_FILE_PATH);
 
-		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
+        chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
 
-		assertEquals(1, chunksWithExtractFiles.size());
-		assertEquals(JSON_EXTRACT_FILE_PATH, chunksWithExtractFiles.get(chunkRequest));
-	}
+        assertEquals(1, chunksWithExtractFiles.size());
+        assertEquals(JSON_EXTRACT_FILE_PATH, chunksWithExtractFiles.get(chunkRequest));
+    }
 
-	@Test
-	public void extractChunk_throwsRuntimeExceptionForCheckedExceptions() throws IOException {
-		when(dataExtractQueries.findAll(chunkRequest, Constant.PRODUCT_LIVE_STATUS)).thenReturn(dataChunk);
-		when(dataChunk.getContent()).thenReturn(dataList);
+    @Test
+    public void extractChunk_throwsRuntimeExceptionForCheckedExceptions() throws IOException {
+        when(dataExtractQueries.findAll(chunkRequest, Constant.PRODUCT_LIVE_STATUS)).thenReturn(dataChunk);
+        when(dataChunk.getContent()).thenReturn(dataList);
 
-		when(dataExtractUtils.createJsonFile(dataList)).thenThrow(new IOException("Test"));
+        when(dataExtractUtils.createJsonFile(dataList)).thenThrow(new IOException("Test"));
 
-		Assertions.assertThrows(RuntimeExceptionWrapper.class, () -> {
-			chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
-		});
-	}
+        Assertions.assertThrows(RuntimeExceptionWrapper.class, () -> {
+            chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
+        });
+    }
 
-		//chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
+    //chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, Constant.PRODUCT_LIVE_STATUS);
 
 }

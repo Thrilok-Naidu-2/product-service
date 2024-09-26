@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class PrimarySizesDeltaExtractor extends SizesDeltaExtractor<PrimarySizeCategory> {
 
-	@Autowired
-	public PrimarySizesDeltaExtractor(final SizesLookupDataExtractor lookupDataExtractor) {
-		super(lookupDataExtractor);
-	}
+    @Autowired
+    public PrimarySizesDeltaExtractor(final SizesLookupDataExtractor lookupDataExtractor) {
+        super(lookupDataExtractor);
+    }
 }

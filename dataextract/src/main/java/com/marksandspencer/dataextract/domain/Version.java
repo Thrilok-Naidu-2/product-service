@@ -2,14 +2,13 @@ package com.marksandspencer.dataextract.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
-
 
 import java.time.LocalDate;
 import java.util.List;
@@ -175,12 +174,16 @@ public class Version {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        Version version1 = (Version) o;
+        Version version1 = (Version) object;
 
         return new EqualsBuilder()
                 .append(version, version1.version)
@@ -296,12 +299,16 @@ public class Version {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
 
-            if (o == null || getClass() != o.getClass()) return false;
+            if (object == null || getClass() != object.getClass()) {
+                return false;
+            }
 
-            Barcodes barcodes = (Barcodes) o;
+            Barcodes barcodes = (Barcodes) object;
 
             return new EqualsBuilder()
                     .append(shortCode, barcodes.shortCode)
@@ -358,12 +365,16 @@ public class Version {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
 
-            if (o == null || getClass() != o.getClass()) return false;
+            if (object == null || getClass() != object.getClass()) {
+                return false;
+            }
 
-            ComparativePricing that = (ComparativePricing) o;
+            ComparativePricing that = (ComparativePricing) object;
 
             return new EqualsBuilder()
                     .append(value, that.value)

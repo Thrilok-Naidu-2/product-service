@@ -27,162 +27,162 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 @Component
 public class I0022MessageUtils {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private final CommonUtils commonUtils;
+    private final CommonUtils commonUtils;
 
-	private final M030Service m030Service;
+    private final M030Service m030Service;
 
-	@Autowired
-	public I0022MessageUtils(final CommonUtils commonUtils, final M030Service m030Service) {
-		this.commonUtils = commonUtils;
-		this.m030Service = m030Service;
-	}
+    @Autowired
+    public I0022MessageUtils(final CommonUtils commonUtils, final M030Service m030Service) {
+        this.commonUtils = commonUtils;
+        this.m030Service = m030Service;
+    }
 
-	/**
-	 * It is assumed that if there are more than 1 idocs in a document then all idocs should have the same charType (that specifies the message type).
-	 * This method throws a runtime exception if that criteria is not fulfilled, or the message type is missing.
-	 */
-	public String getMessageTypeCode(I0022Message i0022Message) {
-		List<IDoc> idocs = i0022Message.getPayload().getCharacteristicsStorage().getIdocs();
-		List<String> charTypes = idocs.stream().map(this::getMessageTypeCode).filter(Objects::nonNull).distinct().collect(toList());
+    /**
+     * It is assumed that if there are more than 1 idocs in a document then all idocs should have the same charType (that specifies the message type).
+     * This method throws a runtime exception if that criteria is not fulfilled, or the message type is missing.
+     */
+    public String getMessageTypeCode(I0022Message i0022Message) {
+        List<IDoc> idocs = i0022Message.getPayload().getCharacteristicsStorage().getIdocs();
+        List<String> charTypes = idocs.stream().map(this::getMessageTypeCode).filter(Objects::nonNull).distinct().collect(toList());
 
-		if (charTypes.size() != 1 || isBlank(charTypes.get(0))) {
-			throw new ReferenceDataProcessingException("There should be one and only one message type within an I0022 message, but the following were found: " + charTypes);
-		}
-		return charTypes.get(0);
-	}
+        if (charTypes.size() != 1 || isBlank(charTypes.get(0))) {
+            throw new ReferenceDataProcessingException("There should be one and only one message type within an I0022 message, but the following were found: " + charTypes);
+        }
+        return charTypes.get(0);
+    }
 
-	private String getMessageTypeCode(IDoc idoc) {
-		return idoc.getCharacteristicsBasicData().getCharType();
-	}
+    private String getMessageTypeCode(IDoc idoc) {
+        return idoc.getCharacteristicsBasicData().getCharType();
+    }
 
-	public ReferenceDataType getReferenceDataType(I0022Message i0022Message) {
-		String charType = getMessageTypeCode(i0022Message);
-		return getReferenceDataType(charType);
-	}
+    public ReferenceDataType getReferenceDataType(I0022Message i0022Message) {
+        String charType = getMessageTypeCode(i0022Message);
+        return getReferenceDataType(charType);
+    }
 
-	public ReferenceDataType getReferenceDataType(CharacteristicsBasicData basicData) {
-		String charType = basicData.getCharType();
-		return getReferenceDataType(charType);
-	}
+    public ReferenceDataType getReferenceDataType(CharacteristicsBasicData basicData) {
+        String charType = basicData.getCharType();
+        return getReferenceDataType(charType);
+    }
 
-	private ReferenceDataType getReferenceDataType(String charType) {
-		return ReferenceDataType.fromCode(charType);
-	}
+    private ReferenceDataType getReferenceDataType(String charType) {
+        return ReferenceDataType.fromCode(charType);
+    }
 
-	public String getMessageId(I0022Message i0022Message) {
-		I0022Message.Header header = i0022Message.getHeader();
-		String messageId =  header != null ? header.getMessageId() : null;
+    public String getMessageId(I0022Message i0022Message) {
+        I0022Message.Header header = i0022Message.getHeader();
+        String messageId =  header != null ? header.getMessageId() : null;
 
-		return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
-	}
+        return (String) commonUtils.requiredFieldConversion(messageId, "MessageId");
+    }
 
-	public Instant getMessageTimestamp(I0022Message i005Message) {
-		I0022Message.Header header = i005Message.getHeader();
-		String createdAt = header != null ? header.getCreatedAt() : null;
+    public Instant getMessageTimestamp(I0022Message i005Message) {
+        I0022Message.Header header = i005Message.getHeader();
+        String createdAt = header != null ? header.getCreatedAt() : null;
 
-		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedTimestamp", Instant.class);
-	}
+        return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedTimestamp", Instant.class);
+    }
 
-	public boolean isValidDataType(CharacteristicsBasicData basicData, ReferenceDataType expectedDataType) {
+    public boolean isValidDataType(CharacteristicsBasicData basicData, ReferenceDataType expectedDataType) {
 
-		ReferenceDataType referenceDataType = getReferenceDataType(basicData);
+        ReferenceDataType referenceDataType = getReferenceDataType(basicData);
 
-		boolean isValid = expectedDataType == referenceDataType;
+        boolean isValid = expectedDataType == referenceDataType;
 
-		if (!isValid) {
-			logger.info("Unexpected data type in document. [Expected: " + expectedDataType + ", Was: " + referenceDataType + "]");
-		}
+        if (!isValid) {
+            logger.info("Unexpected data type in document. [Expected: " + expectedDataType + ", Was: " + referenceDataType + "]");
+        }
 
-		return isValid;
-	}
+        return isValid;
+    }
 
-	public List<CharacteristicsBasicData> getBasicData(I0022Message i0160Message) {
-		//It is OK to propagate any potential exception because it is a fatal error if we cannot get the basic data.
-		List<CharacteristicsBasicData> basicData = i0160Message.getPayload().getCharacteristicsStorage().getIdocs().stream().map(IDoc::getCharacteristicsBasicData).filter(Objects::nonNull).collect(toList());
+    public List<CharacteristicsBasicData> getBasicData(I0022Message i0160Message) {
+        //It is OK to propagate any potential exception because it is a fatal error if we cannot get the basic data.
+        List<CharacteristicsBasicData> basicData = i0160Message.getPayload().getCharacteristicsStorage().getIdocs().stream().map(IDoc::getCharacteristicsBasicData).filter(Objects::nonNull).collect(toList());
 
-		if (basicData.isEmpty()) {
-			logger.info("No document was found.");
-		}
+        if (basicData.isEmpty()) {
+            logger.info("No document was found.");
+        }
 
-		return basicData;
-	}
+        return basicData;
+    }
 
-	public List<CharacteristicsNode> getNodes(final CharacteristicsBasicData basicData) {
+    public List<CharacteristicsNode> getNodes(final CharacteristicsBasicData basicData) {
 
-		List<CharacteristicsNode> nodes = basicData.getNodes();
+        List<CharacteristicsNode> nodes = basicData.getNodes();
 
-		if (nodes == null) {
-			nodes = emptyList();
-		}
+        if (nodes == null) {
+            nodes = emptyList();
+        }
 
-		if (nodes.isEmpty()) {
-			logger.info("No node was found for document: " + basicData.info());
-		}
+        if (nodes.isEmpty()) {
+            logger.info("No node was found for document: " + basicData.info());
+        }
 
-		return nodes;
-	}
+        return nodes;
+    }
 
-	public List<CharacteristicsNodeDescription> getNodeDescriptions(final CharacteristicsNode node) {
+    public List<CharacteristicsNodeDescription> getNodeDescriptions(final CharacteristicsNode node) {
 
-		List<CharacteristicsNodeDescription> descriptions = node.getDescriptions();
+        List<CharacteristicsNodeDescription> descriptions = node.getDescriptions();
 
-		if (descriptions == null) {
-			descriptions = emptyList();
-		}
+        if (descriptions == null) {
+            descriptions = emptyList();
+        }
 
-		if (descriptions.isEmpty()) {
-			logger.info("No description was found for node: " + node.info());
-		}
+        if (descriptions.isEmpty()) {
+            logger.info("No description was found for node: " + node.info());
+        }
 
-		return descriptions;
-	}
+        return descriptions;
+    }
 
-	public List<CharacteristicsValue> getNodeValues(final CharacteristicsNode node) {
+    public List<CharacteristicsValue> getNodeValues(final CharacteristicsNode node) {
 
-		List<CharacteristicsValue> values = node.getValues();
+        List<CharacteristicsValue> values = node.getValues();
 
-		if (values == null) {
-			values = emptyList();
-		}
+        if (values == null) {
+            values = emptyList();
+        }
 
-		if (values.isEmpty()) {
-			logger.info("No node value was found for node: " + node.info());
-		}
+        if (values.isEmpty()) {
+            logger.info("No node value was found for node: " + node.info());
+        }
 
-		return values;
-	}
+        return values;
+    }
 
-	public String getLanguageCode(String messageLanguageCode) {
-		return m030Service.getTwoCharLangCodeFromOneCharLangKey(messageLanguageCode);
-	}
+    public String getLanguageCode(String messageLanguageCode) {
+        return m030Service.getTwoCharLangCodeFromOneCharLangKey(messageLanguageCode);
+    }
 
-	public List<CharacteristicsValueDescription> getValueDescriptions(final CharacteristicsValue nodeValue) {
+    public List<CharacteristicsValueDescription> getValueDescriptions(final CharacteristicsValue nodeValue) {
 
-		List<CharacteristicsValueDescription> descriptions = nodeValue.getDescriptions();
+        List<CharacteristicsValueDescription> descriptions = nodeValue.getDescriptions();
 
-		if (descriptions == null) {
-			descriptions = emptyList();
-		}
+        if (descriptions == null) {
+            descriptions = emptyList();
+        }
 
-		if (descriptions.isEmpty()) {
-			logger.info("No description was found for value: " + nodeValue.info());
-		}
+        if (descriptions.isEmpty()) {
+            logger.info("No description was found for value: " + nodeValue.info());
+        }
 
-		return descriptions;
-	}
+        return descriptions;
+    }
 
-	public static String required(String value, String attributeName) {
-		if (isBlank(value)) {
-			throw new ReferenceDataProcessingException("Required field was blank: " + attributeName);
-		}
+    public static String required(String value, String attributeName) {
+        if (isBlank(value)) {
+            throw new ReferenceDataProcessingException("Required field was blank: " + attributeName);
+        }
 
-		return value;
-	}
+        return value;
+    }
 
-	public static <T> List<T> required(List<T> list) {
-		return list != null ? list : emptyList();
-	}
+    public static <T> List<T> required(List<T> list) {
+        return list != null ? list : emptyList();
+    }
 
 }

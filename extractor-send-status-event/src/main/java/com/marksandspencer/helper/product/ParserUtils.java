@@ -38,7 +38,7 @@ public class ParserUtils {
      * We want to only process certain category types. This has been defined by use cases.
      *
      * @param articleCategory
-     * 		the category Id from the product.
+     *         the category Id from the product.
      * @return true if the article should be processed
      */
 

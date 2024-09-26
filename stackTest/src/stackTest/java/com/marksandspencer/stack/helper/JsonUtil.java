@@ -2,9 +2,10 @@ package com.marksandspencer.stack.helper;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.jupiter.api.Assertions;
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -18,6 +19,12 @@ import static org.junit.jupiter.api.Assertions.fail;
  * Utility file for all common Json function
  */
 public class JsonUtil {
+
+    private static final Logger log = LoggerFactory.getLogger(JsonUtil.class);
+
+    private JsonUtil() {
+
+    }
 
     public static JsonNode getJsonFromHttpResponse(final HttpResponse response) throws IOException {
         final String resultString = getStringFromHttpResponse(response);
@@ -38,18 +45,18 @@ public class JsonUtil {
     private static String convertStreamToString(final InputStream inputStream) {
         final BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
         final StringBuilder stringBuilder = new StringBuilder();
-        String line = null;
+        String line;
         try {
             while ((line = reader.readLine()) != null) {
-                stringBuilder.append(line + "\n");
+                stringBuilder.append(line).append("\n");
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error(e.getMessage());
         } finally {
             try {
                 inputStream.close();
             } catch (IOException e) {
-                e.printStackTrace();
+                log.error(e.getMessage());
             }
         }
         return stringBuilder.toString();
@@ -61,16 +68,15 @@ public class JsonUtil {
         try {
             nodeTree = objectMapper.readTree(url);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error(e.getMessage());
             fail();
         }
         return nodeTree;
     }
 
-    public static String getJsonField(final JsonNode nodeTree , final String fieldName) {
+    public static String getJsonField(final JsonNode nodeTree, final String fieldName) {
         final JsonNode jsonNode = nodeTree.get(fieldName);
-        final String jsontext = (jsonNode != null) ? nodeTree.get(fieldName).asText() :  null ;
-        return jsontext;
+        return (jsonNode != null) ? nodeTree.get(fieldName).asText() :  null;
     }
 
     public static JsonNode getJsonNodeFromString(final String jsonString) {
@@ -79,7 +85,7 @@ public class JsonUtil {
         try {
             jsonNode = mapper.readTree(jsonString);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error(e.getMessage());
         }
         return jsonNode;
     }

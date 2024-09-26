@@ -12,64 +12,68 @@ import org.springframework.data.mongodb.core.mapping.Field;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder({
-		"productId",
-		"deliveryData"
-				})
+        "productId",
+        "deliveryData"
+})
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class ProductWithDeliveryData {
 
-	@JsonProperty
-	@Id
-	private String productId;
+    @JsonProperty
+    @Id
+    private String productId;
 
-	@JsonUnwrapped
-	@JsonProperty
-	@Field("deliveryData")
-	private DeliveryData deliveryData;
+    @JsonUnwrapped
+    @JsonProperty
+    @Field("deliveryData")
+    private DeliveryData deliveryData;
 
-	public String getProductId() {
-		return productId;
-	}
+    public String getProductId() {
+        return productId;
+    }
 
-	public void setProductId(String productId) {
-		this.productId = productId;
-	}
+    public void setProductId(String productId) {
+        this.productId = productId;
+    }
 
-	public DeliveryData getDeliveryData() {
-		return deliveryData;
-	}
+    public DeliveryData getDeliveryData() {
+        return deliveryData;
+    }
 
-	public void setDeliveryData(DeliveryData deliveryData) {
-		this.deliveryData = deliveryData;
-	}
+    public void setDeliveryData(DeliveryData deliveryData) {
+        this.deliveryData = deliveryData;
+    }
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) return true;
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-		ProductWithDeliveryData product = (ProductWithDeliveryData) o;
+        ProductWithDeliveryData product = (ProductWithDeliveryData) object;
 
-		return new EqualsBuilder()
-				.append(productId, product.productId)
-				.append(deliveryData, product.deliveryData)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(productId, product.productId)
+                .append(deliveryData, product.deliveryData)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(productId)
-				.append(deliveryData)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(productId)
+                .append(deliveryData)
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return "Product{"
-				+ "productId='" + productId + '\''
-				+ ", supplyChainmethod='" + deliveryData + '\''
-				+ '}';
-	}
+    @Override
+    public String toString() {
+        return "Product{"
+                + "productId='" + productId + '\''
+                + ", supplyChainmethod='" + deliveryData + '\''
+                + '}';
+    }
 }

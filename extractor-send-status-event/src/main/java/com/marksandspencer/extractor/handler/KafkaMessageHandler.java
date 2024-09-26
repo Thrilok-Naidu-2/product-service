@@ -48,7 +48,7 @@ public class KafkaMessageHandler {
     }
 
     private void logWithIDocNum(final I0016Message i0016Message) {
-        if (i0016Message != null && i0016Message.getHeader() != null && i0016Message.getHeader().getIntegrationExtension() != null ) {
+        if (i0016Message != null && i0016Message.getHeader() != null && i0016Message.getHeader().getIntegrationExtension() != null) {
             String iDocNum = i0016Message.getHeader().getIntegrationExtension().getiDocNum();
             MDC.put("sourceTransactionId", iDocNum);
         } else {

@@ -6,5 +6,5 @@ import java.util.concurrent.Future;
 
 public interface AsyncExtractor {
 
-	Future<String> startDataExtractAsync(final StatusEventRequest statusEventRequest);
+    Future<String> startDataExtractAsync(final StatusEventRequest statusEventRequest);
 }

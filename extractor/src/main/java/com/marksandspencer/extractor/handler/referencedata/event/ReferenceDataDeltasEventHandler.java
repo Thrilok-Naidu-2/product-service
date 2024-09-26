@@ -4,5 +4,5 @@ import com.marksandspencer.extractor.domain.referencedata.delta.ReferenceDataDel
 
 public interface ReferenceDataDeltasEventHandler {
 
-	void process(ReferenceDataDelta referenceDataDelta);
+    void process(ReferenceDataDelta referenceDataDelta);
 }

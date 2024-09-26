@@ -17,15 +17,15 @@ import org.springframework.stereotype.Component;
 @Profile("!asyncTest")
 public class SecondarySizesDataProcessor extends AbstractReferenceDataProcessor<SizesDelta, SecondarySizeCategory> {
 
-	@Autowired
-	public SecondarySizesDataProcessor(
-			final SecondarySizeRepository repository,
-			final SecondarySizeParser parser,
-			final SecondarySizesUpdater updater,
-			final SecondarySizeCache cache,
-			final SecondarySizesDeltaProcessor deltaProcessor,
-			final SecondarySizesDeltaExtractor deltaExtractor,
-			final SecondarySizesChangeValidator changeValidator) {
-		super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
-	}
+    @Autowired
+    public SecondarySizesDataProcessor(
+            final SecondarySizeRepository repository,
+            final SecondarySizeParser parser,
+            final SecondarySizesUpdater updater,
+            final SecondarySizeCache cache,
+            final SecondarySizesDeltaProcessor deltaProcessor,
+            final SecondarySizesDeltaExtractor deltaExtractor,
+            final SecondarySizesChangeValidator changeValidator) {
+        super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
+    }
 }

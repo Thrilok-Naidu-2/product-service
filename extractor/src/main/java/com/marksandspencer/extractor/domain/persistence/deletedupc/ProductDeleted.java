@@ -22,7 +22,7 @@ import java.util.List;
 // This annotation says to save these variables only if the are not empty
 // This means not empty string and not null
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-@JsonPropertyOrder( {
+@JsonPropertyOrder({
         "productId",
         "messageId",
         "sourceTransactionId",
@@ -199,12 +199,16 @@ public class ProductDeleted {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        ProductDeleted product = (ProductDeleted) o;
+        ProductDeleted product = (ProductDeleted) object;
 
         return new EqualsBuilder()
                 .append(productId, product.productId)

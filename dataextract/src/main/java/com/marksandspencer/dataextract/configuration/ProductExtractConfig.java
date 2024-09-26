@@ -1,19 +1,14 @@
 package com.marksandspencer.dataextract.configuration;
 
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
-
 import com.marksandspencer.dataextract.helper.BlobManagerHelper;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
-
 import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
-
 import com.marksandspencer.dataextract.helper.ProductRequestValidator;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-
 import com.marksandspencer.dataextract.service.ProductQueryHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import com.marksandspencer.utils.serverless.domain.ContainerResource;
@@ -29,10 +24,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.HashMap;
-import java.util.Arrays;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
@@ -41,8 +36,6 @@ public class ProductExtractConfig {
 
     @Value("${product.numberOfThreads}")
     private int numberOfThreads;
-
-    private static final String TEMP_FILE_PREFIX = "bom_products_";
 
     @Bean
     public Executor executorService() {
@@ -90,7 +83,7 @@ public class ProductExtractConfig {
     }
 
     @Bean
-    public SecurityContext securityContext(@Value("${dataextract.kubernetes.setSecurityContext.runAsNonRoot:true}") final boolean runAsNonRoot, @Value("${dataextract.kubernetes.setSecurityContext.runAsUser:5128}") final Long runAsUser ) {
+    public SecurityContext securityContext(@Value("${dataextract.kubernetes.setSecurityContext.runAsNonRoot:true}") final boolean runAsNonRoot, @Value("${dataextract.kubernetes.setSecurityContext.runAsUser:5128}") final Long runAsUser) {
         SecurityContext securityContext = new SecurityContext();
         securityContext.setRunAsNonRoot(runAsNonRoot);
         securityContext.setRunAsUser(runAsUser);

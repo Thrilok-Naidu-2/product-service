@@ -15,15 +15,13 @@ import java.util.List;
 public class Group {
     /**
      * The group of these product IDs.
-     * The custom serializer for this class essentially plugs in a
-     * @JsonProperty(groupName) here.
+     * The custom serializer for this class essentially plugs in a @JsonProperty(groupName) here.
      */
     private String group;
 
     /**
      * Any nested groups that may come under this group.
-     * The custom serializer for this class essentially plugs in a
-     * @JsonProperty(nestedGroupName) here.
+     * The custom serializer for this class essentially plugs in a @JsonProperty(nestedGroupName) here.
      */
     private List<Group> nestedGroups;
 
@@ -117,12 +115,12 @@ public class Group {
                 final String arrayFieldName = o.getNestedGroups() == null ? "productIds" : o.getNestedGrouping();
                 jgen.writeArrayFieldStart(arrayFieldName);
                 if (o.getNestedGroups() == null) {
-                    for (String e : o.getProductIds()) {
-                        jgen.writeObject(e);
+                    for (String productId : o.getProductIds()) {
+                        jgen.writeObject(productId);
                     }
                 } else {
-                    for (Group e : o.getNestedGroups()) {
-                        jgen.writeObject(e);
+                    for (Group group : o.getNestedGroups()) {
+                        jgen.writeObject(group);
                     }
                 }
                 jgen.writeEndArray();

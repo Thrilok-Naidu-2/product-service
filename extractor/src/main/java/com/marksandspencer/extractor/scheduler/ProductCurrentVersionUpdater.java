@@ -8,11 +8,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class ProductCurrentVersionUpdater {
 
-	@Autowired
-	private ProductVersionUpdaterService productVersionUpdaterService;
+    @Autowired
+    private ProductVersionUpdaterService productVersionUpdaterService;
 
-	@Scheduled(cron = "${scheduler.cron.currentVersionUpdater}")
-	public void updateCurrentVersionForFoodProducts() {
-		productVersionUpdaterService.updateCurrentVersionForFoodProducts();
-	}
+    @Scheduled(cron = "${scheduler.cron.currentVersionUpdater}")
+    public void updateCurrentVersionForFoodProducts() {
+        productVersionUpdaterService.updateCurrentVersionForFoodProducts();
+    }
 }

@@ -1,6 +1,7 @@
 package com.marksandspencer.product.controller;
 
 import com.marksandspencer.product.domain.response.MessageResponse;
+import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.web.error.ErrorAttributeOptions;
@@ -14,7 +15,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.context.request.WebRequest;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.Map;
 
 import static org.springframework.boot.web.error.ErrorAttributeOptions.Include.STACK_TRACE;
@@ -27,20 +27,20 @@ import static org.springframework.boot.web.error.ErrorAttributeOptions.Include.S
 @RequestMapping("${server.error.path:${error.path:/error}}")
 public class LoggingErrorController implements ErrorController {
 
-	private final ErrorAttributes errorAttributes;
+    private final ErrorAttributes errorAttributes;
 
-	Logger logger = LoggerFactory.getLogger(LoggingErrorController.class);
+    Logger logger = LoggerFactory.getLogger(LoggingErrorController.class);
 
-	public LoggingErrorController(final ErrorAttributes errorAttributes) {
-		this.errorAttributes = errorAttributes;
-	}
+    public LoggingErrorController(final ErrorAttributes errorAttributes) {
+        this.errorAttributes = errorAttributes;
+    }
 
-	@RequestMapping(produces = {MediaType.APPLICATION_JSON_VALUE})
-	public @ResponseBody MessageResponse handleException(final HttpServletRequest request) {
-		WebRequest webRequest = new ServletWebRequest(request);
-		ErrorAttributeOptions customErrorAttributeOptions = ErrorAttributeOptions.defaults().excluding(STACK_TRACE);
-		final Map<String, Object> props = this.errorAttributes.getErrorAttributes(webRequest, customErrorAttributeOptions);
-		props.forEach((k, v) -> logger.info("key->" + k + "; value->" + v.toString()));
-		return new MessageResponse(((String) props.get("error")));
-	}
+    @RequestMapping(produces = {MediaType.APPLICATION_JSON_VALUE})
+    public @ResponseBody MessageResponse handleException(final HttpServletRequest request) {
+        WebRequest webRequest = new ServletWebRequest(request);
+        ErrorAttributeOptions customErrorAttributeOptions = ErrorAttributeOptions.defaults().excluding(STACK_TRACE);
+        final Map<String, Object> props = this.errorAttributes.getErrorAttributes(webRequest, customErrorAttributeOptions);
+        props.forEach((k, v) -> logger.info("key->" + k + "; value->" + v.toString()));
+        return new MessageResponse(((String) props.get("error")));
+    }
 }

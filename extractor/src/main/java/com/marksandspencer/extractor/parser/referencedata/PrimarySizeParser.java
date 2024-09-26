@@ -14,19 +14,19 @@ import static com.marksandspencer.extractor.domain.persistence.referencedata.Ref
 @Component
 public class PrimarySizeParser extends SizeParser<PrimarySizeCategory> {
 
-	@Autowired
-	public PrimarySizeParser(final I0022MessageUtils i0022MessageUtils) {
-		super(i0022MessageUtils);
-	}
+    @Autowired
+    public PrimarySizeParser(final I0022MessageUtils i0022MessageUtils) {
+        super(i0022MessageUtils);
+    }
 
-	@Override
-	protected ReferenceDataType getDataType() {
-		return PRIMARY_SIZE;
-	}
+    @Override
+    protected ReferenceDataType getDataType() {
+        return PRIMARY_SIZE;
+    }
 
-	@Override
-	protected PrimarySizeCategory createSizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges) {
-		return new PrimarySizeCategory(categoryId, categoryName, categoryDescriptions, ranges);
-	}
+    @Override
+    protected PrimarySizeCategory createSizeCategory(final String categoryId, final String categoryName, final List<SizeCategoryDescription> categoryDescriptions, final List<SizeRange> ranges) {
+        return new PrimarySizeCategory(categoryId, categoryName, categoryDescriptions, ranges);
+    }
 
 }

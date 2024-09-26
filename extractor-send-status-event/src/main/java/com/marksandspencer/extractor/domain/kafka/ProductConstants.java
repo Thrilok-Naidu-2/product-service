@@ -10,7 +10,7 @@ public class ProductConstants {
 
     public static final Map<String, ProductEnums.AssortmentListType> assortmentListTypeMap;
 
-	static {
+    static {
         final Map<String, ProductEnums.AssortmentListType> assortmentListTypes = new HashMap<>();
         assortmentListTypes.put("A", ProductEnums.AssortmentListType.C_AND_H);
         assortmentListTypes.put("B", ProductEnums.AssortmentListType.FOODS);

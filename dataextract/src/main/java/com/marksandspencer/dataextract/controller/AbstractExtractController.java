@@ -9,6 +9,7 @@ import com.marksandspencer.dataextract.helper.ProductRequestBuilder;
 import com.marksandspencer.dataextract.helper.ProductRequestValidator;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.utils.exception.ApplicationNameMissing;
+import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
@@ -18,7 +19,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.UUID;
 
 public abstract class AbstractExtractController {

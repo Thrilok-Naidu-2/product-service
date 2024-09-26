@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ProductDeletedRepository extends MongoRepository<ProductDeleted, String> {
-	public ProductDeleted findByProductId(String productId);
+    public ProductDeleted findByProductId(String productId);
 }

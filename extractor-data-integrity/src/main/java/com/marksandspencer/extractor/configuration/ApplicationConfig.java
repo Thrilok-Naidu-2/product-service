@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.utils.ProductEnumMapping;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
-import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.security.NoTypePermission;
@@ -27,81 +26,79 @@ import java.util.Arrays;
 @Configuration
 @EnableMongoAuditing
 @EnableMongoRepositories(basePackages = "com.marksandspencer.extractor.repository")
-@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
+@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"},
+        excludeFilters = {@ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"),
+                @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.json.*")})
+//TODO Remove the above excludeFilter (of com.marksandspencer.utils.json.*) once the class is removed from com.marksandspencer.utils.json.ValidationJsonUtils from common-utils jar
 public class ApplicationConfig {
 
-	@Value("${spring.data.mongodb.productCollectionName}")
-	private String productCollectionName;
+    @Value("${spring.data.mongodb.productCollectionName}")
+    private String productCollectionName;
 
-	@Value("${spring.data.mongodb.deletedProductCollectionName}")
-	private String deletedProductCollectionName;
+    @Value("${spring.data.mongodb.deletedProductCollectionName}")
+    private String deletedProductCollectionName;
 
-	@Value("${spring.data.mongodb.deletedProductFirstliveCollectionName}")
-	private String deletedProductFirstliveCollectionName;
+    @Value("${spring.data.mongodb.deletedProductFirstliveCollectionName}")
+    private String deletedProductFirstliveCollectionName;
 
-	@Value("${spring.data.mongodb.productFirstliveCollectionName}")
-	private String productFirstliveCollectionName;
+    @Value("${spring.data.mongodb.productFirstliveCollectionName}")
+    private String productFirstliveCollectionName;
 
-	public String getProductCollectionName() {
-		return productCollectionName;
-	}
+    public String getProductCollectionName() {
+        return productCollectionName;
+    }
 
-	public void setProductCollectionName(final String productCollectionName) {
-		this.productCollectionName = productCollectionName;
-	}
+    public void setProductCollectionName(final String productCollectionName) {
+        this.productCollectionName = productCollectionName;
+    }
 
-	public String getDeletedProductCollectionName() {
-		return deletedProductCollectionName;
-	}
+    public String getDeletedProductCollectionName() {
+        return deletedProductCollectionName;
+    }
 
-	public void setDeletedProductCollectionName(String deletedProductCollectionName) {
-		this.deletedProductCollectionName = deletedProductCollectionName;
-	}
+    public void setDeletedProductCollectionName(String deletedProductCollectionName) {
+        this.deletedProductCollectionName = deletedProductCollectionName;
+    }
 
-	public String getDeletedProductFirstliveCollectionName() {
-		return deletedProductFirstliveCollectionName;
-	}
+    public String getDeletedProductFirstliveCollectionName() {
+        return deletedProductFirstliveCollectionName;
+    }
 
-	public void setDeletedProductFirstliveCollectionName(String deletedProductFirstliveCollectionName) {
-		this.deletedProductFirstliveCollectionName = deletedProductFirstliveCollectionName;
-	}
+    public void setDeletedProductFirstliveCollectionName(String deletedProductFirstliveCollectionName) {
+        this.deletedProductFirstliveCollectionName = deletedProductFirstliveCollectionName;
+    }
 
-	public String getProductFirstliveCollectionName() {
-		return productFirstliveCollectionName;
-	}
+    public String getProductFirstliveCollectionName() {
+        return productFirstliveCollectionName;
+    }
 
-	public void setProductFirstliveCollectionName(String productFirstliveCollectionName) {
-		this.productFirstliveCollectionName = productFirstliveCollectionName;
-	}
+    public void setProductFirstliveCollectionName(String productFirstliveCollectionName) {
+        this.productFirstliveCollectionName = productFirstliveCollectionName;
+    }
 
-	@Bean
-	public XStream i0882XStream() {
-		XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
-		xStream.addPermission(NoTypePermission.NONE); //forbid everything
-		xStream.allowTypes(new Class[] {I0882Message.class});
-		return  xStream;
-	}
+    @Bean
+    public XStream i0882XStream() {
+        XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
+        xStream.addPermission(NoTypePermission.NONE); //forbid everything
+        xStream.allowTypes(new Class[] {I0882Message.class});
+        return  xStream;
+    }
 
-	@Bean
-	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:data-integrity.schema.json");
-	}
+    @Bean
+    public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDatabaseFactory, MongoMappingContext context,
+                                       EnumToStringConverter enumToStringConverter,
+                                       EnumConverterFactory converterFactory,
+                                       ProductEnumMapping enumMap) {
 
-	@Bean
-	public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDatabaseFactory, MongoMappingContext context,
-									   EnumToStringConverter enumToStringConverter,
-									   EnumConverterFactory converterFactory,
-									   ProductEnumMapping enumMap) {
+        enumMap.initializeEnumValues();
 
-		enumMap.initializeEnumValues();
+        MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDatabaseFactory), context);
 
-		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDatabaseFactory), context);
+        mappingMongoConverter.setCustomConversions(new MongoCustomConversions(Arrays.asList(enumToStringConverter, converterFactory)));
 
-		mappingMongoConverter.setCustomConversions(new MongoCustomConversions(Arrays.asList(enumToStringConverter, converterFactory)));
+        MongoTemplate mongoTemplate = new MongoTemplate(mongoDatabaseFactory, mappingMongoConverter);
+        mappingMongoConverter.afterPropertiesSet();
 
-		MongoTemplate mongoTemplate = new MongoTemplate(mongoDatabaseFactory, mappingMongoConverter);
-		mappingMongoConverter.afterPropertiesSet();
-
-		return mongoTemplate;
-	}
+        return mongoTemplate;
+    }
 }

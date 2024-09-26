@@ -8,11 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
-import java.util.HashMap;
-import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Component
@@ -29,9 +29,9 @@ public class ProductValidEventPullQuery {
 
     public  final String pullQuerySql3 = " AND ROWTIME < ";
 
-    public  final String pullQuerySqlValid = " AND STATUS IN ('03' , '04' , '05', '06' , '07') " ;
+    public  final String pullQuerySqlValid = " AND STATUS IN ('03' , '04' , '05', '06' , '07') ";
 
-    public  final String pullQuerySqlDel = " AND STATUS = '08' " ;
+    public  final String pullQuerySqlDel = " AND STATUS = '08' ";
 
     public  final String pullQuerySql4 = ";";
 

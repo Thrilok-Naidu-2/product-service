@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -19,13 +18,13 @@ import static org.mockito.Mockito.when;
 
 public class I0016DeletionParserTest {
 
-    private static Product EXPECTED_PRODUCT = ProductFactory.getProduct_001();
+    private static final Product EXPECTED_PRODUCT = ProductFactory.getProduct_001();
 
-    private static String CREATION_STATUS_NOT_TO_SAVE = "01";
+    private static final String CREATION_STATUS_NOT_TO_SAVE = "01";
 
-    private static String CREATION_STATUS_TO_DELETE = "08";
+    private static final String CREATION_STATUS_TO_DELETE = "08";
 
-    private static String CREATION_STATUS_TO_SAVE = "05";
+    private static final String CREATION_STATUS_TO_SAVE = "05";
 
     private static final String PRODUCT_ID = "000000021200085999";
 
@@ -37,11 +36,11 @@ public class I0016DeletionParserTest {
 
     private static final String ARTICLE_CATEGORY = "02";
 
-    private ProductRepository repository = mock(ProductRepository.class);
+    private final ProductRepository repository = mock(ProductRepository.class);
 
-    private I0016DeletionParser i0016DeletionParser = new I0016DeletionParser(repository, new CommonUtils());
+    private final I0016DeletionParser i0016DeletionParser = new I0016DeletionParser(repository, new CommonUtils());
 
-    private I0016Message message = createBareMinimumI0016Message();
+    private final I0016Message message = createBareMinimumI0016Message();
 
     private List<String> deletionIds;
 
@@ -124,7 +123,7 @@ public class I0016DeletionParserTest {
         final I0016Message.Uom uom = new I0016Message.Uom();
         final I0016Message.Ean ean = new I0016Message.Ean();
         ean.setIntlArticleNo("12345678");
-        uom.setEan(Arrays.asList(ean));
+        uom.setEan(List.of(ean));
         uomList.add(uom);
         return uomList;
     }
@@ -140,11 +139,6 @@ public class I0016DeletionParserTest {
     private void setMessageCreationStatus(final String creationStatus) {
         final I0016Message.Article article = getArticleFromMessage();
         article.setCreationStatus(creationStatus);
-    }
-
-    private void setUPCEmpty() {
-        final I0016Message.Article article = getArticleFromMessage();
-        article.getUomList().get(0).getEan().get(0).setIntlArticleNo(null);
     }
 
     private I0016Message.Article getArticleFromMessage() {

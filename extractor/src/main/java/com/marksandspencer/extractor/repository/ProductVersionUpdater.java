@@ -12,19 +12,19 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class ProductVersionUpdater {
 
-	private MongoTemplate mongoTemplate;
+    private MongoTemplate mongoTemplate;
 
-	@Autowired
-	public ProductVersionUpdater(final MongoTemplate mongoTemplate) {
-		this.mongoTemplate = mongoTemplate;
-	}
+    @Autowired
+    public ProductVersionUpdater(final MongoTemplate mongoTemplate) {
+        this.mongoTemplate = mongoTemplate;
+    }
 
-	public UpdateResult update(Product product) {
-		Query query = new Query();
-		query.addCriteria(Criteria.where("_id").is(product.getProductId()));
-		Update update = Update.update("version", product.getVersion());
-		UpdateResult updateResult = mongoTemplate.updateMulti(query, update, Product.class);
-		return updateResult;
+    public UpdateResult update(Product product) {
+        Query query = new Query();
+        query.addCriteria(Criteria.where("_id").is(product.getProductId()));
+        Update update = Update.update("version", product.getVersion());
+        UpdateResult updateResult = mongoTemplate.updateMulti(query, update, Product.class);
+        return updateResult;
 
-	}
+    }
 }

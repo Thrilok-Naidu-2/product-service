@@ -47,12 +47,15 @@ public class Colour {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
-
-        Colour colour = (Colour) o;
+        Colour colour = (Colour) object;
 
         return new EqualsBuilder()
                 .append(chart, colour.chart)

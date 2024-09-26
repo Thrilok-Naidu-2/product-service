@@ -18,10 +18,10 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import javax.annotation.Resource;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import javax.annotation.Resource;
 
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colour;
 import static com.marksandspencer.extractor.domain.persistence.referencedata.ColourFactory.colourDescription;
@@ -34,7 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @SpringBootTest
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "kafka.referenceDataDeltaEvent.enabled=false"})
+@TestPropertySource(properties = {"kafka.referenceDataDeltaEvent.enabled=false"})
 public class ProductColoursBulkUpdaterTest {
 
     private static final String LANG_EN = "EN";

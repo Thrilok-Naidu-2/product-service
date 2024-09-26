@@ -9,8 +9,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class ColourDeltasEventHandler extends AbstractReferenceDataDeltasEventHandler {
 
-	@Autowired
-	public ColourDeltasEventHandler(final KafkaMessageSender kafkaMessageSender, FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository) {
-		super(ReferenceDataType.COLOUR, kafkaMessageSender, failedReferenceDataDeltaEventRepository);
-	}
+    @Autowired
+    public ColourDeltasEventHandler(final KafkaMessageSender kafkaMessageSender, FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository) {
+        super(ReferenceDataType.COLOUR, kafkaMessageSender, failedReferenceDataDeltaEventRepository);
+    }
 }

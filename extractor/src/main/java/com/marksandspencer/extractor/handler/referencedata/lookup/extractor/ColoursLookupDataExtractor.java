@@ -14,8 +14,8 @@ import static java.util.stream.Collectors.toMap;
 @Component
 public class ColoursLookupDataExtractor {
 
-	public Map<String, Colour> extractLookupData(List<? extends ColourGroup> referenceData) {
-		return referenceData.stream().flatMap(cg -> listOf(cg.getColours()).stream()).collect(toMap(Colour::getCode, Function.identity()));
-	}
+    public Map<String, Colour> extractLookupData(List<? extends ColourGroup> referenceData) {
+        return referenceData.stream().flatMap(cg -> listOf(cg.getColours()).stream()).collect(toMap(Colour::getCode, Function.identity()));
+    }
 
 }

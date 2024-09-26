@@ -10,78 +10,78 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class ProductDescription {
 
-	@JsonProperty
-	@Schema(description = "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used")
-	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-	private ProductEnums.TextDescType textDescType;
+    @JsonProperty
+    @Schema(description = "Description of text type - i.e. package label, till receipt, ecom description. Mapping - based on segment used")
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    private ProductEnums.TextDescType textDescType;
 
-	@JsonProperty
-	@Schema(description = "Mapping Desc in appropriate segment from I0016/ArticleHeader/Article/ArticleDescription/ArticleDesc")
-	private String textDesc;
+    @JsonProperty
+    @Schema(description = "Mapping Desc in appropriate segment from I0016/ArticleHeader/Article/ArticleDescription/ArticleDesc")
+    private String textDesc;
 
-	@JsonProperty
-	@Schema(description = "Language ISO used for Communication or Description. Mapping I0016/ArticleHeader/Article/ArticleDescription/LangKeyISO")
-	private String textLanguage;
+    @JsonProperty
+    @Schema(description = "Language ISO used for Communication or Description. Mapping I0016/ArticleHeader/Article/ArticleDescription/LangKeyISO")
+    private String textLanguage;
 
-	public ProductEnums.TextDescType getTextDescType() {
-		return textDescType;
-	}
+    public ProductEnums.TextDescType getTextDescType() {
+        return textDescType;
+    }
 
-	public void setTextDescType(final ProductEnums.TextDescType textDescType) {
-		this.textDescType = textDescType;
-	}
+    public void setTextDescType(final ProductEnums.TextDescType textDescType) {
+        this.textDescType = textDescType;
+    }
 
-	public String getTextDesc() {
-		return textDesc;
-	}
+    public String getTextDesc() {
+        return textDesc;
+    }
 
-	public void setTextDesc(final String textDesc) {
-		this.textDesc = textDesc;
-	}
+    public void setTextDesc(final String textDesc) {
+        this.textDesc = textDesc;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    @Override
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-		final ProductDescription description = (ProductDescription) o;
+        final ProductDescription description = (ProductDescription) object;
 
-		return new EqualsBuilder()
-				.append(textDescType, description.textDescType)
-				.append(textDesc, description.textDesc)
-				.append(textLanguage, description.textLanguage)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(textDescType, description.textDescType)
+                .append(textDesc, description.textDesc)
+                .append(textLanguage, description.textLanguage)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(textDescType)
-				.append(textDesc)
-				.append(textLanguage)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(textDescType)
+                .append(textDesc)
+                .append(textLanguage)
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return "ProductDescription{"
-				+ "textDescType='" + textDescType + '\''
-				+ ", textDesc='" + textDesc + '\''
-				+ ", textLanguage='" + textLanguage + '\''
-				+ '}';
-	}
+    @Override
+    public String toString() {
+        return "ProductDescription{"
+                + "textDescType='" + textDescType + '\''
+                + ", textDesc='" + textDesc + '\''
+                + ", textLanguage='" + textLanguage + '\''
+                + '}';
+    }
 
-	public String getTextLanguage() {
-		return textLanguage;
-	}
+    public String getTextLanguage() {
+        return textLanguage;
+    }
 
-	public void setTextLanguage(final String textLanguage) {
-		this.textLanguage = textLanguage;
-	}
+    public void setTextLanguage(final String textLanguage) {
+        this.textLanguage = textLanguage;
+    }
 }
 

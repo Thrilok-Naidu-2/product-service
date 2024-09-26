@@ -78,9 +78,9 @@ public class I0016Parser {
     }
 
     private Instant getLastUpdatedSource(final I0016Message i0016Message) {
-		String createdAt = i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null;
-		return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedAt", Instant.class);
-	}
+        String createdAt = i0016Message.getHeader() != null ? i0016Message.getHeader().getCreatedAt() : null;
+        return (Instant) commonUtils.requiredFieldConversion(createdAt, "CreatedAt", Instant.class);
+    }
 
     private List<Version> createVersions(final I0016Message.Article article) {
         final List<Version> versions = new ArrayList<>();

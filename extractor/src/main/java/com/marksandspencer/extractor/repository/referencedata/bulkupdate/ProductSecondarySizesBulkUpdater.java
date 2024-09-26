@@ -8,31 +8,31 @@ import org.springframework.stereotype.Component;
 @Component("ProductSecondarySizesBulkUpdater")
 public class ProductSecondarySizesBulkUpdater extends AbstractProductSizesBulkUpdater implements ProductSecondarySizesUpdater {
 
-	private static final String SIZE_RANGE_PATH = "legacySize.secondarySizeRange";
+    private static final String SIZE_RANGE_PATH = "legacySize.secondarySizeRange";
 
-	private static final String SIZE_INDEX_PATH = "legacySize.secondarySizeIndex";
+    private static final String SIZE_INDEX_PATH = "legacySize.secondarySizeIndex";
 
-	private static final String SIZE_DESCRIPTION_PATH = "size.secondarySizeDesc";
+    private static final String SIZE_DESCRIPTION_PATH = "size.secondarySizeDesc";
 
-	private static final String SIZE_POSITION_PATH = "size.secondarySizePosition";
+    private static final String SIZE_POSITION_PATH = "size.secondarySizePosition";
 
-	@Autowired
-	public ProductSecondarySizesBulkUpdater(final MongoTemplate mongoTemplate) {
-		super(mongoTemplate, SIZE_RANGE_PATH, SIZE_INDEX_PATH, SIZE_DESCRIPTION_PATH, SIZE_POSITION_PATH);
-	}
+    @Autowired
+    public ProductSecondarySizesBulkUpdater(final MongoTemplate mongoTemplate) {
+        super(mongoTemplate, SIZE_RANGE_PATH, SIZE_INDEX_PATH, SIZE_DESCRIPTION_PATH, SIZE_POSITION_PATH);
+    }
 
-	@Override
-	public void updateProductSecondarySizes(SizesDelta delta) {
-		updateProductAttributes(delta, "secondary size");
-	}
+    @Override
+    public void updateProductSecondarySizes(SizesDelta delta) {
+        updateProductAttributes(delta, "secondary size");
+    }
 
-	@Override
-	protected String getNotDefinedDescriptionValue() {
-		return null;
-	}
+    @Override
+    protected String getNotDefinedDescriptionValue() {
+        return null;
+    }
 
-	@Override
-	protected Integer getNotDefinedPositionValue() {
-		return null;
-	}
+    @Override
+    protected Integer getNotDefinedPositionValue() {
+        return null;
+    }
 }

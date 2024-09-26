@@ -85,16 +85,16 @@ public class ProductStatusEvent {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) {
+    public boolean equals(Object object) {
+        if (this == object) {
             return true;
         }
 
-        if (o == null || getClass() != o.getClass()) {
+        if (object == null || getClass() != object.getClass()) {
             return false;
         }
 
-        ProductStatusEvent that = (ProductStatusEvent) o;
+        ProductStatusEvent that = (ProductStatusEvent) object;
 
         return new EqualsBuilder()
                 .append(eventId, that.eventId)
@@ -196,12 +196,16 @@ public class ProductStatusEvent {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
 
-            if (o == null || getClass() != o.getClass()) return false;
+            if (object == null || getClass() != object.getClass()) {
+                return false;
+            }
 
-            EventMessage that = (EventMessage) o;
+            EventMessage that = (EventMessage) object;
 
             return new EqualsBuilder()
                     .append(productId, that.productId)

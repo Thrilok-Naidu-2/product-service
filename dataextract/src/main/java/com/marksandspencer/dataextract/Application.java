@@ -1,14 +1,14 @@
 package com.marksandspencer.dataextract;
 
-/**
- * Created by b8569616_Sachin_Shetty on 20/04/2017.
- */
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
 import org.springframework.scheduling.annotation.EnableAsync;
 
+/**
+ * Created by b8569616_Sachin_Shetty on 20/04/2017.
+ */
 @SpringBootApplication
 @EnableConfigurationProperties
 @EnableMongoRepositories

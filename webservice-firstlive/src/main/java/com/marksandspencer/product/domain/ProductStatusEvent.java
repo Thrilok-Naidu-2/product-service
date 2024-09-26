@@ -96,12 +96,16 @@ public class ProductStatusEvent {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
 
-        ProductStatusEvent product = (ProductStatusEvent) o;
+        ProductStatusEvent product = (ProductStatusEvent) object;
 
         return new EqualsBuilder()
                 .append(productId, product.productId)

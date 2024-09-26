@@ -21,76 +21,76 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 
 public class FlexibleAttributesDataProcessorTest extends AbstractReferenceDataProcessorTest<FlexibleAttributesDelta, FlexibleAttribute> {
 
-	@Mock
-	private FlexibleAttributesDelta delta;
+    @Mock
+    private FlexibleAttributesDelta delta;
 
-	@Mock
-	private FlexibleAttributeRepository repository;
+    @Mock
+    private FlexibleAttributeRepository repository;
 
-	@Mock
-	private FlexibleAttributeParser parser;
+    @Mock
+    private FlexibleAttributeParser parser;
 
-	@Mock
-	private FlexibleAttributesUpdater updater;
+    @Mock
+    private FlexibleAttributesUpdater updater;
 
-	@Mock
-	private FlexibleAttributeCache cache;
+    @Mock
+    private FlexibleAttributeCache cache;
 
-	@Mock
-	private FlexibleAttributesDeltaProcessor deltaProcessor;
+    @Mock
+    private FlexibleAttributesDeltaProcessor deltaProcessor;
 
-	@Mock
-	private FlexibleAttributesDeltaExtractor deltaExtractor;
+    @Mock
+    private FlexibleAttributesDeltaExtractor deltaExtractor;
 
-	@Mock
-	private FlexibleAttributesChangeValidator changeValidator;
+    @Mock
+    private FlexibleAttributesChangeValidator changeValidator;
 
-	@InjectMocks
-	private FlexibleAttributesDataProcessor processor;
+    @InjectMocks
+    private FlexibleAttributesDataProcessor processor;
 
 
-	@Override
-	protected MongoRepository<FlexibleAttribute, String> repository() {
-		return repository;
-	}
+    @Override
+    protected MongoRepository<FlexibleAttribute, String> repository() {
+        return repository;
+    }
 
-	@Override
-	protected ReferenceDataParser<FlexibleAttribute> parser() {
-		return parser;
-	}
+    @Override
+    protected ReferenceDataParser<FlexibleAttribute> parser() {
+        return parser;
+    }
 
-	@Override
-	protected ReferenceDataUpdater<FlexibleAttribute> updater() {
-		return updater;
-	}
+    @Override
+    protected ReferenceDataUpdater<FlexibleAttribute> updater() {
+        return updater;
+    }
 
-	@Override
-	protected ReferenceDataCache cache() {
-		return cache;
-	}
+    @Override
+    protected ReferenceDataCache cache() {
+        return cache;
+    }
 
-	@Override
-	protected ReferenceDataProcessor processor() {
-		return processor;
-	}
+    @Override
+    protected ReferenceDataProcessor processor() {
+        return processor;
+    }
 
-	@Override
-	protected ReferenceDataDeltaProcessor<FlexibleAttributesDelta> deltaProcessor() {
-		return deltaProcessor;
-	}
+    @Override
+    protected ReferenceDataDeltaProcessor<FlexibleAttributesDelta> deltaProcessor() {
+        return deltaProcessor;
+    }
 
-	@Override
-	protected DeltaExtractor<FlexibleAttributesDelta, FlexibleAttribute> deltaExtractor() {
-		return deltaExtractor;
-	}
+    @Override
+    protected DeltaExtractor<FlexibleAttributesDelta, FlexibleAttribute> deltaExtractor() {
+        return deltaExtractor;
+    }
 
-	@Override
-	protected ReferenceDataChangeValidator<FlexibleAttributesDelta> changeValidator() {
-		return changeValidator;
-	}
+    @Override
+    protected ReferenceDataChangeValidator<FlexibleAttributesDelta> changeValidator() {
+        return changeValidator;
+    }
 
-	@Override
-	protected FlexibleAttributesDelta getDelta() {
-		return delta;
-	}
+    @Override
+    protected FlexibleAttributesDelta getDelta() {
+        return delta;
+    }
 }

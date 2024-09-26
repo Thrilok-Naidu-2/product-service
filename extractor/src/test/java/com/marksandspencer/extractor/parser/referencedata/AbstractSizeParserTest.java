@@ -32,291 +32,291 @@ import static org.mockito.Mockito.lenient;
 @ExtendWith(MockitoExtension.class)
 public abstract class AbstractSizeParserTest<T extends SizeCategory> {
 
-	private static final int FIRST_IDOC_INDEX = 0;
+    private static final int FIRST_IDOC_INDEX = 0;
 
-	private static final int FIRST_CATEGORY_NODE_INDEX = 0;
+    private static final int FIRST_CATEGORY_NODE_INDEX = 0;
 
-	private static final int FIRST_RANGE_NODE_INDEX = 1;
+    private static final int FIRST_RANGE_NODE_INDEX = 1;
 
-	private static final int FIRST_CATEGORY_INDEX = 0;
+    private static final int FIRST_CATEGORY_INDEX = 0;
 
-	private static final int FIRST_RANGE_INDEX = 0;
+    private static final int FIRST_RANGE_INDEX = 0;
 
-	private static String NOT_SIZE_MESSAGE = ReferenceDataType.COLOUR.getcode();
+    private static String NOT_SIZE_MESSAGE = ReferenceDataType.COLOUR.getcode();
 
-	private static String OTHER_NODE_LEVEL = "03";
+    private static String OTHER_NODE_LEVEL = "03";
 
-	private I0022Message message;
+    private I0022Message message;
 
-	private List<T> result;
+    private List<T> result;
 
-	protected abstract ReferenceDataType messageType();
+    protected abstract ReferenceDataType messageType();
 
-	protected abstract SizeParser<T> parser(I0022MessageUtils i0022MessageUtils);
+    protected abstract SizeParser<T> parser(I0022MessageUtils i0022MessageUtils);
 
-	@Mock
-	protected M030Service m030Service;
+    @Mock
+    protected M030Service m030Service;
 
-	private SizeParser<T> parser;
+    private SizeParser<T> parser;
 
-	@BeforeEach
-	public void setUp() {
-		parser = parser(new I0022MessageUtils(new CommonUtils(), m030Service));
-		setupM030Service();
-	}
+    @BeforeEach
+    public void setUp() {
+        parser = parser(new I0022MessageUtils(new CommonUtils(), m030Service));
+        setupM030Service();
+    }
 
-	private void setupM030Service() {
-		lenient().doReturn(SizeFactory.LANG_EN).when(m030Service).getTwoCharLangCodeFromOneCharLangKey(I0022SizeMessageFactory.LANG_EN);
-		lenient().doReturn(SizeFactory.LANG_FR).when(m030Service).getTwoCharLangCodeFromOneCharLangKey(I0022SizeMessageFactory.LANG_FR);
-	}
+    private void setupM030Service() {
+        lenient().doReturn(SizeFactory.LANG_EN).when(m030Service).getTwoCharLangCodeFromOneCharLangKey(I0022SizeMessageFactory.LANG_EN);
+        lenient().doReturn(SizeFactory.LANG_FR).when(m030Service).getTwoCharLangCodeFromOneCharLangKey(I0022SizeMessageFactory.LANG_FR);
+    }
 
-	@Test
-	public void shouldParseStructureWithMultipleSizeCategoriesAndRangesAndSizesAndDescriptions() {
+    @Test
+    public void shouldParseStructureWithMultipleSizeCategoriesAndRangesAndSizesAndDescriptions() {
 
-		givenDefaultSizeMessage();
+        givenDefaultSizeMessage();
 
-		whenMessageParsed();
+        whenMessageParsed();
 
-		expectedDefaultColours();
-	}
+        expectedDefaultColours();
+    }
 
-	@Test
-	public void shouldNotParseIfNotColourMessage() {
+    @Test
+    public void shouldNotParseIfNotColourMessage() {
 
-		givenDefaultSizeMessage();
+        givenDefaultSizeMessage();
 
-		message.getPayload().getCharacteristicsStorage().getIdocs().forEach(idoc -> idoc.getCharacteristicsBasicData().setCharType(NOT_SIZE_MESSAGE));
+        message.getPayload().getCharacteristicsStorage().getIdocs().forEach(idoc -> idoc.getCharacteristicsBasicData().setCharType(NOT_SIZE_MESSAGE));
 
-		whenMessageParsed();
+        whenMessageParsed();
 
-		expectedNoSizeCategories();
-	}
+        expectedNoSizeCategories();
+    }
 
-	@Test
-	public void shouldNotParseRangeIfThereIsNoRelatedCategory() {
+    @Test
+    public void shouldNotParseRangeIfThereIsNoRelatedCategory() {
 
-		givenDefaultSizeMessage();
+        givenDefaultSizeMessage();
 
-		firstCategoryNode().setNodeLevel(OTHER_NODE_LEVEL);
+        firstCategoryNode().setNodeLevel(OTHER_NODE_LEVEL);
 
-		whenMessageParsed();
+        whenMessageParsed();
 
-		List<T> defaultSizes = getDefaultSizes();
+        List<T> defaultSizes = getDefaultSizes();
 
-		defaultSizes.remove(FIRST_CATEGORY_INDEX);
+        defaultSizes.remove(FIRST_CATEGORY_INDEX);
 
-		expected(defaultSizes);
-	}
+        expected(defaultSizes);
+    }
 
-	@Test
-	public void shouldNotParseNodesThatAreNotCategoryOrRangeNodes() {
+    @Test
+    public void shouldNotParseNodesThatAreNotCategoryOrRangeNodes() {
 
-		givenDefaultSizeMessage();
+        givenDefaultSizeMessage();
 
-		firstRangeNode().setNodeLevel(OTHER_NODE_LEVEL);
+        firstRangeNode().setNodeLevel(OTHER_NODE_LEVEL);
 
-		whenMessageParsed();
+        whenMessageParsed();
 
-		List<T> defaultSizes = getDefaultSizes();
+        List<T> defaultSizes = getDefaultSizes();
 
-		defaultSizes.get(FIRST_CATEGORY_INDEX).getRanges().remove(FIRST_RANGE_INDEX);
+        defaultSizes.get(FIRST_CATEGORY_INDEX).getRanges().remove(FIRST_RANGE_INDEX);
 
-		expected(defaultSizes);
-	}
+        expected(defaultSizes);
+    }
 
-	@Test
-	public void shouldNotParseRangeNodesWithParentOtherThanTheCategory() {
+    @Test
+    public void shouldNotParseRangeNodesWithParentOtherThanTheCategory() {
 
-		givenDefaultSizeMessage();
+        givenDefaultSizeMessage();
 
-		CharacteristicsNode rangeNode = firstRangeNode();
-		assertEquals(CATEGORY_ID_1, rangeNode.getParentNodeId());
+        CharacteristicsNode rangeNode = firstRangeNode();
+        assertEquals(CATEGORY_ID_1, rangeNode.getParentNodeId());
 
-		rangeNode.setParentNodeId(CATEGORY_ID_2);
+        rangeNode.setParentNodeId(CATEGORY_ID_2);
 
-		whenMessageParsed();
+        whenMessageParsed();
 
-		List<T> defaultSizes = getDefaultSizes();
+        List<T> defaultSizes = getDefaultSizes();
 
-		defaultSizes.get(FIRST_CATEGORY_INDEX).getRanges().remove(FIRST_RANGE_INDEX);
+        defaultSizes.get(FIRST_CATEGORY_INDEX).getRanges().remove(FIRST_RANGE_INDEX);
 
-		expected(defaultSizes);
-	}
+        expected(defaultSizes);
+    }
 
-	@Test
-	public void shouldHandleNotDefinedValuesForMessageId() {
+    @Test
+    public void shouldHandleNotDefinedValuesForMessageId() {
 
-		givenDefaultSizeMessage();
+        givenDefaultSizeMessage();
 
-		message.getHeader().setMessageId("");
+        message.getHeader().setMessageId("");
 
-		whenMessageParsed();
+        whenMessageParsed();
 
-		List<T> expectedColours = getDefaultSizes();
+        List<T> expectedColours = getDefaultSizes();
 
-		expectedColours.forEach(group -> group.setMessageId(STRING_NOT_DEFINED));
+        expectedColours.forEach(group -> group.setMessageId(STRING_NOT_DEFINED));
 
-		expected(expectedColours);
-	}
+        expected(expectedColours);
+    }
 
-	@Test
-	public void shouldHandleNotDefinedValuesForMessageTimeStamp() {
+    @Test
+    public void shouldHandleNotDefinedValuesForMessageTimeStamp() {
 
-		givenDefaultSizeMessage();
+        givenDefaultSizeMessage();
 
-		message.getHeader().setCreatedAt("");
+        message.getHeader().setCreatedAt("");
 
-		whenMessageParsed();
+        whenMessageParsed();
 
-		List<T> expectedColours = getDefaultSizes();
+        List<T> expectedColours = getDefaultSizes();
 
-		expectedColours.forEach(group -> group.setLastUpdatedSource(INSTANT_NOT_DEFINED));
+        expectedColours.forEach(group -> group.setLastUpdatedSource(INSTANT_NOT_DEFINED));
 
-		expected(expectedColours);
-	}
+        expected(expectedColours);
+    }
 
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_categoryId() {
-		givenDefaultSizeMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_categoryId() {
+        givenDefaultSizeMessage();
 
-		firstCategoryNode().setNodeId("");
+        firstCategoryNode().setNodeId("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_categoryName() {
-		givenDefaultSizeMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_categoryName() {
+        givenDefaultSizeMessage();
 
-		firstCategoryNode().setNodeName("");
+        firstCategoryNode().setNodeName("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_categoryDescriptionLanguage() {
-		givenDefaultSizeMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_categoryDescriptionLanguage() {
+        givenDefaultSizeMessage();
 
-		firstCategoryNode().getDescriptions().get(0).setLanguage("");
+        firstCategoryNode().getDescriptions().get(0).setLanguage("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_categoryDescriptionText() {
-		givenDefaultSizeMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_categoryDescriptionText() {
+        givenDefaultSizeMessage();
 
-		firstCategoryNode().getDescriptions().get(0).setNodeDesc("");
+        firstCategoryNode().getDescriptions().get(0).setNodeDesc("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_rangeId() {
-		givenDefaultSizeMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_rangeId() {
+        givenDefaultSizeMessage();
 
-		firstRangeNode().setNodeId("");
+        firstRangeNode().setNodeId("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_rangeCode() {
-		givenDefaultSizeMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_rangeCode() {
+        givenDefaultSizeMessage();
 
-		firstRangeNode().setNodeName("");
+        firstRangeNode().setNodeName("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_sizePosition() {
-		givenDefaultSizeMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_sizePosition() {
+        givenDefaultSizeMessage();
 
-		firstSize().setField4("");
+        firstSize().setField4("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_sizeDescriptionLanguage() {
-		givenDefaultSizeMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_sizeDescriptionLanguage() {
+        givenDefaultSizeMessage();
 
-		firstSize().getDescriptions().get(0).setLanguage("");
+        firstSize().getDescriptions().get(0).setLanguage("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_sizeDescriptionText() {
-		givenDefaultSizeMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_sizeDescriptionText() {
+        givenDefaultSizeMessage();
 
-		firstSize().getDescriptions().get(0).setObjDesc("");
+        firstSize().getDescriptions().get(0).setObjDesc("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	@Test
-	public void shouldThrowExceptionIfNotSet_sizeDescriptionId() {
-		givenDefaultSizeMessage();
+    @Test
+    public void shouldThrowExceptionIfNotSet_sizeDescriptionId() {
+        givenDefaultSizeMessage();
 
-		firstSize().getDescriptions().get(0).setObjId("");
+        firstSize().getDescriptions().get(0).setObjId("");
 
-		assertThrows(Exception.class, () -> whenMessageParsed());
-	}
+        assertThrows(Exception.class, () -> whenMessageParsed());
+    }
 
-	private void givenDefaultSizeMessage() {
+    private void givenDefaultSizeMessage() {
 
-		given(
-				getDefaultI0022SizeMessage(messageType().getcode())
-		);
-	}
+        given(
+                getDefaultI0022SizeMessage(messageType().getcode())
+        );
+    }
 
-	private void expectedDefaultColours() {
-		expected(
-				getDefaultSizes()
-		);
-	}
+    private void expectedDefaultColours() {
+        expected(
+                getDefaultSizes()
+        );
+    }
 
-	private List<T> getDefaultSizes() {
-		return SizeFactory.getDefaultSizes(messageType());
-	}
+    private List<T> getDefaultSizes() {
+        return SizeFactory.getDefaultSizes(messageType());
+    }
 
-	private CharacteristicsNode getNode(int idocIndex, int nodeIndex) {
-		return message.getPayload().getCharacteristicsStorage().getIdocs().get(idocIndex).getCharacteristicsBasicData().getNodes().get(nodeIndex);
-	}
+    private CharacteristicsNode getNode(int idocIndex, int nodeIndex) {
+        return message.getPayload().getCharacteristicsStorage().getIdocs().get(idocIndex).getCharacteristicsBasicData().getNodes().get(nodeIndex);
+    }
 
-	private CharacteristicsNode firstCategoryNode() {
-		CharacteristicsNode categoryNode = getNode(FIRST_IDOC_INDEX, FIRST_CATEGORY_NODE_INDEX);
-		assertEquals(SIZE_CATEGORY_NODE_LEVEL, categoryNode.getNodeLevel());
-		return categoryNode;
-	}
+    private CharacteristicsNode firstCategoryNode() {
+        CharacteristicsNode categoryNode = getNode(FIRST_IDOC_INDEX, FIRST_CATEGORY_NODE_INDEX);
+        assertEquals(SIZE_CATEGORY_NODE_LEVEL, categoryNode.getNodeLevel());
+        return categoryNode;
+    }
 
-	private CharacteristicsNode firstRangeNode() {
-		CharacteristicsNode rangeNode = getNode(FIRST_IDOC_INDEX, FIRST_RANGE_NODE_INDEX);
-		assertEquals(RANGE_NODE_LEVEL, rangeNode.getNodeLevel());
-		return rangeNode;
-	}
+    private CharacteristicsNode firstRangeNode() {
+        CharacteristicsNode rangeNode = getNode(FIRST_IDOC_INDEX, FIRST_RANGE_NODE_INDEX);
+        assertEquals(RANGE_NODE_LEVEL, rangeNode.getNodeLevel());
+        return rangeNode;
+    }
 
-	private CharacteristicsValue firstSize() {
-		return firstRangeNode().getValues().get(0);
-	}
+    private CharacteristicsValue firstSize() {
+        return firstRangeNode().getValues().get(0);
+    }
 
-	private void given(I0022Message i0022Message) {
-		message = i0022Message;
-	}
+    private void given(I0022Message i0022Message) {
+        message = i0022Message;
+    }
 
-	private void whenMessageParsed() {
-		result =  parser.parse(message);
-	}
+    private void whenMessageParsed() {
+        result =  parser.parse(message);
+    }
 
-	private void expected(List<T> sizeCategories) {
-		assertEquals(sizeCategories, result);
-	}
+    private void expected(List<T> sizeCategories) {
+        assertEquals(sizeCategories, result);
+    }
 
-	private void expectedNoSizeCategories() {
-		assertTrue(result.isEmpty());
-	}
+    private void expectedNoSizeCategories() {
+        assertTrue(result.isEmpty());
+    }
 
 }

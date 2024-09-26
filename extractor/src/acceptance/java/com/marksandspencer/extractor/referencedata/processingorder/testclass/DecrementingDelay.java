@@ -4,17 +4,17 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class DecrementingDelay {
 
-	private final AtomicInteger delayInMs;
+    private final AtomicInteger delayInMs;
 
-	private final int delayReduceAmount;
+    private final int delayReduceAmount;
 
-	public DecrementingDelay(final int initialDelayInMs, final int delayReduceAmount) {
-		this.delayInMs = new AtomicInteger(initialDelayInMs);
-		this.delayReduceAmount = delayReduceAmount;
-	}
+    public DecrementingDelay(final int initialDelayInMs, final int delayReduceAmount) {
+        this.delayInMs = new AtomicInteger(initialDelayInMs);
+        this.delayReduceAmount = delayReduceAmount;
+    }
 
-	public long getDelayInMs() {
-		long delay = delayInMs.getAndAdd(-1 * delayReduceAmount);
-		return delay > 0 ? delay : 0;
-	}
+    public long getDelayInMs() {
+        long delay = delayInMs.getAndAdd(-1 * delayReduceAmount);
+        return delay > 0 ? delay : 0;
+    }
 }

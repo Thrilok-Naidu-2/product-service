@@ -13,32 +13,32 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class ChunkExtractor<T> {
 
-	private final Log logger = LogFactory.getLog(getClass());
+    private final Log logger = LogFactory.getLog(getClass());
 
-	private final DataExtractQueries<T> dataExtractQueries;
+    private final DataExtractQueries<T> dataExtractQueries;
 
-	private final DataExtractUtils dataExtractUtils;
+    private final DataExtractUtils dataExtractUtils;
 
-	public ChunkExtractor(DataExtractQueries<T> dataExtractQueries, DataExtractUtils dataExtractUtils) {
-		this.dataExtractQueries = dataExtractQueries;
-		this.dataExtractUtils = dataExtractUtils;
-	}
+    public ChunkExtractor(DataExtractQueries<T> dataExtractQueries, DataExtractUtils dataExtractUtils) {
+        this.dataExtractQueries = dataExtractQueries;
+        this.dataExtractUtils = dataExtractUtils;
+    }
 
-	public void extractChunk(Pageable chunkRequest, ConcurrentHashMap<Pageable, String> chunksWithExtractFiles, final String status) {
-		try {
-			Page<T> pagedChunk = dataExtractQueries.findAll(chunkRequest, status);
+    public void extractChunk(Pageable chunkRequest, ConcurrentHashMap<Pageable, String> chunksWithExtractFiles, final String status) {
+        try {
+            Page<T> pagedChunk = dataExtractQueries.findAll(chunkRequest, status);
 
-			List<T> elements = pagedChunk.getContent();
+            List<T> elements = pagedChunk.getContent();
 
-			String jsonExtractFilePath = dataExtractUtils.createJsonFile(elements);
-			logger.debug("Extract file for chunk [" + chunkRequest.getPageNumber() + "]: " + jsonExtractFilePath);
+            String jsonExtractFilePath = dataExtractUtils.createJsonFile(elements);
+            logger.debug("Extract file for chunk [" + chunkRequest.getPageNumber() + "]: " + jsonExtractFilePath);
 
-			chunksWithExtractFiles.put(chunkRequest, jsonExtractFilePath);
+            chunksWithExtractFiles.put(chunkRequest, jsonExtractFilePath);
 
-		} catch (Throwable throwable) {
-			//Need to re-throw the exception as RuntimeException because the caller cannot handle methods references with checked exceptions
-			throw new RuntimeExceptionWrapper(throwable);
-		}
-	}
+        } catch (Throwable throwable) {
+            //Need to re-throw the exception as RuntimeException because the caller cannot handle methods references with checked exceptions
+            throw new RuntimeExceptionWrapper(throwable);
+        }
+    }
 
 }

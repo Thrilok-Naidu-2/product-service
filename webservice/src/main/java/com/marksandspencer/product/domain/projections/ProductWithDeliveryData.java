@@ -9,37 +9,37 @@ import org.springframework.data.annotation.Id;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder({
-		"productId",
-		"deliveryData"
-				})
+        "productId",
+        "deliveryData"
+})
 public class ProductWithDeliveryData {
 
-	@JsonProperty
-	@Id
-	private String productId;
+    @JsonProperty
+    @Id
+    private String productId;
 
-	@JsonUnwrapped
-	@JsonProperty
-	private DeliveryData deliveryData;
+    @JsonUnwrapped
+    @JsonProperty
+    private DeliveryData deliveryData;
 
-	public String getProductId() {
-		return productId;
-	}
+    public String getProductId() {
+        return productId;
+    }
 
-	public void setProductId(String productId) {
-		this.productId = productId;
-	}
+    public void setProductId(String productId) {
+        this.productId = productId;
+    }
 
-	public DeliveryData getDeliveryData() {
-		return deliveryData;
-	}
+    public DeliveryData getDeliveryData() {
+        return deliveryData;
+    }
 
-	public void setDeliveryData(DeliveryData deliveryData) {
-		this.deliveryData = deliveryData;
-	}
+    public void setDeliveryData(DeliveryData deliveryData) {
+        this.deliveryData = deliveryData;
+    }
 
-	public ProductWithDeliveryData(final String productId, final DeliveryData deliveryData) {
-		this.productId = productId;
-		this.deliveryData = deliveryData;
-	}
+    public ProductWithDeliveryData(final String productId, final DeliveryData deliveryData) {
+        this.productId = productId;
+        this.deliveryData = deliveryData;
+    }
 }

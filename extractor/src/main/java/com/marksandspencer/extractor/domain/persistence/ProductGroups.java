@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
-
 import com.marksandspencer.utils.logging.LoggingConstants;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -46,16 +45,16 @@ public class ProductGroups {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object object) {
+        if (this == object) {
             return true;
         }
 
-        if (o == null || getClass() != o.getClass()) {
+        if (object == null || getClass() != object.getClass()) {
             return false;
         }
 
-        final ProductGroups productGroups = (ProductGroups) o;
+        final ProductGroups productGroups = (ProductGroups) object;
 
         return new EqualsBuilder()
                 .append(order, productGroups.order)
@@ -103,7 +102,7 @@ public class ProductGroups {
          * Map the string values of OrderType types to the enum.
          *
          * @param value
-         * 		string name of the state
+         *         string name of the state
          * @return State enum matching the OrderType type
          */
         @JsonCreator

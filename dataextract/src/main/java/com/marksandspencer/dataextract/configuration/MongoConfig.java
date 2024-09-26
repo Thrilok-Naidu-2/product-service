@@ -38,18 +38,6 @@ public class MongoConfig {
         return MongoClients.create(mongoClientSettings(databaseConfig));
     }
 
-/*     @Bean
-    public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDatabaseFactory, MongoMappingContext context,
-                                       EnumToStringConverter enumToStringConverter) {
-        MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDatabaseFactory), context);
-        mappingMongoConverter.setCustomConversions(new MongoCustomConversions(Arrays.asList(enumToStringConverter, new EnumConverterFactory())));
-        MongoTemplate mongoTemplate = new MongoTemplate(mongoDatabaseFactory, mappingMongoConverter);
-        mappingMongoConverter.afterPropertiesSet();
-        return mongoTemplate;
-    }*/
-
-
-
     @Bean
     public MongoCustomConversions customConversions() {
         List<Converter<?, ?>> converterList = new ArrayList<>(1);

@@ -15,59 +15,59 @@ import static org.mockito.Mockito.verify;
 @ExtendWith(MockitoExtension.class)
 public abstract class SizesDeltaProcessorTest {
 
-	private AbstractReferenceDataDeltasEventHandler sizeDeltasEventHandler;
+    private AbstractReferenceDataDeltasEventHandler sizeDeltasEventHandler;
 
-	private AbstractSizesDeltaProcessor sizesDeltaProcessor;
+    private AbstractSizesDeltaProcessor sizesDeltaProcessor;
 
-	protected abstract AbstractReferenceDataDeltasEventHandler getSizeDeltasEventHandler();
+    protected abstract AbstractReferenceDataDeltasEventHandler getSizeDeltasEventHandler();
 
-	protected abstract AbstractSizesDeltaProcessor getSizesDeltaProcessor();
+    protected abstract AbstractSizesDeltaProcessor getSizesDeltaProcessor();
 
-	@BeforeEach
-	public void update() {
+    @BeforeEach
+    public void update() {
 
-		sizeDeltasEventHandler = getSizeDeltasEventHandler();
-		sizesDeltaProcessor = getSizesDeltaProcessor();
-	}
+        sizeDeltasEventHandler = getSizeDeltasEventHandler();
+        sizesDeltaProcessor = getSizesDeltaProcessor();
+    }
 
-	@Test
-	public void shouldProcessProductSizeReferenceDataDeltaEventForAddedSizeDelta() {
+    @Test
+    public void shouldProcessProductSizeReferenceDataDeltaEventForAddedSizeDelta() {
 
-		SizesDelta addedSizeDelta = new SizesDelta(getDefaultSizes(), emptyMap(), emptyMap());
+        SizesDelta addedSizeDelta = new SizesDelta(getDefaultSizes(), emptyMap(), emptyMap());
 
-		sizesDeltaProcessor.processDelta(addedSizeDelta);
+        sizesDeltaProcessor.processDelta(addedSizeDelta);
 
-		verify(sizeDeltasEventHandler, times(1)).process(addedSizeDelta);
-	}
+        verify(sizeDeltasEventHandler, times(1)).process(addedSizeDelta);
+    }
 
-	@Test
-	public void shouldProcessProductSizeReferenceDataDeltaEventForRemovedSizeDelta() {
+    @Test
+    public void shouldProcessProductSizeReferenceDataDeltaEventForRemovedSizeDelta() {
 
-		SizesDelta removedSizeDelta = new SizesDelta(emptyMap(), getDefaultSizes(), emptyMap());
+        SizesDelta removedSizeDelta = new SizesDelta(emptyMap(), getDefaultSizes(), emptyMap());
 
-		sizesDeltaProcessor.processDelta(removedSizeDelta);
+        sizesDeltaProcessor.processDelta(removedSizeDelta);
 
-		verify(sizeDeltasEventHandler, times(1)).process(removedSizeDelta);
-	}
+        verify(sizeDeltasEventHandler, times(1)).process(removedSizeDelta);
+    }
 
-	@Test
-	public void shouldProcessProductSizeReferenceDataDeltaEventForChangedSizeDelta() {
+    @Test
+    public void shouldProcessProductSizeReferenceDataDeltaEventForChangedSizeDelta() {
 
-		SizesDelta changedSizeDelta = new SizesDelta(emptyMap(), emptyMap(), getDefaultSizes());
+        SizesDelta changedSizeDelta = new SizesDelta(emptyMap(), emptyMap(), getDefaultSizes());
 
-		sizesDeltaProcessor.processDelta(changedSizeDelta);
+        sizesDeltaProcessor.processDelta(changedSizeDelta);
 
-		verify(sizeDeltasEventHandler, times(1)).process(changedSizeDelta);
-	}
+        verify(sizeDeltasEventHandler, times(1)).process(changedSizeDelta);
+    }
 
-	@Test
-	public void shouldNotProcessProductSizeReferenceDataDeltaEventForNoSizeDelta() {
+    @Test
+    public void shouldNotProcessProductSizeReferenceDataDeltaEventForNoSizeDelta() {
 
-		SizesDelta changedSizeDelta = new SizesDelta(emptyMap(), emptyMap(), emptyMap());
+        SizesDelta changedSizeDelta = new SizesDelta(emptyMap(), emptyMap(), emptyMap());
 
-		sizesDeltaProcessor.processDelta(changedSizeDelta);
+        sizesDeltaProcessor.processDelta(changedSizeDelta);
 
-		verify(sizeDeltasEventHandler, times(0)).process(changedSizeDelta);
-	}
+        verify(sizeDeltasEventHandler, times(0)).process(changedSizeDelta);
+    }
 
 }

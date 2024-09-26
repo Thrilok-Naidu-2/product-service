@@ -7,13 +7,11 @@ import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import com.marksandspencer.dataextract.testutils.TestConstant;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-
 import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.io.IOException;
 import java.time.Instant;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
@@ -26,7 +24,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-public class DataExtractServiceTest {
+class DataExtractServiceTest {
 
     @Mock
     private DataExtractStatus dataExtractStatus;
@@ -46,7 +44,7 @@ public class DataExtractServiceTest {
     protected static final StatusEventRequest STATUS_EVENT_REQUEST = new StatusEventRequest(Constant.PRODUCT_LIVE_STATUS, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
 
     @Test
-    public void shouldStartNewExtractIfNeedNewExtract() throws IOException {
+    void shouldStartNewExtractIfNeedNewExtract() {
         when(statusHelper.getDataExtractStatusByRequestUrl(TestConstant.DATAEXTRACT_FIRSTLIVE_URL)).thenReturn(dataExtractStatus);
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
         when(statusHelper.setExtractionStatusByUrl(STARTED, TestConstant.DATAEXTRACT_FIRSTLIVE_URL)).thenReturn(newDataExtractStatus);
@@ -61,7 +59,7 @@ public class DataExtractServiceTest {
     }
 
     @Test
-    public void shouldNotStartNewExtractIfDoesNotNeedNewExtract() throws IOException {
+    void shouldNotStartNewExtractIfDoesNotNeedNewExtract() {
         final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
         final DataExtractStatus expectedStatus = cloneStatus(status);
 
@@ -78,7 +76,7 @@ public class DataExtractServiceTest {
     }
 
     @Test
-    public void shouldSetStatusToInProgressIfExtractAlreadyRunning() throws IOException {
+    void shouldSetStatusToInProgressIfExtractAlreadyRunning() {
         final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), STARTED, TestConstant.DATAEXTRACT_FIRSTLIVE_URL);
         final DataExtractStatus expectedStatus = cloneStatus(status);
         expectedStatus.setExtractStatus(IN_PROGRESS);

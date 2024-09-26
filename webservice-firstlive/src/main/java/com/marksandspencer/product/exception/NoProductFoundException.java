@@ -5,9 +5,9 @@ package com.marksandspencer.product.exception;
  */
 public class NoProductFoundException extends RuntimeException {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	public NoProductFoundException(final String message) {
-		super(message);
-	}
+    public NoProductFoundException(final String message) {
+        super(message);
+    }
 }

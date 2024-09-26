@@ -10,62 +10,62 @@ import java.util.function.Predicate;
  */
 public class ParserUtils {
 
-	public static final String GENERIC_ARTICLE = "01-Generic article";
+    public static final String GENERIC_ARTICLE = "01-Generic article";
 
-	public static final String SALES_SET = "10-Sales set";
+    public static final String SALES_SET = "10-Sales set";
 
-	public static final String SINGLE_ARTICLE = "00-Single article";
+    public static final String SINGLE_ARTICLE = "00-Single article";
 
-	private static boolean mdHeaderNotEmpty(final I0882Message message) {
-		return message.getPayload() != null
-				&& message.getPayload().getFranchiseDataSet() != null
-				&& message.getPayload().getFranchiseDataSet().getIdoc() != null
-				&& message.getPayload().getFranchiseDataSet().getIdoc().getMdHeader() != null;
-	}
-
-
-	public static I0882Message.MdHeader getMdHeaderFromI0882Message(final I0882Message message) {
-		if (mdHeaderNotEmpty(message)) {
-			return message.getPayload().getFranchiseDataSet().getIdoc().getMdHeader();
-		} else {
-			return null;
-		}
-	}
-
-	public static Predicate<I0882Message.MdInterfaceItem> isMdArtVariantPresent() {
-		return mdInterfaceItem -> null != mdInterfaceItem && null != mdInterfaceItem.getMdArtVariants();
-	}
-
-	public static Predicate<I0882Message.MdInterfaceItem> isItemGenericArticle() {
-		return item -> item.getArticleCategory() != null && GENERIC_ARTICLE.equals(item.getArticleCategory());
-	}
-
-	public static Predicate<? super I0882Message.MdInterfaceItem> isItemSingleOrSSArticle() {
-		return item -> item.getArticleCategory() != null && (SALES_SET.equals(item.getArticleCategory()) || SINGLE_ARTICLE.equals(item.getArticleCategory()));
-	}
-
-	public static Predicate<Product> isProductCategorySingleOrSalesSet() {
-		return article -> ("00").equals(article.getProductCategory()) || ("10").equals(article.getProductCategory());
-	}
-
-	public static Predicate<Product> isProductCategoryVariant() {
-		return article -> ("02").equals(article.getProductCategory());
-	}
-
-    public static boolean isArticleCategoryValidToProcess(String articleCategory) {
-		return SALES_SET.equals(articleCategory) || SINGLE_ARTICLE.equals(articleCategory);
+    private static boolean mdHeaderNotEmpty(final I0882Message message) {
+        return message.getPayload() != null
+                && message.getPayload().getFranchiseDataSet() != null
+                && message.getPayload().getFranchiseDataSet().getIdoc() != null
+                && message.getPayload().getFranchiseDataSet().getIdoc().getMdHeader() != null;
     }
 
-	public static String getMessageIDocNumber(final I0882Message message) {
 
-		if (message.getPayload() != null
-				&& message.getPayload().getFranchiseDataSet() != null
-				&& message.getPayload().getFranchiseDataSet().getIdoc() != null
-				&& message.getPayload().getFranchiseDataSet().getIdoc().getiDocMetadata() != null
-				&& message.getPayload().getFranchiseDataSet().getIdoc().getiDocMetadata().getDocNum() != null) {
-			return message.getPayload().getFranchiseDataSet().getIdoc().getiDocMetadata().getDocNum();
-		}
-		return null;
-	}
+    public static I0882Message.MdHeader getMdHeaderFromI0882Message(final I0882Message message) {
+        if (mdHeaderNotEmpty(message)) {
+            return message.getPayload().getFranchiseDataSet().getIdoc().getMdHeader();
+        } else {
+            return null;
+        }
+    }
+
+    public static Predicate<I0882Message.MdInterfaceItem> isMdArtVariantPresent() {
+        return mdInterfaceItem -> null != mdInterfaceItem && null != mdInterfaceItem.getMdArtVariants();
+    }
+
+    public static Predicate<I0882Message.MdInterfaceItem> isItemGenericArticle() {
+        return item -> item.getArticleCategory() != null && GENERIC_ARTICLE.equals(item.getArticleCategory());
+    }
+
+    public static Predicate<? super I0882Message.MdInterfaceItem> isItemSingleOrSSArticle() {
+        return item -> item.getArticleCategory() != null && (SALES_SET.equals(item.getArticleCategory()) || SINGLE_ARTICLE.equals(item.getArticleCategory()));
+    }
+
+    public static Predicate<Product> isProductCategorySingleOrSalesSet() {
+        return article -> ("00").equals(article.getProductCategory()) || ("10").equals(article.getProductCategory());
+    }
+
+    public static Predicate<Product> isProductCategoryVariant() {
+        return article -> ("02").equals(article.getProductCategory());
+    }
+
+    public static boolean isArticleCategoryValidToProcess(String articleCategory) {
+        return SALES_SET.equals(articleCategory) || SINGLE_ARTICLE.equals(articleCategory);
+    }
+
+    public static String getMessageIDocNumber(final I0882Message message) {
+
+        if (message.getPayload() != null
+                && message.getPayload().getFranchiseDataSet() != null
+                && message.getPayload().getFranchiseDataSet().getIdoc() != null
+                && message.getPayload().getFranchiseDataSet().getIdoc().getiDocMetadata() != null
+                && message.getPayload().getFranchiseDataSet().getIdoc().getiDocMetadata().getDocNum() != null) {
+            return message.getPayload().getFranchiseDataSet().getIdoc().getiDocMetadata().getDocNum();
+        }
+        return null;
+    }
 
 }

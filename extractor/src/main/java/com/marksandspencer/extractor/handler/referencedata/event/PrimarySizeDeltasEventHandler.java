@@ -9,8 +9,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class PrimarySizeDeltasEventHandler extends AbstractReferenceDataDeltasEventHandler {
 
-	@Autowired
-	public PrimarySizeDeltasEventHandler(final KafkaMessageSender kafkaMessageSender, FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository) {
-		super(ReferenceDataType.PRIMARY_SIZE, kafkaMessageSender, failedReferenceDataDeltaEventRepository);
-	}
+    @Autowired
+    public PrimarySizeDeltasEventHandler(final KafkaMessageSender kafkaMessageSender, FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository) {
+        super(ReferenceDataType.PRIMARY_SIZE, kafkaMessageSender, failedReferenceDataDeltaEventRepository);
+    }
 }

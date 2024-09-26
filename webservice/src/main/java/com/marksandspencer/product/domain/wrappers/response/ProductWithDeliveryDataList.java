@@ -11,7 +11,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "products"
-        })
+})
 @JsonRootName(value = "products")
 public class ProductWithDeliveryDataList {
 

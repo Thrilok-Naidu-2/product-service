@@ -27,55 +27,55 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 public class ReferenceDataDeltaEventMessageHandlerTest {
-	@Mock
-	private KafkaMessageParser kafkaMessageParser;
+    @Mock
+    private KafkaMessageParser kafkaMessageParser;
 
-	@Mock
-	private ColoursDeltaUpdater coloursDeltaUpdater;
+    @Mock
+    private ColoursDeltaUpdater coloursDeltaUpdater;
 
-	@Mock
-	private PrimarySizesDeltaUpdater primarySizesDeltaUpdater;
+    @Mock
+    private PrimarySizesDeltaUpdater primarySizesDeltaUpdater;
 
-	@Mock
-	private SecondarySizesDeltaUpdater secondarySizesDeltaUpdater;
+    @Mock
+    private SecondarySizesDeltaUpdater secondarySizesDeltaUpdater;
 
-	@InjectMocks
-	private ReferenceDataDeltaEventMessageHandler referenceDataDeltaEventMessageHandler;
+    @InjectMocks
+    private ReferenceDataDeltaEventMessageHandler referenceDataDeltaEventMessageHandler;
 
-	@Mock
-	private ConsumerRecord<?, ?> record;
+    @Mock
+    private ConsumerRecord<?, ?> record;
 
-	@Test
-	public void testProcessMessageForColourDeltaEventMessage() throws Exception {
-		final ReferenceDataDeltaEvent colourReferenceDataDeltaEvent = buildColourReferenceDataDeltaEvent();
-		when(kafkaMessageParser.parseReferenceDataDeltaEvent(record)).thenReturn(colourReferenceDataDeltaEvent);
-		referenceDataDeltaEventMessageHandler.process(record);
-		verify(coloursDeltaUpdater, times(1)).updateDelta((ColoursDelta) colourReferenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta());
-	}
+    @Test
+    public void testProcessMessageForColourDeltaEventMessage() throws Exception {
+        final ReferenceDataDeltaEvent colourReferenceDataDeltaEvent = buildColourReferenceDataDeltaEvent();
+        when(kafkaMessageParser.parseReferenceDataDeltaEvent(record)).thenReturn(colourReferenceDataDeltaEvent);
+        referenceDataDeltaEventMessageHandler.process(record);
+        verify(coloursDeltaUpdater, times(1)).updateDelta((ColoursDelta) colourReferenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta());
+    }
 
-	@Test
-	public void testProcessMessageForPrimarySizeDeltaEventMessage() throws Exception {
-		final ReferenceDataDeltaEvent primarySizeReferenceDataDeltaEvent = buildPrimarySizeReferenceDataDeltaEvent();
-		when(kafkaMessageParser.parseReferenceDataDeltaEvent(record)).thenReturn(primarySizeReferenceDataDeltaEvent);
-		referenceDataDeltaEventMessageHandler.process(record);
-		verify(primarySizesDeltaUpdater, times(1)).updateDelta((SizesDelta) primarySizeReferenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta());
-	}
+    @Test
+    public void testProcessMessageForPrimarySizeDeltaEventMessage() throws Exception {
+        final ReferenceDataDeltaEvent primarySizeReferenceDataDeltaEvent = buildPrimarySizeReferenceDataDeltaEvent();
+        when(kafkaMessageParser.parseReferenceDataDeltaEvent(record)).thenReturn(primarySizeReferenceDataDeltaEvent);
+        referenceDataDeltaEventMessageHandler.process(record);
+        verify(primarySizesDeltaUpdater, times(1)).updateDelta((SizesDelta) primarySizeReferenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta());
+    }
 
-	@Test
-	public void testProcessMessageForSecondarySizeDeltaEventMessage() throws Exception {
-		final ReferenceDataDeltaEvent secondarySizeReferenceDataDeltaEvent = buildSecondarySizeReferenceDataDeltaEvent();
-		when(kafkaMessageParser.parseReferenceDataDeltaEvent(record)).thenReturn(secondarySizeReferenceDataDeltaEvent);
-		referenceDataDeltaEventMessageHandler.process(record);
-		verify(secondarySizesDeltaUpdater, times(1)).updateDelta((SizesDelta) secondarySizeReferenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta());
-	}
+    @Test
+    public void testProcessMessageForSecondarySizeDeltaEventMessage() throws Exception {
+        final ReferenceDataDeltaEvent secondarySizeReferenceDataDeltaEvent = buildSecondarySizeReferenceDataDeltaEvent();
+        when(kafkaMessageParser.parseReferenceDataDeltaEvent(record)).thenReturn(secondarySizeReferenceDataDeltaEvent);
+        referenceDataDeltaEventMessageHandler.process(record);
+        verify(secondarySizesDeltaUpdater, times(1)).updateDelta((SizesDelta) secondarySizeReferenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta());
+    }
 
-	@Test
-	public void testProcessMessageHandlesException() throws Exception {
-		final ReferenceDataDeltaEvent invalidReferenceDataDeltaEvent = buildInvalidReferenceDataDeltaEvent();
-		when(kafkaMessageParser.parseReferenceDataDeltaEvent(record)).thenReturn(invalidReferenceDataDeltaEvent);
-		assertThrows(ReferenceDataDeltaEventException.class, () -> referenceDataDeltaEventMessageHandler.process(record));
-		verify(coloursDeltaUpdater, times(0)).updateDelta(any());
-		verify(primarySizesDeltaUpdater, times(0)).updateDelta(any());
-		verify(secondarySizesDeltaUpdater, times(0)).updateDelta(any());
-	}
+    @Test
+    public void testProcessMessageHandlesException() throws Exception {
+        final ReferenceDataDeltaEvent invalidReferenceDataDeltaEvent = buildInvalidReferenceDataDeltaEvent();
+        when(kafkaMessageParser.parseReferenceDataDeltaEvent(record)).thenReturn(invalidReferenceDataDeltaEvent);
+        assertThrows(ReferenceDataDeltaEventException.class, () -> referenceDataDeltaEventMessageHandler.process(record));
+        verify(coloursDeltaUpdater, times(0)).updateDelta(any());
+        verify(primarySizesDeltaUpdater, times(0)).updateDelta(any());
+        verify(secondarySizesDeltaUpdater, times(0)).updateDelta(any());
+    }
 }

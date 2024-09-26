@@ -9,10 +9,10 @@ import java.util.List;
 
 public interface ProductStatusEventService {
 
-	Page<ProductStatusEventListing> getProductStatusEventListing(final Pageable pageable, final String status);
+    Page<ProductStatusEventListing> getProductStatusEventListing(final Pageable pageable, final String status);
 
-	ProductStatusEvent getFirstProductStatusEventByProductIdAndStatus(final String productId, final String status);
+    ProductStatusEvent getFirstProductStatusEventByProductIdAndStatus(final String productId, final String status);
 
-	List<ProductStatusEvent> getProductStatusEventsByProductIds(final List<String> productIds, final String status);
+    List<ProductStatusEvent> getProductStatusEventsByProductIds(final List<String> productIds, final String status);
 
 }

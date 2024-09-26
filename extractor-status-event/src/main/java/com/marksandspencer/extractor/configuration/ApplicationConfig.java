@@ -16,27 +16,27 @@ public class ApplicationConfig {
 
 
     /**
-	 * This is used in the Live Product persistence class when setting the name of the collection in the database.
-	 */
-	@Value("${spring.data.mongodb.collectionName}")
-	private String collectionName;
+     * This is used in the Live Product persistence class when setting the name of the collection in the database.
+     */
+    @Value("${spring.data.mongodb.collectionName}")
+    private String collectionName;
 
-	@Value("${spring.data.mongodb.deletedProductCollectionName}")
-	private String deletedProductCollectionName;
+    @Value("${spring.data.mongodb.deletedProductCollectionName}")
+    private String deletedProductCollectionName;
 
-	public String getCollectionName() {
-		return collectionName;
-	}
+    public String getCollectionName() {
+        return collectionName;
+    }
 
-	public void setCollectionName(final String collectionName) {
-		this.collectionName = collectionName;
-	}
+    public void setCollectionName(final String collectionName) {
+        this.collectionName = collectionName;
+    }
 
-	public String getDeletedProductCollectionName() {
-		return deletedProductCollectionName;
-	}
+    public String getDeletedProductCollectionName() {
+        return deletedProductCollectionName;
+    }
 
-	public void setDeletedProductCollectionName(String deletedProductCollectionName) {
-		this.deletedProductCollectionName = deletedProductCollectionName;
-	}
+    public void setDeletedProductCollectionName(String deletedProductCollectionName) {
+        this.deletedProductCollectionName = deletedProductCollectionName;
+    }
 }

@@ -19,7 +19,7 @@ import java.time.Instant;
  */
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder({
-		"productId",
+        "productId",
         "statusActiveDate",
 
         "assortmentListType",
@@ -28,9 +28,9 @@ import java.time.Instant;
 @JsonRootName(value = "listing")
 public class ProductStatusEventListing {
 
-	@JsonProperty
+    @JsonProperty
     @Schema(description = "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG, L) Mapping I0016/ArticleHeader/Article/ArticleNo")
-	private String productId;
+    private String productId;
 
 
 
@@ -53,7 +53,7 @@ public class ProductStatusEventListing {
     private String status;
 
     public ProductStatusEventListing() {
-	}
+    }
 
     public ProductStatusEventListing(final ProductStatusEvent productStatusEvent) {
         this.productId = productStatusEvent.getProductId();
@@ -95,16 +95,16 @@ public class ProductStatusEventListing {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
+    public boolean equals(final Object object) {
+        if (this == object) {
             return true;
         }
 
-        if (o == null || getClass() != o.getClass()) {
+        if (object == null || getClass() != object.getClass()) {
             return false;
         }
 
-        final ProductStatusEventListing that = (ProductStatusEventListing) o;
+        final ProductStatusEventListing that = (ProductStatusEventListing) object;
 
         return new EqualsBuilder()
                 .append(productId, that.productId)

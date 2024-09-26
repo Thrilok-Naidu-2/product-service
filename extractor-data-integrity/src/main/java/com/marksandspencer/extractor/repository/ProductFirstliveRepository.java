@@ -15,6 +15,6 @@ import java.util.List;
 @Repository
 public interface ProductFirstliveRepository extends MongoRepository<ProductFirstlive, String> {
 
-	List<ProductFirstlive> findByStatusAndLastUpdatedSourceBetween(final String status, Instant startTime, Instant endTime);
+    List<ProductFirstlive> findByStatusAndLastUpdatedSourceBetween(final String status, Instant startTime, Instant endTime);
 
 }

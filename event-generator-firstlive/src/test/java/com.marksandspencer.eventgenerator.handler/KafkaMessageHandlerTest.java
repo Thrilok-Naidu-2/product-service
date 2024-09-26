@@ -3,7 +3,6 @@ package com.marksandspencer.eventgenerator.handler;
 
 import com.marksandspencer.eventgenerator.domain.kafka.RawEvent;
 import com.marksandspencer.eventgenerator.parser.KafkaMessageParser;
-
 import factory.ProductFirstliveFactory;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.jupiter.api.Test;

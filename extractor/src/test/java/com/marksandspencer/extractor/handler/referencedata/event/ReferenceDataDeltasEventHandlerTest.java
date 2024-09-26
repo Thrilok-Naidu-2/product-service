@@ -28,112 +28,112 @@ import static org.springframework.test.util.ReflectionTestUtils.setField;
 @ExtendWith(MockitoExtension.class)
 public class ReferenceDataDeltasEventHandlerTest {
 
-	@Mock
-	private KafkaMessageSender kafkaMessageSender;
+    @Mock
+    private KafkaMessageSender kafkaMessageSender;
 
-	@Mock
-	private FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository;
+    @Mock
+    private FailedReferenceDataDeltaEventRepository failedReferenceDataDeltaEventRepository;
 
-	@InjectMocks
-	private ColourDeltasEventHandler colourDeltasEventHandler;
+    @InjectMocks
+    private ColourDeltasEventHandler colourDeltasEventHandler;
 
-	@InjectMocks
-	private PrimarySizeDeltasEventHandler primarySizeDeltasEventHandler;
+    @InjectMocks
+    private PrimarySizeDeltasEventHandler primarySizeDeltasEventHandler;
 
-	@InjectMocks
-	private SecondarySizeDeltasEventHandler secondarySizeDeltasEventHandler;
+    @InjectMocks
+    private SecondarySizeDeltasEventHandler secondarySizeDeltasEventHandler;
 
-	private static final String REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME = "refDataDeltaEventEnabled";
+    private static final String REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME = "refDataDeltaEventEnabled";
 
-	@Test
-	public void shouldSendReferenceDataDeltasEventForColourDeltas() throws Exception {
-		setField(colourDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, true);
-		colourDeltasEventHandler.process(getDefaultColourDelta());
-		verify(kafkaMessageSender, times(1)).sendMessage(any(ReferenceDataDeltaEvent.class));
+    @Test
+    public void shouldSendReferenceDataDeltasEventForColourDeltas() throws Exception {
+        setField(colourDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, true);
+        colourDeltasEventHandler.process(getDefaultColourDelta());
+        verify(kafkaMessageSender, times(1)).sendMessage(any(ReferenceDataDeltaEvent.class));
 
-		ReferenceDataDeltaEvent referenceDataDeltaEvent = getReferenceDataDeltaEvent();
+        ReferenceDataDeltaEvent referenceDataDeltaEvent = getReferenceDataDeltaEvent();
 
-		validateReferenceDataDeltaEvent(referenceDataDeltaEvent, PRODUCT_COLOUR_DELTA.value(), getDefaultColourDelta());
-	}
+        validateReferenceDataDeltaEvent(referenceDataDeltaEvent, PRODUCT_COLOUR_DELTA.value(), getDefaultColourDelta());
+    }
 
-	@Test
-	public void shouldSendReferenceDataDeltasEventForPrimarySizeDeltas() throws Exception {
-		setField(primarySizeDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, true);
-		primarySizeDeltasEventHandler.process(getDefaultSizeDelta());
-		verify(kafkaMessageSender, times(1)).sendMessage(any(ReferenceDataDeltaEvent.class));
+    @Test
+    public void shouldSendReferenceDataDeltasEventForPrimarySizeDeltas() throws Exception {
+        setField(primarySizeDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, true);
+        primarySizeDeltasEventHandler.process(getDefaultSizeDelta());
+        verify(kafkaMessageSender, times(1)).sendMessage(any(ReferenceDataDeltaEvent.class));
 
-		ReferenceDataDeltaEvent referenceDataDeltaEvent = getReferenceDataDeltaEvent();
+        ReferenceDataDeltaEvent referenceDataDeltaEvent = getReferenceDataDeltaEvent();
 
-		validateReferenceDataDeltaEvent(referenceDataDeltaEvent, PRODUCT_PRIMARY_SIZE_DELTA.value(), getDefaultSizeDelta());
-	}
+        validateReferenceDataDeltaEvent(referenceDataDeltaEvent, PRODUCT_PRIMARY_SIZE_DELTA.value(), getDefaultSizeDelta());
+    }
 
-	@Test
-	public void shouldSendReferenceDataDeltasEventForSecondarySizeDeltas() throws Exception {
-		setField(secondarySizeDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, true);
-		secondarySizeDeltasEventHandler.process(getDefaultSizeDelta());
-		verify(kafkaMessageSender, times(1)).sendMessage(any(ReferenceDataDeltaEvent.class));
+    @Test
+    public void shouldSendReferenceDataDeltasEventForSecondarySizeDeltas() throws Exception {
+        setField(secondarySizeDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, true);
+        secondarySizeDeltasEventHandler.process(getDefaultSizeDelta());
+        verify(kafkaMessageSender, times(1)).sendMessage(any(ReferenceDataDeltaEvent.class));
 
-		ReferenceDataDeltaEvent referenceDataDeltaEvent = getReferenceDataDeltaEvent();
+        ReferenceDataDeltaEvent referenceDataDeltaEvent = getReferenceDataDeltaEvent();
 
-		validateReferenceDataDeltaEvent(referenceDataDeltaEvent, PRODUCT_SECONDARY_SIZE_DELTA.value(), getDefaultSizeDelta());
-	}
+        validateReferenceDataDeltaEvent(referenceDataDeltaEvent, PRODUCT_SECONDARY_SIZE_DELTA.value(), getDefaultSizeDelta());
+    }
 
-	@Test
-	public void shouldNotSendColourReferenceDataDeltasEventWhenDisabled() throws Exception {
-		setField(colourDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, false);
-		colourDeltasEventHandler.process(getDefaultColourDelta());
-		verify(kafkaMessageSender, times(0)).sendMessage(any(ReferenceDataDeltaEvent.class));
-	}
+    @Test
+    public void shouldNotSendColourReferenceDataDeltasEventWhenDisabled() throws Exception {
+        setField(colourDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, false);
+        colourDeltasEventHandler.process(getDefaultColourDelta());
+        verify(kafkaMessageSender, times(0)).sendMessage(any(ReferenceDataDeltaEvent.class));
+    }
 
-	@Test
-	public void shouldNotSendPrimarySizeReferenceDataDeltasEventWhenDisabled() throws Exception {
-		setField(primarySizeDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, false);
-		primarySizeDeltasEventHandler.process(getDefaultSizeDelta());
-		verify(kafkaMessageSender, times(0)).sendMessage(any(ReferenceDataDeltaEvent.class));
-	}
+    @Test
+    public void shouldNotSendPrimarySizeReferenceDataDeltasEventWhenDisabled() throws Exception {
+        setField(primarySizeDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, false);
+        primarySizeDeltasEventHandler.process(getDefaultSizeDelta());
+        verify(kafkaMessageSender, times(0)).sendMessage(any(ReferenceDataDeltaEvent.class));
+    }
 
-	@Test
-	public void shouldNotSendSecondarySizeReferenceDataDeltasEventWhenDisabled() throws Exception {
-		setField(secondarySizeDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, false);
-		secondarySizeDeltasEventHandler.process(getDefaultSizeDelta());
-		verify(kafkaMessageSender, times(0)).sendMessage(any(ReferenceDataDeltaEvent.class));
-	}
+    @Test
+    public void shouldNotSendSecondarySizeReferenceDataDeltasEventWhenDisabled() throws Exception {
+        setField(secondarySizeDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, false);
+        secondarySizeDeltasEventHandler.process(getDefaultSizeDelta());
+        verify(kafkaMessageSender, times(0)).sendMessage(any(ReferenceDataDeltaEvent.class));
+    }
 
-	@Test
-	public void shouldPushColourReferenceDataDeltasEventToBackoutCollectionWhenSendingToKafkaFails() throws Exception {
-		setField(colourDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, true);
-		when(kafkaMessageSender.sendMessage(any(ReferenceDataDeltaEvent.class))).thenThrow(new Exception());
-		colourDeltasEventHandler.process(getDefaultColourDelta());
-		verify(failedReferenceDataDeltaEventRepository, times(1)).save(any(ReferenceDataDeltaEvent.class));
-	}
+    @Test
+    public void shouldPushColourReferenceDataDeltasEventToBackoutCollectionWhenSendingToKafkaFails() throws Exception {
+        setField(colourDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, true);
+        when(kafkaMessageSender.sendMessage(any(ReferenceDataDeltaEvent.class))).thenThrow(new Exception());
+        colourDeltasEventHandler.process(getDefaultColourDelta());
+        verify(failedReferenceDataDeltaEventRepository, times(1)).save(any(ReferenceDataDeltaEvent.class));
+    }
 
-	@Test
-	public void shouldPushPrimarySizeReferenceDataDeltasEventToBackoutCollectionWhenSendingToKafkaFails() throws Exception {
-		setField(primarySizeDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, true);
-		when(kafkaMessageSender.sendMessage(any(ReferenceDataDeltaEvent.class))).thenThrow(new Exception());
-		primarySizeDeltasEventHandler.process(getDefaultSizeDelta());
-		verify(failedReferenceDataDeltaEventRepository, times(1)).save(any(ReferenceDataDeltaEvent.class));
-	}
+    @Test
+    public void shouldPushPrimarySizeReferenceDataDeltasEventToBackoutCollectionWhenSendingToKafkaFails() throws Exception {
+        setField(primarySizeDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, true);
+        when(kafkaMessageSender.sendMessage(any(ReferenceDataDeltaEvent.class))).thenThrow(new Exception());
+        primarySizeDeltasEventHandler.process(getDefaultSizeDelta());
+        verify(failedReferenceDataDeltaEventRepository, times(1)).save(any(ReferenceDataDeltaEvent.class));
+    }
 
-	@Test
-	public void shouldPushSecondarySizeReferenceDataDeltasEventToBackoutCollectionWhenSendingToKafkaFails() throws Exception {
-		setField(secondarySizeDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, true);
-		when(kafkaMessageSender.sendMessage(any(ReferenceDataDeltaEvent.class))).thenThrow(new Exception());
-		secondarySizeDeltasEventHandler.process(getDefaultSizeDelta());
-		verify(failedReferenceDataDeltaEventRepository, times(1)).save(any(ReferenceDataDeltaEvent.class));
-	}
+    @Test
+    public void shouldPushSecondarySizeReferenceDataDeltasEventToBackoutCollectionWhenSendingToKafkaFails() throws Exception {
+        setField(secondarySizeDeltasEventHandler, REF_DATA_DELTA_EVENT_ENABLED_FIELD_NAME, true);
+        when(kafkaMessageSender.sendMessage(any(ReferenceDataDeltaEvent.class))).thenThrow(new Exception());
+        secondarySizeDeltasEventHandler.process(getDefaultSizeDelta());
+        verify(failedReferenceDataDeltaEventRepository, times(1)).save(any(ReferenceDataDeltaEvent.class));
+    }
 
-	private void validateReferenceDataDeltaEvent(final ReferenceDataDeltaEvent referenceDataDeltaEvent, final String eventName, final ReferenceDataDelta referenceDataDelta) {
-		assertNotNull(referenceDataDeltaEvent.getEventId());
-		assertEquals(eventName, referenceDataDeltaEvent.getEventName());
-		assertEquals(UPDATE.value(), referenceDataDeltaEvent.getEventType());
-		assertNotNull(referenceDataDeltaEvent.getEventTime());
-		assertEquals(referenceDataDelta, referenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta());
-	}
+    private void validateReferenceDataDeltaEvent(final ReferenceDataDeltaEvent referenceDataDeltaEvent, final String eventName, final ReferenceDataDelta referenceDataDelta) {
+        assertNotNull(referenceDataDeltaEvent.getEventId());
+        assertEquals(eventName, referenceDataDeltaEvent.getEventName());
+        assertEquals(UPDATE.value(), referenceDataDeltaEvent.getEventType());
+        assertNotNull(referenceDataDeltaEvent.getEventTime());
+        assertEquals(referenceDataDelta, referenceDataDeltaEvent.getEventMessages().get(0).getReferenceDataDelta());
+    }
 
-	private ReferenceDataDeltaEvent getReferenceDataDeltaEvent() throws Exception {
-		final ArgumentCaptor<ReferenceDataDeltaEvent> referenceDataDeltaEventCaptor = ArgumentCaptor.forClass(ReferenceDataDeltaEvent.class);
-		verify(kafkaMessageSender).sendMessage(referenceDataDeltaEventCaptor.capture());
-		return referenceDataDeltaEventCaptor.getValue();
-	}
+    private ReferenceDataDeltaEvent getReferenceDataDeltaEvent() throws Exception {
+        final ArgumentCaptor<ReferenceDataDeltaEvent> referenceDataDeltaEventCaptor = ArgumentCaptor.forClass(ReferenceDataDeltaEvent.class);
+        verify(kafkaMessageSender).sendMessage(referenceDataDeltaEventCaptor.capture());
+        return referenceDataDeltaEventCaptor.getValue();
+    }
 }

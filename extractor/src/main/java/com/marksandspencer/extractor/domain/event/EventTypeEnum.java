@@ -8,48 +8,48 @@ import java.util.Map;
 
 public enum EventTypeEnum {
 
-	CREATE("CREATE"),
-	UPDATE("UPDATE"),
-	DELETE("DELETE");
+    CREATE("CREATE"),
+    UPDATE("UPDATE"),
+    DELETE("DELETE");
 
-	private String value;
+    private String value;
 
-	private static final Map<String, EventTypeEnum> CONSTANTS = new HashMap<>(3);
+    private static final Map<String, EventTypeEnum> CONSTANTS = new HashMap<>(3);
 
-	static {
-		for (EventTypeEnum c : values()) {
-			CONSTANTS.put(c.value, c);
-		}
-	}
+    static {
+        for (EventTypeEnum eventTypeEnum : values()) {
+            CONSTANTS.put(eventTypeEnum.value, eventTypeEnum);
+        }
+    }
 
-	EventTypeEnum(final String value) {
-		this.value = value;
-	}
+    EventTypeEnum(final String value) {
+        this.value = value;
+    }
 
-	/**
-	 * Map the string values of EventTypeEnum types to the enum.
-	 *
-	 * @param value
-	 * 		string name of the state
-	 * @return State enum matching the EventTypeEnum type
-	 */
-	@JsonCreator
-	public static EventTypeEnum fromValue(final String value) {
-		final EventTypeEnum constant = CONSTANTS.get(value);
-		if (constant == null) {
-			throw new IllegalArgumentException(value);
-		} else {
-			return constant;
-		}
-	}
+    /**
+     * Map the string values of EventTypeEnum types to the enum.
+     *
+     * @param value
+     *         string name of the state
+     * @return State enum matching the EventTypeEnum type
+     */
+    @JsonCreator
+    public static EventTypeEnum fromValue(final String value) {
+        final EventTypeEnum constant = CONSTANTS.get(value);
+        if (constant == null) {
+            throw new IllegalArgumentException(value);
+        } else {
+            return constant;
+        }
+    }
 
-	@Override
-	public String toString() {
-		return this.value;
-	}
+    @Override
+    public String toString() {
+        return this.value;
+    }
 
-	@JsonValue
-	public String value() {
-		return this.value;
-	}
+    @JsonValue
+    public String value() {
+        return this.value;
+    }
 }

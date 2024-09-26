@@ -211,7 +211,7 @@ public class I0016Message {
         private String baseUoM;
 
         @XStreamAlias("POUoM")
-        private String poUoM ;
+        private String poUoM;
 
         @XStreamAlias("AssortmentListType")
         private String assortmentListType;

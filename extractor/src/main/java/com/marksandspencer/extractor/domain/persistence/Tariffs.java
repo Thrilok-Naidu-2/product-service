@@ -11,101 +11,101 @@ import java.util.List;
 
 public class Tariffs {
 
-	@JsonProperty
-	private String function;
+    @JsonProperty
+    private String function;
 
-	@JsonProperty
-	private String countryCode;
+    @JsonProperty
+    private String countryCode;
 
-	@JsonProperty
-	private RecordTypeEnum recordType;
+    @JsonProperty
+    private RecordTypeEnum recordType;
 
-	@JsonProperty
-	private RecordTypeDescriptionEnum recordTypeDescription;
+    @JsonProperty
+    private RecordTypeDescriptionEnum recordTypeDescription;
 
-	@JsonProperty
-	private List<Tariff> tariff;
+    @JsonProperty
+    private List<Tariff> tariff;
 
-	public String getFunction() {
-		return function;
-	}
+    public String getFunction() {
+        return function;
+    }
 
-	public void setFunction(final String function) {
-		this.function = function;
-	}
+    public void setFunction(final String function) {
+        this.function = function;
+    }
 
-	public String getCountryCode() {
-		return countryCode;
-	}
+    public String getCountryCode() {
+        return countryCode;
+    }
 
-	public void setCountryCode(final String countryCode) {
-		this.countryCode = countryCode;
-	}
+    public void setCountryCode(final String countryCode) {
+        this.countryCode = countryCode;
+    }
 
-	public RecordTypeEnum getRecordType() {
-		return recordType;
-	}
+    public RecordTypeEnum getRecordType() {
+        return recordType;
+    }
 
-	public void setRecordType(final RecordTypeEnum recordType) {
-		this.recordType = recordType;
-	}
+    public void setRecordType(final RecordTypeEnum recordType) {
+        this.recordType = recordType;
+    }
 
-	public RecordTypeDescriptionEnum getRecordTypeDescription() {
-		return recordTypeDescription;
-	}
+    public RecordTypeDescriptionEnum getRecordTypeDescription() {
+        return recordTypeDescription;
+    }
 
-	public void setRecordTypeDescription(final RecordTypeDescriptionEnum recordTypeDescription) {
-		this.recordTypeDescription = recordTypeDescription;
-	}
+    public void setRecordTypeDescription(final RecordTypeDescriptionEnum recordTypeDescription) {
+        this.recordTypeDescription = recordTypeDescription;
+    }
 
-	public List<Tariff> getTariff() {
-		return tariff;
-	}
+    public List<Tariff> getTariff() {
+        return tariff;
+    }
 
-	public void setTariff(final List<Tariff> tariff) {
-		this.tariff = tariff;
-	}
+    public void setTariff(final List<Tariff> tariff) {
+        this.tariff = tariff;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
+    @Override
+    public boolean equals(final Object object) {
+        if (this == object) {
+            return true;
+        }
 
-		if (!(o instanceof Tariffs)) {
-			return false;
-		}
+        if (!(object instanceof Tariffs)) {
+            return false;
+        }
 
-		final Tariffs tariffs = (Tariffs) o;
+        final Tariffs tariffs = (Tariffs) object;
 
-		return new EqualsBuilder()
-				.append(getFunction(), tariffs.getFunction())
-				.append(getCountryCode(), tariffs.getCountryCode())
-				.append(getRecordType(), tariffs.getRecordType())
-				.append(getRecordTypeDescription(), tariffs.getRecordTypeDescription())
-				.append(getTariff(), tariffs.getTariff())
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(getFunction(), tariffs.getFunction())
+                .append(getCountryCode(), tariffs.getCountryCode())
+                .append(getRecordType(), tariffs.getRecordType())
+                .append(getRecordTypeDescription(), tariffs.getRecordTypeDescription())
+                .append(getTariff(), tariffs.getTariff())
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(getFunction())
-				.append(getCountryCode())
-				.append(getRecordType())
-				.append(getRecordTypeDescription())
-				.append(getTariff())
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(getFunction())
+                .append(getCountryCode())
+                .append(getRecordType())
+                .append(getRecordTypeDescription())
+                .append(getTariff())
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("function", function)
-				.append("countryCode", countryCode)
-				.append("recordType", recordType)
-				.append("recordTypeDescription", recordTypeDescription)
-				.append("tariff", tariff)
-				.toString();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("function", function)
+                .append("countryCode", countryCode)
+                .append("recordType", recordType)
+                .append("recordTypeDescription", recordTypeDescription)
+                .append("tariff", tariff)
+                .toString();
+    }
 }

@@ -9,8 +9,8 @@ import org.springframework.stereotype.Component;
 @WritingConverter
 public class SizeLookupKeyToStringConverter implements Converter<SizeLookupKey, String> {
 
-	@Override
-	public String convert(SizeLookupKey sizeLookupKey) {
-		return sizeLookupKey.toString();
-	}
+    @Override
+    public String convert(SizeLookupKey sizeLookupKey) {
+        return sizeLookupKey.toString();
+    }
 }

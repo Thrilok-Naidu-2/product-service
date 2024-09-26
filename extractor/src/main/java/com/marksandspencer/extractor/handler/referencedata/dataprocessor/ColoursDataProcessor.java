@@ -17,15 +17,15 @@ import org.springframework.stereotype.Component;
 @Profile("!asyncTest")
 public class ColoursDataProcessor extends AbstractReferenceDataProcessor<ColoursDelta, ColourGroup> {
 
-	@Autowired
-	public ColoursDataProcessor(
-			final ColourRepository repository,
-			final ColourParser parser,
-			final ColoursUpdater updater,
-			final ColourCache cache,
-			final ColoursDeltaProcessor deltaProcessor,
-			final ColoursDeltaExtractor deltaExtractor,
-			final ColoursChangeValidator changeValidator) {
-		super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
-	}
+    @Autowired
+    public ColoursDataProcessor(
+            final ColourRepository repository,
+            final ColourParser parser,
+            final ColoursUpdater updater,
+            final ColourCache cache,
+            final ColoursDeltaProcessor deltaProcessor,
+            final ColoursDeltaExtractor deltaExtractor,
+            final ColoursChangeValidator changeValidator) {
+        super(repository, parser, updater, cache, deltaProcessor, deltaExtractor, changeValidator);
+    }
 }

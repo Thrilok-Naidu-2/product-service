@@ -17,36 +17,36 @@ import static org.mockito.Mockito.verify;
 @ExtendWith(MockitoExtension.class)
 public class SecondarySizesDeltaUpdaterTest {
 
-	@Mock
-	private ProductRepository productRepository;
+    @Mock
+    private ProductRepository productRepository;
 
-	@Mock
-	private SecondarySizeCache secondarySizeCache;
+    @Mock
+    private SecondarySizeCache secondarySizeCache;
 
-	@InjectMocks
-	private SecondarySizesDeltaUpdater secondarySizesDeltaUpdater;
+    @InjectMocks
+    private SecondarySizesDeltaUpdater secondarySizesDeltaUpdater;
 
-	@Test
-	public void shouldUpdateProductSecondarySizeForAddedSecondarySizeDelta() {
-		SizesDelta addedSecondarySizeDelta = new SizesDelta(getDefaultSizes(), emptyMap(), emptyMap());
-		secondarySizesDeltaUpdater.updateDelta(addedSecondarySizeDelta);
-		verify(secondarySizeCache, times(1)).refresh();
-		verify(productRepository, times(1)).updateProductSecondarySizes(addedSecondarySizeDelta);
-	}
+    @Test
+    public void shouldUpdateProductSecondarySizeForAddedSecondarySizeDelta() {
+        SizesDelta addedSecondarySizeDelta = new SizesDelta(getDefaultSizes(), emptyMap(), emptyMap());
+        secondarySizesDeltaUpdater.updateDelta(addedSecondarySizeDelta);
+        verify(secondarySizeCache, times(1)).refresh();
+        verify(productRepository, times(1)).updateProductSecondarySizes(addedSecondarySizeDelta);
+    }
 
-	@Test
-	public void shouldUpdateProductSecondarySizeForRemovedSecondarySizeDelta() {
-		SizesDelta removedSecondarySizeDelta = new SizesDelta(emptyMap(), getDefaultSizes(), emptyMap());
-		secondarySizesDeltaUpdater.updateDelta(removedSecondarySizeDelta);
-		verify(secondarySizeCache, times(1)).refresh();
-		verify(productRepository, times(1)).updateProductSecondarySizes(removedSecondarySizeDelta);
-	}
+    @Test
+    public void shouldUpdateProductSecondarySizeForRemovedSecondarySizeDelta() {
+        SizesDelta removedSecondarySizeDelta = new SizesDelta(emptyMap(), getDefaultSizes(), emptyMap());
+        secondarySizesDeltaUpdater.updateDelta(removedSecondarySizeDelta);
+        verify(secondarySizeCache, times(1)).refresh();
+        verify(productRepository, times(1)).updateProductSecondarySizes(removedSecondarySizeDelta);
+    }
 
-	@Test
-	public void shouldUpdateProductSecondarySizeForChangedSecondarySizeDelta() {
-		SizesDelta changedSecondarySizeDelta = new SizesDelta(emptyMap(), emptyMap(), getDefaultSizes());
-		secondarySizesDeltaUpdater.updateDelta(changedSecondarySizeDelta);
-		verify(secondarySizeCache, times(1)).refresh();
-		verify(productRepository, times(1)).updateProductSecondarySizes(changedSecondarySizeDelta);
-	}
+    @Test
+    public void shouldUpdateProductSecondarySizeForChangedSecondarySizeDelta() {
+        SizesDelta changedSecondarySizeDelta = new SizesDelta(emptyMap(), emptyMap(), getDefaultSizes());
+        secondarySizesDeltaUpdater.updateDelta(changedSecondarySizeDelta);
+        verify(secondarySizeCache, times(1)).refresh();
+        verify(productRepository, times(1)).updateProductSecondarySizes(changedSecondarySizeDelta);
+    }
 }

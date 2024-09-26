@@ -5,14 +5,14 @@ import com.marksandspencer.extractor.domain.persistence.referencedata.ReferenceD
 
 public class PrimarySizeParserTest extends AbstractSizeParserTest<PrimarySizeCategory> {
 
-	@Override
-	protected ReferenceDataType messageType() {
-		return ReferenceDataType.PRIMARY_SIZE;
-	}
+    @Override
+    protected ReferenceDataType messageType() {
+        return ReferenceDataType.PRIMARY_SIZE;
+    }
 
-	@Override
-	protected SizeParser<PrimarySizeCategory> parser(final I0022MessageUtils i0022MessageUtils) {
-		return new PrimarySizeParser(i0022MessageUtils);
-	}
+    @Override
+    protected SizeParser<PrimarySizeCategory> parser(final I0022MessageUtils i0022MessageUtils) {
+        return new PrimarySizeParser(i0022MessageUtils);
+    }
 
 }
