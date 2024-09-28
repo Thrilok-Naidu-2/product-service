@@ -19,7 +19,7 @@ public abstract class                                                           
     @NotNull
     private int estimatedTimeToCreateInSec;
 
-    public CommonProcessingConfig(ProcessingType type) {
+    protected CommonProcessingConfig(ProcessingType type) {
         this.type = type;
     }
 

@@ -5,7 +5,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.HashMap;
 import java.util.Map;
 
 @ConfigurationProperties(prefix = "storage.blob")
@@ -25,7 +24,7 @@ public class BlobAccountConfig {
     private String endPointSuffix;
 
     @NotNull
-    private HashMap<String, Map<String, String>> resourceContext;
+    private Map<String, Map<String, String>> resourceContext;
 
     public String getDefaultEndPoint() {
         return defaultEndPoint;
@@ -43,11 +42,11 @@ public class BlobAccountConfig {
         return endPointSuffix;
     }
 
-    public HashMap<String, Map<String, String>> getResourceContext() {
+    public Map<String, Map<String, String>> getResourceContext() {
         return resourceContext;
     }
 
-    public void setResourceContext(HashMap<String, Map<String, String>> resourceContext) {
+    public void setResourceContext(Map<String, Map<String, String>> resourceContext) {
         this.resourceContext = resourceContext;
     }
 }

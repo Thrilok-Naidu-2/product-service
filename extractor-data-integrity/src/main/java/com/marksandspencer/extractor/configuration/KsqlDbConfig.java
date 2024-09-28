@@ -34,8 +34,7 @@ public class KsqlDbConfig {
                 .setUseTls(true)
                 .setUseAlpn(true)
                 .setExecuteQueryMaxResultRows(maxResultRows);
-        Client client = Client.create(options);
-        return client;
+        return Client.create(options);
     }
 
 }

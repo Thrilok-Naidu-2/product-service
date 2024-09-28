@@ -75,12 +75,15 @@ public class ProductUpdateHandler {
 
             if (productDeleted != null) {
                 if (product.getStatus().equals("08")) {
-                    logger.info("Product: " + product.getProductId() + " is already part of Deleted Product");
+                    logger.info("Product: {} is already part of Deleted Product", product.getProductId());
                 } else {
-                    logger.info("Product: " + product.getProductId() + " and its status is changed from 08 to " + product.getStatus() + " which is not valid to be processed since it is already part of Deleted Product");
+                    logger.info("Product: {} and its status is changed from 08 to "
+                                    + "{} which is not valid to be processed since it is already part of Deleted Product",
+                            product.getProductId(), product.getStatus());
                     if (!parentArticlewithDeleteStatus.contains(parentArticleNo)) {
                         parentArticlewithDeleteStatus.add(parentArticleNo);
-                        logger.warn("Product: " + parentArticleNo + " and its status is changed from 08 to " + product.getStatus() + " which is not valid to be processed since it is already part of Deleted Product");
+                        logger.warn("Product: {} and its status is changed from 08 to {}"
+                                + " which is not valid to be processed since it is already part of Deleted Product", parentArticleNo, product.getStatus());
                     }
                 }
             } else {

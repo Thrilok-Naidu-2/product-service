@@ -109,12 +109,12 @@ public abstract class AbstractProductSizesBulkUpdater extends AbstractProductAtt
                 .collect(toList());
 
         if (englishDescriptions.size() < 1) {
-            logger.info("No English description was found for size: " + size);
+            logger.info("No English description was found for size: {}", size);
             return getNotDefinedDescriptionValue();
         }
 
         if (englishDescriptions.size() > 1) {
-            logger.info("More than one English description was found for size: " + size);
+            logger.info("More than one English description was found for size: {}", size);
         }
 
         return englishDescriptions.get(0);
@@ -122,9 +122,9 @@ public abstract class AbstractProductSizesBulkUpdater extends AbstractProductAtt
 
     private Integer getPosition(Size size) {
         try {
-            return new Integer(size.getPosition());
+            return Integer.parseInt(size.getPosition());
         } catch (NumberFormatException nfe) {
-            logger.info("Position is not a valid integer string for size: " + size);
+            logger.info("Position is not a valid integer string for size: {}", size);
             return getNotDefinedPositionValue();
         }
     }

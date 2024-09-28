@@ -10,11 +10,6 @@ import org.springframework.data.mongodb.config.EnableMongoAuditing;
 @ComponentScan(value = {"com.marksandspencer.extractor"})
 public class ApplicationConfig {
 
-    private static final String APPLICATION_NAME = "product-service-extractor-status-event";
-
-    private static final String APPLICATION_NAME_TEST = "product-service-extractor-status-event-test";
-
-
     /**
      * This is used in the Live Product persistence class when setting the name of the collection in the database.
      */

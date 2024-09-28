@@ -15,7 +15,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
 
 import java.io.IOException;
 
@@ -29,7 +28,6 @@ import static org.springframework.util.CollectionUtils.isEmpty;
 
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("backwardcompatibility")
-@TestPropertySource(properties = "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration")
 public class RegressionTest {
 
     private static final String GET_ALL_PRODUCTS_OPERATION="/api/products/v1/listing";

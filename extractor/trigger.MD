@@ -1,5 +1,3 @@
-### File to facilitate manual trigger of extractor build
+### Trigger file for extractor build
 
-* Trigger for build with SB version 3.3.3
-
-=======
+* Build for SB upgrade 3.3.3

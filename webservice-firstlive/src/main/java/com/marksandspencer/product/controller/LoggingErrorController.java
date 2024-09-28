@@ -40,7 +40,7 @@ public class LoggingErrorController implements ErrorController {
         final WebRequest webRequest = new ServletWebRequest(request);
         ErrorAttributeOptions customErrorAttributeOptions = ErrorAttributeOptions.defaults().excluding(STACK_TRACE);
         final Map<String, Object> props = this.errorAttributes.getErrorAttributes(webRequest, customErrorAttributeOptions);
-        props.forEach((k, v) -> logger.info("key->" + k + ";value ->" + v.toString())
+        props.forEach((k, v) -> logger.info("key-> {};value -> {}", k, v)
         );
         return new MessageResponse(((String) props.get("error")));
     }

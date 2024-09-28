@@ -17,10 +17,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.time.Instant;
@@ -39,6 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @DirtiesContext
+@TestPropertySource(properties = {"ksqlDB.api-key=aRandomDummyApiKey", "ksqlDB.secret=aRandomDummySecret"})
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT = "sample-I0016.xml";
@@ -50,6 +54,8 @@ public class MessageProcessingAcceptanceTest {
     public static final String FILE_NAME_PRODUCT_DATE_RANGE_EXCEEDS_MAXIMUM = "sample-I0016-daterange-exceeds-maximum.xml";
 
     public static final String FILE_NAME_PRODUCT_INVALID_FRANCHISE_NAME = "sample-I0020-invalid-franchise.xml";
+
+    private static final Logger log = LoggerFactory.getLogger(MessageProcessingAcceptanceTest.class);
 
     @Value("${kafka.topic}")
     private String topic;
@@ -110,7 +116,7 @@ public class MessageProcessingAcceptanceTest {
     @AfterEach
     public void tearDown() {
         final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
-        System.err.println("Ids are " + ids);
+        log.info("Ids are {}", ids);
         for (String id : ids) {
             dataIntegrityRepository.deleteById(id);
         }
@@ -205,7 +211,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
 
-    private void assertNumberOfRepositoryEntries(final int expectedEntries) throws InterruptedException {
+    private void assertNumberOfRepositoryEntries(final int expectedEntries) {
         assertThat(dataIntegrityResults.size()).isEqualTo(expectedEntries);
     }
 
@@ -219,7 +225,7 @@ public class MessageProcessingAcceptanceTest {
 
     private Set<String> getUniqueSourceTransactionIdsFromMessages() {
         final List<DataIntegrityResult> results = dataIntegrityRepository.findAll();
-        return results.stream().map(result -> result.getSourceTransactionId()).collect(Collectors.toSet());
+        return results.stream().map(DataIntegrityResult::getSourceTransactionId).collect(Collectors.toSet());
     }
 
 }

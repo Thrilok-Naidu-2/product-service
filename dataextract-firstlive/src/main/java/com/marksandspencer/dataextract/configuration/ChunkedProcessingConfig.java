@@ -36,7 +36,7 @@ public abstract class ChunkedProcessingConfig extends CommonProcessingConfig imp
     private boolean deleteTempFiles = true;
 
 
-    public ChunkedProcessingConfig() {
+    protected ChunkedProcessingConfig() {
         super(ProcessingType.CHUNKED);
     }
 

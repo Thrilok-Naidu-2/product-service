@@ -4,7 +4,7 @@ import jakarta.validation.constraints.NotNull;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.HashMap;
+import java.util.Map;
 
 @ConfigurationProperties(prefix = "processing.productextract")
 @Configuration
@@ -16,7 +16,7 @@ public class CommonProcessingConfig  {
      * The estimated time of creation of a new extract. Not an exact value just a best guess. It is set based on previous runs per environment. Depends on the used dataset and the machine/environment specification.
      */
     @NotNull
-    private HashMap<String, ProcessingConfig> processingConfigMap;
+    private Map<String, ProcessingConfig> processingConfigMap;
 
     public String getEstimatedTimeToCreateInSec(String extarctName) {
         return processingConfigMap.get(extarctName).getEstimatedTimeToCreateInSec();
@@ -30,11 +30,11 @@ public class CommonProcessingConfig  {
         this.maxHeartbeatAgeInSec = maxHeartbeatAgeInSec;
     }
 
-    public HashMap<String, ProcessingConfig> getProcessingConfigMap() {
+    public Map<String, ProcessingConfig> getProcessingConfigMap() {
         return processingConfigMap;
     }
 
-    public void setProcessingConfigMap(final HashMap<String, ProcessingConfig> processingConfigMap) {
+    public void setProcessingConfigMap(final Map<String, ProcessingConfig> processingConfigMap) {
         this.processingConfigMap = processingConfigMap;
     }
 }

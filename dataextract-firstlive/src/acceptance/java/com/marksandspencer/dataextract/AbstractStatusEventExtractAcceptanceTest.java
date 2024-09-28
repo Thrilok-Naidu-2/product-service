@@ -27,14 +27,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -47,6 +45,7 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLE
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.when;
+import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.stream;
 import static org.hamcrest.CoreMatchers.is;
@@ -59,7 +58,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @ActiveProfiles("acceptancetest")
 @DirtiesContext
 public abstract class AbstractStatusEventExtractAcceptanceTest {
@@ -93,10 +91,6 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
     protected static final String TEST_ID_BASE = "0000";
 
     protected static final String PRODUCT_STATUS_EVENT_ID_BASE = TEST_ID_BASE + "1";
-
-    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
-
-    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
     @LocalServerPort
     protected int port;
@@ -207,7 +201,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
+    public void shouldProvideValidBlobUrlInCompletedMessage() {
         givenFirstExtract();
 
         startExtraction();
@@ -276,9 +270,11 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
                 BufferedReader in = new BufferedReader(reader)
         ) {
             String read;
+            StringBuilder contentBuilder = new StringBuilder();
             while ((read = in.readLine()) != null) {
-                content = content + read;
+                contentBuilder.append(read);
             }
+            content = contentBuilder.toString();
         }
 
         JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON);
@@ -352,16 +348,16 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
         return  "http://localhost:" + port + getRequestPath();
     }
 
-    private String getSasUri(ValidatableResponse body) throws UnsupportedEncodingException {
+    private String getSasUri(ValidatableResponse body) {
         String sasUri = body.extract().path(RESOURCE_URL_FIELD);
 
-        return URLDecoder.decode(sasUri, "UTF-8");
+        return URLDecoder.decode(sasUri, UTF_8);
     }
 
-    private String getSasZippedUri(ValidatableResponse body) throws UnsupportedEncodingException {
+    private String getSasZippedUri(ValidatableResponse body) {
         String sasZipUri = body.extract().path(ZIPPED_RESOURCE_URL_FIELD);
 
-        return URLDecoder.decode(sasZipUri, "UTF-8");
+        return URLDecoder.decode(sasZipUri, UTF_8);
     }
 
     private void givenFirstExtract() {
@@ -390,7 +386,7 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
     }
 
     private Instant getTimeOutsideInterval() {
-        return Instant.now().minus(getProcessingConfig().getExtractInterval() + 3, HOURS);
+        return Instant.now().minus(getProcessingConfig().getExtractInterval() + 3L, HOURS);
     }
 
     private Instant getCurrentTime() {
@@ -410,7 +406,6 @@ public abstract class AbstractStatusEventExtractAcceptanceTest {
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
-                e.printStackTrace();
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
             }
 

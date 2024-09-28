@@ -13,7 +13,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
 
 import static com.marksandspencer.test.utils.backwardcompatibility.compare.ContractDiffUtil.compareResults;
 import static io.restassured.RestAssured.given;
@@ -24,7 +23,6 @@ import static org.springframework.util.CollectionUtils.isEmpty;
 
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("backwardcompatibility")
-@TestPropertySource(properties = "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration")
 public class SwaggerContractTest {
 
     static final String SWAGGER_V2_APIDOCS_PATH = "/v2/api-docs";

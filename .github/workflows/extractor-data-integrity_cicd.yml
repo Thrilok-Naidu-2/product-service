@@ -206,9 +206,9 @@ jobs:
           cq_scan_arguments: -Dsonar.organization=digitalinnovation -PprojVersion=$APP_VERSION -PrepoManagerPassword=$REPO_MANAGER_SECRET
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
-          REPO_MANAGER_SECRET: ${{env.pat-github}}
-          APP_VERSION: ${{ github.sha }}
           GITHUB_TOKEN: ${{env.sonar-github-token }}
+          ORG_GRADLE_PROJECT_projVersion: ${{github.sha}}
+          ORG_GRADLE_PROJECT_repoManagerPassword: ${{env.pat-github}}
   #  #==========================================================================================
 
   build-and-push-image:

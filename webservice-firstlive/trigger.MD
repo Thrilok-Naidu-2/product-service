@@ -1,3 +1,3 @@
-### File to facilitate manual trigger of webservice-firstlive build
+### Trigger file for extractor first live build
 
-* Trigger for build with SB version 3.3.3
+* Build for SB upgrade 3.3.3

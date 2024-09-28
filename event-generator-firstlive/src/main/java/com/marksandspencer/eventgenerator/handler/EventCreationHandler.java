@@ -41,7 +41,7 @@ public class EventCreationHandler {
                 kafkaMessageSender.sendMessage(firstliveEvent);
                 logger.info("Event sent successfully");
             } catch (Exception e) {
-                logger.error("Error occurred while sending Product Firstlive Event {}", firstliveEvent.toString());
+                logger.error("Error occurred while sending Product Firstlive Event {}", firstliveEvent);
             }
         } else {
             logger.info("Ignored. Status is not 05 / 08");
@@ -62,13 +62,13 @@ public class EventCreationHandler {
         Instant time = Instant.ofEpochMilli(clusterTime.getClusterTimeStamp().getT() * 1000);
         firstliveEvent.setTime(time);
         firstliveEvent.setType(TYPE);
-        com.marksandspencer.eventgenerator.domain.event.Product fullProduct = mapProduct(rawEvent, firstliveEvent);
+        com.marksandspencer.eventgenerator.domain.event.Product fullProduct = mapProduct(rawEvent);
         firstliveEvent.setData(fullProduct);
 
         return firstliveEvent;
     }
 
-    private com.marksandspencer.eventgenerator.domain.event.Product mapProduct(final RawEvent rawEvent, final FirstliveEvent firstliveEvent) {
+    private com.marksandspencer.eventgenerator.domain.event.Product mapProduct(final RawEvent rawEvent) {
         Product product = rawEvent.getFullDocument();
         com.marksandspencer.eventgenerator.domain.event.Product fullProduct = new com.marksandspencer.eventgenerator.domain.event.Product();
         fullProduct.setProductId(product.getProductId());
