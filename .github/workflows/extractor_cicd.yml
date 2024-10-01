@@ -99,7 +99,7 @@ jobs:
           cq_project_key: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_project_name: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_token: ${{ env.sonar-token }}
-          cq_scan_arguments: -Dsonar.organization=digitalinnovation
+          cq_scan_arguments: -Dsonar.organization=digitalinnovation -Dregistry.password=${{secrets.ACR_PASSWORD}}
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           GITHUB_TOKEN: ${{env.sonar-github-token }}

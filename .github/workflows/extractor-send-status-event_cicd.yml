@@ -101,7 +101,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: pat-github,sonar-token,sonar-github-token
+          secret_keys: pat-github,sonar-token,sonar-github-token,acr-password
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v4
         with:
@@ -119,7 +119,7 @@ jobs:
           cq_project_key: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_project_name: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_token: ${{ env.sonar-token }}
-          cq_scan_arguments: -Dsonar.organization=digitalinnovation
+          cq_scan_arguments: -Dsonar.organization=digitalinnovation -Dregistry.password=${{env.acr-password}}
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           GITHUB_TOKEN: ${{env.sonar-github-token }}

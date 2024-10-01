@@ -181,6 +181,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: git-repo
+      - name: Azure Key Vault Secrets For Product service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0017
+          secret_keys: extractor-data-integrity-credentials
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -189,7 +198,15 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: pat-github,sonar-token,sonar-github-token
+          secret_keys: pat-github,sonar-token,sonar-github-token,acr-password
+      - name: run Sonar run Prep
+        run: |
+          echo "Triggering Sonar test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
+          echo "======================="
+          echo "${{env.extractor-data-integrity-credentials}" > /tmp/application-creds.yml
+          sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
+          cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
+          echo "======================="
       - name: ========== Run Sonar quality gates ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/codequality@latest
         with:
@@ -203,7 +220,7 @@ jobs:
           cq_project_key: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_project_name: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_token: ${{ env.sonar-token }}
-          cq_scan_arguments: -Dsonar.organization=digitalinnovation -PprojVersion=$APP_VERSION -PrepoManagerPassword=$REPO_MANAGER_SECRET
+          cq_scan_arguments: -Dsonar.organization=digitalinnovation -Dspring.config.import=optional:/tmp/application-credentials.yml -Dregistry.password=${{env.acr-password}}
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           GITHUB_TOKEN: ${{env.sonar-github-token }}
@@ -339,7 +356,7 @@ jobs:
 
           run_container_scan: true
           container_scan_url: https://europe-west3.cloud.twistlock.com/eu-2-143543845
-          container_scan_user: ${{{env.prisma-user}}
+          container_scan_user: ${{env.prisma-user}}
           container_scan_password: ${{ env.prisma-password }}
           image_name: ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           image_tag: ${{needs.build-and-push-image.outputs.LATEST_VERSION}}
