@@ -1,7 +1,3 @@
-### File to facilitate manual trigger of extractor deployment
-* triggering new build
-* triggering new build
-* triggering new build  
-* Trigger dev deployment
-*trigger dev deployment
-* triggering new build
+### Trigger file for event generator all build
+
+* Build for SB upgrade 3.3.3 Patch 1.
