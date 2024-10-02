@@ -139,7 +139,7 @@ jobs:
         run: |
           echo "Triggering integration test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
-          echo "${{env.extractor-data-integrity-credentials}" > /tmp/application-creds.yml
+          echo "${{env.extractor-data-integrity-credentials}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
@@ -203,7 +203,7 @@ jobs:
         run: |
           echo "Triggering Sonar test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
-          echo "${{env.extractor-data-integrity-credentials}" > /tmp/application-creds.yml
+          echo "${{env.extractor-data-integrity-credentials}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
