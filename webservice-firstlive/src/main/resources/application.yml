@@ -43,18 +43,7 @@ management:
 springdoc:
   api-docs:
     path: /api/productsfirstlive/v1/api-docs
-
----
-spring:
-  config:
-    activate:
-      on-profile: test
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 4.0.2
-
-
+    
 ---
 spring:
   config:
