@@ -54,7 +54,7 @@ public class ProductStatusEventController {
     }
 
     @Operation(summary = "Post a list of product Ids and get the the earliest product live dates with status 05 for the given product idsF")
-    @RequestMapping(value = {"/v1/firstlive/ids"}, method = RequestMethod.POST, consumes = {MediaType.APPLICATION_JSON_VALUE}, produces = {MediaType.APPLICATION_JSON_VALUE})
+    @RequestMapping(value = {"/v1/firstlive/ids", "/v1/firstlive/ids/"}, method = RequestMethod.POST, consumes = {MediaType.APPLICATION_JSON_VALUE}, produces = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity<ProductStatusEventsList> getFirstLiveProductsByProductIds(@Valid @RequestBody final ProductIds productIds) {
         return new ResponseEntity<>(new ProductStatusEventsList(productStatusEventService.getProductStatusEventsByProductIds(productIds.getProductId(), Constant.PRODUCT_LIVE_STATUS)), HttpStatus.OK);
     }
