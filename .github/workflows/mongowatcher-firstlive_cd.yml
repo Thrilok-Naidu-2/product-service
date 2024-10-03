@@ -21,8 +21,6 @@ jobs:
     outputs:
       VERSION_TO_DEPLOY: ${{steps.get-deploy-version.outputs.current_version}}
     steps:
-      - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v4
       - name: Azure Key Vault Secrets For Product service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -40,7 +38,9 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: pat-github,acr-password
+          secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v4
 
       - name: get deploy version
         id: get-deploy-version
