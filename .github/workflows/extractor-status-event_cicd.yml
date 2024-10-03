@@ -191,7 +191,7 @@ jobs:
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           DOCKER_REGISTRY_URL: ${{env.gh-registry-url}}
           DOCKER_REGISTRY_USERNAME: ${{env.gh-registry-user}}
-          DOCKER_REGISTRY_PASSWORD: ${{env.gh-registry-pas}}
+          DOCKER_REGISTRY_PASSWORD: ${{env.gh-registry-pass}}
           APP_VERSION: ${{steps.bump-version-file.outputs.bumped_version}}
 
       - name: Revert version bump on jib task failure
