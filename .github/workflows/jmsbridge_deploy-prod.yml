@@ -2,7 +2,7 @@ name: product-service-jmsbridge-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'jmsbridge/deployed-versions/prod.txt'
 

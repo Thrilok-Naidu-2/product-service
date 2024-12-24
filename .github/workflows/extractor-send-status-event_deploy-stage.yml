@@ -2,7 +2,7 @@ name: product-service-extractor-send-status-event-deploy-stage
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-send-status-event/deployed-versions/stage.txt'
 

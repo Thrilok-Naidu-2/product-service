@@ -2,7 +2,7 @@ name: product-service-dataextract-deploy-stage
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'dataextract/deployed-versions/stage.txt'
 

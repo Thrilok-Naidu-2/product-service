@@ -2,7 +2,7 @@ name: product-service-event-generator-all-cicd
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'event-generator-all/**'
       - '!event-generator-all/deployed-versions/**'
@@ -96,6 +96,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: git-repo
+      - name: Azure Key Vault Secrets For Product service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0017
+          secret_keys: event-generator-all-credentials
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -105,6 +114,14 @@ jobs:
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github,sonar-token,sonar-github-token,acr-password
+      - name: run Sonar quality gates Prep
+        run: |
+          echo "Triggering Sonar quality gates for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
+          echo "======================="
+          echo "${{env.event-generator-all-credentials}}" > /tmp/application-creds.yml
+          sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
+          cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
+          echo "======================="
       - name: ========== Run Sonar quality gates ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/codequality@latest
         with:
@@ -118,12 +135,12 @@ jobs:
           cq_project_key: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_project_name: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_token: ${{ env.sonar-token }}
-          cq_scan_arguments: -Dsonar.organization=digitalinnovation -Dregistry.password=$ACR_PASSWORD
+          cq_scan_arguments: -Dsonar.organization=digitalinnovation -PprojVersion=$APP_VERSION -PrepoManagerPassword=$REPO_MANAGER_SECRET
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          APP_VERSION: ${{ github.sha }}
           GITHUB_TOKEN: ${{env.sonar-github-token }}
-          ACR_PASSWORD: ${{env.acr-password}}
-          ORG_GRADLE_PROJECT_projVersion: ${{github.sha}}
           ORG_GRADLE_PROJECT_repoManagerPassword: ${{env.pat-github}}
   #  #==========================================================================================
 

@@ -2,7 +2,7 @@ name: product-service-mongowatcher-cd
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'mongowatcher/deployed-versions/dev.txt'
 

@@ -2,7 +2,7 @@ name: product-service-extractor-data-integrity-cicd
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-data-integrity/**'
       - '!extractor-data-integrity/deployed-versions/**'
@@ -199,9 +199,9 @@ jobs:
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github,sonar-token,sonar-github-token,acr-password
-      - name: run Sonar run Prep
+      - name: run Sonar quality gates Prep
         run: |
-          echo "Triggering Sonar test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
+          echo "Triggering Sonar quality gates for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
           echo "${{env.extractor-data-integrity-credentials}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
@@ -220,11 +220,12 @@ jobs:
           cq_project_key: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_project_name: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_token: ${{ env.sonar-token }}
-          cq_scan_arguments: -Dsonar.organization=digitalinnovation -Dspring.config.import=optional:/tmp/application-credentials.yml -Dregistry.password=${{env.acr-password}}
+          cq_scan_arguments: -Dsonar.organization=digitalinnovation -PprojVersion=$APP_VERSION -PrepoManagerPassword=$REPO_MANAGER_SECRET
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          APP_VERSION: ${{ github.sha }}
           GITHUB_TOKEN: ${{env.sonar-github-token }}
-          ORG_GRADLE_PROJECT_projVersion: ${{github.sha}}
           ORG_GRADLE_PROJECT_repoManagerPassword: ${{env.pat-github}}
   #  #==========================================================================================
 

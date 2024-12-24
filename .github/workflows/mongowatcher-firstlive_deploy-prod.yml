@@ -2,7 +2,7 @@ name: product-service-mongowatcher-firstlive-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'mongowatcher-firstlive/deployed-versions/prod.txt'
 

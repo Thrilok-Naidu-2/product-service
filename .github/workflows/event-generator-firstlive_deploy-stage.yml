@@ -2,7 +2,7 @@ name: product-service-event-generator-firstlive-deploy-stage
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'event-generator-firstlive/deployed-versions/stage.txt'
 

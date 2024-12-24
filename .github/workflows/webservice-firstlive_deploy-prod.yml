@@ -2,7 +2,7 @@ name: product-service-webservice-firstlive-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'webservice-firstlive/deployed-versions/prod.txt'
 
