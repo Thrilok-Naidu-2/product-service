@@ -241,10 +241,10 @@ jobs:
     continue-on-error: true
     steps:
       - name: Checkout Repository
-      - uses: actions/checkout@v4
+        uses: actions/checkout@v4
 
       - name: Scan Vulnerabilities
-      - uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/appsec@latest
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/appsec@latest
         with:
           application_name: ${{env.APP_NAME}}
           run_dependency_scan: false
