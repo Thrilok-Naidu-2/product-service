@@ -20,6 +20,7 @@ import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -144,6 +145,7 @@ public class StackTest {
         productRepository.deleteById(expectedId);
     }
 
+    @Autowired
     public StackTest(ApplicationConfig applicationConfig, ProductRepository productRepository, HttpUtils httpUtils, MongoTemplate mongoTemplate,
                      JmsTemplate jmsTemplate1, JmsTemplate jmsTemplate2, JmsTemplate jmsTemplateI022) {
         this.applicationConfig = applicationConfig;
