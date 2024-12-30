@@ -73,7 +73,7 @@
                             <NODE_DESC>BLACKS</NODE_DESC>
                         </Z1MD_W1RFNODT>
                         <Z1MD_W1RFOBJ SEGMENT="1">
-                            <OBJ_NAME>Y0</OBJ_NAME>
+                            <OBJ_NAME>YY1</OBJ_NAME>
                             <Z1MD_W1RFOBJT SEGMENT="1">
                                 <APP_ID>02</APP_ID>
                                 <HIER_ID>0T</HIER_ID>
