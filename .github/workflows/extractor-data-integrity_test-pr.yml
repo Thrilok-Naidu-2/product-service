@@ -173,6 +173,23 @@ jobs:
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github,sonar-token,sonar-github-token
+      - name: Azure Key Vault Secrets For Product service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0017
+          secret_keys: extractor-data-integrity-credentials
+      - name: Run Sonar Quality Gates Prep
+        run: |
+          echo "Triggering sonar quality test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
+          echo "======================="
+          echo "${{env.extractor-data-integrity-credentials}}" > /tmp/application-creds.yml
+          sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
+          cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
+          echo "======================="
       - name: ========== Run Sonar quality gates ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/codequality@latest
         with:
@@ -187,6 +204,7 @@ jobs:
           cq_project_name: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_token: ${{ env.sonar-token }}
           cq_scan_arguments: -Dsonar.organization=digitalinnovation -PprojVersion=$APP_VERSION -PrepoManagerPassword=$REPO_MANAGER_SECRET
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
         env:
           GRADLE_USER_HOME: ~/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
