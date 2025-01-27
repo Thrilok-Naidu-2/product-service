@@ -42,7 +42,7 @@ management:
 
 springdoc:
   api-docs:
-    path: /api/productsfirstlive/v1/api-docs
+    path: /api/products/v1/firstlive/api-docs
     
 ---
 spring:
