@@ -43,6 +43,9 @@ management:
 springdoc:
   api-docs:
     path: /api/products/v1/firstlive/api-docs
+  stage:
+    url: https://product-service-stage-eun.ies.apps.mnscorpdev.net:443
+    description: Inferred Url
     
 ---
 spring:
