@@ -83,7 +83,7 @@ import java.util.Map;
         @CompoundIndex(def = "{'legacySize.primarySizeRange':1, 'legacySize.primarySizeIndex':1}", name = "legacySize.primarySizeRange_1_legacySize.primarySizeIndex_1"),
         @CompoundIndex(def = "{'legacySize.secondarySizeRange':1, 'legacySize.secondarySizeIndex':1}", name = "legacySize.secondarySizeRange_1_legacySize.secondarySizeIndex_1"),
         @CompoundIndex(def = "{'barcodes.UPC':1}", name = "barcodes.UPC_1", background = true),
-        @CompoundIndex(def = "{'assortmentListType':1, 'status':1}", name = "assortmentListType_1_status_1")
+        @CompoundIndex(def = "{'assortmentListType':1, 'status':1}", name = "assortmentListType_1_status_1", background = true)
         })
 public class Product {
 
