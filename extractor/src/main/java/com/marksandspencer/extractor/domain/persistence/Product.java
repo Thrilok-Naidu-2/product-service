@@ -76,6 +76,7 @@ import java.util.Map;
         })
 // This is the annotation for MongoDB
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
+// assortmentListType_1_status_1 indexing improves the performance of the search endpoint.
 @CompoundIndexes({
         @CompoundIndex(def = "{'colourCode':1, 'strokeNumber':1}", name = "colourCode_1_strokeNumber_1"),
         @CompoundIndex(def = "{'colourCode':1, 'outletProduct':1, 'strokeNumber':1}", name = "colourCode_1_outletProduct_1_strokeNumber_1"),
@@ -111,6 +112,7 @@ public class Product {
     @LastModifiedDate
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    // This indexing improves the performance of the data extract endpoint.
     @Indexed(name = "lastUpdated_1", background = true)
     private Instant lastUpdated;
 
@@ -144,6 +146,7 @@ public class Product {
     private Map<ProductEnums.BarcodeType, String> barcodes;
 
     @JsonProperty
+    // This indexing improves the performance of the details and search endpoint.
     @Indexed(name = "status_1", background = true)
     private String status;
 
@@ -186,6 +189,7 @@ public class Product {
      * Will set the default as 'N', aka products are not outlet unless they have any value in this SAP field.
      */
     @JsonProperty
+    // This indexing improves the performance of the data extract supplychain and webservice /details/barcodes endpoint.
     @Indexed(name = "outletProduct_1", background = true)
     private String outletProduct;
 
@@ -271,6 +275,7 @@ public class Product {
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    // This indexing improves the performance of the data extract supplychain /context/dataextract/deliveryData endpoint.
     @Indexed(name = "deliveryData_1", background = true)
     private DeliveryData deliveryData;
 
