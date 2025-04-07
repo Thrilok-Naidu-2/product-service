@@ -76,13 +76,15 @@ import java.util.Map;
         })
 // This is the annotation for MongoDB
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
+// assortmentListType_1_status_1 indexing improves the performance of the search endpoint.
 @CompoundIndexes({
         @CompoundIndex(def = "{'colourCode':1, 'strokeNumber':1}", name = "colourCode_1_strokeNumber_1"),
         @CompoundIndex(def = "{'colourCode':1, 'outletProduct':1, 'strokeNumber':1}", name = "colourCode_1_outletProduct_1_strokeNumber_1"),
         @CompoundIndex(def = "{'hierarchyLevel8':1, 'outletProduct':1, 'strokeNumber':1}", name = "hierarchyLevel8_1_outletProduct_1_strokeNumber_1"),
         @CompoundIndex(def = "{'legacySize.primarySizeRange':1, 'legacySize.primarySizeIndex':1}", name = "legacySize.primarySizeRange_1_legacySize.primarySizeIndex_1"),
         @CompoundIndex(def = "{'legacySize.secondarySizeRange':1, 'legacySize.secondarySizeIndex':1}", name = "legacySize.secondarySizeRange_1_legacySize.secondarySizeIndex_1"),
-        @CompoundIndex(def = "{'barcodes.UPC':1}", name = "barcodes.UPC_1", background = true)
+        @CompoundIndex(def = "{'barcodes.UPC':1}", name = "barcodes.UPC_1", background = true),
+        @CompoundIndex(def = "{'assortmentListType':1, 'status':1}", name = "assortmentListType_1_status_1", background = true)
         })
 public class Product {
 
@@ -110,6 +112,8 @@ public class Product {
     @LastModifiedDate
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    // This indexing improves the performance of the data extract endpoint.
+    @Indexed(name = "lastUpdated_1", background = true)
     private Instant lastUpdated;
 
     @JsonProperty
@@ -142,6 +146,8 @@ public class Product {
     private Map<ProductEnums.BarcodeType, String> barcodes;
 
     @JsonProperty
+    // This indexing improves the performance of the details and search endpoint.
+    @Indexed(name = "status_1", background = true)
     private String status;
 
     @JsonProperty
@@ -183,6 +189,8 @@ public class Product {
      * Will set the default as 'N', aka products are not outlet unless they have any value in this SAP field.
      */
     @JsonProperty
+    // This indexing improves the performance of the data extract supplychain and webservice /details/barcodes endpoint.
+    @Indexed(name = "outletProduct_1", background = true)
     private String outletProduct;
 
     @JsonProperty
@@ -267,6 +275,8 @@ public class Product {
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    // This indexing improves the performance of the data extract supplychain /context/dataextract/deliveryData endpoint.
+    @Indexed(name = "deliveryData_1", background = true)
     private DeliveryData deliveryData;
 
     @JsonProperty
